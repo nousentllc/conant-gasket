@@ -1,0 +1,6 @@
+'Ladder.readStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ladder.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ladder.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ladder.sameBubble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ladder.cardinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ladder.shortcut' depends on axioms: [propext, Classical.choice, Quot.sound]

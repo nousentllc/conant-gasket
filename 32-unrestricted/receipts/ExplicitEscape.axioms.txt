@@ -1,0 +1,4 @@
+'FloorBound.capTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloorBound.floorAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloorBound.uniformFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloorBound.quantitative813' depends on axioms: [propext, Classical.choice, Quot.sound]

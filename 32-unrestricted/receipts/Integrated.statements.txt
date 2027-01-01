@@ -1,0 +1,32 @@
+Jet.heavy {R : ℕ} (hR : 26 ≤ R) {x : Reach.F} {a : Reach.Grid} (top : Page.topAt R x a) (bad : ¬Page.light R x ‖x a‖) :
+  Fast.SignalAt R x
+Rescue.pricePos : 0 < Rescue.price
+Rescue.priceLe : Rescue.price ≤ 1 / 512
+Rescue.cylinderLower {w : Escape.Address} (h : List.length w ≤ 66) : Rescue.price ≤ (Page.law (Page.cyl w)).toReal
+Rescue.heavyHits {x : Reach.F} {a : Reach.Grid} (t : Page.topAt 26 x a) (bad : ¬Page.light 26 x ‖x a‖) :
+  Page.Hits 26 6 (1 / 512) Page.law x
+Rescue.relax {x : Reach.F} (h : Page.qualifies 26 6 x) : Page.qualifies 26 70 x
+Rescue.allHits (x : Reach.F) (ne : x ≠ 0) : Page.Hits 26 70 Rescue.price Page.law x
+Rescue.eventMeas (x : Reach.F) : MeasurableSet (Rescue.reaches x)
+Rescue.lemma817 (x : Reach.F) (ne : x ≠ 0) :
+  1 / 4 ^ 66 ≤
+    (Page.law
+        {w |
+          ∃ t,
+            have y := Escape.walk x (Page.pre w t);
+            y ≠ 0 ∧ ∃ i j, i ≤ 26 ∧ j ≤ 26 ∧ ‖y‖ * Reach.dy 70 ≤ ‖y (i, j)‖}).toReal
+Rescue.persistent (x : Reach.F) (ne : x ≠ 0) : Rescue.price * (1 / Page.budget 26 70) ≤ (Page.law (Page.stays x)).toReal
+Ladder.available (k : ℕ) : Ladder.accessibleWithin k (Ladder.states k)
+Ladder.geometric (j k : ℕ) (h : Ladder.checkpoints Ladder.states j ≤ k) :
+  (MeasureTheory.volume (Share.region k)).toReal ≤ (1 - 1 / (5 * 4 ^ 64) / 2) ^ j
+Ladder.areaRate (r k : ℕ) (h : Ladder.modulus r ≤ k) : (MeasureTheory.volume (Share.region k)).toReal ≤ (1 / 2) ^ r
+Ladder.closedRate (r k : ℕ) (h : Ladder.modulus r ≤ k) :
+  (MeasureTheory.volume (Share.closedRegion k)).toReal ≤ (1 / 2) ^ r
+Ladder.gridRate (r k : ℕ) (h : Ladder.modulus r ≤ k) (t : ℕ) : ↑(Ink.squares k t).card / 4 ^ t ≤ (1 / 2) ^ r
+Ladder.unresolved (k j : ℕ) :
+  have D := Ladder.states k;
+  (MeasureTheory.volume (Share.region k)).toReal - ↑(Ink.squares k (j * D)).card / 4 ^ (j * D) ≤
+    (1 - 1 / 4 ^ D) ^ j * (MeasureTheory.volume (Share.region k)).toReal
+Ladder.crossLevel (k t m : ℕ) (km : k ≤ m) (h : t + t * t + 7 ≤ m) :
+  (MeasureTheory.volume (Share.region m)).toReal + 1 / (5 * 4 ^ 64) * (↑(Ink.squares k t).card / 4 ^ t) ≤
+    (MeasureTheory.volume (Share.region k)).toReal

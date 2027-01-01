@@ -1,0 +1,18 @@
+Standard replay Unrestricted passed 22 roots
+Unrestricted passed
+Standard replay ScaleBound passed 21 roots
+ScaleBound passed
+Standard replay Pumping passed 6 roots
+Pumping passed
+Standard replay Checkpoints passed 24 roots
+Checkpoints passed
+Standard replay Quantitative passed 16 roots
+Quantitative passed
+Standard replay ExplicitEscape passed 4 roots
+ExplicitEscape passed
+Standard replay Towers passed 4 roots
+Towers passed
+Standard replay Integrated passed 17 roots
+Integrated passed
+EscapeFloor passed standard integration replay
+Tower passed standard integration replay

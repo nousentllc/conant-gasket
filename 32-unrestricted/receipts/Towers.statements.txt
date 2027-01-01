@@ -1,0 +1,8 @@
+Ladder.bitFloor (k : ℕ) : k + 1 ≤ Ladder.bits k
+Ladder.upperBits (k d : ℕ) (hd : d = 2 ^ Ladder.bits k) :
+  have m := max (k + 1) (Ladder.floorIndex (Ladder.waitSteps d));
+  Ladder.bits m + 5 ≤ 2 ^ 2 ^ (Ladder.bits k + 5)
+Ladder.towerCheck (d : ℕ → ℕ) (hd : ∀ (k : ℕ), d k = ((2 ^ (k + 1)) ^ 2) ^ (k + 2) ^ 2) (j : ℕ) :
+  Ladder.bits (Ladder.checkpoints d j) + 5 ≤ Ladder.tower (2 * j + 3)
+Ladder.towerIndex (d : ℕ → ℕ) (hd : ∀ (k : ℕ), d k = ((2 ^ (k + 1)) ^ 2) ^ (k + 2) ^ 2) (j k : ℕ)
+  (h : Ladder.tower (2 * j + 3) ≤ k) : Ladder.checkpoints d j ≤ k

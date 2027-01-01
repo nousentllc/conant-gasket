@@ -1,0 +1,37 @@
+Rescue.kills (w : Escape.Address) : Fast.killing (w ++ Rescue.last)
+Rescue.reads (w : Escape.Address) (x : Reach.F) : ‖(Rescue.observe w) x‖ = ‖(Escape.walk x w) (2, 2)‖
+Rescue.compare22 (x z : Reach.F) (c : Six.K) : ‖x (2, 2) - c * z (2, 2)‖ ≤ ‖x - c • z‖
+Rescue.finishSignal (s : Reach.F) (h : Escape.Good s) : ‖(Escape.walk s [(false, false)]) (2, 2)‖ = 1 / 4
+Rescue.fromGood (z : Reach.F) (h : Escape.Good (Escape.walk z Escape.testWord)) :
+  ‖(Escape.walk z Rescue.last) (2, 2)‖ = 1 / 4
+Rescue.lastValue : ‖(Escape.walk (Escape.power (Escape.spike 1) 3) Rescue.last) (2, 2)‖ = 1 / 4
+Rescue.follows (x s : Reach.F) (c : Six.K) (w : Escape.Address) (a : ℝ) (pa : 0 < a) (hc : ‖c‖ = a / 2)
+  (h : ‖x - c • s‖ ≤ a / 16) (hs : ‖(Escape.walk s w) (2, 2)‖ = 1 / 4) : a / 16 < ‖(Rescue.observe w) x‖
+Rescue.detectLast (y : Reach.F) (r : ℕ) (h : ‖y‖ * Reach.dy r ≤ ‖y (0, 0)‖) (p : 0 < ‖y (0, 0)‖) :
+  ‖y (0, 0)‖ / 16 < ‖(Rescue.observe Rescue.last) (Escape.power (Escape.mix y - y) (r + 4))‖
+Rescue.forceLast (y : Reach.F) (r : ℕ) (h : ‖Escape.mix y‖ * Reach.dy r ≤ ‖y (0, 0)‖) (p : 0 < ‖y (0, 0)‖) :
+  ∃ w, List.length w ≤ r + 6 ∧ ‖y (0, 0)‖ / 16 < ‖(Escape.walk y (w ++ Rescue.last)) (2, 2)‖
+Rescue.live {R : ℕ} {x : Reach.F} {a : Reach.Grid} (t : Page.topAt R x a) (l : Page.light R x ‖x a‖) (ne : x ≠ 0) :
+  0 < ‖x a‖
+Rescue.lightWord {x : Reach.F} {a : Reach.Grid} (t : Page.topAt 26 x a) (l : Page.light 26 x ‖x a‖) (ne : x ≠ 0) :
+  ∃ w,
+    Fast.killing w ∧ List.length w ≤ 66 ∧ ‖x a‖ / 16 < ‖(Escape.walk x w) (2, 2)‖ ∧ ‖Escape.walk x w‖ ≤ 2 ^ 66 * ‖x a‖
+Rescue.relative {A B M : ℝ} (h : A ≤ 2 ^ 66 * M) (p : M / 16 < B) : A * Reach.dy 70 ≤ B
+Rescue.lightQualifies {x : Reach.F} {a : Reach.Grid} (t : Page.topAt 26 x a) (l : Page.light 26 x ‖x a‖) (ne : x ≠ 0) :
+  ∃ w, List.length w ≤ 66 ∧ Page.qualifies 26 70 (Escape.walk x w)
+Rescue.pricePos : 0 < Rescue.price
+Rescue.priceLe : Rescue.price ≤ 1 / 512
+Rescue.cylinderLower {w : Escape.Address} (h : List.length w ≤ 66) : Rescue.price ≤ (Page.law (Page.cyl w)).toReal
+Rescue.heavyHits {x : Reach.F} {a : Reach.Grid} (t : Page.topAt 26 x a) (bad : ¬Page.light 26 x ‖x a‖) :
+  Page.Hits 26 6 (1 / 512) Page.law x
+Rescue.relax {x : Reach.F} (h : Page.qualifies 26 6 x) : Page.qualifies 26 70 x
+Rescue.allHits (x : Reach.F) (ne : x ≠ 0) : Page.Hits 26 70 Rescue.price Page.law x
+Rescue.eventMeas (x : Reach.F) : MeasurableSet (Rescue.reaches x)
+Rescue.lemma817 (x : Reach.F) (ne : x ≠ 0) :
+  1 / 4 ^ 66 ≤
+    (Page.law
+        {w |
+          ∃ t,
+            have y := Escape.walk x (Page.pre w t);
+            y ≠ 0 ∧ ∃ i j, i ≤ 26 ∧ j ≤ 26 ∧ ‖y‖ * Reach.dy 70 ≤ ‖y (i, j)‖}).toReal
+Rescue.persistent (x : Reach.F) (ne : x ≠ 0) : Rescue.price * (1 / Page.budget 26 70) ≤ (Page.law (Page.stays x)).toReal

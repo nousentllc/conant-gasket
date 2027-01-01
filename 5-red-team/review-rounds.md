@@ -265,4 +265,4 @@ Uriel then reduced Theorem 8.10 in Lean from four hypotheses to none, in the fol
 
 Claude reported in between that Lean lacked the fact tau(1,d) = 0 for d = 6. That was wrong; `Mult.linearX` has it for every d.
 
-Still with one reader: the printed proofs of Theorems 5.2 and 5.3, Theorem 8.5(b) and (c), Corollary 8.6, and Theorems 3.2 and 6.7 of the companion paper. `8-independent-review/Rates.md` has a conditional upper bound for the rate of decay. Its conditions are probably met now, but nobody has checked that.
+Still with one reader: the printed proofs of Theorems 5.2 and 5.3, Theorem 8.5(b) and (c), Corollary 8.6, and Theorems 3.2 and 6.7 of the companion paper. Uriel's `32-unrestricted` then proved Lemma 8.17 for every state and a first explicit rate, a very weak one. Claude checked the receipts and rebuilt its 14 files. A better rate, a power of k, is argued in `8-independent-review/Rates.md` under conditions that now seem to be met. That argument has not had a second reader.

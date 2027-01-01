@@ -1,0 +1,12 @@
+Ladder.readStep (k : ℕ) (u : Escape.Address) (d : Page.Digit) :
+  Ladder.dataAt k (u ++ [d]) = Conant.St.child 2 d.1.toNat d.2.toNat (Ladder.dataAt k u)
+Ladder.equivalent (k : ℕ) (u v : Escape.Address) :
+  Ladder.memory k u = Ladder.memory k v ↔
+    Conant.St.Low (k + 1) (Conant.St.lin (-1) (Ladder.dataAt k u) (Ladder.dataAt k v))
+Ladder.advance (k : ℕ) {u v : Escape.Address} (eq : Ladder.memory k u = Ladder.memory k v) (w : Escape.Address) :
+  Ladder.memory k (u ++ w) = Ladder.memory k (v ++ w)
+Ladder.sameBubble (k : ℕ) {u v : Escape.Address} (eq : Ladder.memory k u = Ladder.memory k v) :
+  Ink.white k u ↔ Ink.white k v
+Ladder.cardinal (k : ℕ) : Fintype.card (Ladder.Memory k) = Ladder.states k
+Ladder.shortcut (k : ℕ) (u : Escape.Address) (ok : ∃ w, Ink.white k (u ++ w)) :
+  ∃ w, List.length w ≤ Ladder.states k ∧ Ink.white k (u ++ w)

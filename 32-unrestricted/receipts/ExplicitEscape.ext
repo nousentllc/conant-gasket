@@ -1,0 +1,27 @@
+Export SHA256 fa3831949c40e56b69cb1ec0eca3ca657a507bbd015b7a4a6466375350eb97fa
+4 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+FloorBound.capTarget
+FloorBound.floorAt
+FloorBound.quantitative813
+FloorBound.uniformFloor
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+[anonymous]:thmDecl Cal.check2._proof_1_1: lean4lean took 2656
+[anonymous]:thmDecl Cal.check5._proof_1_1: lean4lean took 1100
+[anonymous]:thmDecl Cal.check6._proof_1_1: lean4lean took 1102
+[anonymous]:thmDecl Cal.check0._proof_1_1: lean4lean took 1727
+[anonymous]:thmDecl Cal.check1._proof_1_1: lean4lean took 1743
+checked 32295 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 1.1s (index 0.1s), check 29.2s
+con-leche: stats: check (one worker): 29.269s wall, 1 worker, 32298 records, busy 29.246s (99.9%)
+con-leche: accepted 32298 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 32298 declarations (--verified)
+con-ron exit 0

@@ -1,0 +1,4 @@
+'Ladder.bitFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ladder.upperBits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ladder.towerCheck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ladder.towerIndex' depends on axioms: [propext, Classical.choice, Quot.sound]

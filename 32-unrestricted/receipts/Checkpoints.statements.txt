@@ -1,0 +1,41 @@
+Ladder.sumCap (s : ℕ → ℤ) (q m : ℕ) (b : ℤ) (hb : 0 ≤ b) (l : q < 2 ^ m) (h : ∀ i < 2 ^ m, s i ≤ b) :
+  ∑ i ∈ Finset.range (q + 1), s i ≤ 2 ^ m * b
+Ladder.scaleUp (b : ℤ) (p : 0 ≤ b) (n : ℕ) : b ≤ 2 ^ n * b
+Ladder.frameBound (n x : ℕ) :
+  x < 2 ^ n →
+    ∀ y < 2 ^ n,
+      have s := Conant.levels 2 (Conant.blank ℤ) n;
+      s.v x y ≤ 2 ^ (n * n) ∧ s.h x y ≤ 2 ^ (n * n)
+Ladder.countBound (u : Escape.Address) : Ink.countP u ≤ 2 ^ (List.length u + List.length u * List.length u)
+Ladder.countFloor (u : Escape.Address) :
+  64 * Reach.dy (Ladder.floorIndex (List.length u)) ≤ ‖(Escape.walk Page.blank u) (0, 0)‖
+Ladder.mono {S T : Set Page.Addr} (h : S ⊆ T) : Ladder.prob S ≤ Ladder.prob T
+Ladder.positiveProb (S : Set Page.Addr) : 0 ≤ Ladder.prob S
+Ladder.decompose (S : Set Page.Addr) (m : MeasurableSet S) (t : ℕ) :
+  Ladder.prob S = ∑ v, Ladder.prob (S ∩ Page.cyl (List.ofFn v))
+Ladder.measCover (k t : ℕ) : MeasurableSet (Ink.covered k t)
+Ladder.below (k t : ℕ) : Ink.covered k t ⊆ Ink.B k
+Ladder.digitCell (u : Escape.Address) (k : ℕ) (h : Ink.white k u) : Page.cyl u ⊆ Ink.covered k (List.length u)
+Ladder.noCover (u : Escape.Address) (k : ℕ) (h : ¬Ink.white k u) : Ink.covered k (List.length u) ∩ Page.cyl u = ∅
+Ladder.shield (k : ℕ) : Disjoint (FloorBound.safe k Page.blank) (Ink.B k)
+Ladder.prefixSave (u : Escape.Address) (m : ℕ) (h : Ladder.floorIndex (List.length u) ≤ m) :
+  FloorBound.saving * Ladder.prob (Page.cyl u) ≤ Ladder.prob (FloorBound.safe m Page.blank ∩ Page.cyl u)
+Ladder.atTime (k t m : ℕ) (h : Ladder.floorIndex t ≤ m) :
+  FloorBound.saving * Ladder.prob (Ink.covered k t) ≤ Ladder.prob (FloorBound.safe m Page.blank ∩ Ink.covered k t)
+Ladder.shrink (k t m : ℕ) (km : k ≤ m) (h : Ladder.floorIndex t ≤ m) :
+  Ladder.prob (Ink.B m) + FloorBound.saving * Ladder.prob (Ink.covered k t) ≤ Ladder.prob (Ink.B k)
+Ladder.chanceRange (D : ℕ) : 0 < Ladder.chance D ∧ Ladder.chance D ≤ 1
+Ladder.nestedCylinder (u v : Escape.Address) : Page.cyl (u ++ v) ⊆ Page.cyl u
+Ladder.digitPrice (u v : Escape.Address) (D : ℕ) (h : List.length v ≤ D) :
+  Ladder.chance D * Ladder.prob (Page.cyl u) ≤ Ladder.prob (Page.cyl (u ++ v))
+Ladder.hasNext (k : ℕ) (u : Escape.Address) (h : (Ink.B k ∩ Page.cyl u).Nonempty) : ∃ v, Ink.white k (u ++ v)
+Ladder.oneCell {k D : ℕ} (h : Ladder.accessibleWithin k D) (u : Escape.Address) :
+  (1 - Ladder.chance D) * Ladder.prob (Ink.covered k (List.length u) ∩ Page.cyl u) +
+      Ladder.chance D * Ladder.prob (Ink.B k ∩ Page.cyl u) ≤
+    Ladder.prob (Ink.covered k (List.length u + D) ∩ Page.cyl u)
+Ladder.block {k D : ℕ} (h : Ladder.accessibleWithin k D) (t : ℕ) :
+  Ladder.prob (Ink.B k) - Ladder.prob (Ink.covered k (t + D)) ≤
+    (1 - Ladder.chance D) * (Ladder.prob (Ink.B k) - Ladder.prob (Ink.covered k t))
+Ladder.repeated {k D : ℕ} (h : Ladder.accessibleWithin k D) (j : ℕ) :
+  Ladder.prob (Ink.B k) - Ladder.prob (Ink.covered k (j * D)) ≤ (1 - Ladder.chance D) ^ j * Ladder.prob (Ink.B k)
+Ladder.halve (D : ℕ) : (1 - Ladder.chance D) ^ 4 ^ D ≤ 1 / 2

@@ -1,0 +1,37 @@
+Export SHA256 cae945b04cbfbd064179b2851dfe81a5b47ef49115169008d9b8faedded1169f
+16 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Ladder.advanceLevel
+Ladder.areaRate
+Ladder.available
+Ladder.byLevel
+Ladder.closedRate
+Ladder.crossLevel
+Ladder.dyadic
+Ladder.geometric
+Ladder.gridRate
+Ladder.halfAux
+Ladder.halfScale
+Ladder.later
+Ladder.progress
+Ladder.rangeFactor
+Ladder.rising
+Ladder.unresolved
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+[anonymous]:thmDecl Cal.check2._proof_1_1: lean4lean took 1381
+[anonymous]:thmDecl Cal.check0._proof_1_1: lean4lean took 1276
+[anonymous]:thmDecl Cal.check1._proof_1_1: lean4lean took 1428
+checked 41518 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 1.0s (index 0.1s), check 29.7s
+con-leche: stats: check (one worker): 29.788s wall, 1 worker, 41521 records, busy 29.768s (99.9%)
+con-leche: accepted 41521 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 41521 declarations (--verified)
+con-ron exit 0

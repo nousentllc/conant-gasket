@@ -1,0 +1,28 @@
+Ladder.rangeFactor : 0 ≤ Ladder.factor ∧ Ladder.factor < 1
+Ladder.progress {k D : ℕ} (h : Ladder.accessibleWithin k D) :
+  Ladder.prob (Ink.B k) / 2 ≤ Ladder.prob (Ink.covered k (Ladder.waitSteps D))
+Ladder.advanceLevel {k D : ℕ} (h : Ladder.accessibleWithin k D) (m : ℕ) (km : k ≤ m)
+  (bound : Ladder.floorIndex (Ladder.waitSteps D) ≤ m) : Ladder.prob (Ink.B m) ≤ Ladder.factor * Ladder.prob (Ink.B k)
+Ladder.rising (d : ℕ → ℕ) : StrictMono (Ladder.checkpoints d)
+Ladder.byLevel (d : ℕ → ℕ) (h : ∀ (k : ℕ), Ladder.accessibleWithin k (d k)) (j : ℕ) :
+  Ladder.prob (Ink.B (Ladder.checkpoints d j)) ≤ Ladder.factor ^ j
+Ladder.later (d : ℕ → ℕ) (h : ∀ (k : ℕ), Ladder.accessibleWithin k (d k)) (j k : ℕ) (b : Ladder.checkpoints d j ≤ k) :
+  Ladder.prob (Ink.B k) ≤ Ladder.factor ^ j
+Ladder.halfAux (p : ℝ) (m : ℕ) (hp : 0 ≤ 1 - p / 2) (h : 0 < p) (eq : ↑m * (p / 2) = 1) : (1 - p / 2) ^ m ≤ 1 / 2
+Ladder.halfScale : Ladder.factor ^ Ladder.scale ≤ 1 / 2
+Ladder.dyadic (d : ℕ → ℕ) (h : ∀ (k : ℕ), Ladder.accessibleWithin k (d k)) (r k : ℕ)
+  (b : Ladder.checkpoints d (Ladder.scale * r) ≤ k) : Ladder.prob (Ink.B k) ≤ Reach.dy r
+Ladder.available (k : ℕ) : Ladder.accessibleWithin k (Ladder.states k)
+Ladder.geometric (j k : ℕ) (h : Ladder.checkpoints Ladder.states j ≤ k) :
+  (MeasureTheory.volume (Share.region k)).toReal ≤ (1 - 1 / (5 * 4 ^ 64) / 2) ^ j
+Ladder.areaRate (r k : ℕ) (h : Ladder.modulus r ≤ k) : (MeasureTheory.volume (Share.region k)).toReal ≤ (1 / 2) ^ r
+Ladder.closedRate (r k : ℕ) (h : Ladder.modulus r ≤ k) :
+  (MeasureTheory.volume (Share.closedRegion k)).toReal ≤ (1 / 2) ^ r
+Ladder.gridRate (r k : ℕ) (h : Ladder.modulus r ≤ k) (t : ℕ) : ↑(Ink.squares k t).card / 4 ^ t ≤ (1 / 2) ^ r
+Ladder.unresolved (k j : ℕ) :
+  have D := Ladder.states k;
+  (MeasureTheory.volume (Share.region k)).toReal - ↑(Ink.squares k (j * D)).card / 4 ^ (j * D) ≤
+    (1 - 1 / 4 ^ D) ^ j * (MeasureTheory.volume (Share.region k)).toReal
+Ladder.crossLevel (k t m : ℕ) (km : k ≤ m) (h : t + t * t + 7 ≤ m) :
+  (MeasureTheory.volume (Share.region m)).toReal + 1 / (5 * 4 ^ 64) * (↑(Ink.squares k t).card / 4 ^ t) ≤
+    (MeasureTheory.volume (Share.region k)).toReal

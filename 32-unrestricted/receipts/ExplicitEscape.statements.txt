@@ -1,0 +1,8 @@
+FloorBound.capTarget {x : Reach.F} {a : Reach.Grid} (t : Page.topAt 26 x a) (bad : ¬Page.light 26 x ‖x a‖) :
+  FloorBound.targets x (Fast.cap 26 x / 4)
+FloorBound.floorAt {x : Reach.F} {a : Reach.Grid} (t : Page.topAt 26 x a) (n : ℕ)
+  (h : 64 * Reach.dy n ≤ max ‖x a‖ (Fast.cap 26 x)) : FloorBound.saving ≤ (Page.law (FloorBound.safe n x)).toReal
+FloorBound.uniformFloor (x : Reach.F) (ne : x ≠ 0) : ∃ n, FloorBound.saving ≤ (Page.law (FloorBound.safe n x)).toReal
+FloorBound.quantitative813 (x : Reach.F) (ne : x ≠ 0) :
+  1 / (5 * 4 ^ 64) ≤
+    (Page.law {w | ∃ l, 0 < l ∧ Filter.Tendsto (fun t => ‖Escape.walk x (Page.pre w t)‖) Filter.atTop (nhds l)}).toReal

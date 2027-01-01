@@ -1,0 +1,42 @@
+Export SHA256 3af7d995d81afa08bb44d2af6768e80dc79baa61eabde5f5b80b6791c3dcaad4
+21 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+FloorBound.eqHold
+FloorBound.headSafe
+FloorBound.heavyTarget
+FloorBound.largeHits
+FloorBound.lengthCost
+FloorBound.manyLarge
+FloorBound.manySave
+FloorBound.measurable
+FloorBound.poolSafety
+FloorBound.pullSafe
+FloorBound.reachFloor
+FloorBound.restartFloor
+FloorBound.save
+FloorBound.savingLe
+FloorBound.savingPos
+FloorBound.scaled
+FloorBound.shifted
+FloorBound.stepLaw
+FloorBound.strongSave
+FloorBound.weakSave
+FloorBound.weightedCyl
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+[anonymous]:thmDecl Cal.check2._proof_1_1: lean4lean took 1307
+[anonymous]:thmDecl Cal.check0._proof_1_1: lean4lean took 1222
+[anonymous]:thmDecl Cal.check1._proof_1_1: lean4lean took 1193
+checked 32294 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.7s (index 0.0s), check 17.4s
+con-leche: stats: check (one worker): 17.454s wall, 1 worker, 32297 records, busy 17.444s (99.9%)
+con-leche: accepted 32297 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 32297 declarations (--verified)
+con-ron exit 0

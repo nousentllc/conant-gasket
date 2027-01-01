@@ -56,7 +56,8 @@ Lebesgue measure on the plane, and there are no further hypotheses. `Share.vanis
 | Proposition 8.13, for every nonzero state | `States.proposition813` | `31-escape` |
 | Lemma 8.16 | `States.lemma816` | `31-escape` |
 | Lemma 8.11, in part: the child rule and the integer counts | `Formal.intertwine`, `Formal.counts` | `27-identity` |
-| Lemma 8.17, in part: the case `M > m`, for every state | `States.heavyHits` | `31-escape` |
+| Lemma 8.17, for every nonzero state, with `R = 26`, `r = 70`, `c_0 = 4^-66` | `Rescue.lemma817` | `32-unrestricted` |
+| An explicit but extremely weak rate (Section 8.5) | `Ladder.geometric`, `Ladder.towerIndex` | `32-unrestricted` |
 | The corner lemma and the case `M <= m` after it | in `Corner.lean`, `Soft.lean`; the finite check (F) is `Cal.calibration` | `23-decay`, `24-origin` |
 
 Two guards on the definition of the region: its area is positive for every `k` (`Share.positive`), and it is exactly 17/40 for eight colours
@@ -65,8 +66,8 @@ Two guards on the definition of the region: its area is positive for every `k` (
 The estimate for `M > m` has two Lean versions, one by Uriel (`28-jet-estimate`) and one by Claude (`29-page-area`). Both follow the same proof
 by hand, so they are not two independent arguments. Each uses the namespace `Jet`, so they cannot be imported together.
 
-All of it uses Lean 4.37.0 and the same Mathlib commit. Each folder's theorems passed the five checkers with everything they use. Not in Lean: Lemma 8.17 for `M <= m`, which
-the proof does not need, and any rate.
+All of it uses Lean 4.37.0 and the same Mathlib commit. Each folder's theorems passed the five checkers with everything they use. Not in Lean: any
+rate that comes near the observed one.
 
 ## Not in Lean
 

@@ -1,0 +1,43 @@
+Export SHA256 a55b7b5f9f348407c76884fb1bb88f5cff77d9e459ab99ae4e63fd1284f1b474
+22 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Rescue.allHits
+Rescue.compare22
+Rescue.cylinderLower
+Rescue.detectLast
+Rescue.eventMeas
+Rescue.finishSignal
+Rescue.follows
+Rescue.forceLast
+Rescue.fromGood
+Rescue.heavyHits
+Rescue.kills
+Rescue.lastValue
+Rescue.lemma817
+Rescue.lightQualifies
+Rescue.lightWord
+Rescue.live
+Rescue.persistent
+Rescue.priceLe
+Rescue.pricePos
+Rescue.reads
+Rescue.relative
+Rescue.relax
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+[anonymous]:thmDecl Cal.check2._proof_1_1: lean4lean took 1178
+[anonymous]:thmDecl Cal.check0._proof_1_1: lean4lean took 1155
+[anonymous]:thmDecl Cal.check1._proof_1_1: lean4lean took 1376
+checked 32621 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.7s (index 0.0s), check 19.0s
+con-leche: stats: check (one worker): 19.078s wall, 1 worker, 32624 records, busy 19.062s (99.9%)
+con-leche: accepted 32624 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 32624 declarations (--verified)
+con-ron exit 0

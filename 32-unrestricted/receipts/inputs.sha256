@@ -1,0 +1,6 @@
+d958b87ba273ecbc569f89bdc9bf49b6efbfe321ffa41cd23cf990ca1327c1cb  30-area-review/SHA256SUMS.txt
+c1a00cff1600b99386da5c048bec9d68ffbe7437b85b694dc3ee86ef7109b4b7  30-area-review/replay.py
+b1f37791b08bd872e97ce157bb8b25882787eac2351e2be06695a3806115d9ee  28-jet-estimate/SHA256SUMS.txt
+adfb6c977feb7fed04f3d7e96fc31b3721d567c28f0c40ab4df52876c8f14694  28-jet-estimate/replay.py
+24c79bffaafdb28fa3cf4ae6f2694c933b0aaf00241bbb67008a021a46fad1d9  26-closure/verify.py
+f58a66685574ef4340bf299bd70196ca3b1a09960ee47a745518bcb84356d682  23-decay/kernels.py

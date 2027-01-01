@@ -1,0 +1,51 @@
+FloorBound.reachFloor {r : Bool} {n : ℕ} {x : Reach.F} {s : Bit.S} {c : Six.K} (hn : n ≤ 22) (hc : 0 < ‖c‖)
+  (size : ‖x‖ ≤ 32 * ‖c‖) (h : Bit.near r x n 0 c s) (i : ℕ) (hi : i ≤ 22) (hit : 1 / 2 ≤ ‖s i‖) :
+  FloorBound.large x (‖c‖ / 2)
+FloorBound.manyLarge {B : ℝ} {r : Bool} {x : Reach.F} {t : ℕ} (H : FloorBound.amplitude B r x t) :
+  ∃ U ⊆ Bit.paths t, 2 ^ t ≤ 2 * U.card ∧ ∀ a ∈ U, ∀ b ∈ Bit.paths t, FloorBound.large (Escape.walk x (Bit.sew r a b)) B
+FloorBound.scaled {B : ℝ} {r : Bool} {x : Reach.F} {t : ℕ}
+  (h :
+    ∃ n k,
+      19 ≤ n ∧
+        n ≤ 22 ∧
+          k ≤ 22 + t ∧
+            0 < ‖x‖ ∧
+              ‖x‖ ≤ 32 * ‖Reach.Q (Reach.slice r x (n + t)) k‖ ∧ B ≤ ‖Reach.Q (Reach.slice r x (n + t)) k‖ / 2) :
+  FloorBound.amplitude B r x t
+FloorBound.weightedCyl {B : ℝ} {S : Finset Escape.Address} {n : ℕ} (len : ∀ w ∈ S, List.length w = n)
+  (mass : 1 / 512 * 4 ^ n ≤ ↑S.card) (x : Reach.F) (qual : ∀ w ∈ S, FloorBound.large (Escape.walk x w) B) :
+  FloorBound.targets x B
+FloorBound.largeHits {x : Reach.F} {B : ℝ}
+  (h : ∃ r w t, List.length w ≤ 4 ∧ FloorBound.amplitude B r (Escape.walk x w) t) : FloorBound.targets x B
+FloorBound.heavyTarget {x : Reach.F} {a : Reach.Grid} (t : Page.topAt 26 x a) (bad : ¬Page.light 26 x ‖x a‖) :
+  FloorBound.targets x (‖x a‖ / 4)
+FloorBound.eqHold (x : Reach.F) (u : Escape.Address) (n : ℕ) : FloorBound.safe n x ∩ Page.cyl u = Page.hold x u n
+FloorBound.measurable (x : Reach.F) (n : ℕ) : MeasurableSet (FloorBound.safe n x)
+FloorBound.shifted (n : ℕ) (x : Reach.F) (w : Page.Addr) :
+  w ∈ FloorBound.safe n x ↔ Page.shift w ∈ FloorBound.safe n ((Escape.op (w 0).1 (w 0).2) x)
+FloorBound.headSafe (n : ℕ) (d : Page.Digit) (u : Escape.Address) (x : Reach.F) :
+  FloorBound.safe n x ∩ Page.cyl (d :: u) = Page.pull d (FloorBound.safe n ((Escape.op d.1 d.2) x) ∩ Page.cyl u)
+FloorBound.stepLaw (d : Page.Digit) (u : Escape.Address) : Page.ratio Page.law d (Page.cyl u)
+FloorBound.pullSafe (n : ℕ) (d : Page.Digit) (u : Escape.Address) (x : Reach.F) :
+  Page.ratio Page.law d (FloorBound.safe n x ∩ Page.cyl u)
+FloorBound.restartFloor (n : ℕ) (x : Reach.F) (u : Escape.Address) :
+  (Page.law (FloorBound.safe n x ∩ Page.cyl u)).toReal =
+    (Page.law (Page.cyl u)).toReal * (Page.law (FloorBound.safe n (Escape.walk x u))).toReal
+FloorBound.lengthCost (n m : ℕ) (x : Reach.F) :
+  ∑ u ∈ Page.groupW m, (Page.law (FloorBound.safe n (Escape.walk x u))).toReal ≤
+    4 ^ m * (Page.law (FloorBound.safe n x)).toReal
+FloorBound.poolSafety (n m : ℕ) (x : Reach.F)
+  (cover :
+    ∀ (v : Escape.Address),
+      ∃ w, (List.length w = m ∨ List.length w = m + 1) ∧ Reach.dy n ≤ ‖Escape.walk (Escape.walk x w) v‖) :
+  1 / (5 * 4 ^ m) ≤ (Page.law (FloorBound.safe n x)).toReal
+FloorBound.savingPos : 0 < FloorBound.saving
+FloorBound.savingLe : FloorBound.saving ≤ 1
+FloorBound.weakSave (x : Reach.F) (n : ℕ) (a : Reach.Grid) (t : Page.topAt 26 x a) (l : Page.light 26 x ‖x a‖)
+  (h : 64 * Reach.dy n ≤ ‖x a‖) : FloorBound.saving ≤ (Page.law (FloorBound.safe n x)).toReal
+FloorBound.strongSave (x : Reach.F) (n : ℕ) (B : ℝ) (h : 16 * Reach.dy n ≤ B) (t : FloorBound.large x B) :
+  1 / (5 * 4 ^ 37) ≤ (Page.law (FloorBound.safe n x)).toReal
+FloorBound.manySave (x : Reach.F) (n : ℕ) (B : ℝ) (h : 16 * Reach.dy n ≤ B) (t : FloorBound.targets x B) :
+  1 / 512 * (1 / (5 * 4 ^ 37)) ≤ (Page.law (FloorBound.safe n x)).toReal
+FloorBound.save (x : Reach.F) (n : ℕ) (h : 64 * Reach.dy n ≤ ‖x (0, 0)‖) :
+  FloorBound.saving ≤ (Page.law (FloorBound.safe n x)).toReal
