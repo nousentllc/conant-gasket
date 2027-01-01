@@ -1,6 +1,6 @@
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./.nojekyll
-1a8d8bfbd28de2b5b1fb1d5dc1e3ecbec8a0f0f991790ed98f02f2fd9519136c  ./0-paper/conant_gasket_complete.pdf
-8211b74f057884ae89d87b8ea2e50601312f3ad64b88728610d5239cbf881b83  ./0-paper/conant_gasket_complete.tex
+76e4f35dcc24a52a0466370e3ca4f50f6423272a6de56584b452aea73365b783  ./0-paper/conant_gasket_complete.pdf
+cf504f558ef4e048237bc4b5a40f4862590813805e8bbc6bd5bc85fd4661d6ee  ./0-paper/conant_gasket_complete.tex
 d24ffbcb7b393f06f5cf9a87ca865522c334a9b097e040482cefbddca5c32735  ./0-paper/figures/bubbles.png
 c4dc3366ecf47cba9a6f23b6e83da7a6e919d54f68ef4e26a5af9ce2bf19142e  ./0-paper/figures/classification.png
 ae14c7f7d0f07a688003a3810b622de2b1104c768a265f10c9c1af78e8c51a82  ./0-paper/figures/colour_family.png
