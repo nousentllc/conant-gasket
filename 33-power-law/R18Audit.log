@@ -1,0 +1,74 @@
+def Page.blank : Reach.F :=
+{ toFun := Page.init, continuous_toFun := Page.blank._proof_2, zero_at_infty' := Page.blank._proof_3 } + Mult.tau
+def Share.region : ℕ → Set (ℝ × ℝ) :=
+fun k =>
+  {p |
+    ∃ t x y,
+      x < 2 ^ t ∧
+        y < 2 ^ t ∧
+          Conant.Bubble 2 (Conant.levels 2 (Conant.blank (ZMod (2 ^ (k + 1)))) t) x y ∧ p ∈ Share.square t x y}
+structure FixedTrial.LocalData (v s : Escape.Address → ℕ) : Prop
+number of parameters: 2
+fields:
+  FixedTrial.LocalData.value : ∀ (u : List (Bool × Bool)), ‖Escape.walk Page.blank u‖ = Reach.dy (v u)
+  FixedTrial.LocalData.depth : ∀ (u : Escape.Address), v u ≤ (List.length u + 1) ^ 2 + (List.length u + 1)
+  FixedTrial.LocalData.width : ∀ (u : Escape.Address), s u ≤ 6 * (List.length u + 1)
+  FixedTrial.LocalData.budget : ∀ (u : List (Bool × Bool)),
+      ∃ a,
+        Page.topAt 26 (Escape.walk Page.blank u) a ∧
+          64 * Reach.dy (v u + 15 * (u.length + 1)) ≤
+            max ‖(Escape.walk Page.blank u) a‖ (Fast.cap 26 (Escape.walk Page.blank u))
+  FixedTrial.LocalData.step : ∀ (u : Escape.Address) (d : Page.Digit),
+      v u ≤ v (u ++ [d]) ∧ s (u ++ [d]) ≤ s u - 1 + (v (u ++ [d]) - v u)
+  FixedTrial.LocalData.escape : ∀ (u : Escape.Address) (k : ℕ),
+      s u = 0 → v u ≤ k → FixedTrial.Live (Ink.B k) u → ∃ w, v u < v (u ++ List.ofFn w)
+constructor:
+  FixedTrial.LocalData.mk {v s : Escape.Address → ℕ}
+    (value : ∀ (u : List (Bool × Bool)), ‖Escape.walk Page.blank u‖ = Reach.dy (v u))
+    (depth : ∀ (u : Escape.Address), v u ≤ (List.length u + 1) ^ 2 + (List.length u + 1))
+    (width : ∀ (u : Escape.Address), s u ≤ 6 * (List.length u + 1))
+    (budget :
+      ∀ (u : List (Bool × Bool)),
+        ∃ a,
+          Page.topAt 26 (Escape.walk Page.blank u) a ∧
+            64 * Reach.dy (v u + 15 * (u.length + 1)) ≤
+              max ‖(Escape.walk Page.blank u) a‖ (Fast.cap 26 (Escape.walk Page.blank u)))
+    (step : ∀ (u : Escape.Address) (d : Page.Digit), v u ≤ v (u ++ [d]) ∧ s (u ++ [d]) ≤ s u - 1 + (v (u ++ [d]) - v u))
+    (escape :
+      ∀ (u : Escape.Address) (k : ℕ),
+        s u = 0 → v u ≤ k → FixedTrial.Live (Ink.B k) u → ∃ w, v u < v (u ++ List.ofFn w)) :
+    FixedTrial.LocalData v s
+def FixedTrial.delta : ℝ :=
+-Real.log Ladder.factor / Real.log FixedTrial.ratio
+def Ladder.factor : ℝ :=
+1 - FloorBound.saving / 2
+def R18.UnitJump : Prop :=
+∀ (u : Escape.Address) (d : Page.Digit), R18.val (u ++ [d]) ≤ R18.val u + 1
+def R18.Burst : ℕ → Prop :=
+fun b => ∀ (u w : Escape.Address), R18.val (u ++ w) ≤ R18.val u + List.length w + b
+def R18.stride : ℕ :=
+8 * FixedTrial.blocks 1
+R18.rawTau (x y : ℕ) : ‖Mult.coeff (x, y)‖ ≤ 2 ^ R18.price x y
+R18.penBound (u : Escape.Address) (k : Reach.Grid) (t : ℕ) (h : R18.price k.1 k.2 + t ≤ Reach.wt k) :
+  ‖(R18.X u) k‖ ≤ Reach.dy t
+R18.width (u : Escape.Address) : R18.Tail (R18.X u) (R18.val u) (6 * (List.length u + 1))
+R18.budget (u : Escape.Address) :
+  ∃ a,
+    Page.topAt 26 (R18.X u) a ∧
+      64 * Reach.dy (R18.val u + 15 * (List.length u + 1)) ≤ max ‖(R18.X u) a‖ (Fast.cap 26 (R18.X u))
+R18.drift (u : Escape.Address) (d : Page.Digit) :
+  R18.val u ≤ R18.val (u ++ [d]) ∧ R18.pot (u ++ [d]) ≤ R18.pot u - 1 + (R18.val (u ++ [d]) - R18.val u)
+R18.escape (u : Escape.Address) (k : ℕ) (s : R18.pot u = 0) (vk : R18.val u ≤ k) (e : FixedTrial.Live (Ink.B k) u) :
+  ∃ w, R18.val u < R18.val (u ++ List.ofFn w)
+R18.localData : FixedTrial.LocalData R18.val R18.pot
+R18.polynomial (k : ℕ) (h : 17 ≤ k) :
+  (MeasureTheory.volume (Share.region k)).toReal ≤ Ladder.factor⁻¹ * (↑k / 17) ^ (-FixedTrial.delta)
+R18.exponential {b : ℕ} (H : R18.Burst b) (hb : b ≤ 22) (k j : ℕ) (h : R18.stride * j + b + 6 ≤ k) :
+  (MeasureTheory.volume (Share.region k)).toReal ≤ Ladder.factor ^ j
+R18.unitExponential (H : R18.UnitJump) (k j : ℕ) (h : R18.stride * j + 6 ≤ k) :
+  (MeasureTheory.volume (Share.region k)).toReal ≤ Ladder.factor ^ j
+'R18.rawTau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R18.localData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R18.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R18.exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R18.unitExponential' depends on axioms: [propext, Classical.choice, Quot.sound]

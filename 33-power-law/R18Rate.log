@@ -1,0 +1,2 @@
+'R18.exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R18.unitExponential' depends on axioms: [propext, Classical.choice, Quot.sound]
