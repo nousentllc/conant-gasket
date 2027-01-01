@@ -1058,7 +1058,7 @@ fb4922cdd7365c0e2f4af06128e04cd817f983ec3831514d8aa72ea391da77d5  ./33-power-law
 b6f51e0e57aaa415647ae665d753713b71e918658913017e258113e422d1ac49  ./33-power-law/R18Tau.lean
 349b8f7255d208b7e43f65752523e48c1946dc9f71b74d7ec4a1a300e136e611  ./33-power-law/README.md
 564a1226d2150113bb069c64aa9eb4f77f7c6a52eb7dd01586dc486c5b44cae6  ./33-power-law/REPLAY.md
-6f11f2a04f6c2cfe4db38371d45b72875b9f17dbbc3aa19ed240448e37c71b91  ./33-power-law/SHA256SUMS.txt
+1f95821c3eb28e8e99e8a5a890ee616fef92398af91769aad9f73b871649ce6d  ./33-power-law/SHA256SUMS.txt
 696d68c69b30192b7686e964c3d5edd83d7601129e2d23caafb4e2babc51d51e  ./33-power-law/Scale.lean
 a9829df42001cc610e7bc818527f6d8a03717497a8feafd08e41f80ed5a2d10d  ./33-power-law/Trials.lean
 d3ba5a2248952dc7f2e5834872e90c6fb91313a7468be1ec80e832828bb3f7a5  ./33-power-law/build.log
@@ -1083,6 +1083,14 @@ c8f654410f60d286c6af4a1fcdcfd4f78a126c30546dee27e38c4758ed9df176  ./33-power-law
 bef2c05d692647b5ced8da8445be8f65fc120cf4fa76f9bfdbef3c1284329cd9  ./33-power-law/experiments/probe.cpp
 26f9a81b22910a9dc68c2c29f6d6cdaa6ecedf37ae3b57a0ccdc8829ed232822  ./33-power-law/experiments/probe.log
 bcaa662f77184aea6edd126367ff86ae92624dcdc3c6bb91ef6d172d022caac3  ./33-power-law/experiments/probe22.log
+e83e886b0801119f699a49040476aeee78817b8dae7c1384d3ce4f490b960bfb  ./33-power-law/history/R17/README.md
+f4e6beef5f047c5b522171b6a4489c4e9c83fac1d548dcf1f9d6d6f09df10ca6  ./33-power-law/history/R17/binaries.sha256
+de6ae1f94a47cc9041220b9a19604260537cb033e767d02a516204dea02ba556  ./33-power-law/history/R17/export.sha256
+840aaaea50a3078e46b53c16e81c3e290756bf915e152f3e94b93b0b57eb6b61  ./33-power-law/history/R17/independent.log
+d1dc0a19daad095b14f38149bda8c474cf6b982731c16795123b62c00552f106  ./33-power-law/history/R17/roots.txt
+49ba08af3d69d705a7c09a6571fc6ccb04ab3998fd861a1e866c20a9855ae4b4  ./33-power-law/history/R17/sources.sha256
+d65b494ba2fc0996a1d7305299e748855fe70e311fd5dab459c174bca2e92529  ./33-power-law/history/R17/standard.log
+b043800c1b8121294ee6ffe5ac2730b5037d396956a137fde4f0f0d28cff6bca  ./33-power-law/history/R17/version.txt
 f58a66685574ef4340bf299bd70196ca3b1a09960ee47a745518bcb84356d682  ./33-power-law/kernels.py
 32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e  ./33-power-law/lean-toolchain
 f4e6beef5f047c5b522171b6a4489c4e9c83fac1d548dcf1f9d6d6f09df10ca6  ./33-power-law/receipts/binaries.sha256
