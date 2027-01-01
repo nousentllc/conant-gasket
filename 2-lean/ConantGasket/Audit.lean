@@ -35,3 +35,5 @@ open Conant
 #print axioms Eight.seventeen_fortieths
 #print axioms dichotomy
 #print axioms almost_all
+#print axioms exists_bubble
+#print axioms bubble_iff_primes

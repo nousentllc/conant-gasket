@@ -1327,7 +1327,7 @@ Several questions that earlier drafts left open have been answered since: bubble
 \item Which aspect ratios can maximal symmetric patches have (Section \ref{sec:trains})?
 \item Theorem \ref{unequalpower} says when unequal cuts fill the page. In the exceptional cases, are there bubbles for \emph{every} power of the prime, and does their share tend to $0$?
 \item Does the blank page with labels in $S_3$ have a white block? For which groups is the white area positive? What is it for the dihedral group of order $16$?
-\item Lean proofs of Theorems \ref{shapes}, \ref{exist}, \ref{vanish}, \ref{fate}, \ref{indep} and \ref{blank}. Theorem \ref{vanish} is the one where a formal proof would add most.
+\item Lean proofs of Theorems \ref{shapes}, \ref{vanish}, \ref{fate}, \ref{indep} and \ref{blank}. Theorem \ref{vanish} is the one where a formal proof would add most.
 \item Let the axes be cut in any order that repeats after finitely many levels. We know three kinds of behaviour: the threshold $2^{D+1}$, no white box at all, and white everywhere for every power of two. Gemini conjectures that there is no fourth. It found none among $2628$ schedules: in dimension three all sequences of up to four orders and all sequences of six single cuts, in dimension four all pairs of orders. We have confirmed this count with a separate program.
 \item What have Terlep and Conant proved about other label groups? As far as we know nothing has been released. Any claim of novelty for the results on colours and groups should wait for the answer.
 \end{enumerate}
@@ -1387,7 +1387,7 @@ Bubbles fill the page, \ref{forced}, \ref{fill} & Proof plus finite checks & \te
 Dimensions for $m=b\le7$, \ref{dims} & Partly numerical & Claude only \\
 Cut and paste, \ref{graft} & Proof by hand & \textbf{Lean}; 600 random tests \\
 Exceptional family, \ref{z}, \ref{exception} & Proof plus finite checks & \textbf{Lean}, without the residues of $z$; Gemini, on an outline \\
-Bubbles for all $m$, \ref{weights}, \ref{exist} & Gemini's proof; computation modulo $4$ & Claude; explicit bubbles up to $2^{12}$ colours; Lean for \ref{weights} \\
+Bubbles for all $m$, \ref{weights}, \ref{exist} & Gemini's proof; computation modulo $4$ & \textbf{Lean}, by a shorter version of the proof; Claude; explicit bubbles up to $2^{12}$ colours \\
 Strict loss at each doubling, \ref{strict} & Proof by hand from \ref{exist} & Claude; exact states up to $2^8$ colours \\
 Share tends to $0$, \ref{vanish} & Proof by hand plus one finite certificate & Claude and Gemini for Lemmas \ref{nozero} and \ref{reach}, each repaired by Uriel; the estimates in \ref{reach} partly in \textbf{Lean}; Lemmas \ref{onedim} and \ref{algebra}: Claude only \\
 Conserved parity, \ref{parity} & Proof plus one $13\times13$ check & Lean for the invariance; uniqueness: Claude and Gemini; (b), (c): Claude only; $K\le16$ computed \\
@@ -1456,7 +1456,7 @@ McIlroy \cite{M} found recurrences for the drawn segments in 2020 and wrote the 
 The main project and the two earlier files are in the folder \texttt{2-lean} of the repository. The projects of Uriel have folders of their own.
 
 \subsection*{The main theorems, from the pen rule}
-The project \texttt{ConantGasket} (Lean 4.37, Mathlib 4.37, about 3400 lines, written by Claude) defines the pen rule for every $b$, every number of colours and every doodle: rays are added level by level, and the colour of a ray is the sum of the colours that it has crossed. A bubble is defined by the colours of lines, not by sums. Everything else is proved. Table \ref{leantable} lists the main statements.
+The project \texttt{ConantGasket} (Lean 4.37, Mathlib 4.37, about 4000 lines, written by Claude) defines the pen rule for every $b$, every number of colours and every doodle: rays are added level by level, and the colour of a ray is the sum of the colours that it has crossed. A bubble is defined by the colours of lines, not by sums. Everything else is proved. Table \ref{leantable} lists the main statements.
 
 \begin{table}[ht]
 \centering
@@ -1470,12 +1470,13 @@ In this paper & In Lean & Remarks \\
 Lemmas \ref{step}, \ref{transfer}, \ref{tally} & \texttt{R\_step}, \texttt{P\_step}, \texttt{st\_step}, \texttt{tally\_step} & sums of every order, for every $b$ \\
 Theorems \ref{main}, \ref{blocks} & \texttt{bubble\_iff\_tally}, \texttt{B1\_bubble}, \texttt{B2\_bubble} & for every doodle \\
 Theorem \ref{size}, first half & \texttt{conant\_white\_area} & the area; not the dimension \\
-Theorem \ref{classification} & \texttt{classification} & (i), (ii), and in (iii) that bubbles never cover more than $1-b^{-8}$ \\
+Theorem \ref{classification} & \texttt{classification}, \texttt{bubble\_iff\_primes} & in (iii) bubbles exist and never cover more than $1-b^{-8}$ \\
 Theorem \ref{none} & \texttt{no\_bubble\_of\_prime}, \texttt{not\_bubble\_of\_top} & \\
 Theorems \ref{forced}, \ref{fill} & \texttt{forced\_bubble}, \texttt{fill\_page} & one argument for all primes in Case 1 \\
 Theorem \ref{graft} & \texttt{cut\_and\_paste}, \texttt{same\_inside} & \\
 Lemma \ref{z} & \texttt{bubble\_z} & ``deep enough'' instead of two levels \\
 Theorem \ref{exception} & \texttt{dichotomy}, \texttt{almost\_all}, \texttt{never\_white} & every $m$; the residues of $z$ are in the proof, not in the statement \\
+Theorem \ref{exist} & \texttt{exists\_bubble} & a shorter version of the proof given here, with one address for every $b$ \\
 Theorem \ref{share} & \texttt{seventeen\_fortieths}, \texttt{share\_eight} & for every cell of every doodle \\
 \bottomrule
 \end{tabular}
@@ -1486,7 +1487,7 @@ Lean reports only its three standard axioms \texttt{propext}, \texttt{Classical.
 No statement of the paper turned out to be wrong. Three became stronger on the way: the converse in Theorem \ref{main} for every doodle, the last part of Theorem \ref{exception} for every $b$ instead of a check for $b=2,6,10$, and Theorem \ref{share} for every cell.
 
 \subsection*{Not formalized}
-Theorem \ref{vanish} with Lemmas \ref{series}--\ref{reach}, the longest proof here, is not in Lean as a whole. Uriel has formalized parts of Lemma \ref{reach} (folder \texttt{19-reach-budget}): the scaled space over $\mathbb Q_2$ and that $T_{e,f}$ does not increase sizes, the estimate \eqref{shell} and its iteration, and the bound of Step 3 with its sharpness, given bounds on the sources. Claude rebuilt these files, and their main theorems passed five checkers. Still missing are the series $\tau$ itself, the link to \eqref{model}, and the parts that use compactness and probability. Mathlib has the Fredholm alternative and L\'evy's zero--one law, so the plan is open. Also missing are Theorem \ref{exist} (so in part (iii) of Theorem \ref{classification} the existence of bubbles, except for $b=2$, $m=8$, where it follows from $\frac{17}{40}$), the facets, the dimension, the fate law, the independence of the colours, Proposition \ref{fragile} and Theorem \ref{order}. Part (a) of the last one should be easy.
+Theorem \ref{vanish} with Lemmas \ref{series}--\ref{reach}, the longest proof here, is not in Lean as a whole. Uriel has formalized parts of Lemma \ref{reach} (folder \texttt{19-reach-budget}): the scaled space over $\mathbb Q_2$ and that $T_{e,f}$ does not increase sizes, the estimate \eqref{shell} and its iteration, and the bound of Step 3 with its sharpness, given bounds on the sources. Claude rebuilt these files, and their main theorems passed five checkers. Still missing are the series $\tau$ itself, the link to \eqref{model}, and the parts that use compactness and probability. Mathlib has the Fredholm alternative and L\'evy's zero--one law, so the plan is open. Also missing are the facets, the dimension, the fate law, the independence of the colours, Proposition \ref{fragile} and Theorem \ref{order}. Part (a) of the last one should be easy.
 
 \subsection*{Cubes and weights}
 Uriel proved Theorem \ref{cubes} without the two fractions (folders \texttt{11-cyclic-lean} and \texttt{12-grid-threshold}, Lean 4.37, no Mathlib). Its main statements are \texttt{Gasket.Grid.critical} and \texttt{Gasket.Grid.coexistence}. Claude rebuilt it, and the export of the second folder passed the hardened Lean kernel and four other checkers, with the three standard axioms. The folder \texttt{13-memory-and-weights} proves Theorem \ref{oddweights} (\texttt{Gasket.Odd.block}, \texttt{sync}, \texttt{bound}, \texttt{both}); it was rebuilt and checked in the same way. The file \texttt{3-checks/GridCylinders.lean} adds that the boxes of the second kind can be chosen so that no box inside them is ever white.

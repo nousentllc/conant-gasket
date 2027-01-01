@@ -1,0 +1,21 @@
+Export SHA256 78aa20168a8ccb40f30f4da53ee72bc00ced1e57fd3d38e5008df682786daeac
+2 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Conant.bubble_iff_primes
+Conant.exists_bubble
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+checked 23252 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.6s (index 0.0s), check 22.3s
+con-leche: stats: check (one worker): 22.350s wall, 1 worker, 23255 records, busy 22.337s (99.9%)
+con-leche: stats: peak RSS 1.02 GiB
+con-leche: accepted 23255 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 23255 declarations (--verified)
+con-ron exit 0

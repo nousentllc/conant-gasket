@@ -11,3 +11,4 @@ import ConantGasket.Classification
 import ConantGasket.EightTables
 import ConantGasket.Eight
 import ConantGasket.Dichotomy
+import ConantGasket.Exists
