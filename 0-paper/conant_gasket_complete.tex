@@ -13,6 +13,7 @@
 \newtheorem*{remark}{Remark}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\F}{\mathbb F}
+\newcommand{\mk}[1]{{\normalfont\footnotesize\sffamily[#1]}\ \ignorespaces}
 \newcommand{\plate}[3]{\begin{figure}[p]\centering\includegraphics[width=#1\textwidth]{figures/#2}\caption{#3}\end{figure}}
 
 \title[White blocks in the Conant gasket]{White blocks in the Conant gasket:\\ persistence, colours, and a visual appendix}
@@ -56,6 +57,16 @@ Here $b$ is the number of parts into which each gap is cut and $m$ the number of
 \item[(I)] \emph{Other groups, dimensions and orders.} The quaternion and the dihedral gasket differ as drawings but end white at the same points. In dimension $D$ the first power of two for which white boxes fail to fill the cube is $2^{D+1}$. This holds when the axes are cut in the natural order $1,2,\dots,D$. Any other fixed order leaves no white box at all, and in space two orders used in turn make everything white for every power of two (Section \ref{sec:beyond}).
 \end{enumerate}
 
+\subsection*{What each statement rests on}
+Every numbered statement carries a mark.
+\begin{itemize}
+\item \mk{\textbf{Lean}} A proof assistant has checked a proof that starts from the pen rule. What is left to trust is the statement.
+\item \mk{By hand} The proof is in the text. With \emph{finite check}, a program verifies finitely many cases that the proof names.
+\item \mk{Computed} The statement is the result of a computation, in exact arithmetic unless the mark says otherwise.
+\item \emph{One reader} means that nobody but the author of the proof, in each case Claude, has examined its present form.
+\end{itemize}
+Mixed marks say which part is which. Of the 57 numbered statements, 16 are in Lean and 7 more in part, 5 are computed, and 29 are proved by hand. No person has checked our proofs yet. Table \ref{ledger} says who examined what.
+
 The classification (D), the persistence and area statements in (A) and (B), the value $\frac{17}{40}$, the dichotomy behind (E) and cut and paste (H) have been proved in Lean~4 with Mathlib, starting from the pen rule itself. A second project proves the threshold $2^{D+1}$ for cubes, also when the sheets carry odd weights. Appendix \ref{app:lean} says exactly what is covered and what is not; the largest gap is Theorem \ref{vanish}. Some other results rest on finite computations. The text says which, and Table \ref{ledger} lists the support for each result. ``Gemini'' and ``Co-Scientist'' both mean Google's AI Co-Scientist, which runs on Gemini; ``Uriel'' is the author's second AI collaborator (Section \ref{sec:how}); and ``the script'' means the program named in Appendix \ref{app:prog}. What single cells remember of their past, and what can be reconstructed from samples of cells, is the subject of a companion paper \cite{memory}. The number of regions and the machine with $81$ states were settled first by others (Section \ref{sec:facets}). The idea of replacing the on/off pen by labels from other groups is due to Art Terlep, according to a post by Conant that we know only in excerpt \cite{terlep}; we do not know what they have proved.
 
 \section{The rule and the running sums}\label{sec:rule}
@@ -72,7 +83,7 @@ P(p,q)=\sum_{k\le q}h(p,k),\qquad R(p,q)=\sum_{k\le p}v(k,q),
 \]
 and let $X$, $Y$ be the \emph{strict} running sums, $(XF)(p,q)=\sum_{l<p}F(l,q)$ and $(YF)(p,q)=\sum_{k<q}F(p,k)$. Put $\beta=b-1$ and $T_e=R+\beta XP+eP$ for $0\le e<b$.
 
-\begin{lemma}\label{step}
+\begin{lemma}\label{step}\mk{\textbf{Lean}}
 Let $0\le e,f<b$. At the child $(bp+e,bq+f)$ of the cell $(p,q)$,
 \begin{equation}\label{one}
 R'=T_e,\qquad P'=P+\beta\,YT_e+f\,T_e .
@@ -86,21 +97,21 @@ A new vertical in column $p$ has crossed the horizontals of that column down to 
 
 For $P,R$ and their running sums we need the effect of one level on sums of sums.
 
-\begin{lemma}\label{transfer}
+\begin{lemma}\label{transfer}\mk{\textbf{Lean}, in the form used below; by hand as stated}
 Let $F$ be a function of the row, let $s\in\{0,1\}$, and let $G(bk+f)=\binom fsF(k)$ one level later. For $j\ge1$,
 \[
 (Y^jG)(bq+f_0)=\sum_{i=0}^{j}c_i\,(Y^iF)(q)
 \]
 with integers $c_i=c_i(j,s,f_0)$; for $j=0$ this holds with $c_0=\binom{f_0}s$. Moreover
 \begin{enumerate}
-\item[(a)] $c_j=b^j$ when $s=0$;
+\item[(a)] $c_j=b^j$ when $s=0$, and $c_j=\binom b2b^{j-1}$ when $s=1$;
 \item[(b)] if a prime power $r=\ell^t$ divides $b$, $t\ge1$, then for $i\ge1$ the coefficient $c_i$ is $0$ modulo $\ell^k$ unless $ri\le j+s+(r-1)(k-1)$.
 \end{enumerate}
 The same holds for $X$ and columns.
 \end{lemma}
 
 \begin{proof}
-$(Y^jG)(y)=\sum_{x<y}\binom{y-x-1}{j-1}G(x)$. The part from the block of $q$ itself is a multiple of $F(q)$. A block $k<q$ at distance $d=q-k$ contributes $g(d)F(k)$ with $g(d)=\sum_{f<b}\binom fs\binom{bd+f_0-f-1}{j-1}$, a polynomial in $d\ge1$ of degree at most $j-1$, because $bd+f_0-f-1\ge0$ there. By Newton's formula $g(d)=\sum_i c_i\binom{d-1}{i-1}$, where $c_i$ is the $(i-1)$st difference of $g$ at $d=1$, an integer. For $s=0$ the leading coefficient of $g$ is $b\cdot b^{j-1}/(j-1)!$, which gives (a).
+$(Y^jG)(y)=\sum_{x<y}\binom{y-x-1}{j-1}G(x)$. The part from the block of $q$ itself is a multiple of $F(q)$. A block $k<q$ at distance $d=q-k$ contributes $g(d)F(k)$ with $g(d)=\sum_{f<b}\binom fs\binom{bd+f_0-f-1}{j-1}$, a polynomial in $d\ge1$ of degree at most $j-1$, because $bd+f_0-f-1\ge0$ there. By Newton's formula $g(d)=\sum_i c_i\binom{d-1}{i-1}$, where $c_i$ is the $(i-1)$st difference of $g$ at $d=1$, an integer. The leading coefficient of $g$ is $\sum_{f<b}\binom fs\cdot b^{j-1}/(j-1)!$, which gives (a).
 
 For (b), let $E$ be the shift of the fine row and $\Delta=E-1$. A step in $d$ is $E^b$, so $c_i$ is a value of $(E^b-1)^{i-1}\Sigma_s\binom{y}{j-1}$ with $\Sigma_s=\sum_{f<b}\binom fsE^{-f}$. Modulo $\ell$, $E^b-1$ is divisible by $\Delta^r$ and $\Sigma_s$ by $\Delta^{r-1-s}$. Both hold over $\Z$ up to terms divisible by $\ell$, and $E^b-1$ is always divisible by $\Delta$. A product that is not $0$ modulo $\ell^k$ uses at most $k-1$ of these error terms, each costing at most $r-1$ powers of $\Delta$. So it contains at least $\Delta^{r(i-1)+(r-1-s)-(r-1)(k-1)}$, which kills $\binom y{j-1}$ unless the exponent is at most $j-1$.
 \end{proof}
@@ -108,7 +119,7 @@ For (b), let $E$ be the shift of the fine row and $\Delta=E-1$. A step in $d$ is
 \subsection{A finite machine}
 The \emph{order} of $X^iY^jP$ and $X^iY^jR$ is $\max(i,j)$.
 
-\begin{lemma}\label{finite}
+\begin{lemma}\label{finite}\mk{By hand; \textbf{Lean} in part}
 Let every prime of $m$ divide $b$, and let $\ell^k$ be the power of $\ell$ in $m$. Modulo $\ell^k$, the sums of order at most $k+1$ at a cell determine the same sums at its children, linearly. The sums of a larger order at the children depend only on sums of smaller order at the cell.
 \end{lemma}
 
@@ -120,7 +131,7 @@ The Lean proof shows that order at most $k$ already gives a closed system. We ke
 
 When $m\mid b$, the simplest case, fewer sums suffice. Call $(P,R,XP,YP,YR,XYP)$ the \emph{tally} of a cell.
 
-\begin{lemma}\label{tally}
+\begin{lemma}\label{tally}\mk{\textbf{Lean}}
 If $m\mid b$, the tally of a cell modulo $m$ determines the tallies of its children, linearly. If it vanishes, the cell is a bubble.
 \end{lemma}
 
@@ -145,7 +156,7 @@ One level is the same half step applied twice, with rows and columns exchanged i
 
 \subsection{Every region is a rectangle}
 
-\begin{proposition}\label{junction}
+\begin{proposition}\label{junction}\mk{By hand}
 Start from a blank page, with any $b$ and $m$. At every point inside the page that lies on a drawn line, some drawn line runs straight through. So the lines divide the page into rectangles. If there are $F$ of them, and lines end on other lines (or on the frame) at $T$ points and cross at $X$ points, then
 \[
 T+2X=2F-2 .
@@ -165,7 +176,7 @@ For $m=2$ McIlroy knew that the regions are rectangles \cite{M}. The general sta
 
 In this section $b=m=2$.
 
-\begin{theorem}\label{main}
+\begin{theorem}\label{main}\mk{\textbf{Lean}}
 If a cell has tally zero at some level, then no segment is ever drawn in its interior. Conversely, if its tally is not zero, a segment is drawn in its interior within the next two levels.
 \end{theorem}
 
@@ -173,7 +184,7 @@ If a cell has tally zero at some level, then no segment is ever drawn in its int
 The first part is Lemma \ref{tally}. The converse is a check of the $63$ nonzero tallies, so it holds for every doodle.
 \end{proof}
 
-\begin{theorem}\label{blocks}
+\begin{theorem}\label{blocks}\mk{\textbf{Lean}}
 The squares
 \[
 B_1=[\tfrac58,\tfrac34]\times[\tfrac38,\tfrac12]\qquad\text{and}\qquad B_2=[\tfrac34,\tfrac78]\times[\tfrac78,1]
@@ -211,7 +222,7 @@ This answers the question by hand. Both theorems have also been proved in Lean~4
 
 Conant described the blocks as being shaved: their margins shrink but do not vanish. This is exact.
 
-\begin{theorem}[The shaving]\label{shave}
+\begin{theorem}[The shaving]\label{shave}\mk{By hand, finite check}
 Let $n\ge3$ and $u=2^{n-3}$. At level $n$, in units of $2^{-n}$, the empty block containing $B_1$ is $[5u-1,6u]\times[3u-1,4u+1]$ and the one containing $B_2$ is $[6u,7u+1]\times[7u-1,8u]$.
 \end{theorem}
 
@@ -225,7 +236,7 @@ So the block around $B_1$ measures $(\frac18+2^{-n})\times(\frac18+2\cdot2^{-n})
 
 Again $b=m=2$. Let $K$ be the closure of the set of all drawn segments. A \emph{white block} is a connected component of the complement of $K$ in the open square.
 
-\begin{theorem}\label{size}
+\begin{theorem}\label{size}\mk{Area: \textbf{Lean}; dimension: computed}
 The white blocks have total area $1$, so $K$ has area $0$. Its Hausdorff and box dimensions both equal $\log_2\lambda=1.94462\ldots$, where $\lambda=3.84937\ldots$ is the largest real root of
 \[
 q(y)=y^7-5y^6+20y^4-8y^3-16y^2+16y-16 .
@@ -240,7 +251,7 @@ By Theorem \ref{main}, a cell has a drawn segment in its interior at some stage 
 
 With $p(x)=x^7-x^6-2x^5+2x^4-4x^3+4x-4$ one has $q(x^2)=-p(x)p(-x)$. The reciprocal of $p$ is the factor of degree $7$ in Barker's formula for the number of regions (Theorem \ref{count}). So the number of regions and the dimension are governed by the same number (Figure \ref{pl:spectrum}).
 
-\begin{theorem}[Exact computation]\label{wait}
+\begin{theorem}\label{wait}\mk{Computed}
 Zoom in on a random point of the gasket, one level at a time. The mean number of levels until its cell is in a white block is $\frac{1097}{38}=28.87$. For the purpose of this waiting time the $77$ kinds of crossed cell fall into $9$ classes, with mean waits
 \[
 \tfrac{555}{38},\ \tfrac{819}{38},\ \tfrac{490}{19},\ \tfrac{517}{19},\ \tfrac{55}{2},\ \tfrac{528}{19},\ \tfrac{530}{19},\ \tfrac{536}{19},\ \tfrac{1097}{38}.
@@ -250,7 +261,7 @@ The $9\times9$ matrix that counts children between classes has characteristic po
 
 So nine classes carry the dimension, and the other distinctions between the $77$ kinds only say where lines are. Figures \ref{pl:nine} and \ref{pl:tree} show the classes.
 
-\begin{theorem}[Computer-assisted]\label{shape}
+\begin{theorem}\label{shape}\mk{By hand, finite check}
 Every white block is an open rectangle, either a square of side $2^{-k}$ or a rectangle of width $2^{-k}$ and height $2^{-k+1}$. Two different white blocks never share a piece of an edge. Some pairs meet at a corner, for instance $B_2$ and $[\frac{23}{32},\frac34]\times[\frac{13}{16},\frac78]$ at $(\frac34,\frac78)$.
 \end{theorem}
 
@@ -260,7 +271,7 @@ A white block contains bubble cells; take the first level at which it has one, a
 For the contacts, exactly $552$ kinds of $2\times2$ blocks of cells occur at levels $1,2,3,\dots$, and none contains two neighbouring bubble cells separated by a line. The example is visible at level 5.
 \end{proof}
 
-\begin{corollary}
+\begin{corollary}\mk{By hand}
 $K$ is not homeomorphic to the Sierpi\'nski carpet.
 \end{corollary}
 
@@ -276,7 +287,7 @@ McIlroy's report \cite{M} studies the regions into which the lines divide the sq
 
 \subsection{Counting}
 
-\begin{theorem}[bufoproover; JamesSlash \cite{oma}]\label{count}
+\begin{theorem}[bufoproover; JamesSlash \cite{oma}]\label{count}\mk{\textbf{Lean}, by others}
 Let $a(N)$ be the number of facets after $N$ stages (OEIS A328078). For all $N>12$,
 \begin{multline*}
 a(N)=2a(N{-}1)+2a(N{-}2)-6a(N{-}3)+7a(N{-}4)-4a(N{-}5)-12a(N{-}6)\\
@@ -293,7 +304,7 @@ This theorem is not ours. It was proved in Lean in the project Open Math Agents:
 
 \subsection{The inventory of shapes}
 
-\begin{theorem}[Computer-assisted]\label{shapes}
+\begin{theorem}\label{shapes}\mk{By hand, finite check; one reader}
 Every facet of every $G_n$ with both sides at least $3$ has one of the shapes
 \[
 R_k\times R_k,\quad R_k\times R_{k+1},\quad R_k\times2R_k,\quad R_{k+1}\times2R_k,\quad 2R_k\times R_{k+2},\quad 2R_k\times R_{k+1}.
@@ -326,7 +337,7 @@ Finally, a true side $2^i+a$ of $F$ becomes $2^{i+1}+2a-\delta$ in the crossing 
 \emph{Computation.} Starting with $G_0$ the computer finds $260$ types. The last new ones appear at level $10$, all children of the $260$ types are again among them, and no shortened side is longer than $10$. The sides are as stated for all $260$ types. (With strips cut to $10$ or $11$ lines instead of $8$ or $9$ the search closes with $260$ types again, and with $16$ or $17$ it closes with $298$, with the same shapes.)
 \end{proof}
 
-\begin{theorem}[Computer-assisted]\label{families}
+\begin{theorem}\label{families}\mk{By hand, finite check; one reader}
 Let $F$ be a facet of $G_n$ of size $w\times h$ with $w,h\ge3$. Then exactly one facet of $G_{n+1}$ inside its double has size at least $(2w-2)\times(2h-2)$. It is in the same class as $F$ with $k$ increased by one, except that some $3\times3$ facets are followed by a $4\times5$ facet. So $F$ starts an infinite family.
 \end{theorem}
 
@@ -349,7 +360,7 @@ For a tally $s=(P,R,XP,YP,YR,XYP)$ modulo $2$ put
 \end{align*}
 and $\sigma_{XY}=\sigma_X\sigma_Y$. Let $M_{e,f}$ be the matrix of \eqref{two} on tallies.
 
-\begin{proposition}\label{mirror}
+\begin{proposition}\label{mirror}\mk{(a) \textbf{Lean}; (b) by hand}
 \begin{enumerate}
 \item[(a)] For all digits $e,f$,
 \[
@@ -372,7 +383,7 @@ Now take two cells on either side of an axis, say $(i_0-1,j)$ and $(i_0,j)$, and
 \end{align*}
 In the first class $P=1$ and $T_1=0$: next to the axis the horizontals agree and of each pair of verticals exactly one is drawn. In $\{010010\}$ it is the other way round.
 
-\begin{corollary}\label{trains}
+\begin{corollary}\label{trains}\mk{By hand, finite check}
 For every scale $t\ge0$ there are colour-symmetric strips along the following axes.
 \begin{center}
 \small
@@ -400,7 +411,7 @@ Figure \ref{pl:trains} shows the five strips. The last four are mirror images, n
 
 We return to general $b$ and $m$. From a blank page there are three cases (Figures \ref{fig:class} and \ref{pl:family}).
 
-\begin{theorem}[Classification]\label{classification}
+\begin{theorem}[Classification]\label{classification}\mk{\textbf{Lean}}
 Start from a blank page.
 \begin{enumerate}
 \item[(i)] If some prime of $m$ does not divide $b$, there are no bubbles.
@@ -420,7 +431,7 @@ Parts (i) and (ii) are Theorems \ref{none} and \ref{fill} below, and (iii) is Th
 
 \subsection{A prime of $m$ that does not divide $b$}
 
-\begin{theorem}\label{none}
+\begin{theorem}\label{none}\mk{\textbf{Lean}}
 Suppose a prime $\ell$ divides $m$ but not $b$. Then a blank page never produces a bubble. If moreover $\ell\nmid b-1$, then in any doodle a cell is never a bubble if the piece of the top edge directly above it has colour nonzero modulo $\ell$.
 \end{theorem}
 
@@ -436,7 +447,7 @@ on $C$ at every level $n\ge n_0$. For $j=0$ this is the definition of a bubble. 
 Now stay at level $n_0$, at the cell $(p,q)=C$. We have $0=(Y^jP)(p,q)=\sum_{k<q}\binom{q-k-1}{j-1}P(p,k)$ for $j=1,\dots,q$. This is a triangular system with $1$ on the diagonal, so $P(p,k)=0$ for all $k<q$; also $P(p,q)=0$. In particular $P(p,0)=h(p,0)=0$ (for $q=0$ this is the definition of a bubble), but the top edge has a nonzero colour there.
 \end{proof}
 
-\begin{corollary}\label{late}
+\begin{corollary}\label{late}\mk{By hand}
 Let $\ell\mid m$, $\ell\nmid b(b-1)$, and let the top edge above a cell in row $q$ (counted from $0$) be nonzero modulo $\ell$. Then a line is drawn inside the cell within the next $q+1$ levels. For every $q$ this is best possible.
 \end{corollary}
 
@@ -448,7 +459,7 @@ For sharpness take a doodle with one column, $v=0$, $P(k)=(-1)^k\binom{q-1}k$, a
 
 So there is no bound on the age of an uncrossed cell that works for all doodles. When $\ell\mid b-1$ a doodle can create a bubble: for $b=4$, $m=3$ it is enough to arrange $P=R=0$ in one cell.
 
-\begin{corollary}[Continued fractions]\label{cf}
+\begin{corollary}[Continued fractions]\label{cf}\mk{By hand}
 Let $m\mid b-1$, and let a cell of a blank-page drawing have digits $(e_1,f_1),\dots,(e_n,f_n)$. The new vertical lines in it have colour $N\bmod m$, where $N$ is the numerator of
 \[
 f_n+\cfrac1{e_n+\cfrac1{f_{n-1}+\cdots+\cfrac1{f_1+\cfrac1{e_1+1}}}}
@@ -465,7 +476,7 @@ For the on/off pen with thirds, a stretch of new line is therefore blank exactly
 \subsubsection*{Unequal cuts}
 Suppose the vertical rays cut each gap into $b_1$ parts and the horizontal rays into $b_2$. Then \eqref{one} becomes $T_e=R+(b_1-1)XP+eP$ and $P'=P+(b_2-1)YT_e+fT_e$ with $0\le e<b_1$, $0\le f<b_2$.
 
-\begin{proposition}\label{unequal}
+\begin{proposition}\label{unequal}\mk{By hand}
 Let a prime $\ell$ divide $m$, and let a cell of any doodle be a bubble.
 \begin{enumerate}
 \item[(a)] If $\ell\nmid b_2(b_2-1)$, the piece of the top edge above the cell has colour $0$ modulo $\ell$.
@@ -482,7 +493,7 @@ So with halves across, thirds down and three colours the blank page has no white
 
 For a prime number of colours the picture is complete.
 
-\begin{theorem}\label{unequalall}
+\begin{theorem}\label{unequalall}\mk{By hand, finite check}
 Let the number of colours be a prime $\ell$. If each of $b_1,b_2$ is $0$ or $1$ modulo $\ell$, and not both are $1$, then some fixed address is a bubble in every cell of every doodle, and bubbles fill the page. In all other cases a blank page has no bubbles.
 \end{theorem}
 
@@ -505,7 +516,7 @@ For $\ell=2$ the same sums suffice, and only $b_1,b_2$ modulo $4$ matter. The sc
 
 With a prime power of colours there are new exceptions.
 
-\begin{theorem}[Uriel]\label{unequalpower}
+\begin{theorem}[Uriel]\label{unequalpower}\mk{By hand, finite check}
 Let $m=\ell^k$ with $\ell$ prime, let each of $b_1,b_2$ be $0$ or $1$ modulo $\ell$, and not both $1$.
 \begin{enumerate}
 \item[(a)] If $\ell$ divides both, bubbles fill the page of every doodle, except when $\ell=2$, $k\ge3$ and $b_1\equiv b_2\equiv2\pmod4$.
@@ -514,7 +525,87 @@ Let $m=\ell^k$ with $\ell$ prime, let each of $b_1,b_2$ be $0$ or $1$ modulo $\e
 \end{enumerate}
 \end{theorem}
 
-The proof is in the folders \texttt{8-independent-review} and \texttt{21-unequal}. In case (b) a sum $X^iY^jP$ or $X^iY^jR$ (for $b=b_1$) reaches a sum with a smaller $j$ only with the factor $d-1$. So modulo $\ell^k$ finitely many sums suffice, and for $k\le r$ only those with $j=0$ matter. For $k=r+1$ a second layer appears, and for it one digit no longer does anything. There is an address after which the first layer is $0$ and the second is not, and then it never vanishes. So with halves across and thirds down two colours fill the page and four do not, while with quarters and thirds every power of $2$ fills it.
+The rest of this subsection proves it. The proof is Uriel's; we have rewritten it as one argument and checked its finite parts with a program of our own (\texttt{verify\_unequal\_proof.py}). It uses Theorems \ref{forced}, \ref{fill} and Lemma \ref{z} below, which do not depend on it.
+
+\subsubsection*{Preparations}
+\emph{The order of the cuts may be chosen.} One level is two half steps. After the first half step exchange the axes: from then on the page is drawn by the rule in which $b_1$ and $b_2$ have changed places. A cell of one grid in which nothing more is drawn contains such cells of the other. So if some address always ends in a bubble for one order, then so does an address for the other order, with one more digit before it and one after it. On the blank page the first strip of the first half step has $P=R=1$ and all strict sums $0$, like the blank page itself. So whatever is said below about the blank page holds for the other order inside that strip.
+
+\emph{Raising an order costs a factor.} Apply Lemma \ref{transfer} to columns with $b=b_1$ and to rows with $b=b_2$. In \eqref{one} the $X$-order of a sum rises only through the term $XP$ in $T_e$, and the $Y$-order only through $(b_2-1)YT_e$. By (a) of the lemma, a sum of $X$-order $i$ at a child contains sums of $X$-order $i+1$ at the parent only with a factor $b_1^i$, and a sum of $Y$-order $j$ contains sums of $Y$-order $j+1$ only with a factor $(b_2-1)\,b_2^j$.
+
+\emph{Lifting.} Suppose that finitely many sums determine themselves modulo $\ell^k$ from level to level, and that an address kills them all modulo $\ell$, whatever they were. Then its matrix is $0$ modulo $\ell$, and the address repeated $k$ times kills them modulo $\ell^k$. As in the proof of Theorem \ref{fill}, an address that is a bubble in every cell of every doodle makes bubbles fill the page. We say that digits \emph{kill} a sum if it is $0$ afterwards.
+
+\begin{proof}[Proof of Theorem \ref{unequalpower}(a)]
+Here $\ell$ divides both cuts. Lemma \ref{finite} and its proof hold with order $\max(i,j)$: modulo $\ell^k$ the sums of order at most $k+1$ determine themselves. Modulo $\ell$ a sum of order $i\ge1$ in one direction needs at most the order $1+\lfloor i/r\rfloor$ in that direction, where $r$ is the power of $\ell$ in that cut. This is less than $i$ for $i\ge3$, and also for $i=2$ if $r\ge3$. By lifting it is enough to kill all sums of order at most $k+1$ modulo $\ell$.
+
+\emph{$\ell$ odd, or $4$ divides both cuts.} Both $\binom{b_1}2$ and $\binom{b_2}2$ are $0$ modulo $\ell$, and the table in the proof of Theorem \ref{forced} is valid as it stands: $(0,1),(2,1),(0,0)$ kill the tally. One more digit $(0,0)$ kills $XR$ and $XYR$, and further ones kill the higher orders, one after the other.
+
+\emph{$\ell=2$, $4\mid b_1$ and $b_2\equiv2\pmod4$.} Modulo $2$ the twelve sums $X^iY^jP$, $X^iY^jR$ with $i\le1$, $j\le2$ determine themselves. For digits $0$ and $1$ their matrices are the same for all such cuts, because $\binom{b_2}2$ is odd and $\binom{b_1}2$, $\binom{b_1}3$, $\binom{b_2}3$ are even. The address $(0,0),(0,0),(1,1),(0,0),(0,0)$ kills them (a finite check). After $n$ more digits $(0,0)$ all sums with $i\le1+n$, $j\le2+n$ are dead.
+
+\emph{$b_1\equiv b_2\equiv2\pmod4$ and $k\le2$.} For digits $0$ and $1$ the matrices modulo $2$ on the sums of order at most $2$ are those of equal cuts, for the same reason. So the address $u$ of Case 3 of Theorem \ref{fill} makes all of them even except perhaps $z=X^2Y^2P$. This stays so for all further digits: a term that lowers neither order of $z$ must come through $XP$ and through $YT_e$, and then it is in $z$ itself; every other coefficient at $z$ carries a factor $b_1$ or $b_2$. Modulo $4$ the tally receives sums of order $2$ only with a factor $b_1$ or $b_2$, and $z$ only with $b_1b_2\equiv0$. So after $u$ the tally is $2\sigma$, where $\sigma$ evolves modulo $2$ as a tally, and the seven digits of Case 2 kill it.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{unequalpower}(b)]
+Let $b=b_1$, $d=b_2$, and $c=\binom b2$. Call the sums $X^iY^jP$, $X^iY^jR$ with a given $j$ \emph{layer $j$}. A layer reaches the layer below it only with the factor $d-1$, which $\ell^r$ divides.
+
+\emph{$k\le r$.} Modulo $\ell^k$ layer $0$ determines itself, with $R'=T_e$ and $P'=P+fT_e$, and by the proof of Lemma \ref{finite} its sums with $i\le k+1$ do. If $c\equiv0\pmod\ell$, the digits $(1,1),(1,\ell-1),(0,0)$ kill $P,R,XP$ modulo $\ell$, as in the proof of Theorem \ref{unequalall}, and further digits $(0,0)$ kill $XR$ and then the higher orders. Otherwise $\ell=2$ and $b\equiv2\pmod4$. For $e\le1$ the rule modulo $2$ is $R'=T_e=R+XP+eP$, $P'=P+fT_e$, $(XP)'=eP+f\bigl(e(R+XP)+XP\bigr)$, and $(0,0),(1,1),(0,0),(1,1),(0,0)$ turn $(P,R,XP)$ into
+\[
+(x,y,0),\quad(y,x+y,x+y),\quad(y,0,0),\quad(0,y,y),\quad(0,0,0),\qquad x=P,\ y=R+XP.
+\] Two more digits $(0,0)$ kill $XR$, $X^2P$, $X^2R$, and further ones the higher orders. Now lift.
+
+\emph{$\ell=2$, $4\mid b$, $d\equiv3\pmod4$.} Here $r=1$, and $k$ is arbitrary. In layer $0$ we want the sums modulo $2^k$. They need layer $j$ only modulo $2^{k-j}$, so the layers $0,\dots,k-1$ with $i\le k+1$, layer $j$ taken modulo $2^{k-j}$, determine themselves. Modulo $2$ no layer receives anything from a higher one. By Lemma \ref{transfer}(a) a layer $j\ge1$ acts on itself by $R'=T_e$, $P'=P+T_e$, whatever $f$ is, because $d^j$ and $\binom d2d^{j-1}$ are odd; layer $0$ does so if $f=1$. So $(1,1),(1,1)$ act on every layer in the same way and lead to $P=0$, $R=XP$, as in the proof of Theorem \ref{unequalall}. Then $T_0=0$, and $(0,0)$ kills $P,R,XP$ in every layer, up to what comes from lower layers. Further digits $(0,0)$ do the same to all $i\le k+1$, since $4\mid b$. So modulo $2$ the matrix of this address leads from each layer only to strictly higher ones. Its $k$th power is $0$ modulo $2$, and its $k^2$th power is $0$ modulo $2^k$. After that layer $0$ is $0$ modulo $2^k$ for ever, and the cell is a bubble.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{unequalpower}(c)]
+\emph{$\ell=2$, $b_1\equiv b_2\equiv2\pmod4$, $k\ge3$.} As for equal cuts, the digits $(1,0),(0,1),(1,1),(0,0)$ lead from the blank page to a cell at which $z$ is odd and all other sums of order at most $2$ are even, and this stays so inside the cell. Lemma \ref{z} holds for unequal cuts with $b_1b_2z$ in place of $b^2z$. Its proof uses the cuts only through the units $b_1-1$, $b_2-1$ and through one factor $b_1$ for each $X$ and one factor $b_2$ for each $Y$ that is carried over; read in this way, its six steps go through without change. So inside a bubble for $8$ colours $b_1b_2z\equiv0\pmod8$. But $b_1b_2z\equiv4\pmod8$ here, and the cell contains no bubble.
+
+For $k=3$ there are bubbles. From the blank page $(0,1),(0,0),(1,0),(0,1),(0,0),(0,0)$ make all sums of order at most $2$ even (a finite check modulo $2$, the same for all these cuts), and more digits $(0,0)$ all sums of order at most $4$. These are then $2\sigma$, where $\sigma$ evolves modulo $4$, and the address in part (a) for four colours leads to a bubble.
+
+\emph{$\ell$ divides only one cut.} Let $b,d,c,r$ be as in part (b), and put $g=\binom d2$. Modulo $\ell$ we have $g\equiv0$ unless $\ell=2$ and $r=1$, and $c\equiv0$ unless $\ell=2$ and $b\equiv2\pmod4$. Part (b) has settled $c\equiv0$, $g\equiv1$. So now either $g\equiv0$, or $c\equiv g\equiv1$ and $\ell=2$. Modulo $\ell$ the tally determines itself. With
+\begin{align*}
+T&=R-XP+eP, & Q&=e(R-XP)+\tbinom e2P+c\,XP,\\
+S&=YR-XYP+e\,YP, & E&=e(YR-XYP)+\tbinom e2YP+c\,XYP
+\end{align*}
+the rule is
+\begin{align*}
+P'&=P+fT, & R'&=T, & (XP)'&=eP+fQ,\\
+(YP)'&=YP+fP+gS+\tbinom f2T, & (YR)'&=S+fT, & (XYP)'&=e\,YP+feP+gE+\tbinom f2Q .
+\end{align*}
+
+\emph{An obstruction.} In a bubble for $\ell^{r+1}$ colours $P$, $T_e$ and $P'=P+(d-1)YT_e+fT_e$ are $0$ modulo $\ell^{r+1}$. So $YT_e\equiv0\pmod\ell$ for all $e$, that is,
+\begin{equation}\tag{$*$}\label{mixedbubble}
+YP\equiv0,\qquad YR\equiv XYP\pmod\ell
+\end{equation}
+at every cell inside. Now take a cell with $P\equiv R\equiv XP\equiv0\pmod\ell$. This persists, and the other three sums follow $(YP)'=YP+gS$, $(YR)'=S$, $(XYP)'=e\,YP+gE$.
+If $g\equiv0$, then $YP$ and $YR-XYP$ never change. If $c\equiv g\equiv1$, the old sums can be computed from the new ones: first $S$, then $YP$, then $YR-XYP$, then $XYP$. So if they are not all $0$ they never will be, and then \eqref{mixedbubble} fails at the cell or at a child, since $YP=0$, $YR=XYP=1$ gives $(YR)'=0$, $(XYP)'=1$. Hence the cell contains no bubble for $\ell^k$ colours with any $k\ge r+1$, if $(YP,\,YR-XYP)\ne(0,0)$ or if $c\equiv g\equiv1$ and $(YP,YR,XYP)\ne(0,0,0)$. The blank page has such cells:
+\begin{center}
+\small
+\begin{tabular}{lll}
+\toprule
+case & digits & $(P,R,XP;\,YP,YR,XYP)$ at the end\\
+\midrule
+$\ell$ odd & $(1,1),(1,\ell-1),(0,0)$ & $(0,0,0;\,1,1,0)$\\
+$\ell=2$, $c\equiv0$, $g\equiv0$ & $(1,1),(1,1),(0,0)$ & $(0,0,0;\,0,1,0)$\\
+$\ell=2$, $c\equiv1$ & $(1,0),(0,1),(0,0)$ & $(0,0,0;\,1+g,1,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{Bubbles for $k=r+1$.} As $2r\ge r+1$, only layer $0$ modulo $\ell^{r+1}$ and layer $1$ modulo $\ell$ matter. Suppose that at some cell both are $0$ modulo $\ell$ for $i\le k+1$. This persists, and then layer $1$ contributes nothing to layer $0$ modulo $\ell^{r+1}$. So layer $0$ is $\ell\sigma$, where $\sigma$ evolves modulo $\ell^r$ by the rule of layer $0$ alone, and the address in part (b) for $r$ in place of $k$ leads to a bubble. It remains to reach such a cell from the blank page. The digits
+\begin{center}
+\small
+\begin{tabular}{ll}
+\toprule
+$\ell$ odd & $(0,\ell-1),(1,1),(0,0),(0,\ell-1),(1,1),(1,\ell-1),(0,0)$\\
+$\ell=2$, $c\equiv g\equiv0$ & $(0,1),(1,1),(1,1),(0,0)$\\
+$\ell=2$, $c\equiv1$, $g\equiv0$ & $(1,0),(1,1),(0,1),(0,0)$\\
+$\ell=2$, $c\equiv g\equiv1$ & $(1,1),(0,1),(1,0),(0,1),(0,1),(0,0),(0,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+kill the tally modulo $\ell$, by the rule above. In the first three cases further digits $(0,0)$ kill the sums with $i=1,2,3,\dots$ in both layers. In the last case the digits given already kill all twelve sums with $i\le2$, $j\le1$ (a finite check), and further digits $(0,0)$ kill the rest.
+\end{proof}
+
+So with halves across and thirds down two colours fill the page and four do not, while with quarters and thirds every power of $2$ fills it.
 
 Between $0$ and $1$ the shares can be computed. Gemini solved the finite walks exactly, and our own program gives the same fractions:
 \begin{center}
@@ -538,7 +629,7 @@ For higher powers something is conserved, as in Theorem \ref{parity} below. Take
 
 Here bubbles are not only possible but unavoidable.
 
-\begin{theorem}\label{forced}
+\begin{theorem}\label{forced}\mk{\textbf{Lean}}
 Let $m\mid b$ and $b\ge3$, with $c=b(b-1)/2\equiv0\pmod m$; for instance, $m$ odd. Then in every cell of every doodle, the descendant with digits $(e,f)=(0,1),(2,1),(0,0)$ is a bubble.
 \end{theorem}
 
@@ -560,7 +651,7 @@ In the last step $T_0=R-XP=0$ and $YT_0=YR-XYP=x+2t=P$, so $P'=P-YT_0=0$.
 
 The starting tally drops out completely. With three colours and thirds, the square with corner $(\frac{6}{27},\frac{12}{27})$ and side $\frac1{27}$ of any cell is blank for ever, whatever one scribbles first (Figure \ref{fig:grafts}b).
 
-\begin{theorem}\label{fill}
+\begin{theorem}\label{fill}\mk{\textbf{Lean}}
 Let every prime of $m$ divide $b$, and exclude the case $8\mid m$, $b\equiv2\pmod4$. Then some fixed address is a bubble in every cell of every doodle. Hence bubbles fill the whole page.
 \end{theorem}
 
@@ -583,7 +674,7 @@ For Conant's own rule, every cell of every doodle contains exactly $16$ dyadic s
 \label{fig:family}
 \end{figure}
 
-\begin{corollary}\label{dims}
+\begin{corollary}\label{dims}\mk{Computed, partly numerical}
 For $m=b\le7$, the closure of the drawing from a blank page has dimension $\log_b\lambda$, where $\lambda$ is the largest of the growth rates $\lambda(b,p)$ over primes $p\mid m$:
 \begin{center}
 \begin{tabular}{lcccccc}
@@ -605,7 +696,7 @@ Uriel proves that this is general: for a prime $p\mid b$ the growth rate for $p^
 
 \section{Cut and paste}\label{sec:graft}
 
-\begin{theorem}\label{graft}
+\begin{theorem}\label{graft}\mk{\textbf{Lean}}
 Let $m\mid b$, let $D_1$ and $D_2$ be any two drawings on the same grid, and $S$ any set of cells. There is a drawing $D$ with the tally of $D_2$ on $S$ and the tally of $D_1$ on every cell that is not in $S$ or next to it (diagonals included). Under the pen rule the interior of each cell of $S$ then develops for ever as in $D_2$, and the interior of each cell away from $S$ as in $D_1$.
 \end{theorem}
 
@@ -613,7 +704,7 @@ Let $m\mid b$, let $D_1$ and $D_2$ be any two drawings on the same grid, and $S$
 Let $\hat P(p,q)=\sum_{l\le p,\,k\le q}P(l,k)$ and $\hat R(p,q)=\sum_{k\le q}R(p,k)$, both $0$ off the page. Differences recover $P$ and $R$, and further differences recover $h$ and $v$. So a drawing is the same thing as two \emph{arbitrary} arrays $\hat P$ and $\hat R$. The tally of a cell is a combination of $\hat P$ at that cell and its left, upper and upper-left neighbours and of $\hat R$ at that cell and its upper neighbour; for example $XYP(p,q)=\hat P(p-1,q-1)$ and $YR(p,q)=\hat R(p,q-1)$. Take $\hat P$ from $D_2$ on $S$ and on those three neighbours of its cells, and from $D_1$ elsewhere. Take $\hat R$ from $D_2$ on $S$ and the upper neighbours of its cells, and from $D_1$ elsewhere. The claim about tallies follows. Lines added inside a cell depend only on its tally, by Lemma \ref{tally}.
 \end{proof}
 
-\begin{corollary}
+\begin{corollary}\mk{By hand}
 Any pattern of cells can be made permanently white inside the Conant gasket by altering lines only within one cell of the pattern (take $D_2$ with zero tally). The frame is untouched if the pattern stays two cells away from the top and left edges.
 \end{corollary}
 
@@ -637,7 +728,7 @@ There is also a lazy version. On an $N\times N$ grid of blank cells, add to the 
 
 Let $8\mid m$ and $b\equiv2\pmod4$, and let every prime of $m$ divide $b$. Throughout, $z=X^2Y^2P$. We first show that inside a bubble $z$ must be highly divisible. This needs no computer.
 
-\begin{lemma}\label{z}
+\begin{lemma}\label{z}\mk{\textbf{Lean}, without the count of levels}
 Let $b-1$ be invertible modulo $M$. If a cell of any doodle is a bubble modulo $M$, then $b^2z\equiv0\pmod M$ at all cells at least two levels inside it.
 \end{lemma}
 
@@ -663,7 +754,7 @@ Counting levels: $P$, $T_e$, $YT_e$, $YP$, $bY^2T_e$, $bY^2P$ vanish in the bubb
 
 Now let $b\equiv2\pmod4$. Modulo $2$ the sum $z$ is special: no other sum of order at most $2$ depends on it, and $z'=z+(\text{other sums of order}\le2)$. (The matrices modulo $2$ depend only on $b$ modulo $8$ and on the digits modulo $4$; the script checks them.) Call a cell \emph{settled} if all the other sums of order at most $2$ are even. Descendants of a settled cell are settled, with $z$ of the same parity. By the address $u$ in the proof of Theorem \ref{fill}, almost every point of the page ends up in a settled cell. (Shorter addresses, found by Gemini: $(1,0),(1,1),(1,0),(0,1),(0,0),(1,0),(0,0),(0,0)$ for $b=2$, and $(0,0),(0,1),(0,3),(1,2),(0,0),(0,0)$ for $b\ge6$.)
 
-\begin{theorem}\label{exception}
+\begin{theorem}\label{exception}\mk{\textbf{Lean}, without the residues of $z$}
 Let $b\equiv2\pmod4$, let every prime of $m$ divide $b$, and let $2^k$ with $k\ge3$ be the power of $2$ in $m$. For any doodle and almost every point $x$ of the page, exactly one of the following holds.
 \begin{enumerate}
 \item[(i)] $x$ lies in a bubble. Then $z\equiv0\pmod{2^{k-2}}$ at all small enough cells around $x$.
@@ -695,7 +786,7 @@ w(X^aY^cP)=\tbinom a2+\tbinom c2,\qquad w(X^aY^cR)=\tbinom{a+1}2+\tbinom c2 .
 \]
 The six sums of the tally have weight $0$, and $z$ has weight $2$.
 
-\begin{lemma}\label{weights}
+\begin{lemma}\label{weights}\mk{\textbf{Lean}}
 Let $b$ be even. The coefficient of a sum $g$ at the parent in a sum $g'$ at a child is divisible by $2^{w(g)-w(g')}$.
 \end{lemma}
 
@@ -703,27 +794,35 @@ Let $b$ be even. The coefficient of a sum $g$ at the parent in a sum $g'$ at a c
 Call $a$ the $X$-degree of $X^aY^cP$ and $a+1$ that of $X^aY^cR$, so that the weight is $\binom{A}2+\binom c2$ for a sum of $X$-degree $A$. By \eqref{one} and Lemma \ref{transfer}, one step raises $A$ and $c$ by at most $1$. It raises $A$ only through the terms $R$ and $XP$ in $T_e$, when $g'=X^aY^cP$, with coefficient $c_a(a,0,e)=b^a$ up to an odd factor, while the weight grows by $\binom{a+1}2-\binom a2=a$. It raises $c$ only through $YT_e$, with a coefficient divisible by $b^c$, while the weight grows by $c$.
 \end{proof}
 
-\begin{theorem}\label{exist}
+\begin{theorem}\label{exist}\mk{\textbf{Lean}}
 Let $b\equiv2\pmod4$ and let every prime of $m$ divide $b$. Then a blank page has bubbles.
 \end{theorem}
 
 \begin{proof}
-By Theorem \ref{fill} we may assume $8\mid m$. Let $2^k$ be the power of $2$ in $m$ and $r=k-2$. We look at the sums of order at most $k+1$ modulo $2^r$. Let $W$ be the matrix of the settling address given above for $b$. As the proof of Proposition \ref{odd} below shows, $W^N=vu$ for some $N$, with a column $v$ and a row $u$ whose entries at $z$ are odd. Let $M$ be the matrix of one more digit pair, $(0,1)$ for $b=2$ and $(1,2)$ for $b\ge6$, and put $\alpha=uM$.
+This is Gemini's proof in the shorter form that came out of the Lean version. By Theorem \ref{fill} we may assume $8\mid m$. Let $2^k$ be the power of $2$ in $m$ and $r=k-2$.
 
-In the top row of the blank page, in column $p$, we have $P=1$ and $R=p+1$. So $X^aP=\binom pa$, $X^aR=\binom{p+1}{a+1}$, and all sums with a $Y$ vanish. There $\alpha$ takes the value
+\emph{The address.} Let $s$ be the settling address $(1,0),(1,1),(1,0),(0,1),(0,0),(1,0),(0,0),(0,0)$. It works for every $b\equiv2\pmod4$, since for digits $0$ and $1$ the matrices modulo $2$ do not depend on $b$. Let $A$ consist of the digit pair $(0,1)$, of $s$ twice, and then of $r$ rounds, each of them $s$ followed by $k$ pairs $(0,0)$. We recall from the proof of Theorem \ref{exception} what the rounds do in \emph{any} cell. Either in some round, the $i$th counted from $0$ with $i<r$, the sums of order at most $k+1$ are $2^i\sigma$ with $\sigma$ settled and $z(\sigma)$ odd, and then $z\equiv2^i\pmod{2^{i+1}}$ from there on. Or at the end all these sums are $2^r\tau$, where $\tau$ evolves modulo $4$. So if $z\equiv0\pmod{2^r}$ at the end of $A$, we are in the second case. Case 3 of Theorem \ref{fill} then leads to a cell in which all later colours are $0$ modulo $2^k$, and Case 1, for the odd part of $m$, to a bubble inside it.
+
+\emph{The start.} In the top row of the blank page, in column $p$, we have $P=1$ and $R=p+1$. So $X^aP=\binom pa$, $X^aR=\binom{p+1}{a+1}=\binom pa+\binom p{a+1}$, and all sums with a $Y$ vanish. The value of $z$ at the end of $A$ is a linear function of these with integer coefficients, so it is
 \[
-f(p)=\sum_a\alpha_a\binom pa,\qquad \alpha_a=\alpha[X^aP]+\alpha[X^aR]+\alpha[X^{a-1}R].
+f(p)=\sum_a\alpha_a\binom pa ,
 \]
-We claim that $f$ is a bijection of $\Z/2^r$. Then we can choose $p$ with $f(p)=0$, and a level with more than $p$ columns. Starting from the cell $(p,0)$, the digits of $M$ and then of $W^N$ lead to a cell where the sums are $vf(p)=0$ modulo $2^r$. Write them as $2^r\tau$. As $\tau$ evolves modulo $4$, Case 3 of Theorem \ref{fill} leads on to a cell in which all later colours are $0$ modulo $2^k$, and Case 1, for the odd part of $m$, to a bubble inside it.
+where $\alpha_a$ is the value of $z$ at the end of $A$ if one starts with $X^aP=X^aR=X^{a-1}R=1$ and all other sums $0$ (without $X^{a-1}R$ for $a=0$). We claim that for every $t\ge0$
+\begin{equation}\tag{$**$}\label{shift}
+f(p+2^t)\equiv f(p)+2^t\pmod{2^{t+1}} .
+\end{equation}
+Then $f$ takes every value modulo $2^r$. Choose $p$ with $f(p)\equiv0\pmod{2^r}$ and a level with more than $p$ columns, and follow $A$ from the cell $(p,0)$. This proves the theorem.
 
-To prove the claim, look at the row $z$ of $W^NM$, which is an odd multiple of $\alpha$. By Lemma \ref{weights}, applied to one digit after the other, its entry at $g$ is divisible by $2^{w(g)-2}$. All three sums in $\alpha_a$ have weight at least $\binom a2$, so $\alpha_a$ is divisible by $2^{\binom a2-2}$. For $a\ge4$ this gives
+\emph{The coefficients.} All three sums that start with $1$ have weight at least $\binom a2$, and $z$ has weight $2$. So Lemma \ref{weights}, applied to one digit after the other, shows that $2^{\binom a2-2}$ divides $\alpha_a$. For $a\ge4$ this gives
 \begin{equation}\label{alpha}
 2^{1+\lfloor\log_2a\rfloor}\ \text{divides}\ \alpha_a .
 \end{equation}
-It also holds for $a=2,3$, and $\alpha_1$ is odd. This is a computation modulo $4$. It involves only sums of order at most $3$ by Lemma \ref{finite}, and for fixed digits it depends only on $b$ modulo $16$, because $\binom bj$ modulo $4$ does for $j\le7$. The script does it for $b=2$ and $b=6,10,\dots,70$. Now $\binom{2^t}j$ is divisible by $2^{t-\lfloor\log_2j\rfloor}$ for $j\ge1$. By Vandermonde's identity and \eqref{alpha} the terms with $a\ge2$ contribute a multiple of $2^{t+1}$ to $f(p+2^t)-f(p)$, and the term with $a=1$ contributes $\alpha_12^t$. So $f(p+2^t)\equiv f(p)+2^t\pmod{2^{t+1}}$ for all $t<r$, and $f$ is a bijection.
+It also holds for $a=2,3$, and $\alpha_1$ is odd. To see this, work modulo $4$. There the $18$ sums of order at most $2$ determine themselves, because order $3$ enters only with coefficients divisible by $b^2$, and for digits $0$ and $1$ their matrices depend only on $\binom b2$ modulo $4$, which is $1$ or $3$, since $\binom b3\equiv0$. In both cases $(0,1)$ and $s$ twice turn the start for $a=2$ and the start for $a=3$ into $0$ modulo $4$, and it stays $0$. They turn the start for $a=1$ into sums that are all even except $z$, and this too stays so. These two cases are the only finite check in the proof.
+
+\emph{Proof of \eqref{shift}.} For $j\ge1$ the number $\binom{2^t}j$ is divisible by $2^{t-\lfloor\log_2j\rfloor}$, since $j\binom{2^t}j=2^t\binom{2^t-1}{j-1}$. By Vandermonde's identity $\binom{p+2^t}a-\binom pa=\sum_{j=1}^a\binom{2^t}j\binom p{a-j}$. So by \eqref{alpha} the terms with $a\ge2$ contribute a multiple of $2^{t+1}$ to $f(p+2^t)-f(p)$, and the term with $a=1$ contributes $\alpha_12^t$.
 \end{proof}
 
-The proof is a recipe. The script follows it and exhibits a bubble for $2^k$ colours for $b=2$, $k\le12$, for $b=6$, $k\le8$ and for $b=10$, $k\le6$.
+The proof is a recipe. The script \texttt{verify\_exist\_short.py} follows it for $b=2$, $k\le8$ and for $b=6,10,14$, $k\le5$. An earlier form of the recipe, with other addresses, gave explicit bubbles for $b=2$, $k\le12$, for $b=6$, $k\le8$ and for $b=10$, $k\le6$.
 
 \subsection{A conserved parity}
 Theorem \ref{exception} asks for the power of $2$ in $z$ ``at all small enough cells''. One can read off the outcome earlier.
@@ -733,7 +832,7 @@ Let $K\ge3$. Call a cell \emph{$K$-ready} if every sum $g$ with $w(g)<K$ is divi
 \Phi_K=\sum_{\substack{a,c\ge2\\ \binom a2+\binom c2<K}}\bigl(\widetilde{X^aY^cP}+\widetilde{X^{a-1}Y^cR}\bigr)\in\Z/2 .
 \]
 
-\begin{theorem}\label{parity}
+\begin{theorem}\label{parity}\mk{Invariance: \textbf{Lean}; the rest by hand, finite check}
 Let $b\equiv2\pmod4$ and $K\ge3$, and start from any doodle.
 \begin{enumerate}
 \item[(a)] All descendants of a $K$-ready cell are $K$-ready and have the same $\Phi_K$. No other nonzero linear function of the parities $\tilde g$ is conserved by all digits.
@@ -756,17 +855,17 @@ For uniqueness, let $\varphi$ be a conserved linear function. The $13$ sums of w
 
 Parts (b) and (c) are Claude's addition. So at every doubling of the number of colours a single bit decides, and it can be read as soon as the cell is ready.
 
-\begin{corollary}[Every doubling loses area]\label{strict}
+\begin{corollary}[Every doubling loses area]\label{strict}\mk{By hand; one reader}
 Let $b\equiv2\pmod4$, let $k\ge3$, and start from a blank page. Some cell is a bubble for $2^{k-1}$ colours and contains no bubble for $2^k$ colours. So the bubbles for $2^k$ colours cover strictly less of the page than those for $2^{k-1}$ colours.
 \end{corollary}
 
 \begin{proof}
-Follow the proof of Theorem \ref{exist} with $r=k-2$, but choose the column $p$ with $f(p)=2^{r-1}$ instead of $0$. The sums at the cell reached are $vf(p)$, that is $2^{k-3}\tau$, where modulo $2$ the only odd sum of $\tau$ of order at most $2$ is $z(\tau)$ (see the proof of Proposition \ref{odd}). Case 3 of Theorem \ref{fill}, applied to $\tau$, leads to a cell in which all later colours of $\tau$ are $0$ modulo $4$, so that those of the picture are $0$ modulo $2^{k-1}$. It is a bubble for $2^{k-1}$ colours. Since $z(\tau)$ stays odd, $z\equiv2^{k-3}\pmod{2^{k-2}}$ at all its descendants, and by Lemma \ref{z} it contains no bubble for $2^k$ colours. A bubble for $2^k$ colours is one for $2^{k-1}$, so the areas differ by at least the area of this cell.
+Let $r=k-2$ and follow the proof of Theorem \ref{exist}, but choose the column $p$ with $f(p)\equiv2^{r-1}\pmod{2^r}$. Then $z\equiv2^{r-1}$ modulo $2^r$ at the end of $A$, so the first $r-1$ rounds find even values of $z(\sigma)$, and the last one an odd value. Let $C$ be the cell reached by the address $s$ of the last round. There the sums of order at most $k+1$ are $2^{r-1}\tau$ with $z(\tau)$ odd, and $z(\tau)$ stays odd. By Case 3 of Theorem \ref{fill}, applied to $\tau$ modulo $4$, some cell inside $C$ has only colours divisible by $2^{r-1}\cdot4=2^{k-1}$ inside it. It is a bubble for $2^{k-1}$ colours. Everywhere in it $z\equiv2^{k-3}\pmod{2^{k-2}}$, so by Lemma \ref{z} it contains no bubble for $2^k$ colours. A bubble for $2^k$ colours is one for $2^{k-1}$, so the areas differ by at least the area of this cell.
 \end{proof}
 
 \subsection{The share $\frac{17}{40}$}
 
-\begin{theorem}[Exact computation]\label{share}
+\begin{theorem}\label{share}\mk{\textbf{Lean}}
 For $b=2$, $m=8$ and a blank page, bubbles cover exactly $\frac{17}{40}$ of the page.
 \end{theorem}
 
@@ -793,7 +892,7 @@ digits of the denominator&$2$&$206$&--&$51$&$56$&$73$\\
 \end{center}
 All of them are rational, because they are stationary probabilities of finite walks. Gemini listed the exact fractions for $(6,8)$ and $(2,16)$ as open: it had both only as decimals, and for the first its exact elimination ran out of time. They are within reach if one uses the reversed walk, merges states that behave alike, and solves the remaining integer system by refinement with exact residuals.
 
-\begin{proposition}[Exact computation]\label{fractions}
+\begin{proposition}\label{fractions}\mk{Computed}
 For $b=6$, $m=8$ and a blank page, bubbles cover exactly
 \[
 \frac{100936261452299168946960060038893568118389369654091}{195444221083966041040241582359012239866947789431178}
@@ -812,7 +911,7 @@ This limit, and the following description, are due to Gemini; we have recomputed
 \subsection{Odd residues are equally likely}
 For $b=2$ the odd residues of $z$ came out exactly equally likely in these computations ($\frac{23}{80}$ each modulo $4$, $\frac{23}{160}$ each modulo $8$). This holds in general, and for every $b\equiv2\pmod4$.
 
-\begin{proposition}\label{odd}
+\begin{proposition}\label{odd}\mk{By hand, finite check}
 Let $b\equiv2\pmod4$ and $r\ge1$, and start from any doodle. As $n\to\infty$ the distribution of $z$ modulo $2^r$ at a random cell $n$ levels inside a given cell converges, and the limit does not change when $z$ is multiplied by an odd number. So residues divisible by exactly the same power of $2$, less than $2^r$, are equally likely.
 \end{proposition}
 
@@ -833,7 +932,7 @@ The numbers $2^{k-2}\cdot(\text{share for }m=2^k)$ are $0.850000$, $0.855515$, $
 \subsection{The bubbles thin out to nothing}\label{sec:vanish}
 In this subsection $b=2$. The proof is Claude's, except for the central part of Lemma \ref{reach}, which is due to Uriel.
 
-\begin{theorem}\label{vanish}
+\begin{theorem}\label{vanish}\mk{By hand, finite check; in parts one reader}
 On the blank page with $b=2$, almost no point lies in bubbles for $2^k$ colours for every $k$. So the share of the page covered by the bubbles for $2^k$ colours tends to $0$ as $k\to\infty$.
 \end{theorem}
 
@@ -849,7 +948,7 @@ again a power series in $\lambda$. Write $J^x_e$ and $J^y_f$ when it acts on one
 \mathbf R'=y^fQ(x,y^2),\qquad \mathbf P'=x^ey^f\,\mathbf P(x^2,y^2)+J^y_fQ .
 \]
 
-\begin{lemma}\label{series}
+\begin{lemma}\label{series}\mk{By hand}
 There is exactly one power series $\tau(x,y)$, divisible by $\lambda$, with
 \begin{equation}\label{star}
 \frac1{\tau(x^2,y^2)}=\frac x{x^2-1}+\frac1{\Theta(x,y)},\qquad \Theta(x,y)=\frac y{y^2-1}+\tau(x,y).
@@ -871,7 +970,7 @@ Each coefficient of the right side involves only coefficients of $\tau$ of lower
 
 Measure series over $\mathbb Q_2$ by $|\sum c_{ij}\lambda^i\mu^j|=\max_{i,j}|c_{ij}|_2\,2^{-\binom i2-\binom j2}$, and let $\mathcal F$ be the Banach space of those whose scaled coefficients tend to $0$; similarly $\mathcal V$ in one variable. Let $b_i=2^{-\binom i2}\lambda^i$, a vector of size $1$. An operator is \emph{compact} if modulo each $2^k$ it depends on finitely many coefficients and has finitely many nonzero ones in its values.
 
-\begin{lemma}\label{sizes}
+\begin{lemma}\label{sizes}\mk{By hand}
 \begin{enumerate}
 \item[(a)] $|J_e|\le1$ and $J_eb_i=b_{i-1}+O(2^{-(i-2)})$ for $i\ge2$. So $J_1-J_0$ is compact.
 \item[(b)] $\tau\in\mathcal F$, $|\tau|\le1$, $|T_{e,f}|\le1$, and $T_{e,f}-J^y_fJ^x_e$ is compact. So $D=T_{1,1}-T_{1,0}-T_{0,1}+T_{0,0}$ is compact.
@@ -890,7 +989,7 @@ Measure series over $\mathbb Q_2$ by $|\sum c_{ij}\lambda^i\mu^j|=\max_{i,j}|c_{
 
 For a random point the digits $d_1,d_2,\dots$ are independent. Put $\varphi_n=T_{d_n}\cdots T_{d_1}\varphi$ and $L(\varphi)=\lim|\varphi_n|$; the sizes do not increase. If $|\varphi_n|=2^{-v}$ and $\Phi(2^{-v}\varphi_n)=1$ for some $n$, then $L(\varphi)=2^{-v}$. By Theorem \ref{parity}(c) and Lemma \ref{sizes}(d), at almost every point that lies in bubbles for all $2^k$ we have $L(\varphi)=0$. So Theorem \ref{vanish} follows from the next statement and L\'evy's zero--one law: on the event $L(\varphi)=0$ the conditional probability of this event given $d_1,\dots,d_n$ tends to $1$, but by the proposition, applied to $\varphi_n$, it is at most $1-c$. On the blank page $\varphi_n\ne0$ for all $n$, because the integer colours there are positive.
 
-\begin{proposition}\label{escape}
+\begin{proposition}\label{escape}\mk{By hand, finite check; in parts one reader}
 There is $c>0$ such that $L(\varphi)>0$ with probability at least $c$, for every $\varphi\ne0$ in $\mathcal F$.
 \end{proposition}
 
@@ -899,7 +998,7 @@ We use the Fredholm alternative for compact operators over $\mathbb Q_2$ \cite{s
 \subsubsection*{One dimension}
 Let $\mathcal V_0\subset\mathcal V$ be spanned by $1$ and $1/x$. These are the vectors that die: $J_01=0$, $J_11=1$, $J_0\frac1x=-\frac1x$, $J_1\frac1x=0$.
 
-\begin{lemma}\label{onedim}
+\begin{lemma}\label{onedim}\mk{By hand; one reader}
 There are $c_1>0$ and $k_1$ such that for every $F\in\mathcal V$, with probability at least $c_1$, all $F_n=J_{e_n}\cdots J_{e_1}F$ satisfy $\operatorname{dist}(F_n,\mathcal V_0)\ge2^{-k_1}\operatorname{dist}(F,\mathcal V_0)$.
 \end{lemma}
 
@@ -911,7 +1010,7 @@ Now suppose the lemma fails. Then there are $F^{(j)}$ of size $1$ and distance $
 
 \subsubsection*{Two facts about $T$}
 
-\begin{lemma}\label{algebra}
+\begin{lemma}\label{algebra}\mk{By hand; one reader}
 Let $\varphi$ be any formal power series.
 \begin{enumerate}
 \item[(a)] If the constant terms of all $T_{d_n}\cdots T_{d_1}\varphi$ vanish, then $\varphi=0$.
@@ -942,7 +1041,7 @@ The left side does not depend on $x$ and the last factor does. So $g=0$ and $\va
 \emph{The rest.} Let $\varphi\in\mathcal Y_{\{a\},\{b\}}$. Then $T_{a,b}\varphi$, $T_{a,1-b}\varphi$ and $T_{1-a,b}\varphi$ lie in spaces already known to be $0$, and $T_{1-a,1-b}\varphi$ is again in $\mathcal Y_{\{a\},\{b\}}$, so it is killed by $T_{a,0}$ and $T_{a,1}$. These are the only relations used for $\mathcal Y_{\{a\},\emptyset}$, so $\varphi=0$. Finally, if $\varphi\in\mathcal Y_{\{0,1\},\{0,1\}}$, then $T_{e,f}\varphi\in\mathcal Y_{\{1-e\},\{1-f\}}=0$ for all $e,f$, and $\varphi=0$.
 \end{proof}
 
-\begin{lemma}\label{nozero}
+\begin{lemma}\label{nozero}\mk{By hand, finite check}
 If $L(\varphi)=0$ almost surely, then $\varphi=0$.
 \end{lemma}
 
@@ -957,7 +1056,7 @@ Take the four solutions that start from the unit vectors with $i,j\le1$. Apply t
 \subsubsection*{Reaching the corner}
 For $R\ge1$ let $|\varphi|_R$ be the maximum over the coefficients with $i,j\le R$ only.
 
-\begin{lemma}\label{reach}
+\begin{lemma}\label{reach}\mk{By hand; estimates partly in \textbf{Lean}}
 There are $R$, $r$ and $c_0>0$ such that for every $\varphi\ne0$, with probability at least $c_0$, some $\varphi_n\ne0$ satisfies $|\varphi_n|_R\ge2^{-r}|\varphi_n|$.
 \end{lemma}
 
@@ -1008,7 +1107,7 @@ The proof uses compactness three times, so it gives no rate. The numbers suggest
 \subsection{How fragile the outcome is}\label{sec:fragile}
 Take again $b=2$, $m=8$ and a blank page. A point is a sequence of binary digits, one for each halving: the first says left or right, the second upper or lower, and so on. Almost every point has one of two outcomes: it lies in a bubble, or in no bubble and in none ever after. How easily does the outcome change?
 
-\begin{proposition}[Exact computation; Gemini]\label{fragile}
+\begin{proposition}[Gemini]\label{fragile}\mk{Computed}
 Flip every digit of a random point independently with probability $\varepsilon$, and let $D(\varepsilon)$ be the probability that exactly one of the two points lies in a bubble.
 \begin{enumerate}
 \item[(a)] $D$ is a rational function on $[0,1]$ with $D(0)=0$, $D(\frac12)=\frac{391}{800}$ and $D(1)=\frac{11}{20}$.
@@ -1035,7 +1134,7 @@ In this section $b=2$, and we compare the pictures with $2,4,8,16,\dots$ colours
 
 By Theorem \ref{exception} with $k=j+2$, the power of $2$ in $z$, counted up to $2^j$, is eventually constant along the cells around almost every point. The point is in a bubble for $2^{j+2}$ colours exactly when that power is $2^j$.
 
-\begin{theorem}\label{fate}
+\begin{theorem}\label{fate}\mk{By hand, finite check}
 Let $b=2$ and $j\ge1$, start from any doodle, and let $C$ be a bubble for $2^j$ colours. There is a number $D$, depending only on $j$, such that every cell $C'$ at least $D$ levels inside $C$ is of one of three kinds:
 \begin{enumerate}
 \item[(a)] $C'$ contains no bubble for $2^{j+1}$ colours;
@@ -1068,7 +1167,7 @@ z'&=z+\bigl(f+\tbinom f2\bigr)X^2YP+\bigl(e+\tbinom e2\bigr)XY^2P+\tbinom f3X^2P
 \end{align*}
 For halving $e,f\in\{0,1\}$, the binomials vanish, and $z+XY^2P+X^2YP$ never changes. When it has settled, it is the parity of $z$. For $b\ge6$ the digits $2$ and $3$ spoil this. Followed backwards, $z$ then ends in a class of nine functions that keep turning into each other (a finite computation, done for $b=6,10,14$), so a bubble on which these nine differ contains points of both kinds. For $b=6$ and $b=10$ on the blank page this happens for $138$ of the $152$ kinds of bubble for two colours.
 
-\begin{corollary}\label{twokinds}
+\begin{corollary}\label{twokinds}\mk{By hand, finite check}
 Take the blank page. With eight colours, each white block of Conant's gasket is either in bubbles at almost every point or contains no bubble. The first kind covers $\frac{17}{40}$ of the page and the second $\frac{23}{40}$. The kind is given by the parity of
 \[
 X^2Y^2P+XY^2P+X^2YP
@@ -1097,7 +1196,7 @@ On the blank page, the points all of whose cells are crossed in the original gas
 
 Let $\ell$ be a prime. Subdivide a picture $k$ times and take one left or top side of a small cell, at a fixed position inside the original cells. By Lemmas \ref{step} and \ref{transfer} its colour modulo $\ell$, as a function of the original cell, is a fixed combination of $v$ and $h$ or of the sums $X^aY^cP$ and $X^aY^cR$. Let $U_k$ be the space of all these combinations for sides at depth at most $k$, with $v$, $h$ and the sums $X^aY^cP$, $X^aY^cR$ ($a,c\ge0$) treated as independent symbols. If $\dim U_k$ stays bounded, a finite machine computes the picture.
 
-\begin{theorem}\label{indep}
+\begin{theorem}\label{indep}\mk{By hand}
 If $\ell\nmid b(b-1)$, then $\dim U_k=k^2+k+2$ for every $k\ge0$.
 \end{theorem}
 
@@ -1130,7 +1229,7 @@ and $\lambda$ is divisible by $x$, $\mu$ by $y$. Putting $s^b$ for $s$ in the fi
 1+\kappa(s)\lambda(s^b,t)=\lambda(s^b,t)\,\mu(s,t),\qquad 1+\kappa(t)\mu(s,t^b)=\mu(s,t^b)\,\lambda(s,t).
 \end{equation}
 
-\begin{lemma}\label{invisible}
+\begin{lemma}\label{invisible}\mk{By hand}
 Let $\hat R$ be any power series and $\hat P=\lambda\hat R$. Then $P=0$ and $T_e=0$ for all $e$, and the relation $\hat P'=\lambda\hat R'$ holds again at every child. So every function in $U_k$ other than $v$ and $h$ vanishes on these pairs.
 \end{lemma}
 
@@ -1171,7 +1270,7 @@ There is an independent check of \eqref{uac}. For the plate in Figure \ref{cs:13
 \subsection*{The blank page}
 All drawings of the blank page fit into one infinite quadrant, since each is the top left corner of the next. On it the functions could in principle satisfy extra relations. They do not. The next theorem and its proof are due to Gemini; we have checked the proof line by line, equation \eqref{mahler} to degree $39$ for seven pairs $(b,\ell)$, and the count by drawing (for $b=2$, $\ell=3,5$ up to $k=7$).
 
-\begin{theorem}\label{blank}
+\begin{theorem}\label{blank}\mk{By hand}
 Let $\ell$ be a prime with $\ell\nmid b(b-1)$. On the quadrant of the blank page, $v$, $h$ and all sums $X^aY^cP$, $X^aY^cR$ $(a,c\ge0)$ are linearly independent over $\F_\ell$. So for every $k$ the colours seen after $k$ subdivisions span exactly $k^2+k+2$ functions there, and the picture modulo $\ell$ is not $b$-automatic: no finite automaton computes it from the base-$b$ digits of $p$ and $q$.
 \end{theorem}
 
@@ -1212,7 +1311,7 @@ The results on groups, cubes and weights come from Uriel; the lead for the first
 \subsection*{Labels in a group}
 Conant has mentioned work with Art Terlep in which the labels of the lines come from other groups \cite{terlep}. Let $G$ be a finite group and give every line an element of $G$; the identity is blank. The label of a ray at any moment is the ordered product of the labels it has crossed, frame included, each new factor on the right. Let $h$ be the label of the top edge of the page and $v$ that of the left edge. For $G=\Z/m$ and $h=v=1$ this is the pen with $m$ colours.
 
-\begin{theorem}[Computer-assisted]\label{groups}
+\begin{theorem}\label{groups}\mk{Computed}
 Let $G$ be the quaternion group with $(h,v)=(i,j)$, or the dihedral group of order $8$ with $(h,v)=(s,r)$ or $(r,s)$, where $r$ is a rotation of order $4$ and $s$ a reflection. In all three gaskets the white blocks have the same area, namely
 \[
 \frac{69586331268731788381513466415969427427903}{880075062527324828342307837540551259130800}=0.0790686320\ldots,
@@ -1235,7 +1334,7 @@ Claude checked this without the linear machine of the proof. A program draws the
 
 That the three gaskets share their white area is no coincidence, and it has nothing to do with the order $8$.
 
-\begin{theorem}\label{twins}
+\begin{theorem}\label{twins}\mk{By hand}
 Let $G$ and $G'$ be groups generated by $h,v$ and by $h',v'$. Suppose that a product of letters $h$ and $v$, in which both letters occur a multiple of $4$ times, is $1$ in $G$ if and only if the same product of $h'$ and $v'$ is $1$ in $G'$. Then the white blocks of the two gaskets contain the same points, up to a set of area $0$.
 
 This holds for any two groups in which $h^4=v^4=1$ and the commutator of $h$ and $v$ is central and has order $2$.
@@ -1260,7 +1359,7 @@ F_i'=F_i+(X_i+e)F_{i-1},
 \]
 where $e$ is the digit and $X_i$ the strict running sum along axis $i$. For $D=2$ this is the pen rule. Other rules for sheets are conceivable. We first take this one, and then change its weights and the order of the cuts.
 
-\begin{theorem}\label{cubes}
+\begin{theorem}\label{cubes}\mk{Threshold: \textbf{Lean}; shares: computed}
 For $D\ge2$ the white boxes fill the cube for $2,4,\dots,2^D$ colours but not for $2^{D+1}$. With $2^{D+1}$ colours both the white boxes and the part that never contains one have positive volume. For $D=3$ and $16$ colours the white share is
 \[
 \frac{294619023251}{569055820288}=0.517733\ldots,
@@ -1272,7 +1371,7 @@ The written proof is in \texttt{10-open-problems/cubes/Cyclic.md}. It follows th
 
 Multiplying the colour $F_{i-1}$ of the new sheet by an odd number changes none of this.
 
-\begin{theorem}\label{oddweights}
+\begin{theorem}\label{oddweights}\mk{\textbf{Lean}}
 Let $w_1,\dots,w_D$ be odd integers, and give the new sheet across axis $i$ the colour $w_iF_{i-1}$ in place of $F_{i-1}$. Then white boxes still fill the cube for $2,4,\dots,2^D$ colours and not for $2^{D+1}$. With $2^{D+1}$ colours the same points end in white boxes as for $w_i=1$, up to a set of volume $0$.
 \end{theorem}
 
@@ -1281,7 +1380,7 @@ The proof is in Lean (\texttt{Gasket.Odd.both}), again box by box. Its idea is t
 \subsection*{The order of the cuts}
 So far every level cuts the axes in the order $1,2,\dots,D$, and the sheet across axis $i$ reads the field that the cut before it has just changed. We now keep the rule and change only the order. Renaming the axes shows that a rotation of the natural order, such as $2,3,1$, gives the same pictures.
 
-\begin{theorem}\label{order}
+\begin{theorem}\label{order}\mk{By hand, finite check}
 Start from a blank cube, except where another start is named.
 \begin{enumerate}
 \item[(a)] Let $D\ge3$ and let every level cut the axes in the same order, which is not $1,2,\dots,D$ or a rotation of it. Then for every even number of colours no box is ever white for good. Every box is crossed by a coloured sheet within the next $D$ cuts.
@@ -1382,13 +1481,13 @@ Mirror images and trains, \ref{mirror}, \ref{trains} & Linear algebra; finite ch
 No bubbles, \ref{none} & Proof by hand & \textbf{Lean}; Claude and Gemini \\
 Waiting times, fractions, \ref{late}--\ref{unequal} & Proof by hand & Claude and Gemini \\
 Unequal cuts, \ref{unequalall} & Proof by hand; finite check for $\ell=2$ & Claude and Gemini \\
-Prime powers, \ref{unequalpower} & Uriel's proof by hand; the binary recurrences in \textbf{Lean} & Claude: thresholds on $13$ pairs of cuts; the ten exact shares recomputed; replay of Uriel's bounds \\
+Prime powers, \ref{unequalpower} & Uriel's proof by hand, rewritten; finite checks; the binary recurrences in \textbf{Lean} & Claude: every step, with a program for $39$ pairs of cuts; the ten exact shares recomputed; replay of Uriel's bounds \\
 Bubbles fill the page, \ref{forced}, \ref{fill} & Proof plus finite checks & \textbf{Lean}; Gemini, with a second proof \\
 Dimensions for $m=b\le7$, \ref{dims} & Partly numerical & Claude only \\
 Cut and paste, \ref{graft} & Proof by hand & \textbf{Lean}; 600 random tests \\
 Exceptional family, \ref{z}, \ref{exception} & Proof plus finite checks & \textbf{Lean}, without the residues of $z$; Gemini, on an outline \\
-Bubbles for all $m$, \ref{weights}, \ref{exist} & Gemini's proof; computation modulo $4$ & \textbf{Lean}, by a shorter version of the proof; Claude; explicit bubbles up to $2^{12}$ colours \\
-Strict loss at each doubling, \ref{strict} & Proof by hand from \ref{exist} & Claude; exact states up to $2^8$ colours \\
+Bubbles for all $m$, \ref{weights}, \ref{exist} & Gemini's proof; computation modulo $4$ & \textbf{Lean}; Claude; explicit bubbles up to $2^{12}$ colours \\
+Strict loss at each doubling, \ref{strict} & Proof by hand from \ref{exist} & Claude only; the recipe followed up to $2^8$ colours \\
 Share tends to $0$, \ref{vanish} & Proof by hand plus one finite certificate & Claude and Gemini for Lemmas \ref{nozero} and \ref{reach}, each repaired by Uriel; the estimates in \ref{reach} partly in \textbf{Lean}; Lemmas \ref{onedim} and \ref{algebra}: Claude only \\
 Conserved parity, \ref{parity} & Proof plus one $13\times13$ check & Lean for the invariance; uniqueness: Claude and Gemini; (b), (c): Claude only; $K\le16$ computed \\
 $\frac{17}{40}$, \ref{share} & Exact computation & \textbf{Lean}, by a second proof; Claude and Gemini \\
@@ -1476,7 +1575,7 @@ Theorems \ref{forced}, \ref{fill} & \texttt{forced\_bubble}, \texttt{fill\_page}
 Theorem \ref{graft} & \texttt{cut\_and\_paste}, \texttt{same\_inside} & \\
 Lemma \ref{z} & \texttt{bubble\_z} & ``deep enough'' instead of two levels \\
 Theorem \ref{exception} & \texttt{dichotomy}, \texttt{almost\_all}, \texttt{never\_white} & every $m$; the residues of $z$ are in the proof, not in the statement \\
-Theorem \ref{exist} & \texttt{exists\_bubble} & a shorter version of the proof given here, with one address for every $b$ \\
+Theorem \ref{exist} & \texttt{exists\_bubble} & \\
 Theorem \ref{share} & \texttt{seventeen\_fortieths}, \texttt{share\_eight} & for every cell of every doodle \\
 \bottomrule
 \end{tabular}
@@ -1534,6 +1633,8 @@ Program & What it checks \\
 \texttt{verify\_wave2.py} & \ref{junction}, \ref{mirror}, \ref{trains}, \ref{weights}, \ref{exist}, \ref{parity}, \ref{blank}, the nine functions and the mixed doodle in Section \ref{sec:fate} \\
 \texttt{verify\_unequal\_fill.py} & \ref{unequalall}, the shares for unequal cuts, growth rates with four colours \\
 \texttt{verify\_unequal\_powers.py} & \ref{unequalpower}: thresholds, exact shares, conserved quantities, the failure of the fate law \\
+\texttt{verify\_unequal\_proof.py} & \ref{unequalpower}: the rule for the sums against drawn rays, and every address in the proof \\
+\texttt{verify\_exist\_short.py} & \ref{exist} and \ref{strict}: the short proof followed step by step \\
 \texttt{verify\_mod4\_bases.py} & the fifteen sums for $b=2,6,10,14$ in the remark after \ref{escape} \\
 \texttt{verify\_limit\_share.py} & the limit share and the $151$ states in Section \ref{sec:exc} \\
 \texttt{verify\_referee.py} & the recurrence against drawings, \ref{weights}, the step in \ref{exception} and \ref{fate} about odd orders, \ref{strict} \\

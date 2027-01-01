@@ -1,6 +1,6 @@
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./.nojekyll
-2a5d7b403e09207f43300b8652bcf72798874953f9a3e564a960c4808242946f  ./0-paper/conant_gasket_complete.pdf
-d0ba5eb8327fdd7ee8380854c6f1f9574bb84ff101df7fbe49f25c3a3e0cd56b  ./0-paper/conant_gasket_complete.tex
+c43bfa8d20b46b42bee271287b284be6f24d674c6ef4008b51e57c3035750e0c  ./0-paper/conant_gasket_complete.pdf
+89b3e05cf3ce467e041451d8eabca641a6b465b2f0753fa779337050b101cd4c  ./0-paper/conant_gasket_complete.tex
 d24ffbcb7b393f06f5cf9a87ca865522c334a9b097e040482cefbddca5c32735  ./0-paper/figures/bubbles.png
 c4dc3366ecf47cba9a6f23b6e83da7a6e919d54f68ef4e26a5af9ce2bf19142e  ./0-paper/figures/classification.png
 ae14c7f7d0f07a688003a3810b622de2b1104c768a265f10c9c1af78e8c51a82  ./0-paper/figures/colour_family.png
@@ -566,6 +566,7 @@ d40d2124527391851d713a1226dfb15d60774cf4371c8bcc000dea81317dcfaa  ./3-checks/exp
 f4c2786dce17d314dafa81c3fbba836a422e3c4049375a0209311187af1ce3cb  ./3-checks/expected-output/verify_attacks.txt
 c69828832a476b722cc071e45c7a95b081e3443a422cec2d806ebb6afe858faa  ./3-checks/expected-output/verify_bubbles.txt
 e2db83039b606c76fac82b0f72df4d7ab0817a7f501f0b71b86a06989f0bd79e  ./3-checks/expected-output/verify_classification.txt
+df0c94dd534c78d58d29a28b8d2060d31e60c63cc66457acdc19606934322413  ./3-checks/expected-output/verify_exist_short.txt
 8d61f2537d688a5b5b0a03bf1b880181d9ec686673fa4ff41b7f8bf7009ae8e2  ./3-checks/expected-output/verify_facets.txt
 114c5f36f8ebb23a6ae0f1401dbfe0d28e423ce388dc5fa065877aa889e61f1f  ./3-checks/expected-output/verify_fate.txt
 dc9439c0ba0f5a33dc0ca6086366933b500567c7129c788a1db1286ad4cd1526  ./3-checks/expected-output/verify_fragile.txt
@@ -588,6 +589,7 @@ ad1cf08ebc2ce1cca8a9e2858327cfb9db6616cb362ca22a18b52a5ce6144443  ./3-checks/exp
 92b1350b87fa3740c01f051c67a54d402c8f9fff7be301eb7636c74446366d92  ./3-checks/expected-output/verify_unequal.txt
 b48b2bb43a3dbbe47d61d13f82a778e0dd9eec6d4d215e216b37ce55ccfe0968  ./3-checks/expected-output/verify_unequal_fill.txt
 4d0e15e4f47287a2cd4c623dbdc0bde66738149c6d360134cb2bd52878113398  ./3-checks/expected-output/verify_unequal_powers.txt
+2171318b5f2cba9a8f47dde668eeda5d0aa119face971d9ea1b70c382d57313b  ./3-checks/expected-output/verify_unequal_proof.txt
 955e6234562f556b6ce1852bfcf0a3f717635c6c6dfac653c9dea3dd2e5c36e5  ./3-checks/expected-output/verify_vanishing.txt
 f2eaa630dbbecdd82873f739717bb6cdf21c08b76b39454105fb3f5a4e1b7885  ./3-checks/expected-output/verify_wave2.txt
 1262a0bab3d909ea5ef3231c87301df53b16030ebeef0fc25b44f7847c59db9e  ./3-checks/make_extra_plates.py
@@ -598,6 +600,7 @@ f49f8079675b32809cd0a09199d919a594aa80e8bcb2027ffd92181c55952078  ./3-checks/mak
 a44c76197fa470c486ef4b12a8fb87dfb67b0bed80a44822d71ac52367d472b8  ./3-checks/verify_attacks.py
 f9825073f9ccf64fd4fe427a81cff0cd52ab488c76b72dbafb7b12550bf9932b  ./3-checks/verify_bubbles.py
 7f9db6ba875866f4644fbb772c0049a8a9fde88363a4bd959f3fe537ff5d515b  ./3-checks/verify_classification.py
+25a938bbe83f40f90db79fe445133ce504777624768bbb955d0d4a33336769d8  ./3-checks/verify_exist_short.py
 f6ac1c514459e7b3a31a40e8e547e4f9da99a87797555a884de68553ff610441  ./3-checks/verify_facets.py
 2a2db1ea0105c7e384dd45de147bf56e080fc66ac9d2a29e7833adadd7c7962a  ./3-checks/verify_fate.py
 9720c8da1977f66ba0f636db28e5da626452f874d94cbc86588f7195468a25b7  ./3-checks/verify_fragile.py
@@ -620,6 +623,7 @@ a33d4afd3d38b10d3fa6716befea05399e9b7919af63e05a19cb373f6d772ed4  ./3-checks/ver
 c95ba1f078b3de1c97a755e0e0ae2d5adc716c7861324ebe6ef0461b5af1bd4d  ./3-checks/verify_unequal.py
 c84703d6d0b8b51883e94f158c482b54c081c648f110e0064b6cf6c49792d8fd  ./3-checks/verify_unequal_fill.py
 d07c45e61ecb58a29e643e2a9bfc917e6e649c4adea3eb33928639157105ede5  ./3-checks/verify_unequal_powers.py
+13f678b0317ee925138dc851d458c4219244f411dddc291ec63088202abeffa6  ./3-checks/verify_unequal_proof.py
 00f2985d1adad0c05dc0a79a964f8010c5f0be365e29bf869825ee37ea1ff0cc  ./3-checks/verify_vanishing.py
 dad4b8f7029b86cc4b191ece99678328bc1ae6f423bbc7bbfce363c5d48a2978  ./3-checks/verify_wave2.py
 d6cb7cdbf83169bdf2a6f8506c97557638d2d892034c1683ccf4c7e6ddeff772  ./4-sources/SOURCES.md
@@ -910,7 +914,7 @@ b8d95e0e82b74a029cc6a95320a268e690e8d355a48c2da0586ee3ccb9784fe1  ./9-co-scienti
 c40fcd440e125f453091cd54ea35aa42d48e475961486f26fa9a5f6e6effd7fd  ./9-co-scientist-review/sources/replay_cosci.txt
 43eeea3f683d6beb80e1ae0ad774d101a889721e26684a0b56aa18ec3d9edba5  ./9-co-scientist-review/sources/verify_all_k_theorems.py
 de820865969c9398f50e477b4b7e62848d8187a125edbf14c8d820b00eb6bbe0  ./CLAUDE-HANDOFF.md
-9708e64138d34179fa062a551bc2ec12e08b19c5431779244fd6b2623293eb6e  ./README.md
+e2e113e2aa667a61ff23bab2cf0fd24f2d16a0bf10a45d06299517ff15ab7a96  ./README.md
 315d9a7b4e5c9bc647b83ab245c7db6786b371285a2167c4456d5417cd643f7e  ./index.html
 c6ef1c3509d5bff1042a15041d37f2cedd35da77a869e841673ce5cb2fbcc904  ./landing/clay.webp
 6312298b4ba18e0345dfe4502b0c09049d860c75823699f531d9482cd76c87d1  ./landing/corners.webp

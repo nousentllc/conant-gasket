@@ -1,0 +1,8 @@
+one level in sums of order at most 2 = drawn rays, 8 pairs of cuts
+(a) l odd, or 4 | b1, b2:  (0,1),(2,1),(0,0), zeros, repeated k times, kills orders <= k+1 modulo l^k
+(a) 4 | b1, b2 = 2 mod 4:  (0,0),(0,0),(1,1),(0,0),(0,0) kills the twelve sums i <= 1, j <= 2 modulo 2; repeated, all orders modulo 2, 4, 8, 16
+(a),(c) b1, b2 = 2 mod 4: four colours always die; from the blank page z alone survives after (1,0),(0,1),(1,1),(0,0), and a bubble for 8 colours exists
+(b) k <= r: the sums X^i P, X^i R die, for 21 pairs
+(b) l = 2, 4 | b, d = 3 mod 4: the same address, repeated k^2 times, kills everything modulo 2^k, k <= 4
+(c) the six sums obey the displayed rule; the witness cell contains no bubble; the clearing addresses end in a bubble for l^(r+1) colours
+Lemma 8.1 for unequal cuts: b1 b2 z = 0 modulo 8 two levels inside a bubble, and z itself need not vanish

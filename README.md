@@ -12,7 +12,7 @@ At G4G16 (February 2026) Jim Conant showed a fractal drawn by weaving rays acros
 
 ## Read this
 
-**`0-paper/conant_gasket_complete.pdf` is the whole story in one document**: all results in one notation, with proofs, the support for each claim, and a visual appendix. The five notes below are the earlier write-ups it was made from. They are frozen. Where a note and the paper differ, the paper is right: in particular the proof of Theorem 2 in the facets note contains a false sentence that the paper corrects.
+**`0-paper/conant_gasket_complete.pdf` is the whole story in one document**: all results in one notation, with proofs, a mark on every statement that says what it rests on (Lean, by hand or computed), and a visual appendix. The five notes below are the earlier write-ups it was made from. They are frozen. Where a note and the paper differ, the paper is right: in particular the proof of Theorem 2 in the facets note contains a false sentence that the paper corrects.
 
 **`18-companion/conant_gasket_memory.pdf`** is a second, shorter paper: what single cells remember, when their records become alike, and what sampled paths reveal. It draws on folders 13 to 17 and makes no claim about biology.
 
@@ -54,7 +54,7 @@ b = parts each gap is cut into. m = number of pen colours. Conant's gasket is b 
 | Shares: b=2 with m=16, 32: 0.213879, 0.106913. m=8 with b=6, 10, 14: 0.516445, 0.519686, 0.520610 | classification, sec. 4; paper, Prop 8.8 | Numerical, by us and by Co-Scientist separately. Now also **exact fractions** for (2,16), (6,8), (10,8), (14,8), with denominators of 206, 51, 56 and 73 digits, confirmed modulo a new prime |
 | Unequal cuts: if a prime of m does not divide b1(b1-1), or does not divide b2(b2-1), a blank page has no bubbles | paper, Prop 6.5 | Half of it is Co-Scientist's theorem. Proof by hand; tested directly from the pen rule |
 | Unequal cuts, a prime number l of colours: bubbles fill the page if both cuts are 0 or 1 modulo l and not both 1; otherwise a blank page has none | paper, Thm 6.6 | Co-Scientist's; proof by hand, small check for l = 2 |
-| Unequal cuts, prime powers: exactly when bubbles fill the page; ten exact shares in between, such as 3/10 for cuts (4,5) with eight colours | paper, Thm 6.7; `21-unequal` | Uriel's proof, with the binary recurrences in **Lean**; shares by Gemini, recomputed by Claude |
+| Unequal cuts, prime powers: exactly when bubbles fill the page; ten exact shares in between, such as 3/10 for cuts (4,5) with eight colours | paper, Thm 6.7, with a full proof; `21-unequal` | Uriel's proof, rewritten and rechecked step by step by Claude, with the binary recurrences in **Lean**; shares by Gemini, recomputed by Claude |
 | Groups whose labels satisfy h^4 = v^4 = 1 with a central commutator of order 2 all have the same white area, and up to area 0 the same white points | paper, Thm 11.2 | Explained by Gemini; short proof by hand by Claude |
 | Labels in a group: the quaternion gasket and the dihedral gasket of order 8 have different drawings but the same white area, 0.0790686320..., an exact fraction, and up to area 0 the same white points | paper, Thm 11.1; `9-co-scientist-review/groups` | Uriel: exact finite computation. Claude, from drawings only: 0 of 400,000 random points differ, share 0.07896 +- 0.00043. **Lean** for six early white cells |
 | In dimension D white boxes first fail to fill the cube at 2^(D+1) colours; 294619023251/569055820288 = 51.7733% for D=3, 49.2503% for D=4 | paper, Thm 11.3; `10-open-problems/cubes`, `11-cyclic-lean`, `12-grid-threshold` | **Lean** (Uriel; rebuilt by Claude) for the threshold 2^(D+1), as counts of boxes. Passage to volumes by hand. The two fractions: exact computations, not in Lean |
@@ -83,6 +83,8 @@ No person has reviewed any of this.
     python3 exact_shares.py              # needs numpy, scipy; five seconds (--m16 adds two minutes)
     python3 verify_wave2.py              # needs numpy, scipy; about fifteen seconds. Everything from the second round
     python3 verify_unequal_fill.py       # needs numpy, scipy, sympy; a few seconds
+    python3 verify_unequal_proof.py      # needs numpy; a few seconds. Every finite step in the proof of Theorem 6.7
+    python3 verify_exist_short.py        # needs numpy; under two minutes. The short proof of Theorem 8.4, and Corollary 8.6
     python3 verify_limit_share.py        # the same; two seconds
     python3 verify_referee.py            # needs numpy; about fifteen seconds. The last read-through
     python3 verify_vanishing.py          # standard library only; about fifteen seconds. Theorem 8.10

@@ -1,0 +1,5 @@
+modulo 4: alpha_1 odd, alpha_2 = alpha_3 = 0 for b = 2, 6, ..., 22; orders <= 2 are closed
+b = 2: f is a bijection, a bubble for 2^k colours in column p with f(p) = 0, k = 3..8; and one for 2^(k-1) that holds none for 2^k
+b = 6: f is a bijection, a bubble for 2^k colours in column p with f(p) = 0, k = 3..5; and one for 2^(k-1) that holds none for 2^k
+b = 10: f is a bijection, a bubble for 2^k colours in column p with f(p) = 0, k = 3..5; and one for 2^(k-1) that holds none for 2^k
+b = 14: f is a bijection, a bubble for 2^k colours in column p with f(p) = 0, k = 3..5; and one for 2^(k-1) that holds none for 2^k
