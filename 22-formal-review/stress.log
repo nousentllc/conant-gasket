@@ -1,0 +1,18 @@
+tau: norm exponent 0 divisible by lambda True
+tau scaled valuation by radius [1000000000, 0, 0, 0, 2, 3, 7, 10, 16, 20, 28, 32, 42, 47]
+shell error exponent C [(2, 0), (3, 1), (4, 2), (5, 4), (6, 4), (7, 6), (8, 6), (9, 8), (10, 8), (11, 10), (12, 10)]
+shell error exponent R [(2, 0), (3, 0), (4, 2), (5, 3), (6, 4), (7, 6), (8, 6), (9, 8), (10, 8), (11, 10), (12, 10)]
+shell estimate holds for every r with L(r)+r+2 < 13
+norm of K on normal index >= m: slack over 2^(1-m) 0
+forcing formula: slack over 8*2^(-2m) 1
+normal product b_l -> b_m + w: slack over 4*2^-m 1
+column inverse of the 8x8 observation map: least valuation per unknown [-1, -1, -1, 0, 0, 0, 1, 1]
+   random attack: worst loss exponent 1 ; witness b2+b3 loses 1
+row inverse of the 8x8 observation map: least valuation per unknown [-1, -1, -1, 0, 0, 0, 2, 2]
+   random attack: worst loss exponent 1 ; witness b2+b3 loses 1
+tau: norm exponent 0 divisible by lambda True
+tau scaled valuation by radius [1000000000, 0, 0, 0, 2, 3, 7, 10, 16, 20, 28, 32, 42, 47]
+R=12: slices differ from the ideal recurrence by at most 2^-(6) M; whole state at most 2^(3) M after the kill
+R=16: slices differ from the ideal recurrence by at most 2^-(10) M; whole state at most 2^(3) M after the kill
+R=20: slices differ from the ideal recurrence by at most 2^-(15) M; whole state at most 2^(3) M after the kill
+R=24: slices differ from the ideal recurrence by at most 2^-(20) M; whole state at most 2^(2) M after the kill

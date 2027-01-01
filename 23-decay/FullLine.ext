@@ -1,0 +1,66 @@
+Export SHA256 d5e6a78a41d34c6fcde7dc5199e39441b5130f233121af939db7a9c81a786e11
+48 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Line.ab
+Line.advanceEq
+Line.baseBound
+Line.basisBound
+Line.check000
+Line.check001
+Line.check002
+Line.check003
+Line.check004
+Line.check010
+Line.check011
+Line.check012
+Line.check013
+Line.check014
+Line.check100
+Line.check101
+Line.check102
+Line.check103
+Line.check104
+Line.check110
+Line.check111
+Line.check112
+Line.check113
+Line.check114
+Line.corrBound
+Line.eps0
+Line.eps1
+Line.eps2
+Line.eps3
+Line.eps4
+Line.eps5
+Line.eps6
+Line.follow
+Line.forceBound
+Line.injective
+Line.many
+Line.observe
+Line.recovery
+Line.repeated
+Line.root0
+Line.root1
+Line.root2
+Line.root3
+Line.root4
+Line.root5
+Line.root6
+Line.rowEq
+Line.start
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+checked 14681 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.5s (index 0.0s), check 10.3s
+con-leche: stats: check (one worker): 10.381s wall, 1 worker, 14685 records, busy 10.366s (99.8%)
+con-leche: accepted 14684 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 14684 declarations (--verified)
+con-ron exit 0

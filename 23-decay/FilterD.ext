@@ -1,0 +1,50 @@
+Export SHA256 b4f3eaf788e3b80aaa18b2bd2f33a1b06cae71a2945ac1a1749925ce16eacf4e
+32 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Escape.contractPart
+Escape.contracts
+Escape.entry
+Escape.expansion
+Escape.filterBound
+Escape.firstApprox
+Escape.fixedLow
+Escape.formula
+Escape.highSub
+Escape.isolate
+Escape.isolateSix
+Escape.jSmall
+Escape.localJ
+Escape.localP
+Escape.low00
+Escape.low01
+Escape.low10
+Escape.low11
+Escape.lowBox
+Escape.mixNorm
+Escape.mixSub
+Escape.oneX
+Escape.oneXY
+Escape.pSmall
+Escape.powerNorm
+Escape.runOp
+Escape.same
+Escape.secondApprox
+Escape.spikeAt
+Escape.spikeNorm
+Escape.subB
+Escape.subF
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+checked 16904 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.4s (index 0.0s), check 8.6s
+con-leche: stats: check (one worker): 8.613s wall, 1 worker, 16908 records, busy 8.601s (99.8%)
+con-leche: accepted 16907 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 16907 declarations (--verified)
+con-ron exit 0

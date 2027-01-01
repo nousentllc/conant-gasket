@@ -1,0 +1,377 @@
+3c66f1ca83666c1c344b32ff2edf037973df8f33745f2d33d9751d1a058dd6d8  Restored.roots
+32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e  lean-toolchain
+d22e0d00948fccca6cd31ec7f9ee8da3dea77f051af27a8e6b1643ed06cda4a0  kernels.py
+b8dbbe324688afb7aa15963398646cb87af3ec4fbc2b6768045bff3887ebeba9  lake-manifest.json
+76d7cdb4376322155b4d4605bc1d1313184bd66c4a00af68e44fd0202bf37361  TailBudget.lean
+70ee979be250e47bc564c39825fd115d8e6ab398d38efc251e023fcf04a87fd6  Six.lean
+4d82032b3b307b3c2cf14d718368bfb33de2b763b26107fd7dc60068fd94b17d  Recovery.lean
+cf5a9f2157373b6184a846d0967113b7acb63295c56eee9c8314167263c2bed9  Space.lean
+11cdae0bfcd5d86bc4a19e481dc736c789a499dea75f79db3a1f4cf695aa248c  Operators.lean
+8a5cb3372e9f90b0794b87840d144900ddaccd88ad1e047f0c6de92f1cdd554f  Decay.lean
+8416d2220f24e7197f5f6155a701af04f3936c4c5edfd51bae67adb55073fbb2  Shell.lean
+b354decb6f13292d2e4e2e5c207db3a253891bbcf2838d3a9623fef50693732b  Projection.lean
+81bb02eba937e88224e302a580fcfba2837535be2d82bfbf92f1ed03da4ba0f0  Moving.lean
+99a5888e4ce663da489219469fd02ff1caa66f4e12fc0e7dde82867465cf8b8d  Infinite.lean
+d713d56dc502672d73ffa87c3a97fb6139e88d3b5d4ba90a4b09f5371ff7f925  Words.lean
+115583b58f82f373e097b065d246e6caf5fcf90abdc2d7f86fd4070859debe86  Sharp.lean
+replaying Sharp
+replaying Words
+replaying Infinite
+replaying Moving
+replaying Projection
+replaying Shell
+replaying Decay
+replaying Operators
+replaying Space
+replaying Recovery
+replaying Six
+replaying TailBudget
+ReachBudget.gain (n : ℕ) (h : 5 ≤ n) : 2 * n ≤ ReachBudget.tri n
+'ReachBudget.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+ReachBudget.mono (i k : ℕ) (h : i ≤ k) : ReachBudget.tri i ≤ ReachBudget.tri k
+'ReachBudget.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+ReachBudget.cut (n k : ℕ) (h : 5 ≤ n) (hk : n ≤ k) : n + n ≤ ReachBudget.tri k
+'ReachBudget.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+ReachBudget.aboveDiagonal (i k : ℕ) (h : i < k) : ReachBudget.tri i + (k - 1) ≤ ReachBudget.tri k
+'ReachBudget.aboveDiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ReachBudget.transport (P : ℕ → ℕ → Prop) (R : ℕ) (step : ∀ (t k : ℕ), R ≤ k → P t (k + 1) → P (t + 1) k) (t k : ℕ)
+  (hk : R ≤ k) (seed : P 0 (k + t)) : P t k
+'ReachBudget.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+Six.colCheck (i j : Six.I) : Six.mul Six.colInv Six.colJet i j = if j = i then Six.scale i else 0
+'Six.colCheck' depends on axioms: [propext]
+Six.rowCheck (i j : Six.I) : Six.mul Six.rowInv Six.rowJet i j = if j = i then Six.scale i else 0
+'Six.rowCheck' depends on axioms: [propext]
+Six.colStep0p2Check (i k : Six.I) : Six.mul Six.colStep0 Six.colStep0 i k = Six.colStep0p2 i k
+'Six.colStep0p2Check' depends on axioms: [propext]
+Six.colStep0p3Check (i k : Six.I) : Six.mul Six.colStep0 Six.colStep0p2 i k = Six.colStep0p3 i k
+'Six.colStep0p3Check' depends on axioms: [propext]
+Six.colWord0 (k : Six.I) : Six.mul Six.colStep1 Six.colStep0 0 k = 1 * Six.colJet 0 k
+'Six.colWord0' depends on axioms: [propext]
+Six.colWord1 (k : Six.I) : Six.mul Six.colStep1 Six.colStep0 1 k = 1 * Six.colJet 1 k
+'Six.colWord1' depends on axioms: [propext]
+Six.colWord2 (k : Six.I) : Six.mul Six.colStep1 Six.colStep0p2 0 k = 2 * Six.colJet 2 k
+'Six.colWord2' depends on axioms: [propext]
+Six.colWord3 (k : Six.I) : Six.mul Six.colStep1 Six.colStep0p3 0 k = 4 * Six.colJet 3 k
+'Six.colWord3' depends on axioms: [propext]
+Six.colWord4 (k : Six.I) : Six.mul Six.colStep1 Six.colStep0p3 1 k = 4 * Six.colJet 4 k
+'Six.colWord4' depends on axioms: [propext]
+Six.colStep1p2Check (i k : Six.I) : Six.mul Six.colStep1 Six.colStep1 i k = Six.colStep1p2 i k
+'Six.colStep1p2Check' depends on axioms: [propext]
+Six.colStep1p3Check (i k : Six.I) : Six.mul Six.colStep1 Six.colStep1p2 i k = Six.colStep1p3 i k
+'Six.colStep1p3Check' depends on axioms: [propext]
+Six.colWord5 (k : Six.I) : Six.mul Six.colStep0 Six.colStep1 0 k = 1 * Six.colJet 5 k
+'Six.colWord5' depends on axioms: [propext]
+Six.colWord6 (k : Six.I) : Six.mul Six.colStep0 Six.colStep1p2 1 k = 2 * Six.colJet 6 k
+'Six.colWord6' depends on axioms: [propext]
+Six.colWord7 (k : Six.I) : Six.mul Six.colStep0 Six.colStep1p3 0 k = 4 * Six.colJet 7 k
+'Six.colWord7' depends on axioms: [propext]
+Six.rowStep0p2Check (i k : Six.I) : Six.mul Six.rowStep0 Six.rowStep0 i k = Six.rowStep0p2 i k
+'Six.rowStep0p2Check' depends on axioms: [propext]
+Six.rowStep0p3Check (i k : Six.I) : Six.mul Six.rowStep0 Six.rowStep0p2 i k = Six.rowStep0p3 i k
+'Six.rowStep0p3Check' depends on axioms: [propext]
+Six.rowWord0 (k : Six.I) : Six.mul Six.rowStep1 Six.rowStep0 0 k = 1 * Six.rowJet 0 k
+'Six.rowWord0' depends on axioms: [propext]
+Six.rowWord1 (k : Six.I) : Six.mul Six.rowStep1 Six.rowStep0 1 k = 1 * Six.rowJet 1 k
+'Six.rowWord1' depends on axioms: [propext]
+Six.rowWord2 (k : Six.I) : Six.mul Six.rowStep1 Six.rowStep0p2 0 k = 2 * Six.rowJet 2 k
+'Six.rowWord2' depends on axioms: [propext]
+Six.rowWord3 (k : Six.I) : Six.mul Six.rowStep1 Six.rowStep0p3 0 k = 4 * Six.rowJet 3 k
+'Six.rowWord3' depends on axioms: [propext]
+Six.rowWord4 (k : Six.I) : Six.mul Six.rowStep1 Six.rowStep0p3 1 k = 4 * Six.rowJet 4 k
+'Six.rowWord4' depends on axioms: [propext]
+Six.rowStep1p2Check (i k : Six.I) : Six.mul Six.rowStep1 Six.rowStep1 i k = Six.rowStep1p2 i k
+'Six.rowStep1p2Check' depends on axioms: [propext]
+Six.rowStep1p3Check (i k : Six.I) : Six.mul Six.rowStep1 Six.rowStep1p2 i k = Six.rowStep1p3 i k
+'Six.rowStep1p3Check' depends on axioms: [propext]
+Six.rowWord5 (k : Six.I) : Six.mul Six.rowStep0 Six.rowStep1 0 k = 1 * Six.rowJet 5 k
+'Six.rowWord5' depends on axioms: [propext]
+Six.rowWord6 (k : Six.I) : Six.mul Six.rowStep0 Six.rowStep1p2 1 k = 2 * Six.rowJet 6 k
+'Six.rowWord6' depends on axioms: [propext]
+Six.rowWord7 (k : Six.I) : Six.mul Six.rowStep0 Six.rowStep1p3 0 k = 4 * Six.rowJet 7 k
+'Six.rowWord7' depends on axioms: [propext]
+Six.dot_sum (a b : Six.I → ℤ) : Six.dot a b = ∑ j, a j * b j
+'Six.dot_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Six.restore (A B : Six.Mat) (h : ∀ (i j : Six.I), Six.mul B A i j = if j = i then Six.scale i else 0)
+  (x : Six.I → Six.K) (i : Six.I) : Six.act B (Six.act A x) i = ↑(Six.scale i) * x i
+'Six.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+Six.sumBound {α : Type} (s : Finset α) (g : α → Six.K) (b : ℝ) (hb : 0 ≤ b) (hg : ∀ i ∈ s, ‖g i‖ ≤ b) :
+  ‖∑ i ∈ s, g i‖ ≤ b
+'Six.sumBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Six.normTwo : ‖2‖ = 1 / 2
+'Six.normTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+Six.normScale (i : Six.I) : ‖↑(Six.scale i)‖ = if ↑i < 6 then 1 / 8 else 1 / 2
+'Six.normScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+Six.recover (r : Bool) (x y : Six.I → Six.K) (hy : ∀ (j : Six.I), Six.act (Six.jet r) x j = 4 * y j) (b : ℝ)
+  (hb : 0 ≤ b) (h : ∀ (j : Six.I), ‖y j‖ ≤ b) (i : Six.I) : ‖x i‖ ≤ if ↑i < 6 then 2 * b else b / 2
+'Six.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Six.injectiveJet (r : Bool) (x : Six.I → Six.K) (h : ∀ (j : Six.I), Six.act (Six.jet r) x j = 0) : x = 0
+'Six.injectiveJet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.complete : CompleteSpace Reach.F
+'Reach.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.completeV : CompleteSpace Reach.V
+'Reach.completeV' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.weighted (x : Reach.F) (p : Reach.Grid) : ‖Reach.raw x p‖ * (1 / 2) ^ Reach.wt p = ‖x p‖
+'Reach.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.coord {α : Type} [TopologicalSpace α] (x : Reach.Space α) (i : α) : ‖x i‖ ≤ ‖x‖
+'Reach.coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.bound {α : Type} [TopologicalSpace α] (x : Reach.Space α) (b : ℝ) (hb : 0 ≤ b) : ‖x‖ ≤ b ↔ ∀ (i : α), ‖x i‖ ≤ b
+'Reach.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.Kernel.control {α : Type} [TopologicalSpace α] (A : Reach.Kernel α) (x : Reach.Space α) (i : α) :
+  ‖A.run x i‖ ≤ ‖x‖
+'Reach.Kernel.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.Kernel.vanishes {α : Type} [TopologicalSpace α] [DiscreteTopology α] (A : Reach.Kernel α) (x : Reach.Space α) :
+  Filter.Tendsto (A.run x) (Filter.cocompact α) (nhds 0)
+'Reach.Kernel.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.Kernel.contraction {α : Type} [TopologicalSpace α] [DiscreteTopology α] (A : Reach.Kernel α) (x : Reach.Space α) :
+  ‖A.linear x‖ ≤ ‖x‖
+'Reach.Kernel.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.integral (a n : ℕ) : ‖↑a * 2 ^ n‖ ≤ 1
+'Reach.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.jshift (e : Bool) (k : ℕ) : Reach.j e k (k + 1) = 1
+'Reach.jshift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.junit (e : Bool) (k i : ℕ) : ‖Reach.j e k i‖ ≤ 1
+'Reach.junit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.punit (e : Bool) (k i : ℕ) : ‖Reach.pull e k i‖ ≤ 1
+'Reach.punit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.convLe (τ : Reach.F) (k i : Reach.Grid) : ‖Reach.convEntry τ k i‖ ≤ ‖τ (k - i)‖
+'Reach.convLe' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.addBound (x y : Reach.F) (b : ℝ) (hx : ‖x‖ ≤ b) (hy : ‖y‖ ≤ b) : ‖x + y‖ ≤ b
+'Reach.addBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.transfer (τ : Reach.F) (h : ‖τ‖ ≤ 1) (e f : Bool) (x : Reach.F) : ‖(Reach.T τ h e f) x‖ ≤ ‖x‖
+'Reach.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.dypos (r : ℕ) : 0 < Reach.dy r
+'Reach.dypos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.dec (a n r : ℕ) (h : r ≤ n) : ‖↑a * 2 ^ n‖ ≤ Reach.dy r
+'Reach.dec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.diagJ (e : Bool) (n : ℕ) :
+  Reach.poly (1 + e.toNat) (n + 1) (n + 2) = (n + 1) * 2 ^ n + (1 + e.toNat) * 2 ^ (n + 1)
+'Reach.diagJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.diagP (e : Bool) (n : ℕ) : Reach.poly e.toNat n n = 2 ^ n
+'Reach.diagP' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.jdec (e : Bool) (k i r : ℕ) (hk : r + 2 ≤ k) (hi : i ≤ k) : ‖Reach.j e k i‖ ≤ Reach.dy r
+'Reach.jdec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.pdec (e : Bool) (k i r : ℕ) (hk : r + 2 ≤ k) : ‖Reach.pull e k i‖ ≤ Reach.dy r
+'Reach.pdec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.cutoff (τ : Reach.F) (r : ℕ) : ∃ L, Reach.tail τ L r
+'Reach.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.productSmall {a b : Six.K} {r : ℕ} (ha : ‖a‖ ≤ 1) (hb : ‖b‖ ≤ 1) (h : ‖a‖ ≤ Reach.dy r ∨ ‖b‖ ≤ Reach.dy r) :
+  ‖a * b‖ ≤ Reach.dy r
+'Reach.productSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.smallKernel (A : Reach.Kernel Reach.Grid) (x : Reach.F) (k : Reach.Grid) (r : ℕ)
+  (h : ∀ (i : Reach.Grid), ‖A.entry k i‖ ≤ Reach.dy r) : ‖(A.op x) k‖ ≤ Reach.dy r * ‖x‖
+'Reach.smallKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.pp (e f : Bool) (x : Reach.F) (k : Reach.Grid) (r : ℕ) (hk : r + 2 ≤ Reach.rad k) :
+  ‖((Reach.tensor (Reach.P e) (Reach.P f)).op x) k‖ ≤ Reach.dy r * ‖x‖
+'Reach.pp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.jp (e f : Bool) (x : Reach.F) (k : Reach.Grid) (r : ℕ) (hk : r + 2 ≤ k.2) :
+  ‖((Reach.tensor (Reach.J e) (Reach.P f)).op x) k‖ ≤ Reach.dy r * ‖x‖
+'Reach.jp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.mixed (τ : Reach.F) (ht : ‖τ‖ ≤ 1) (hz : ∀ (y : ℕ), τ (0, y) = 0) (e f : Bool) (x : Reach.F) (k : Reach.Grid)
+  (r L : ℕ) (h : Reach.tail τ L r) (hk : L + r + 2 ≤ Reach.rad k) :
+  ‖((Reach.convolution τ ht).op ((Reach.tensor (Reach.J e) (Reach.P f)).op x)) k‖ ≤ Reach.dy r * ‖x‖
+'Reach.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.tensorAction (row e f : Bool) (x : Reach.F) (n k : ℕ) :
+  Reach.slice row ((Reach.tensor (Reach.J e) (Reach.J f)).op x) n k =
+    ∑ a ∈ Finset.range (n + 2),
+      Reach.j (Reach.normal row e f) n a * Reach.action (Reach.along row e f) (Reach.slice row x a) k
+'Reach.tensorAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.actionBound (e : Bool) (u : ℕ → Six.K) (k : ℕ) (b : ℝ) (hb : 0 ≤ b) (h : ∀ i ≤ k + 1, ‖u i‖ ≤ b) :
+  ‖Reach.action e u k‖ ≤ b
+'Reach.actionBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.leading (row e f : Bool) (x : Reach.F) (n k r : ℕ) (hn : r + 2 ≤ n) :
+  ‖Reach.slice row ((Reach.tensor (Reach.J e) (Reach.J f)).op x) n k -
+        Reach.action (Reach.along row e f) (Reach.slice row x (n + 1)) k‖ ≤
+    Reach.dy r * ‖x‖
+'Reach.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.projected (τ : Reach.F) (ht : ‖τ‖ ≤ 1) (hz : ∀ (y : ℕ), τ (0, y) = 0) (row e f : Bool) (x : Reach.F) (n k r L : ℕ)
+  (h : Reach.tail τ L r) (hn : L + r + 2 ≤ n) :
+  ‖Reach.slice row ((Reach.T τ ht e f) x) n k - Reach.action (Reach.along row e f) (Reach.slice row x (n + 1)) k‖ ≤
+    Reach.dy r * ‖x‖
+'Reach.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.propagate (row e : Bool) (u v : ℕ → Six.K) (n k : ℕ) (hk : Reach.edge row n k) (b : ℝ) (hb : 0 ≤ b)
+  (h : ∀ (i : ℕ), Reach.edge row (n + 1) i → ‖u i - v i‖ ≤ b) : ‖Reach.action e u k - Reach.action e v k‖ ≤ b
+'Reach.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.combine (x y z : Six.K) (b : ℝ) (h : ‖x - y‖ ≤ b) (g : ‖y - z‖ ≤ b) : ‖x - z‖ ≤ b
+'Reach.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.moving (τ : Reach.F) (ht : ‖τ‖ ≤ 1) (hz : ∀ (y : ℕ), τ (0, y) = 0) (row : Bool) (e f : ℕ → Bool)
+  (z g : ℕ → Reach.F) (u v : ℕ → ℕ → Six.K) (p t r L : ℕ) (h : Reach.tail τ L r) (hn : t + L + r + 2 ≤ p) (b : ℝ)
+  (hb : 0 ≤ b) (size : ∀ a < t, Reach.dy r * ‖z a‖ ≤ b)
+  (step : ∀ a < t, z (a + 1) = (Reach.T τ ht (e a) (f a)) (z a) + g a)
+  (model : ∀ a < t, ∀ (k : ℕ), u (a + 1) k = Reach.action (Reach.along row (e a) (f a)) (u a) k + v a k)
+  (seed : ∀ (k : ℕ), Reach.edge row p k → ‖Reach.slice row (z 0) p k - u 0 k‖ ≤ b)
+  (force : ∀ a < t, ∀ (k : ℕ), Reach.edge row (p - (a + 1)) k → ‖Reach.slice row (g a) (p - (a + 1)) k - v a k‖ ≤ b)
+  (k : ℕ) : Reach.edge row (p - t) k → ‖Reach.slice row (z t) (p - t) k - u t k‖ ≤ b
+'Reach.moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.separate (τ : Reach.F) (ht : ‖τ‖ ≤ 1) (e f : Bool) (x fast : Reach.F) :
+  (Reach.T τ ht e f) x - (Reach.tensor (Reach.J e) (Reach.J f)).op fast =
+    (Reach.T τ ht e f) (x - fast) +
+      ((Reach.tensor (Reach.P e) (Reach.P f)).op fast +
+        (Reach.convolution τ ht).op ((Reach.tensor (Reach.J e) (Reach.P f)).op fast))
+'Reach.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.qfactor (k : ℕ) : ‖(-1) ^ k * 2 ^ ReachBudget.tri k‖ = Reach.dy (ReachBudget.tri k)
+'Reach.qfactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.qBound (u : ℕ → Six.K) (M : ℝ) (h : Reach.supB u M) : Reach.supB (Reach.Q u) M
+'Reach.qBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.qShift (e : Bool) (u : ℕ → Six.K) (M : ℝ) (hm : 0 ≤ M) (h : Reach.supB u M) (k : ℕ) (hk : 3 ≤ k) :
+  ‖Reach.Q (Reach.action e u) k - u (k + 1)‖ ≤ M / 2
+'Reach.qShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.back (e : Bool) (u g : ℕ → Six.K) (M D : ℝ) (hm : 0 ≤ M) (h : Reach.supB u M) (hg : Reach.supB g D)
+  (hd : M / 2 ≤ D) (k : ℕ) (hk : 3 ≤ k) (out : ‖Reach.Q (Reach.action e u) k + g k‖ ≤ D) : ‖u (k + 1)‖ ≤ D
+'Reach.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.lower (row : Bool) (x y : Six.I → Six.K) (s g l : ℕ → Six.K) (M b : ℝ) (hb : 0 ≤ b) (hs : Reach.supB s M)
+  (hs0 : ∀ i < 2, s i = 0) (seed : ∀ (i : Six.I), ↑i < 6 → x i = s (↑i + 2))
+  (jets : ∀ (i : Six.I), Six.act (Six.jet row) x i = 4 * y i) (obs : ∀ (i : Six.I), ‖y i‖ ≤ b)
+  (hg : Reach.supB g (2 * max ‖x 6‖ ‖x 7‖)) (hl : Reach.supB l (4 * max ‖x 6‖ ‖x 7‖))
+  (out : Reach.supB (fun i => Reach.Q (Reach.action true fun k => Reach.Q (Reach.action false s) k + g k) i + l i) b)
+  (sharp : ∀ (D : ℝ), Reach.supB s D → ‖x 6‖ ≤ D → ‖x 7‖ ≤ D → M ≤ D) : M ≤ 2 * b
+'Reach.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Six.compose (A B : Six.Mat) (x : Six.I → Six.K) : Six.act A (Six.act B x) = Six.act (Six.mul A B) x
+'Six.compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+Six.pair (r e : Bool) : Six.mul (Six.digit r e) (Six.digit r e) = Six.twice r e
+'Six.pair' depends on axioms: [propext, Quot.sound]
+Six.triple (r e : Bool) : Six.mul (Six.digit r e) (Six.twice r e) = Six.thrice r e
+'Six.triple' depends on axioms: [propext, Quot.sound]
+Six.evalWord (r : Bool) (x : Six.I → Six.K) (i : Six.I) :
+  Six.word r x i =
+    Six.act (Six.mul (Six.digit r !Six.first i) (Six.prefixMat r (Six.first i) (Six.count i))) x (Six.slot i)
+'Six.evalWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+Six.rows (r : Bool) (i k : Six.I) :
+  Six.mul (Six.digit r !Six.first i) (Six.prefixMat r (Six.first i) (Six.count i)) (Six.slot i) k =
+    2 ^ (Six.count i - 1) * Six.jet r i k
+'Six.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Six.readout (r : Bool) (x : Six.I → Six.K) (i : Six.I) :
+  Six.word r x i = 2 ^ (Six.count i - 1) * Six.act (Six.jet r) x i
+'Six.readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+Six.identity (r : Bool) (x : Six.I → Six.K) (i : Six.I) : Six.act (Six.jet r) x i = 4 * Six.observed r x i
+'Six.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Six.finiteLower (r : Bool) (x : Six.I → Six.K) (b : ℝ) (hb : 0 ≤ b) (h : ∀ (i : Six.I), ‖Six.observed r x i‖ ≤ b)
+  (j : Six.I) : ‖x j‖ ≤ if ↑j < 6 then 2 * b else b / 2
+'Six.finiteLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.sixLower (row : Bool) (x : Six.I → Six.K) (s g l : ℕ → Six.K) (M b : ℝ) (hb : 0 ≤ b) (hs : Reach.supB s M)
+  (hs0 : ∀ i < 2, s i = 0) (seed : ∀ (i : Six.I), ↑i < 6 → x i = s (↑i + 2))
+  (obs : ∀ (i : Six.I), ‖Six.observed row x i‖ ≤ b) (hg : Reach.supB g (2 * max ‖x 6‖ ‖x 7‖))
+  (hl : Reach.supB l (4 * max ‖x 6‖ ‖x 7‖))
+  (out : Reach.supB (fun i => Reach.Q (Reach.action true fun k => Reach.Q (Reach.action false s) k + g k) i + l i) b)
+  (sharp : ∀ (D : ℝ), Reach.supB s D → ‖x 6‖ ≤ D → ‖x 7‖ ≤ D → M ≤ D) : M ≤ 2 * b
+'Reach.sixLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.witnessUnit : Reach.supB Reach.witness 1
+'Reach.witnessUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.second (e : Bool) : Reach.Q (Reach.action e Reach.witness) 2 = if e = true then 8 else 6
+'Reach.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.firstLoss (e : Bool) : Reach.supB (Reach.Q (Reach.action e Reach.witness)) (1 / 2)
+'Reach.firstLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.noGain (w : List Bool) (s : ℕ → Six.K) (h : Reach.supB s (1 / 2)) : Reach.supB (Reach.unforced s w) (1 / 2)
+'Reach.noGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.sharp (e : Bool) (w : List Bool) :
+  ‖Reach.witness 2‖ = 1 ∧ Reach.supB (Reach.unforced Reach.witness (e :: w)) (1 / 2)
+'Reach.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Export SHA256 184e48810122a86a73476bccb872c2e2236a51e14b9f0d830628e16469de16f6
+92 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Reach.Kernel.contraction
+Reach.Kernel.control
+Reach.Kernel.vanishes
+Reach.actionBound
+Reach.addBound
+Reach.back
+Reach.bound
+Reach.combine
+Reach.complete
+Reach.completeV
+Reach.convLe
+Reach.coord
+Reach.cutoff
+Reach.dec
+Reach.diagJ
+Reach.diagP
+Reach.dypos
+Reach.firstLoss
+Reach.integral
+Reach.jdec
+Reach.jp
+Reach.jshift
+Reach.junit
+Reach.leading
+Reach.lower
+Reach.mixed
+Reach.moving
+Reach.noGain
+Reach.pdec
+Reach.pp
+Reach.productSmall
+Reach.projected
+Reach.propagate
+Reach.punit
+Reach.qBound
+Reach.qShift
+Reach.qfactor
+Reach.second
+Reach.separate
+Reach.sharp
+Reach.sixLower
+Reach.smallKernel
+Reach.tensorAction
+Reach.transfer
+Reach.weighted
+Reach.witnessUnit
+ReachBudget.aboveDiagonal
+ReachBudget.cut
+ReachBudget.gain
+ReachBudget.mono
+ReachBudget.transport
+Six.colCheck
+Six.colStep0p2Check
+Six.colStep0p3Check
+Six.colStep1p2Check
+Six.colStep1p3Check
+Six.colWord0
+Six.colWord1
+Six.colWord2
+Six.colWord3
+Six.colWord4
+Six.colWord5
+Six.colWord6
+Six.colWord7
+Six.compose
+Six.dot_sum
+Six.evalWord
+Six.finiteLower
+Six.identity
+Six.injectiveJet
+Six.normScale
+Six.normTwo
+Six.pair
+Six.readout
+Six.recover
+Six.restore
+Six.rowCheck
+Six.rowStep0p2Check
+Six.rowStep0p3Check
+Six.rowStep1p2Check
+Six.rowStep1p3Check
+Six.rowWord0
+Six.rowWord1
+Six.rowWord2
+Six.rowWord3
+Six.rowWord4
+Six.rowWord5
+Six.rowWord6
+Six.rowWord7
+Six.rows
+Six.sumBound
+Six.triple
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+checked 17127 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.2s (index 0.0s), check 4.7s
+con-leche: stats: check (one worker): 4.720s wall, 1 worker, 17131 records, busy 4.715s (99.9%)
+con-leche: accepted 17130 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 17130 declarations (--verified)
+con-ron exit 0

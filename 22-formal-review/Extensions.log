@@ -1,0 +1,65 @@
+576cae4189f165a66d5fba280c30cc7c5a7bdbced08094fe26243e133cd26fc7  Extensions.roots
+32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e  lean-toolchain
+d22e0d00948fccca6cd31ec7f9ee8da3dea77f051af27a8e6b1643ed06cda4a0  kernels.py
+b8dbbe324688afb7aa15963398646cb87af3ec4fbc2b6768045bff3887ebeba9  lake-manifest.json
+e4df98f8c42a1c102fccac30feaf6348bfc282b30f43ebd0e8069fba5429ab44  Horizon.lean
+120c158be706618d39d0b553885cdc5f9abe53b05d7f6d1d67b748cca5526307  Protected.lean
+replaying Protected
+replaying Horizon
+Nine.cap (w : ℕ → ℝ) (hw : ∑ i ∈ Finset.range 81, w i = 1) (pos : ∀ i < 81, 0 ≤ w i) :
+  0 ≤ Nine.mean w Nine.liftP ∧ Nine.mean w Nine.liftP ≤ 27610188
+'Nine.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.telescope {d : ℕ} {r : ℕ → List ℕ} (h : Nine.validRows d r) (hd : 0 < d) (w : ℕ → ℕ → ℝ)
+  (hw : ∀ (n : ℕ), ∑ i ∈ Finset.range 81, w n i = 1)
+  (update : ∀ (n : ℕ), Nine.mean (w n) (Nine.pulled r) = ↑d * Nine.mean (w (n + 1)) Nine.liftP) (n : ℕ) :
+  7571880 * ∑ j ∈ Finset.range n, Nine.mean (w j) Nine.signal - ↑n * 1280555 =
+    Nine.mean (w 0) Nine.liftP - Nine.mean (w n) Nine.liftP
+'Nine.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.timeAverage {d : ℕ} {r : ℕ → List ℕ} (h : Nine.validRows d r) (hd : 0 < d) (w : ℕ → ℕ → ℝ)
+  (hw : ∀ (n : ℕ), ∑ i ∈ Finset.range 81, w n i = 1) (pos : ∀ (n i : ℕ), i < 81 → 0 ≤ w n i)
+  (update : ∀ (n : ℕ), Nine.mean (w n) (Nine.pulled r) = ↑d * Nine.mean (w (n + 1)) Nine.liftP) :
+  Filter.Tendsto (fun n => (∑ j ∈ Finset.range n, Nine.mean (w j) Nine.signal) / ↑n) Filter.atTop
+    (nhds (256111 / 1514376))
+'Nine.timeAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.protect (a b : Six.K) (δ : ℝ) (h : ‖a - b‖ ≤ δ) (strong : δ < ‖b‖) : ‖a‖ = ‖b‖
+'Reach.protect' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.stableArrival (τ : Reach.F) (ht : ‖τ‖ ≤ 1) (hz : ∀ (y : ℕ), τ (0, y) = 0) (row : Bool) (e f : ℕ → Bool)
+  (z g : ℕ → Reach.F) (u v : ℕ → ℕ → Six.K) (p t r L : ℕ) (h : Reach.tail τ L r) (hn : t + L + r + 2 ≤ p) (b : ℝ)
+  (hb : 0 ≤ b) (size : ∀ a < t, Reach.dy r * ‖z a‖ ≤ b)
+  (step : ∀ a < t, z (a + 1) = (Reach.T τ ht (e a) (f a)) (z a) + g a)
+  (model : ∀ a < t, ∀ (k : ℕ), u (a + 1) k = Reach.action (Reach.along row (e a) (f a)) (u a) k + v a k)
+  (seed : ∀ (k : ℕ), Reach.edge row p k → ‖Reach.slice row (z 0) p k - u 0 k‖ ≤ b)
+  (force : ∀ a < t, ∀ (k : ℕ), Reach.edge row (p - (a + 1)) k → ‖Reach.slice row (g a) (p - (a + 1)) k - v a k‖ ≤ b)
+  (k : ℕ) (hk : Reach.edge row (p - t) k) (strong : b < ‖u t k‖) : ‖Reach.slice row (z t) (p - t) k‖ = ‖u t k‖
+'Reach.stableArrival' depends on axioms: [propext, Classical.choice, Quot.sound]
+Reach.robustSix (row : Bool) (x : Six.I → Six.K) (s g l : ℕ → Six.K) (M b : ℝ) (hb : 0 ≤ b) (hs : Reach.supB s M)
+  (hs0 : ∀ i < 2, s i = 0) (seed : ∀ (i : Six.I), ↑i < 6 → x i = s (↑i + 2)) (hg : Reach.supB g (2 * max ‖x 6‖ ‖x 7‖))
+  (hl : Reach.supB l (4 * max ‖x 6‖ ‖x 7‖)) (sharp : ∀ (D : ℝ), Reach.supB s D → ‖x 6‖ ≤ D → ‖x 7‖ ≤ D → M ≤ D)
+  (y : Six.I → Six.K) (w : ℕ → Six.K) (ey : ∀ (i : Six.I), ‖y i - Six.observed row x i‖ ≤ b)
+  (ew : ∀ (i : ℕ), ‖w i - (Reach.Q (Reach.action true fun k => Reach.Q (Reach.action false s) k + g k) i + l i)‖ ≤ b)
+  (gap : 2 * b < M) : (∃ i, b < ‖y i‖) ∨ ∃ i, b < ‖w i‖
+'Reach.robustSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Export SHA256 e02dc830b7703c798f6ff0b3bac2c7dcbd77438b387bead17ccd768a11c293b3
+6 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Nine.cap
+Nine.telescope
+Nine.timeAverage
+Reach.protect
+Reach.robustSix
+Reach.stableArrival
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+checked 17305 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.4s (index 0.0s), check 9.0s
+con-leche: stats: check (one worker): 9.038s wall, 1 worker, 17309 records, busy 9.024s (99.8%)
+con-leche: accepted 17308 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 17308 declarations (--verified)
+con-ron exit 0

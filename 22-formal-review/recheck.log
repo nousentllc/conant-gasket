@@ -1,0 +1,116 @@
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+fb466e3be73d35f3a95c0aa913df07294b0a068e73c5e25af2eb36c004f5a67d  Mixed.lean
+d22e0d00948fccca6cd31ec7f9ee8da3dea77f051af27a8e6b1643ed06cda4a0  kernels.py
+32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e  lean-toolchain
+3a56371ac82a4a27047a154b18b200822502676aa5556cdb0f1d7abae75d6c82  roots
+replaying Mixed
+Mixed.three (x : Mixed.Triple) : Mixed.reset false (Mixed.one false (Mixed.one false x)) = Mixed.zero
+'Mixed.three' does not depend on any axioms
+Mixed.positiveOrder (x : Mixed.Triple) :
+  Mixed.step false true false false (Mixed.one false (Mixed.one false x)) = Mixed.zero
+'Mixed.positiveOrder' does not depend on any axioms
+Mixed.five (x : Mixed.Triple) :
+  Mixed.reset true (Mixed.one true (Mixed.reset true (Mixed.one true (Mixed.reset true x)))) = Mixed.zero
+'Mixed.five' does not depend on any axioms
+Mixed.recover (e a : Bool) (x : Mixed.Triple) : Mixed.undo e a (Mixed.step true true e a x) = x
+'Mixed.recover' does not depend on any axioms
+Mixed.persistent (w : List (Bool × Bool)) (x : Mixed.Triple) (hx : x ≠ Mixed.zero) : Mixed.run w x ≠ Mixed.zero
+'Mixed.persistent' does not depend on any axioms
+Mixed.visible (w : List (Bool × Bool)) (x : Mixed.Triple) (hx : x ≠ Mixed.zero) (e a : Bool) :
+  ¬(Mixed.dark (Mixed.run w x) ∧ Mixed.dark (Mixed.step true true e a (Mixed.run w x)))
+'Mixed.visible' does not depend on any axioms
+Mixed.conserved (c e a : Bool) (x : Mixed.Triple) :
+  (Mixed.step c false e a x).p = x.p ∧ (Mixed.step c false e a x).h = x.h
+'Mixed.conserved' does not depend on any axioms
+Mixed.entry (c g : Bool) (regime : g = true → c = true) :
+  Mixed.witness c g = (Mixed.zero, { p := c && !g, h := true, l := false })
+'Mixed.entry' does not depend on any axioms
+Mixed.tailStep (c g e a f b : Bool) (x : Mixed.Triple) :
+  Mixed.full c g e a f b (Mixed.zero, x) = (Mixed.zero, Mixed.step c g e a x)
+'Mixed.tailStep' depends on axioms: [propext]
+Export SHA256 70f6c220e74f8207b6a3ec6a2b621c3800c306dbba68af508fc830e2e10b03ed
+9 theorem roots with proofs. Axioms ['propext']
+Mixed.conserved
+Mixed.entry
+Mixed.five
+Mixed.persistent
+Mixed.positiveOrder
+Mixed.recover
+Mixed.tailStep
+Mixed.three
+Mixed.visible
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+checked 128 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.0s (index 0.0s), check 0.0s
+con-leche: stats: check (one worker): 0.021s wall, 1 worker, 134 records, busy 0.021s (99.4%)
+con-leche: accepted 128 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 128 declarations (--verified)
+con-ron exit 0
+3 27 observable inclusion True
+9 27 observable inclusion True
+3 9 observable inclusion True
+9 9 observable inclusion True
+isomorphism verified, common mass 256111/1514376
+N 71425
+320 30434693620068 30434695721262 / 13122000000000000
+N 9109
+320 30903630788466 30903632889660 / 13122000000000000
+3 [256111/1514376, 185717/1514376, 12713/84132, 256111/1514376, 256111/1514376, 0, 225649/757188, 256111/1514376, 256111/1514376, 24391/168264, 225649/757188, 256111/1514376]
+9 [256111/1514376, 185717/1514376, 12713/84132, 256111/1514376, 256111/1514376, 0, 225649/757188, 256111/1514376, 256111/1514376, 24391/168264, 225649/757188, 256111/1514376, 256111/1514376, 185717/1514376, 12713/84132, 256111/1514376, 256111/1514376, 0, 225649/757188, 256111/1514376, 256111/1514376, 24391/168264, 225649/757188, 256111/1514376, 256111/1514376, 185717/1514376, 12713/84132, 256111/1514376, 256111/1514376, 0, 225649/757188, 256111/1514376, 256111/1514376, 24391/168264, 225649/757188, 256111/1514376]
+common coarse grid differences [0, 151915/4543128, -55616/567891, 0, 0, -101309/1135782, 27808/567891, 0, 0, 253321/4543128, 27808/567891, 0]
+0 0 (0, 0, 0, 0, 1, 0) [(1, 1), (1, 1), (0, 0)]
+0 4
+1 4
+2 4
+3 4
+0 1 (0, 0, 0, 1, 0, 0) [(1, 1), (1, 0), (1, 1), (0, 0)]
+0 4
+1 4
+2 4
+3 4
+1 0 (0, 0, 0, 1, 1, 0) [(1, 0), (0, 1), (0, 0)]
+0 4
+1 4
+2 4
+3 4
+1 1 (0, 0, 0, 0, 1, 0) [(1, 0), (0, 1), (0, 0)]
+0 8
+1 8
+2 8
+3 8
+2 3 after witness (0, 0, 0, 0, 1, 0)
+6 5 after witness (0, 0, 0, 1, 1, 0)
+4 3 after witness (0, 0, 0, 0, 0, 0)
+4 5 after witness (0, 0, 0, 0, 1, 0)
+3 4 after witness (0, 0, 0, 1, 1, 0)
+5 6 after witness (0, 0, 0, 1, 1, 0)
+9 4 after witness (0, 0, 0, 1, 1, 0)
+(2, 3) 4 1584 98 132
+area 133393/1158626
+level 4 permanent 0 quiet 2 0
+level 5 permanent 8 quiet 2 8
+level 6 permanent 92 quiet 2 92
+(3, 2) 4 1872 100 213
+area 150893/1158626
+level 4 permanent 0 quiet 2 0
+level 5 permanent 16 quiet 2 16
+level 6 permanent 136 quiet 2 136
+(3, 4) 9 22113 3924 375
+area 256111/1514376
+level 4 permanent 72 quiet 2 101
+level 5 permanent 1368 quiet 2 1718
+level 6 permanent 22116 quiet 2 27372
+(9, 4) 9 7207 560 24
+area 256111/1514376
+level 4 permanent 648 quiet 2 2268
+level 5 permanent 81648 quiet 2 176580
+level 6 permanent 6356880 quiet 2 10971693

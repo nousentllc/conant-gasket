@@ -1,0 +1,48 @@
+91bd40557886a3116ca3bbd4ad4e171c20faa9ad45f463a64620eb94f6a4ae81  Bound.roots
+32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e  lean-toolchain
+d22e0d00948fccca6cd31ec7f9ee8da3dea77f051af27a8e6b1643ed06cda4a0  kernels.py
+b8dbbe324688afb7aa15963398646cb87af3ec4fbc2b6768045bff3887ebeba9  lake-manifest.json
+f557497112f82cbc9cceaca56ca92ed048d1186ca857b8a46d78ad8d82e4761e  Envelope.lean
+replaying Envelope
+Envelope.enclose {ι : Type} (P : (ι → ℝ) → ι → ℝ) (mono : Monotone P) (lo x hi : ι → ℝ) (a : lo ≤ x) (b : x ≤ hi)
+  (sub : lo ≤ P lo) (sup : P hi ≤ hi) (n : ℕ) : lo ≤ P^[n] x ∧ P^[n] x ≤ hi
+'Envelope.enclose' depends on axioms: [propext, Classical.choice, Quot.sound]
+Envelope.rounding {ι : Type} (P : (ι → ℝ) → ι → ℝ) (mono : Monotone P)
+  (shift : ∀ (x : ι → ℝ) (c : ℝ) (i : ι), P (fun j => x j + c) i = P x i + c) (x : ℕ → ι → ℝ)
+  (floor : ∀ (n : ℕ) (i : ι), x (n + 1) i ≤ Envelope.L P (x n) i)
+  (ceil : ∀ (n : ℕ) (i : ι), Envelope.L P (x n) i ≤ x (n + 1) i + 1) (n : ℕ) :
+  x n ≤ (Envelope.L P)^[n] (x 0) ∧ (Envelope.L P)^[n] (x 0) ≤ fun i => x n i + ↑n
+'Envelope.rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+Envelope.smoothing {ι : Type} (P : (ι → ℝ) → ι → ℝ) (w : (ι → ℝ) → ℝ)
+  (mix : ∀ (x : ι → ℝ) (n : ℕ), w (P^[n] (Envelope.L P x)) = (w (P^[n] x) + w (P^[n + 1] x)) / 2) (x : ι → ℝ) (q : ℝ)
+  (limit : Filter.Tendsto (fun n => w (P^[n] x)) Filter.atTop (nhds q)) (m : ℕ) :
+  Filter.Tendsto (fun n => w (P^[n] ((Envelope.L P)^[m] x))) Filter.atTop (nhds q)
+'Envelope.smoothing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Envelope.certificate {ι : Type} (P : (ι → ℝ) → ι → ℝ) (mono : Monotone P) (w : (ι → ℝ) → ℝ) (pos : Monotone w)
+  (mix : ∀ (x : ι → ℝ) (n : ℕ), w (P^[n] (Envelope.L P x)) = (w (P^[n] x) + w (P^[n + 1] x)) / 2) (x lo hi : ι → ℝ)
+  (q : ℝ) (limit : Filter.Tendsto (fun n => w (P^[n] x)) Filter.atTop (nhds q)) (m t : ℕ)
+  (a : lo ≤ (Envelope.L P)^[m] x) (b : (Envelope.L P)^[m] x ≤ hi) (sub : lo ≤ P lo) (sup : P hi ≤ hi) :
+  w (P^[t] lo) ≤ q ∧ q ≤ w (P^[t] hi)
+'Envelope.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Export SHA256 4012e960a507bf0e7f5090c7a1e7116ce1e35e15e4c5ebcc4125fd3e93e6ebf9
+4 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Envelope.certificate
+Envelope.enclose
+Envelope.rounding
+Envelope.smoothing
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+checked 9847 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.1s (index 0.0s), check 2.3s
+con-leche: stats: check (one worker): 2.364s wall, 1 worker, 9851 records, busy 2.362s (99.8%)
+con-leche: accepted 9850 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 9850 declarations (--verified)
+con-ron exit 0

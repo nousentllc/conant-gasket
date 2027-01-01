@@ -1,0 +1,31 @@
+Export SHA256 05c84c9ba7eca3316526d4d9177efd69825023e9780c3775e45d2c7b286c949f
+13 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Escape.conv6
+Escape.cross6
+Escape.finiteSignal
+Escape.j6
+Escape.minus6
+Escape.p6
+Escape.plus6
+Escape.power6
+Escape.signal6
+Escape.smallEntry
+Escape.tensor6
+Escape.transfer6
+Escape.walk6
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+checked 16656 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.5s (index 0.0s), check 13.0s
+con-leche: stats: check (one worker): 13.095s wall, 1 worker, 16660 records, busy 13.070s (99.8%)
+con-leche: accepted 16659 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 16659 declarations (--verified)
+con-ron exit 0

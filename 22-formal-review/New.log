@@ -1,0 +1,117 @@
+b9697505a4446151f860d89a29d4d4cda8375936113c36cb4d8d6b3ea3c67b9d  New.roots
+32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e  lean-toolchain
+d22e0d00948fccca6cd31ec7f9ee8da3dea77f051af27a8e6b1643ed06cda4a0  kernels.py
+b8dbbe324688afb7aa15963398646cb87af3ec4fbc2b6768045bff3887ebeba9  lake-manifest.json
+adcd12ffb0b90c97cb9925137351f5d794c6ff9b7b6a62b93e31f4a9ab352cb0  Lifting.lean
+4acd824e3896c747e8efc027603c7c8c377219c4bac675bcf1a94cc927d46cb3  Nine.lean
+9988bcd7eb613d3fe013b18f56fbde1a7f17becbd0700ad3898690812bb4d622  Mass.lean
+6bf6d274527bf1496b7481ae32d8c42b00bf2eb97bd6422b6e151dd4d41dd322  Vanish.lean
+replaying Vanish
+replaying Mass
+replaying Nine
+replaying Lifting
+Lifting.oddBlock {R : Type} [CommRing R] (x : Lifting.State R) :
+  Lifting.kill x = { p := 0, h := 0, l := 0, u := x.u + x.p, v := x.v + x.h, w := 0 }
+'Lifting.oddBlock' depends on axioms: [propext]
+Lifting.inherited {R : Type} [CommRing R] (x : Lifting.State R) (h : x.p = 0) (j : x.h = 0) (w : List (R × R × R × R)) :
+  have y := List.foldl (fun y d => Lifting.level d.1 d.2.1 d.2.2.1 d.2.2.2 y) x w;
+  y.p = 0 ∧ y.h = 0 ∧ y.u = x.u ∧ y.v = x.v
+'Lifting.inherited' depends on axioms: [propext]
+Lifting.oddWitness (p : ℕ) [Fact (Nat.Prime p)] (w : List (ZMod p × ZMod p × ZMod p × ZMod p)) :
+  have seed := { p := 1, h := 1, l := 0, u := 0, v := 0, w := 0 };
+  have y := List.foldl (fun y d => Lifting.level d.1 d.2.1 d.2.2.1 d.2.2.2 y) (Lifting.kill seed) w;
+  y.u ≠ 0 ∧ y.v ≠ 0
+'Lifting.oddWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lifting.filtration {ι : Type} (T : (ι → ℤ) → ι → ℤ) (p : ℤ) (grade : ι → ℕ)
+  (lower : ∀ (x : ι → ℤ) (i : ι), Lifting.initial p grade (grade i) x → p ∣ T x i) (n : ℕ) (x : ι → ℤ) :
+  Lifting.initial p grade n (T^[n] x)
+'Lifting.filtration' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lifting.liftPower {ι : Type} (T : (ι → ℤ) → ι → ℤ) (p : ℤ) (grade : ι → ℕ) (D : ℕ)
+  (lower : ∀ (x : ι → ℤ) (i : ι), Lifting.initial p grade (grade i) x → p ∣ T x i) (height : ∀ (i : ι), grade i < D)
+  (linear : ∀ (a : ℤ) (x : ι → ℤ), T (a • x) = a • T x) (k : ℕ) (x : ι → ℤ) (i : ι) : p ^ k ∣ T^[D * k] x i
+'Lifting.liftPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lifting.firstObstruction (p r : ℕ) (hp : 0 < p) (a z t : ℤ) (ha : ¬↑p ∣ a) (hz : ¬↑p ∣ z) (prime : Prime ↑p) :
+  ¬↑p ^ (r + 1) ∣ ↑p ^ r * a * z + ↑p ^ (r + 1) * t
+'Lifting.firstObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.certificate : (List.range 81).all Nine.valid = true
+'Nine.certificate' does not depend on any axioms
+Nine.rows (i : ℕ) (hi : i < 81) :
+  Nine.ok 12 (Nine.a i) Nine.p (Nine.p i) (Nine.mark i) = true ∧
+    Nine.ok 36 (Nine.b i) Nine.p (Nine.p i) (Nine.mark i) = true ∧ Nine.mark i ≤ 1 ∧ Nine.p i ≤ 27610188
+'Nine.rows' depends on axioms: [propext, Quot.sound]
+Nine.localBalance {d : ℕ} {r : ℕ → List ℕ} (h : Nine.validRows d r) (i : ℕ) (hi : i < 81) :
+  ↑d * (Nine.liftP i + 5 * 256111) = Nine.pulled r i + ↑d * 5 * 1514376 * Nine.signal i
+'Nine.localBalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.weighted {d : ℕ} {r : ℕ → List ℕ} (h : Nine.validRows d r) (w : ℕ → ℝ) (hw : ∑ i ∈ Finset.range 81, w i = 1) :
+  ↑d * (Nine.mean w Nine.liftP + 5 * 256111) = Nine.mean w (Nine.pulled r) + ↑d * 5 * 1514376 * Nine.mean w Nine.signal
+'Nine.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.stationary {d : ℕ} {r : ℕ → List ℕ} (h : Nine.validRows d r) (hd : 0 < d) (w : ℕ → ℝ)
+  (hw : ∑ i ∈ Finset.range 81, w i = 1) (inv : Nine.mean w (Nine.pulled r) = ↑d * Nine.mean w Nine.liftP) :
+  Nine.mean w Nine.signal = 256111 / 1514376
+'Nine.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.common (x y : ℕ → ℝ) (hx : ∑ i ∈ Finset.range 81, x i = 1) (hy : ∑ i ∈ Finset.range 81, y i = 1)
+  (ix : Nine.mean x (Nine.pulled Nine.a) = 12 * Nine.mean x Nine.liftP)
+  (iy : Nine.mean y (Nine.pulled Nine.b) = 36 * Nine.mean y Nine.liftP) :
+  Nine.mean x Nine.signal = 256111 / 1514376 ∧ Nine.mean y Nine.signal = 256111 / 1514376
+'Nine.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.split27 (x y : ℝ) (hx : x * 13122000000000000 ≤ 30434695721262) (hy : 30903630788466 ≤ y * 13122000000000000) :
+  35736 / 1000000000 < y - x
+'Nine.split27' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bubble.uniform {Ω : Type} {ρ d : ℝ} (hr : 0 < ρ) (hd : 0 < d) (hit escape : Ω → ℕ → ℝ)
+  (reach : ∀ (x : Ω) (n : ℕ), ρ ≤ hit x n) (restart : ∀ (x : Ω) (n : ℕ), hit x n * d ≤ escape x n) :
+  ∃ c, 0 < c ∧ ∀ (x : Ω) (n : ℕ), c ≤ escape x n
+'Bubble.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bubble.vanish {Ω : Type} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (B : ℕ → Set Ω)
+  (meas : ∀ (n : ℕ), MeasureTheory.NullMeasurableSet (B n) μ) (dec : Antitone B) (fin : μ (B 0) ≠ ⊤) (E : Set Ω)
+  (includeB : ∀ᵐ (x : Ω) ∂μ, x ∈ ⋂ n, B n → x ∈ E) (q hit escape : Ω → ℕ → ℝ)
+  (levy : ∀ᵐ (x : Ω) ∂μ, x ∈ E → Filter.Tendsto (q x) Filter.atTop (nhds 1))
+  (splitBound : ∀ᵐ (x : Ω) ∂μ, ∀ (n : ℕ), q x n + escape x n ≤ 1) (ρ d : ℝ) (hr : 0 < ρ) (hd : 0 < d)
+  (reach : ∀ (x : Ω) (n : ℕ), ρ ≤ hit x n) (restart : ∀ (x : Ω) (n : ℕ), hit x n * d ≤ escape x n) :
+  μ (⋂ n, B n) = 0 ∧ Filter.Tendsto (⇑μ ∘ B) Filter.atTop (nhds 0)
+'Bubble.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bubble.prefixUnion {Ω : Type} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (E : Set Ω) (hE : MeasurableSet E)
+  (C : ℕ → Set Ω) (s : Finset ℕ) (hd : (↑s).PairwiseDisjoint C) (hm : ∀ i ∈ s, MeasurableSet (C i))
+  (fin : ∀ (D : Set Ω), μ D ≠ ⊤) (q : ℝ) (h : ∀ i ∈ s, (μ (E ∩ C i)).toReal ≤ q * (μ (C i)).toReal) :
+  (μ (E ∩ ⋃ i ∈ s, C i)).toReal ≤ q * (μ (⋃ i ∈ s, C i)).toReal
+'Bubble.prefixUnion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bubble.cylinderDecay {Ω : Type} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (B : ℕ → Set Ω)
+  (meas : ∀ (n : ℕ), MeasurableSet (B n)) (dec : Antitone B) (fin : ∀ (D : Set Ω), μ D ≠ ⊤) (A : ℕ → ℕ → Set Ω)
+  (inc : ∀ (n : ℕ), Monotone (A n)) (cover : ∀ (n : ℕ), ⋃ t, A n t = B n) (q : ℝ) (hq : q < 1)
+  (bound : ∀ (n t : ℕ), (μ ((⋂ j, B j) ∩ A n t)).toReal ≤ q * (μ (A n t)).toReal) :
+  μ (⋂ j, B j) = 0 ∧ Filter.Tendsto (⇑μ ∘ B) Filter.atTop (nhds 0)
+'Bubble.cylinderDecay' depends on axioms: [propext, Classical.choice, Quot.sound]
+Export SHA256 0cff1a80461403df816cc013eabb5dab2e40fa4ec7634ee4ee375e687252ff12
+17 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Bubble.cylinderDecay
+Bubble.prefixUnion
+Bubble.uniform
+Bubble.vanish
+Lifting.filtration
+Lifting.firstObstruction
+Lifting.inherited
+Lifting.liftPower
+Lifting.oddBlock
+Lifting.oddWitness
+Nine.certificate
+Nine.common
+Nine.localBalance
+Nine.rows
+Nine.split27
+Nine.stationary
+Nine.weighted
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+checked 17485 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.3s (index 0.0s), check 4.7s
+con-leche: stats: check (one worker): 4.710s wall, 1 worker, 17488 records, busy 4.704s (99.8%)
+con-leche: accepted 17488 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 17488 declarations (--verified)
+con-ron exit 0

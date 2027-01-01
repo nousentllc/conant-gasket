@@ -1,0 +1,122 @@
+a2c8c0d254b8e90033d6b88bbd36a287683082ea99194f872f229f9852b1da12  PilotRun.roots
+32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e  lean-toolchain
+d22e0d00948fccca6cd31ec7f9ee8da3dea77f051af27a8e6b1643ed06cda4a0  kernels.py
+b8dbbe324688afb7aa15963398646cb87af3ec4fbc2b6768045bff3887ebeba9  lake-manifest.json
+07e92bd876749901169bb49f5f6750e322df24bd0b6007ee5642ce8fefd463cc  Entropy.lean
+523d2f501941005d787f2567c442f94fe3fe5394b61bdac98af2391e377ee6ad  Histogram.lean
+3f3c4d0ba66a3ee121655340b1e744b373dca7340efe07b6a02ac10e6ad850b7  Pilot.lean
+8045801db9c73ad6f607d51eb02031e8b7875ad8624660425c36975e30a3bfa1  Trial.lean
+3368b3bbda58e81017dffd4823038bca8338c564799ac5f58c6409dd3677aa92  Sample.lean
+7476e62d64f7822d3ee32e6544f4875cbbd61c272274bfdd232bf788b9e04301  Compare.lean
+replaying Compare
+replaying Sample
+replaying Trial
+replaying Pilot
+replaying Histogram
+replaying Entropy
+Lineage.Entropy.bern (a k : Nat) : (a + 1) ^ (k + 1) ≤ (a + 1) * a ^ k + k * (a + 1) ^ k
+'Lineage.Entropy.bern' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Entropy.strict (n : Nat) :
+  Lineage.Entropy.mass (n + 1) * Lineage.Entropy.mass (n + 1) < Lineage.Entropy.mass n * Lineage.Entropy.mass (n + 2)
+'Lineage.Entropy.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Entropy.ratios (a b : Nat) (hab : a ≤ b) :
+  Lineage.Entropy.mass (a + 1) * Lineage.Entropy.mass b ≤ Lineage.Entropy.mass a * Lineage.Entropy.mass (b + 1)
+'Lineage.Entropy.ratios' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Entropy.transfer (s a b : Nat) (ab : a ≤ b) (bs : b ≤ s) :
+  Lineage.Entropy.mass s * Lineage.Entropy.mass b ≤ Lineage.Entropy.mass (s + (b - a)) * Lineage.Entropy.mass a
+'Lineage.Entropy.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Entropy.concentrate (cap s : Nat) (before after : List Nat) (h : Lineage.Entropy.Shrinks cap before after)
+  (hs : cap ≤ s) :
+  after.sum ≤ before.sum ∧
+    Lineage.Entropy.mass s * Lineage.Entropy.prod before ≤
+      Lineage.Entropy.mass (s + (before.sum - after.sum)) * Lineage.Entropy.prod after
+'Lineage.Entropy.concentrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Entropy.bracket {K l u : Nat} {xs : List Nat} (h : Lineage.Entropy.Bracket K xs l u) :
+  2 ^ l ≤ Lineage.Entropy.prod xs ^ K ∧ Lineage.Entropy.prod xs ^ K ≤ 2 ^ u
+'Lineage.Entropy.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Entropy.compare {x y : List Nat} {K a b c d : Nat} (sx : Lineage.Entropy.Bracket K x a b)
+  (sy : Lineage.Entropy.Bracket K y c d) (sum : x.sum = y.sum) (gap : b < c) : Lineage.Entropy.higher x y
+'Lineage.Entropy.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Entropy.scaling (b : Nat) (x : List Nat) :
+  Lineage.Entropy.prod (Lineage.Entropy.scale b x) = b ^ (b * x.sum) * Lineage.Entropy.prod x ^ b
+'Lineage.Entropy.scaling' depends on axioms: [propext, Classical.choice]
+Lineage.Histogram.bracketed (l : Lineage.Histogram.Data) (h : Lineage.Histogram.checks l = true) :
+  Lineage.Entropy.Bracket Lineage.Histogram.K (Lineage.Histogram.counts l) (Lineage.Histogram.lower l)
+    (Lineage.Histogram.lower l + (Lineage.Histogram.counts l).sum)
+'Lineage.Histogram.bracketed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Histogram.order {x y : Lineage.Histogram.Data} {a b : Nat} (hx : Lineage.Histogram.cert x a = true)
+  (hy : Lineage.Histogram.cert y b = true) (gap : a + Lineage.Histogram.N < b) :
+  Lineage.Entropy.higher (Lineage.Histogram.counts x) (Lineage.Histogram.counts y)
+'Lineage.Histogram.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Histogram.shrink {s : Nat} {p : Lineage.Histogram.Data} (h : Lineage.Histogram.tailOK s p = true) :
+  Lineage.Entropy.Shrinks (8 * s) (Lineage.Entropy.scale 8 (Lineage.Histogram.counts p)) (List.map Prod.snd p)
+'Lineage.Histogram.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Histogram.boundAt {r q u : Nat} {p : Lineage.Histogram.Data} (h : Lineage.Histogram.bounds r q u p = true)
+  (x y : Nat) (atRow : (x, y) ∈ p) : 0 < x ∧ r * x ≤ q * y ∧ q * y ≤ u * x
+'Lineage.Histogram.boundAt' depends on axioms: [propext, Quot.sound]
+Lineage.Entropy.bracketLower (K : Nat) (xs : List Nat) (pos : ∀ (n : Nat), n ∈ xs → n ≠ 0) :
+  Lineage.Entropy.Bracket K xs (Lineage.Entropy.lower K xs) (Lineage.Entropy.lower K xs + xs.sum)
+'Lineage.Entropy.bracketLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Entropy.valid {x : List Nat} {b : Nat} (h : Lineage.Entropy.cert x b = true) :
+  x.sum = Lineage.Entropy.N ∧ Lineage.Entropy.Bracket Lineage.Entropy.K x b (b + Lineage.Entropy.N)
+'Lineage.Entropy.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Entropy.order {x y : List Nat} {a b : Nat} (hx : Lineage.Entropy.cert x a = true)
+  (hy : Lineage.Entropy.cert y b = true) (gap : a + Lineage.Entropy.N < b) : Lineage.Entropy.higher x y
+'Lineage.Entropy.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Histogram.cert_ord1 : Lineage.Histogram.cert Lineage.Histogram.ord1 55340232221128654848 = true
+'Lineage.Histogram.cert_ord1' does not depend on any axioms
+Lineage.Histogram.cert_ord10 : Lineage.Histogram.cert Lineage.Histogram.ord10 50781336964698210304 = true
+'Lineage.Histogram.cert_ord10' does not depend on any axioms
+Lineage.Histogram.powers (l : Lineage.Histogram.Data) (h : Lineage.Histogram.checks l = true) :
+  ((Lineage.Histogram.counts l).all fun x => x != 0) = true ∧
+    Lineage.Entropy.lower Lineage.Histogram.K (Lineage.Histogram.counts l) = Lineage.Histogram.lower l
+'Lineage.Histogram.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Histogram.convertCert (l : Lineage.Histogram.Data) (v : Nat) (h : Lineage.Histogram.cert l v = true) :
+  Lineage.Entropy.cert (Lineage.Histogram.counts l) v = true
+'Lineage.Histogram.convertCert' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Entropy.cert_ord1 : Lineage.Entropy.cert Lineage.Entropy.ord1 55340232221128654848 = true
+'Lineage.Entropy.cert_ord1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Entropy.cert_ord10 : Lineage.Entropy.cert Lineage.Entropy.ord10 50781336964698210304 = true
+'Lineage.Entropy.cert_ord10' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Entropy.tenAboveOne : Lineage.Entropy.higher Lineage.Entropy.ord10 Lineage.Entropy.ord1
+'Lineage.Entropy.tenAboveOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+Export SHA256 8c89370e04651319256f8096450cc6e60713dfc7b18cca39f2ff1d959133c020
+22 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Lineage.Entropy.bern
+Lineage.Entropy.bracket
+Lineage.Entropy.bracketLower
+Lineage.Entropy.cert_ord1
+Lineage.Entropy.cert_ord10
+Lineage.Entropy.compare
+Lineage.Entropy.concentrate
+Lineage.Entropy.order
+Lineage.Entropy.ratios
+Lineage.Entropy.scaling
+Lineage.Entropy.strict
+Lineage.Entropy.tenAboveOne
+Lineage.Entropy.transfer
+Lineage.Entropy.valid
+Lineage.Histogram.boundAt
+Lineage.Histogram.bracketed
+Lineage.Histogram.cert_ord1
+Lineage.Histogram.cert_ord10
+Lineage.Histogram.convertCert
+Lineage.Histogram.order
+Lineage.Histogram.powers
+Lineage.Histogram.shrink
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+checked 3666 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.0s (index 0.0s), check 2.3s
+con-leche: stats: check (one worker): 2.299s wall, 1 worker, 3670 records, busy 2.297s (99.9%)
+con-leche: accepted 3669 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 3669 declarations (--verified)
+con-ron exit 0

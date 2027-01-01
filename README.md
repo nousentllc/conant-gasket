@@ -6,9 +6,9 @@ At G4G16 (February 2026) Jim Conant showed a fractal drawn by weaving rays acros
 
 **Start with the [live page](https://nousentllc.github.io/conant-gasket/)** (`index.html` here): a live drawing, the results in plain words, and links to everything. To download everything, use GitHub's Code button and choose Download ZIP. Folder names and commit numbers in older notes refer to the private working repository.
 
-**Weakest points:** attack these first. Theorem 8.10 of the paper (the share tends to 0) is the longest proof. Uriel found and repaired gaps in Lemmas 8.16 and 8.17, and on 31 December Gemini found an error in the proof of Lemma 8.16 (it claimed four solutions where there are three; the lemma stands, now with a better bound). Theorem 11.3 (cubes in every dimension): the threshold is in Lean, but the proof written into the paper is new and has had no second reader. Theorem 5.2 of the paper (the list of facet shapes): the list has survived every test, but its written proof has now been repaired twice, and only Claude has checked the present text. Theorem 9.1 for j >= 3 (a white block decides its own future). And the newest proofs: Theorems 8.4, 8.5 and 10.3. All AI review rounds are summarized in `5-red-team/review-rounds.md`. `5-red-team/brief.md` is self-contained and can be pasted into any tool; it predates the second round.
+**Weakest points:** attack these first. Theorem 8.10 of the paper (the share tends to 0) is the longest proof. Uriel found and repaired gaps in Lemmas 8.16 and 8.17 and has since found a second route that does without the compactness steps (paper, end of Section 8.5), which has had one reader, and on 31 December Gemini found an error in the proof of Lemma 8.16 (it claimed four solutions where there are three; the lemma stands, now with a better bound). Theorem 11.3 (cubes in every dimension): the threshold is in Lean, but the proof written into the paper is new and has had no second reader. Theorem 5.2 of the paper (the list of facet shapes): the list has survived every test, but its written proof has now been repaired twice, and only Claude has checked the present text. Theorem 9.1 for j >= 3 (a white block decides its own future). And the newest proofs: Theorems 8.4, 8.5 and 10.3. All AI review rounds are summarized in `5-red-team/review-rounds.md`. `5-red-team/brief.md` is self-contained and can be pasted into any tool; it predates the second round.
 
-**New: the main theorems are now proved in Lean**, from the pen rule on: persistence, white area 1, the classification for every b and m, the exceptional family, 17/40, and cut and paste. See `2-lean/ConantGasket/COVERAGE.md` for exactly what is covered and what is not. Theorem 8.10 is not. Theorem 11.5 (the order of the cuts) is in Lean too, from the cube rule, in `22-cut-order`.
+**New: the main theorems are now proved in Lean**, from the pen rule on: persistence, white area 1, the classification for every b and m, the exceptional family, 17/40, and cut and paste. See `2-lean/ConantGasket/COVERAGE.md` for exactly what is covered and what is not. Theorem 8.10 is not: Uriel's files in `23-decay` reach it in Lean only under four hypotheses that are still open there. Theorem 11.5 (the order of the cuts) is in Lean too, from the cube rule, in `22-cut-order`.
 
 ## Read this
 
@@ -45,7 +45,7 @@ b = parts each gap is cut into. m = number of pen colours. Conant's gasket is b 
 | A blank page has bubbles for every m whose primes divide b | paper, Thm 8.4 | **Lean**, by a shorter version of Co-Scientist's proof; explicit bubbles up to 2^12 colours |
 | Once a cell is ready, one conserved parity Phi_K tells whether it fills when the number of colours doubles to 2^K | paper, Thm 8.5 | Invariance: Co-Scientist's, **proved in Lean** from the one-level rule. That it decides the fate: Claude's, by hand; computed for K up to 16 |
 | b=2, m=8: bubbles cover exactly 17/40 of the page | classification, Thm 8 | **Lean**, by a new proof that gives the share in any cell of any picture. Exact computation on a 54-state walk; two other computations agree, one of them by Co-Scientist |
-| b=2: the share covered by bubbles with 2^k colours tends to 0 as k grows | paper, Thm 8.10 | Proof by hand by Claude plus one finite certificate. Uriel repaired Lemmas 8.16 and 8.17 (the second partly in Lean, `19-reach-budget`). Gemini read 8.14 to 8.16 and found an error in the proof of 8.16, now fixed. `3-checks/verify_vanishing.py` checks the identities and bounds exactly, `verify_fixed_space.py` the certificate |
+| b=2: the share covered by bubbles with 2^k colours tends to 0 as k grows | paper, Thm 8.10 | Proof by hand plus one finite check. Uriel repaired Lemmas 8.16 and 8.17, then gave a route without compactness. **Partly in Lean** (`23-decay`): the theorem there has four open hypotheses, so it is **not** Lean-checked. Claude replayed those files through five checkers (`24-replay`). `3-checks/verify_corner.py`, `verify_vanishing.py` and `verify_fixed_space.py` check the finite steps |
 | For b = 2 mod 4, residues of z with the same power of 2 are equally likely, modulo every power of 2 | classification, Prop 9 | **Co-Scientist's proof.** We checked the argument and reran its finite part |
 | For b=2, a block left blank with 2^j colours already fixes what happens there with 2^(j+1) and 2^(j+2) colours. So each white block of Conant's own gasket is, with 8 colours, all blank (17/40 of the page) or never blank (23/40), and the gasket is the common boundary of the two | fate, Thm 1 and Cor 2 | By hand plus finite exact checks. Co-Scientist found and proved j = 1 on the blank page, and found no error in the rest when asked to break it |
 | A random point waits 1097/38 = 28.87 levels on average before it is in a white block; nine classes of cell suffice | fate, Thm 3 | Co-Scientist's; recomputed exactly |
@@ -90,6 +90,7 @@ No person has reviewed any of this.
     python3 verify_vanishing.py          # standard library only; about fifteen seconds. Theorem 8.10
     python3 verify_reach.py              # standard library only; under a minute. Lemma 8.17, Steps 1 to 3
     python3 verify_reach_flow.py         # the same; a few seconds. Many large lines at once
+    python3 verify_corner.py             # needs numpy; a few seconds. The finite check behind the corner lemma, Section 8
     python3 verify_review.py             # needs numpy; the headline claims of Uriel
     python3 verify_groups_independent.py # needs numpy; the quaternion and dihedral gaskets, from drawings only
     python3 verify_fragile.py            # needs numpy; a few seconds. Proposition 8.18
@@ -135,9 +136,9 @@ They are listed because the same traps are easy to fall into again.
 - We expected bubbles to fill the page whenever every prime of m divides b. The case b=2, m=8 refuted that.
 - The routine that builds the state space for m = 4, 8, 9 once skipped some rows. It was repaired and everything that used it was rerun.
 
-## Later work (folders 13 to 21)
+## Later work (folders 13 to 24)
 
-**Status (31 December 2026).** These folders were merged from `conant-gasket-cosci-review` and `codex/conant-observation-r3`. No Lean build or kernel check has been rerun on the merged tree. Each folder's README states its own evidence and limits. The two folders numbered 16 are separate projects. The main paper now uses folder 13 (Theorem 11.3), and the paper in `18-companion` uses folders 13 to 17.
+**Status (31 December 2026).** These folders were merged from `conant-gasket-cosci-review` and `codex/conant-observation-r3`. No Lean build or kernel check has been rerun on the tree as merged on 31 December; `23-decay`, added afterwards, was rebuilt and checked separately (`24-replay`). Each folder's README states its own evidence and limits. The two folders numbered 16 are separate projects. The main paper now uses folder 13 (Theorem 11.3), and the paper in `18-companion` uses folders 13 to 17.
 
 | Folder | Subject |
 |---|---|
@@ -153,6 +154,9 @@ They are listed because the same traps are easy to fall into again.
 | [20-observation-recovered](20-observation-recovered/README.md) | The original Lean files of that round, and the smallest pair relation up to dimension 8 |
 | [21-unequal](21-unequal/README.md) | Unequal cuts with prime powers: thresholds, and rigorous bounds for 27 colours |
 | [22-cut-order](22-cut-order/README.md) | The order of the cuts (Theorem 11.5) in Lean |
+| [22-formal-review](22-formal-review/README.md) | Uriel's formal review: recurrences for prime-power cuts and the probability argument of Theorem 8.10 |
+| [23-decay](23-decay/README.md) | Uriel: Theorem 8.10 in Lean under four hypotheses. Written as a review request; its links to the private repository do not open |
+| [24-replay](24-replay/README.md) | Claude's independent rebuild of `23-decay` and its five-checker run |
 | [18-companion](18-companion) | The companion paper, its LaTeX, figures and check programs |
 
 ## Open questions
@@ -162,7 +166,7 @@ They are listed because the same traps are easy to fall into again.
 3. Which aspect ratios can maximal symmetric patches have? With smaller concentric parts allowed, every positive rational ratio occurs.
 4. Unequal cuts for a prime power of colours: the thresholds are known (Theorem 6.7). In the exceptional cases, are there bubbles for every power, and does the share tend to 0?
 5. Does the gasket with labels in the symmetric group S3 have a white block? None down to level 13. For which groups is the white area positive?
-6. Lean proofs of what is still missing, above all Theorem 8.10, then 9.1, 10.1, 10.3, the group results of Section 11 and the facets.
+6. Lean proofs of what is still missing, above all the four hypotheses left for Theorem 8.10 (`23-decay`), then 9.1, 10.1, 10.3, the group results of Section 11 and the facets.
 
 Settled in the second round: bubbles for every m, the conserved parity, the count on the blank page, trains, and why the fate law is special to halves.
 
@@ -178,6 +182,6 @@ Settled in the second round: bubbles for every m, the conserved parity, the coun
 - `7-co-scientist`: Co-Scientist's own files and chats, unedited
 - `6-history`: early models
 - `8-independent-review`, `9-co-scientist-review`, `10-open-problems`, `11-cyclic-lean`, `12-grid-threshold`: Uriel's review, with its programs and Lean files, unedited. `CLAUDE-HANDOFF.md` is its summary
-- `13-memory-and-weights` to `17-observation`, `18-observation`, `19-reach-budget`, `20-observation`, `20-observation-recovered`, `21-unequal`: later work, listed under "Later work" above
+- `13-memory-and-weights` to `17-observation`, `18-observation`, `19-reach-budget`, `20-observation`, `20-observation-recovered`, `21-unequal`, `22-cut-order`, `22-formal-review`, `23-decay`, `24-replay`: later work, listed under "Later work" above
 - `18-companion`: the companion paper with its programs and their output
 - `SHA256SUMS.txt`: file hashes

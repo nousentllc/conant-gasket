@@ -1,0 +1,27 @@
+Export SHA256 e8de41751dfb80119343c1e79363cd70da2836586cf4cc5e135cadeec99f8226
+9 theorem roots with proofs. Axioms ['propext']
+Residue.signal
+Residue.step0
+Residue.step1
+Residue.step2
+Residue.step3
+Residue.step4
+Residue.step5
+Residue.step6
+Residue.step7
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+checked 330 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.0s (index 0.0s), check 0.5s
+con-leche: stats: check (one worker): 0.596s wall, 1 worker, 336 records, busy 0.596s (99.9%)
+con-leche: accepted 330 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 330 declarations (--verified)
+con-ron exit 0

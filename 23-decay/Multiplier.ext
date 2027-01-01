@@ -1,0 +1,51 @@
+Export SHA256 a6fd4a64f728f660ff097ee8dc35bc5beecede47e0ae0ff83e87b91029043933
+33 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Mult.axis
+Mult.balance
+Mult.boundary
+Mult.concrete
+Mult.db
+Mult.dc
+Mult.decays
+Mult.divX
+Mult.epsB
+Mult.epsBound
+Mult.epsCost
+Mult.epsEq
+Mult.equation
+Mult.fixed
+Mult.goesZero
+Mult.hbound
+Mult.hzero
+Mult.linearX
+Mult.majorant
+Mult.mb
+Mult.noX
+Mult.offset
+Mult.pay
+Mult.preserve
+Mult.rawEq
+Mult.rootB
+Mult.rootEq
+Mult.shifted
+Mult.stable
+Mult.together
+Mult.triangular
+Mult.unique
+Mult.unit
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+checked 16718 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.5s (index 0.0s), check 13.5s
+con-leche: stats: check (one worker): 13.569s wall, 1 worker, 16722 records, busy 13.548s (99.8%)
+con-leche: accepted 16721 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 16721 declarations (--verified)
+con-ron exit 0

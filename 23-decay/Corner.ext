@@ -1,0 +1,36 @@
+Export SHA256 da1e28b463102b60d8f82d6cc93ab95e2dd54fd3230b8410a55d8cffe4735c1d
+16 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Escape.boundMix
+Escape.boundPull
+Escape.corner
+Escape.extra
+Escape.future
+Escape.gap
+Escape.jHigh
+Escape.jOdd
+Escape.jjEntry
+Escape.join
+Escape.keep
+Escape.pHigh
+Escape.persists
+Escape.postWalk
+Escape.smallMul
+Escape.tauY
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+checked 17366 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: stats: phases: parse 0.3s (index 0.0s), check 6.7s
+con-leche: stats: check (one worker): 6.798s wall, 1 worker, 17370 records, busy 6.790s (99.8%)
+con-leche: accepted 17369 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: accepted 17369 declarations (--verified)
+con-ron exit 0

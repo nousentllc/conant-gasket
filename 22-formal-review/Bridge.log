@@ -1,0 +1,41 @@
+b2b33f71a28a59973c8caabf259bdefb6942da5895266e7938be2588b8f15dba  Bridge.roots
+32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e  lean-toolchain
+d22e0d00948fccca6cd31ec7f9ee8da3dea77f051af27a8e6b1643ed06cda4a0  kernels.py
+b8dbbe324688afb7aa15963398646cb87af3ec4fbc2b6768045bff3887ebeba9  lake-manifest.json
+f465746918a5be0e8d9b3dda0b1c89d20103dcf3c6a3d21ea0a17b9482ec9a33  Limit.lean
+replaying Limit
+Nine.noDrift (f : ℕ → ℝ) (low : ℝ) (h : ∀ (n : ℕ), low ≤ f n) (c : ℝ)
+  (lim : Filter.Tendsto (fun n => f n - f (n + 1)) Filter.atTop (nhds c)) : c ≤ 0
+'Nine.noDrift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nine.suffixLimit {d : ℕ} {r : ℕ → List ℕ} (h : Nine.validRows d r) (hd : 0 < d) (w : ℕ → ℕ → ℝ)
+  (hw : ∀ (n : ℕ), ∑ i ∈ Finset.range 81, w n i = 1) (pos : ∀ (n i : ℕ), i < 81 → 0 ≤ w n i)
+  (update : ∀ (n : ℕ), Nine.mean (w n) (Nine.pulled r) = ↑d * Nine.mean (w (n + 1)) Nine.liftP) (hit : ℕ → ℝ)
+  (area prob : ℝ) (hp : 0 < prob) (len : ℕ) (lim : Filter.Tendsto hit Filter.atTop (nhds area))
+  (lower : ∀ (n : ℕ), hit n ≤ Nine.mean (w n) Nine.signal)
+  (upper : ∀ (n : ℕ), prob * (Nine.mean (w n) Nine.signal - hit n) ≤ hit (n + len) - hit n) : area = 256111 / 1514376
+'Nine.suffixLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lifting.fullMeasure (hit : ℕ → ℝ) (area q : ℝ) (hq : 0 < q) (cap : ∀ (n : ℕ), hit n ≤ 1)
+  (lim : Filter.Tendsto hit Filter.atTop (nhds area)) (step : ℕ)
+  (trial : ∀ (n : ℕ), q * (1 - hit n) ≤ hit (n + step) - hit n) : area = 1
+'Lifting.fullMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Export SHA256 6e4329ce8044177b29c3bff809d99df66a0d5be1dbe640cccd318c6eede3290b
+3 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Lifting.fullMeasure
+Nine.noDrift
+Nine.suffixLimit
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+checked 10217 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.1s (index 0.0s), check 2.6s
+con-leche: stats: check (one worker): 2.696s wall, 1 worker, 10221 records, busy 2.694s (99.9%)
+con-leche: accepted 10220 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 10220 declarations (--verified)
+con-ron exit 0

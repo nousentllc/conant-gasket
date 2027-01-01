@@ -11,6 +11,10 @@
 \newtheorem{definition}[theorem]{Definition}
 \theoremstyle{remark}
 \newtheorem*{remark}{Remark}
+\theoremstyle{plain}
+\newtheorem*{cornerlemma}{Corner lemma}
+\newtheorem*{coreprop}{Proposition (the case $M\le m$)}
+\theoremstyle{definition}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\F}{\mathbb F}
 \newcommand{\mk}[1]{{\normalfont\footnotesize\sffamily[#1]}\ \ignorespaces}
@@ -930,9 +934,9 @@ It remains to find loops at $u$ whose lengths have no common factor. For $b\ge6$
 The numbers $2^{k-2}\cdot(\text{share for }m=2^k)$ are $0.850000$, $0.855515$, $0.855302$ for $k=3,4,5$ and $b=2$. So the share seems to behave like $0.8553\cdot2^{-(k-2)}$. That it tends to $0$ is Theorem \ref{vanish}. Simulations by Gemini up to $m=1024$ agree, with constants near $1.035$ for $b=6$ and $1.040$ for $b=10$.
 
 \subsection{The bubbles thin out to nothing}\label{sec:vanish}
-In this subsection $b=2$. The proof is Claude's, except for the central part of Lemma \ref{reach}, which is due to Uriel.
+In this subsection $b=2$. The proof is Claude's, except for these parts, which are due to Uriel: the central part of Lemma \ref{reach}, the proof of Lemma \ref{onedim} given here, the corner lemma with the second proof of Proposition \ref{escape}, the treatment of the case $M\le m$ that follows it, and the Lean files for all of these. Much of the argument is now in Lean (Appendix \ref{app:lean}).
 
-\begin{theorem}\label{vanish}\mk{By hand, finite check; in parts one reader}
+\begin{theorem}\label{vanish}\mk{By hand, finite check; large parts in \textbf{Lean}}
 On the blank page with $b=2$, almost no point lies in bubbles for $2^k$ colours for every $k$. So the share of the page covered by the bubbles for $2^k$ colours tends to $0$ as $k\to\infty$.
 \end{theorem}
 
@@ -989,7 +993,7 @@ Measure series over $\mathbb Q_2$ by $|\sum c_{ij}\lambda^i\mu^j|=\max_{i,j}|c_{
 
 For a random point the digits $d_1,d_2,\dots$ are independent. Put $\varphi_n=T_{d_n}\cdots T_{d_1}\varphi$ and $L(\varphi)=\lim|\varphi_n|$; the sizes do not increase. If $|\varphi_n|=2^{-v}$ and $\Phi(2^{-v}\varphi_n)=1$ for some $n$, then $L(\varphi)=2^{-v}$. By Theorem \ref{parity}(c) and Lemma \ref{sizes}(d), at almost every point that lies in bubbles for all $2^k$ we have $L(\varphi)=0$. So Theorem \ref{vanish} follows from the next statement and L\'evy's zero--one law: on the event $L(\varphi)=0$ the conditional probability of this event given $d_1,\dots,d_n$ tends to $1$, but by the proposition, applied to $\varphi_n$, it is at most $1-c$. On the blank page $\varphi_n\ne0$ for all $n$, because the integer colours there are positive.
 
-\begin{proposition}\label{escape}\mk{By hand, finite check; in parts one reader}
+\begin{proposition}\label{escape}\mk{By hand, finite check; large parts in \textbf{Lean}}
 There is $c>0$ such that $L(\varphi)>0$ with probability at least $c$, for every $\varphi\ne0$ in $\mathcal F$.
 \end{proposition}
 
@@ -998,14 +1002,22 @@ We use the Fredholm alternative for compact operators over $\mathbb Q_2$ \cite{s
 \subsubsection*{One dimension}
 Let $\mathcal V_0\subset\mathcal V$ be spanned by $1$ and $1/x$. These are the vectors that die: $J_01=0$, $J_11=1$, $J_0\frac1x=-\frac1x$, $J_1\frac1x=0$.
 
-\begin{lemma}\label{onedim}\mk{By hand}
-There are $c_1>0$ and $k_1$ such that for every $F\in\mathcal V$, with probability at least $c_1$, all $F_n=J_{e_n}\cdots J_{e_1}F$ satisfy $\operatorname{dist}(F_n,\mathcal V_0)\ge2^{-k_1}\operatorname{dist}(F,\mathcal V_0)$.
+\begin{lemma}\label{onedim}\mk{\textbf{Lean}}
+Let $c_1=\frac12$ and $k_1=1$. For every $F\in\mathcal V$, with probability at least $c_1$, all $F_n=J_{e_n}\cdots J_{e_1}F$ satisfy $\operatorname{dist}(F_n,\mathcal V_0)\ge2^{-k_1}\operatorname{dist}(F,\mathcal V_0)$.
 \end{lemma}
 
 \begin{proof}
-Let $L_1(F)=\lim\operatorname{dist}(F_n,\mathcal V_0)$, and let $\mathcal Z_1$ be the closed invariant space of all $F$ with $L_1(F)=0$ almost surely. We first show $\mathcal Z_1=\mathcal V_0$. Let $\ell(F)=F_{(1)}+F_{(2)}$, the sum of the coefficients of $\lambda$ and $\lambda^2$. It vanishes on $\mathcal V_0$, and $\ell(J_1F)-\ell(J_0F)=2\ell(F)$. If $\ell\ne0$ on $\mathcal Z_1$, then $J_1-J_0-2$ maps $\mathcal Z_1$ into the kernel of $\ell$, so it is not surjective there, hence not injective. But $(J_1-J_0)F=(xF(x^2)+F(1))/(x+1)$, and if this equals $2F$, then $F(1)=0$ and $F=(1-\frac1x)H$ with $H(x^2)=2H(x)$, so $F$ is a multiple of $(1-\frac1x)\log x=\lambda^2-\frac32\lambda^3+\cdots$. This has size $\frac12$, and only its first term has that size. So half of it has size $1$ and parity $1$ in the sense of Lemma \ref{sizes}(c), while vectors of $\mathcal V_0$ of size at most $1$ have parity $0$. Hence $L_1(F/2)=1$ and $L_1(F)=\frac12$, a contradiction. Hence $\ell=0$ on $\mathcal Z_1$. Given $F\in\mathcal Z_1$, subtract an element of $\mathcal V_0$ to remove the terms $1$ and $\lambda$. If a term $\lambda^n$ with $n\ge2$ were the lowest left, then $J_0^{n-2}F$ would begin with a nonzero multiple of $\lambda^2$, against $\ell=0$.
+Let $Q$ subtract from a series the element of $\mathcal V_0$ with the same first two coefficients. As $1/x$ has integral coefficients, $|QF|=\operatorname{dist}(F,\mathcal V_0)$, and as $\mathcal V_0$ is invariant, $QF_n=A_{e_n}\cdots A_{e_1}QF$ with $A_e=QJ_e$. So we may assume that $s=F$ has scaled coefficients $s_0=s_1=0$ and, after rescaling, that $|s|=1$. From the formula for $J_e\lambda^i$ one finds
+\[
+(A_es)_2=(5+2e)\,s_2+s_3,\qquad |(A_es)_k-s_{k+1}|\le\begin{cases}\frac12|s|&(k=3),\\ \frac14|s|&(k\ge4),\end{cases}
+\]
+and $(A_1s-A_0s)_3=12s_2+4s_3$. Call a word \emph{good} for $s$ if it leaves a coefficient of size at least $\frac12$. We show by induction on $n$ that at least half of the words of length $n$ are good, if $|s_m|=1$ for some $m\ge2$. The empty word is good.
 
-Now suppose the lemma fails. Then there are $F^{(j)}$ of size $1$ and distance $1$ from $\mathcal V_0$ with $P(L_1(F^{(j)})\ge2^{-j})\to0$. Modulo $2$ the space $\mathcal V_0$ involves only $b_0,b_1$, so some scaled coefficient with index at least $2$ is odd. Modulo $2$, $J_e$ sends $b_i$ to $b_{i-1}$ for $i\ge3$, whatever $e$ is. So after a number of steps we may assume that the coefficient of $b_2$ or $b_3$ is odd. Pass to a coefficientwise limit $F^{(\infty)}$ of a subsequence. Its scaled coefficients are integers, though it need not lie in $\mathcal V$. As $(J_1-J_0)b_i$ has size at most $2^{-(i-1)}$ for $i\ge1$, the map $J_1-J_0$ sends every such series into $\mathcal V$, and is compact. So $(J_1-J_0)F^{(j)}\to(J_1-J_0)F^{(\infty)}$ in $\mathcal V$, and since $L_1$ of a difference is at most the larger of the two values, $(J_1-J_0)F^{(\infty)}\in\mathcal Z_1=\mathcal V_0$. By the formula above, $xF^{(\infty)}(x^2)+F^{(\infty)}(1)=(x+1)(\alpha+\beta/x)$, which gives $F^{(\infty)}=\alpha+\beta/x$. This contradicts the odd coefficient.
+Suppose first that $|s_2|=1$. Call $t$, with $t_0=t_1=0$, \emph{marked} if $|t_2|=\frac12$ and $|t_k|\le\frac14$ for $k\ge3$. The formulas show that $A_et$ is marked whenever $t$ is. The series $t=A_1s-A_0s$ is marked, because $t_2=2s_2$. So for every word $w$ the difference $A_w(A_1s)-A_w(A_0s)=A_wt$ is marked, and at least one of $A_wA_1s$, $A_wA_0s$ has a coefficient of size at least $\frac12$ at index $2$. This gives $2^n$ good words among the $2^{n+1}$ words of length $n+1$.
+
+Now let $|s_2|<1$. If $|s_3|=1$, then $|(A_es)_2|=1$ for both $e$, and the previous case applies to both. If $|s_m|=1$ for some $m\ge4$, then $|(A_es)_{m-1}|=1$, and the induction applies to both $A_es$.
+
+Sizes do not increase along a word. So the events that the first $n$ digits form a good word decrease as $n$ grows, and with probability at least $\frac12$ all of them occur.
 \end{proof}
 
 \subsubsection*{Two facts about $T$}
@@ -1056,7 +1068,7 @@ Apply to these three solutions the three addresses $\emptyset$, $(0,0)$, $(0,1)$
 \subsubsection*{Reaching the corner}
 For $R\ge1$ let $|\varphi|_R$ be the maximum over the coefficients with $i,j\le R$ only.
 
-\begin{lemma}\label{reach}\mk{By hand; estimates partly in \textbf{Lean}}
+\begin{lemma}\label{reach}\mk{By hand; Steps 1 and 3 in \textbf{Lean}}
 There are $R$, $r$ and $c_0>0$ such that for every $\varphi\ne0$, with probability at least $c_0$, some $\varphi_n\ne0$ satisfies $|\varphi_n|_R\ge2^{-r}|\varphi_n|$.
 \end{lemma}
 
@@ -1070,6 +1082,8 @@ Outside the square $i,j\le R$ the series $\varphi$ consists of \emph{columns} $F
 \bigl|\Pi_nT_{e,f}\psi-A\,\Pi_{n+1}\psi\bigr|\le2^{-r}|\psi|,
 \end{equation}
 where the second term is cut off like the first. Its coefficient with index $k$ uses only indices up to $k+1$ on the line $n+1$, so nothing outside $\Pi_{n+1}\psi$ is needed. For the proof look at the direction across the line. There $J$ has the coefficient $1$ from $n+1$ to $n$. From $n$ to $n$ it has $2^{n-2}(n-1+2(1+e))$, and each step to a lower index gains at least $n-1$ further factors of $2$. The substitution $F(x)\mapsto x^eF(x^2)$ has $2^n$ from $n$ to $n$ and the same gain. This settles the first two terms of $T_{e,f}$. In the third, a coefficient with indices $i=(i_1,i_2)$ of $y^f(J^x_e\psi)(x,y^2)$ meets one of $\tau$ with indices $a=(a_1,a_2)$, and the scaling contributes $2^{i_1a_1+i_2a_2}$. If $i_2\ge r+2$, the substitution $y\mapsto y^2$ gives $2^r$. If $\max(a_1,a_2)\ge\Lambda(r)$, then $\tau$ does. Otherwise the line is a row, $i_1\ge r+2$, and $a_1\ge1$ because $\lambda\mid\tau$, so the scaling does.
+
+Uriel's Lean files build $\tau$ from \eqref{tau} and show that its scaled coefficient with indices $(a_1,a_2)$ is divisible by $2^{\max(0,a_1-3)+\max(0,a_2-3)}$. So one may take $\Lambda(r)=r+3$, and \eqref{shell} holds for $n\ge2r+5$; this case of \eqref{shell} is in Lean.
 
 Errors of this kind do not add up. If $|\psi_t|\le B$ for all $t$ and each step is followed by \eqref{shell}, then the errors made earlier are carried on by $A$, which does not increase sizes, and the largest single error bounds the total. So over any number of steps, as long as the line stays above $\Lambda(r)+r+2$, the total error is at most $2^{-r}B$.
 
@@ -1091,14 +1105,69 @@ The part of $S_a$ beyond the cut-off is also $o(M)$: at an index $k\ge3$ the ope
 
 \emph{Step 3: one of six words keeps half.} Let $Q$ subtract from a series the element of $\mathcal V_0$ with the same first two coefficients, so that $|QF|=\operatorname{dist}(F,\mathcal V_0)$. Put $\mu_0=\max(|S_0|,|\alpha|,|\beta|)$ and let $\beta_0$ be the largest of the distances $|QS_h|$ for the six words $0^j1$ and $1^j0$, $j=1,2,3$. We claim $\beta_0\ge\frac12\mu_0$. Consider the eight unknowns $x=(s_2,\dots,s_7,\alpha,\beta)$, where $s_k$ are the scaled coefficients of $S_0$, and these eight scaled coefficients of $QS_h$: those with index $2$ and $3$ for $01$, $2$ for $001$, $2$ and $3$ for $0001$, $2$ for $10$, $3$ for $110$ and $2$ for $1110$. They depend on $x$ only, linearly and without any truncation. Exact arithmetic shows that the inverse of this $8\times8$ matrix, for columns and for rows, has entries of size at most $2$ in the rows of $s_2,\dots,s_7$ and at most $\frac12$ in those of $\alpha,\beta$. So $|s_k|\le2\beta_0$ for $k\le7$ and $|\alpha|,|\beta|\le\frac12\beta_0$. For the higher coefficients suppose $2\beta_0<\mu_0$ and use the word $01$. Its two sources are at most $\beta_0$ and $2\beta_0$, and $(QJ_eu)_k=u_{k+1}+O(\frac12|u|)$ for $k\ge3$. Reading the word backwards gives $|s_k|\le\max(2\beta_0,\frac12\mu_0)<\mu_0$ for $k\ge8$. Then all coefficients are smaller than their maximum $\mu_0$, a contradiction. The factor $\frac12$ cannot be improved: $S_0=b_2+b_3$ with $\alpha=\beta=0$ has distance $1$ from $\mathcal V_0$ and at most $\frac12$ after any first digit.
 
-\emph{Step 4: the case $M>m$.} Choose the word of Step 3 for the direction along the line, and for the other direction any word of the same length $h\le4$ with both digits. This prefix has probability at least $4^{-4}$. After it $H$ is gone, and $S_h$ has distance at least $\frac12M$ from $\mathcal V_0$. If the line is now at an index above $R$, let it move on until it arrives at $R$. By Lemma \ref{onedim}, applied to $S_h$, with probability at least $c_1$ its distance from $\mathcal V_0$ stays at least $2^{-k_1-1}M$ all the way. We choose first $r$ and then $R$ so large that all errors of Steps 1 and 2 are smaller than this; Step 1 is what makes this possible, since the way may be arbitrarily long. So the state that arrives has a coefficient of size at least $2^{-k_1-1}M$ in the square, while its total size is at most $16M$.
+\emph{Step 4: the case $M>m$.} Choose the word of Step 3 for the direction along the line, and for the other direction any word of the same length $h\le4$ with both digits. This prefix has probability at least $4^{-4}$. After it $H$ is gone, and $S_h$ has distance at least $\frac12M$ from $\mathcal V_0$. If the line is now at an index above $R$, let it move on until it arrives at $R$; otherwise it is there already. By Lemma \ref{onedim}, applied to $S_h$, with probability at least $c_1$ its distance from $\mathcal V_0$ stays at least $2^{-k_1-1}M$ all the way. We choose first $r$ and then $R$ so large that all errors of Steps 1 and 2 are smaller than this; Step 1 is what makes this possible, since the way may be arbitrarily long. So the state that arrives has a coefficient of size at least $2^{-k_1-1}M$ in the square, while its total size is at most $16M$.
 
-\emph{Step 5: the case $M\le m$.} Now $R$ is fixed, and after a killing address of length $h$ the size is at most $2^hm$. Suppose that for every $j$ there were $\varphi^{(j)}$ with $m=1\ge M$ for which every killing address of length at most $j$ leads to a state with all coefficients of index at most $j$ of size at most $2^{-j}$. The coefficients of each fixed index are bounded, because $|\eta_n|\le2^n$, so a subsequence has a coefficientwise limit $\varphi^{(\infty)}$, and it is not $0$. Every coefficient after an address depends on finitely many coefficients before it. So every killing address sends $\varphi^{(\infty)}$ to $0$, against Lemma \ref{algebra}(b), which holds for all formal series. Hence some killing address of bounded length leads to a state with $|\varphi_n|_{R'}\ge2^{-r'}m$, for fixed $R',r'$.
+\emph{Step 5: the case $M\le m$.} This step uses compactness; Theorem \ref{vanish} can do without it (see the end of this subsection). Now $R$ is fixed, and after a killing address of length $h$ the size is at most $2^hm$. Suppose that for every $j$ there were $\varphi^{(j)}$ with $m=1\ge M$ for which every killing address of length at most $j$ leads to a state with all coefficients of index at most $j$ of size at most $2^{-j}$. The coefficients of each fixed index are bounded, because $|\eta_n|\le2^n$, so a subsequence has a coefficientwise limit $\varphi^{(\infty)}$, and it is not $0$. Every coefficient after an address depends on finitely many coefficients before it. So every killing address sends $\varphi^{(\infty)}$ to $0$, against Lemma \ref{algebra}(b), which holds for all formal series. Hence some killing address of bounded length leads to a state with $|\varphi_n|_{R'}\ge2^{-r'}m$, for fixed $R',r'$.
 \end{proof}
 
 \begin{proof}[Proof of Proposition \ref{escape}]
 If it fails, there are $\varphi^{(j)}$ with $P(L(\varphi^{(j)})>0)\to0$. By Lemma \ref{reach} we may replace them by later states, so that $|\varphi^{(j)}|=1$ and $|\varphi^{(j)}|_R\ge2^{-r}$. Let $\varphi^{(\infty)}\ne0$ be a coefficientwise limit of a subsequence, and let $T$ be the operator of any address. As $D$ is compact, $DT\varphi^{(j)}\to DT\varphi^{(\infty)}\in\mathcal F$. Now $DT$ is a signed sum over four addresses, and $L$ of a sum is at most the largest $L$ of its terms. So $P(L(DT\varphi^{(j)})>0)\to0$, hence $L(DT\varphi^{(\infty)})=0$ almost surely, and $DT\varphi^{(\infty)}=0$ by Lemma \ref{nozero}. Therefore $p(T\varphi^{(\infty)})=p(DT\varphi^{(\infty)})=0$ for every address, and $\varphi^{(\infty)}=0$ by Lemma \ref{algebra}(a), a contradiction.
 \end{proof}
+
+\subsubsection*{A second proof, mostly in Lean}
+The following proof of Proposition \ref{escape} is due to Uriel. It uses neither compactness nor Lemma \ref{nozero}, and it gives the constant in terms of those of Lemma \ref{reach}. Let $w_0$ be the five digit pairs $(0,1),(0,1),(1,1),(0,1),(1,1)$, applied in this order, and put $\sigma=T_{w_0}D^3(\lambda\mu)$.
+
+\medskip
+\noindent\textbf{Finite check (F).} \emph{Every scaled coefficient of $\sigma$ is divisible by $4$, the one at $\lambda^2\mu^2$ is not divisible by $8$, and all other scaled coefficients with $i,j\ge2$ are divisible by $8$.}
+\medskip
+
+\noindent Outside the square $i,j\le5$ all scaled coefficients of $\sigma$ are divisible by $8$, because this property is preserved by every $T_{e,f}$ (\textbf{Lean}). So (F) is a statement about $36$ numbers modulo $8$, and modulo $8$ they depend only on the same $36$ numbers at each earlier stage. Two programs compute them: Uriel's \texttt{certificate.py}, whose matrices Lean then multiplies out, and our \texttt{verify\_corner.py}. That the matrices are those of $T_{e,f}$ has not been proved in Lean. By Lemma \ref{sizes}(c), applied to $\sigma/4$, (F) gives $|T_v\sigma|=\frac14$ for every address $v$.
+
+\begin{cornerlemma}[Uriel]\mk{\textbf{Lean}, given (F)}
+Let $|\varphi|_n\ge2^{-r}|\varphi|>0$. Then for every address $v$ there is an address $w$ of length $n+r+9$ or $n+r+10$ with $|T_vT_w\varphi|>\frac1{16}|\varphi|_n$.
+\end{cornerlemma}
+
+\begin{proof}
+\emph{The coefficient can be brought to the constant term.} Suppose that for all four digit pairs $d$ the coefficients of $T_d\psi$ with $i,j\le n$ have size at most $\beta$. Then those of $\psi$ with $i,j\le n+1$ have size at most $\beta$. First, $J_e\lambda^{k+1}b$ begins with $\lambda^k$, and the matrix of $J_e$ on the scaled coefficients has entries of size at most $1$ with ones above the diagonal; moreover $J_1-J_0$ reads the constant term. So from bounds on $(J_0s)_k$ and $(J_1s)_k$ for $k\le n$ one gets bounds on $s_k$ for $k\le n+1$. At first index $0$, the difference $T_{1,f}\psi-T_{0,f}\psi$ is $J_f$ applied to the line $\psi_{0,\cdot}$, which bounds that line. At first index $i+1\le n+1$, the coefficient $(i,k)$ of $T_{0,f}\psi$ is $J_f$ applied to the line $\psi_{i+1,\cdot}$ plus terms that involve only the lines up to $i$, since $\lambda\mid\tau$. Induction on $i$ gives the claim, and induction on $n$ then gives a word $u$ of length $n$ with $|(T_u\varphi)_{00}|\ge|\varphi|_n$.
+
+\emph{A filter.} $D$ leaves the coefficients $(0,0)$, $(0,1)$, $(1,0)$ of every series unchanged and adds twice the coefficient $(0,0)$ to the coefficient $(1,1)$. On series whose coefficients with $i,j\le1$ all vanish, it halves sizes, because there one of the two factors $J_1-J_0$, or of the corresponding substitutions, reads an index at least $2$. Put $\psi=T_u\varphi$ and $c=2\psi_{00}$. Then $|\psi|\le2^r|\psi_{00}|$, and $D\psi-\psi-c\lambda\mu$ vanishes for $i,j\le1$, as does $D^{r+1}(c\lambda\mu)-c\lambda\mu$. Applying $D^{r+4}$ to the first and $D^3$ to the second gives
+\[
+\bigl|D^{r+4}(D\psi-\psi)-D^3(c\lambda\mu)\bigr|\le\tfrac1{16}|\psi_{00}|.
+\]
+
+\emph{Conclusion.} Apply $T_vT_{w_0}$, which does not increase sizes. Since $|T_vT_{w_0}D^3(c\lambda\mu)|=|c|\,|T_v\sigma|=\frac18|\psi_{00}|$, we get $|T_vT_{w_0}D^{r+4}(D\psi-\psi)|=\frac18|\psi_{00}|$. Now $D^{r+4}(D\psi-\psi)=D^{r+5}\psi-D^{r+4}\psi$ is a sum, with signs, of series $T_{w'}\psi$ with words $w'$ of length $r+4$ or $r+5$. So one of them has $|T_vT_{w_0}T_{w'}\psi|\ge\frac18|\psi_{00}|$. Take for $w$ the word $u$, then $w'$, then $w_0$.
+\end{proof}
+
+\begin{proof}[Second proof of Proposition \ref{escape}]
+Let $\varphi\ne0$. By Lemma \ref{reach}, with probability at least $c_0$ some $\varphi_t\ne0$ has $|\varphi_t|_R\ge2^{-r}|\varphi_t|$. Take the first such $t$; the later digits are independent of the first $t$. Let $W$ consist of all words of length $R+r+9$ or $R+r+10$. For every infinite sequence of digits some $w\in W$ keeps $\varphi_t$, followed by $w$ and then by the sequence, of size at least $\frac1{16}|\varphi_t|_R$ for ever: otherwise each $w$ would fail after some number of digits, and at the largest of these numbers all would have failed, against the corner lemma. So the events $L(T_w\varphi_t)>0$, for $w\in W$, cover everything, and
+\[
+1\le\sum_{w\in W}P\bigl(L(T_w\varphi_t)>0\bigr)\le\Bigl(\sum_{w\in W}4^{|w|}\Bigr)P\bigl(L(\varphi_t)>0\bigr).
+\]
+Hence $P(L(\varphi)>0)\ge c_0/(17\cdot16^{R+r+9})$.
+\end{proof}
+
+\subsubsection*{Without Step 5}
+The same tools treat the case $M\le m$ directly. This is also due to Uriel. Here $M$, $m$ and $R$ are those of the proof of Lemma \ref{reach}.
+
+\begin{coreprop}[Uriel]\mk{\textbf{Lean}, given (F)}
+If $\varphi\ne0$ and $M\le m$, then $P(L(\varphi)>0)\ge1/(17\cdot16^{2R+12})$.
+\end{coreprop}
+
+\begin{proof}
+All scaled coefficients satisfy $|\varphi_{ij}|\le2^{\max(i,j)}m$: in the square $i,j\le R$ this is the definition of $m$, and a line with number $n>R$ is $s_n+\eta_n$ with $|s_n|\le M$ and $|\eta_n|\le2^nM$. In particular $m>0$. A transfer $T_{e,f}$ reads indices at most one higher than the one it writes, so it at most doubles a bound of this form. By the first part of the proof of the corner lemma there is a word $u$ of length $R$ with $|(T_u\varphi)_{00}|\ge m$, and $\psi=T_u\varphi$ has $|\psi_{ij}|\le2^{\max(i,j)}\,2^Rm$. Now $D$ is made of the differences, for the two digits, of $J_e$ and of the substitutions, one difference in each direction, followed in one term by multiplication by $\tau$. In column $i$ such a difference has entries of size at most $2^{-\max(0,i-2)}$. Hence $z=D\psi$ has $|z|\le2^{R+2}m$, and $|z_{00}|=|\psi_{00}|\ge m$.
+
+So the corner lemma applies to $z$ with $n=0$ and $r=R+2$: for every address $v$ there is $w'$ of length $R+11$ or $R+12$ with $|T_vT_{w'}z|>\frac1{16}m$. As $z=D\psi$ is a signed sum of the four series $T_d\psi$, one of them satisfies $|T_vT_{w'}T_d\psi|>\frac1{16}m$. Thus for every $v$ there is a word $w$ of length $2R+12$ or $2R+13$, namely $u$, then $d$, then $w'$, with $|T_vT_w\varphi|>\frac1{16}m$. Now finish as in the second proof of Proposition \ref{escape}.
+\end{proof}
+
+Together with Steps 1 to 4 this proves Proposition \ref{escape} with no compactness at all. If $M>m$, Step 4 gives with probability at least $4^{-4}c_1=\frac1{512}$ a state with $|\varphi_n|_R\ge2^{-6}|\varphi_n|$, and the corner lemma then gives $P(L(\varphi)>0)\ge1/(512\cdot17\cdot16^{R+15})$. So on this route the proof of Theorem \ref{vanish} uses neither the Fredholm alternative, nor a limit of states, nor Lemma \ref{nozero}. The radius $R$ is the only constant that is not given as a number: Steps 2 and 4 ask only that it be large.
+
+In Lean, Uriel's files go on to Theorem \ref{vanish} itself, with the product measure on the digit pairs and a direct limit argument in place of L\'evy's law. The Lean statement has four hypotheses, and until they are proved there the theorem is not Lean-checked:
+\begin{enumerate}
+\item (F), in the form of $36$ comparisons between the coefficients of $\sigma$ and the computed table;
+\item every state reached from the blank page is $\mathbf P+\tau\mathbf R$ with integer sums and a constant term that is not $0$;
+\item the conclusion of Steps 2 to 4: uniform probability of reaching a large coefficient in the square, when $M>m$;
+\item almost every point of a bubble for $2^k$ colours reaches a ready cell (Theorem \ref{parity}(c)).
+\end{enumerate}
 
 \begin{remark}
 The proof uses compactness three times, so it gives no rate. The numbers suggest that the share is close to $0.8553\cdot2^{-(k-2)}$. For $b=6,10,\dots$ the same plan should work, but we have not carried it out. One part is known to carry over. The fifteen sums $X^iY^jP$ with $i,j\le2$ and $X^iY^jR$ with $i\le1$, $j\le2$ are closed modulo $2$, and for digits $0$ and $1$ their matrices are the same for $b=2,6,10,14$ (Gemini). The larger digits only help: for $b=6,10,14$ all but $16$ of the $2^{15}$ states are sent to $0$ with a chance between $\frac{b-2}{4(b-1)}$ and $\frac{3b-2}{4(b-1)}$, while for $b=2$ there are $256$ exceptions and the chance lies between $\frac14$ and $\frac34$. What is missing for a rate is a bound on how often a cell returns to the exceptional states.
@@ -1480,7 +1549,7 @@ Several questions that earlier drafts left open have been answered since: bubble
 \item Which aspect ratios can maximal symmetric patches have (Section \ref{sec:trains})?
 \item Theorem \ref{unequalpower} says when unequal cuts fill the page. In the exceptional cases, are there bubbles for \emph{every} power of the prime, and does their share tend to $0$?
 \item Does the blank page with labels in $S_3$ have a white block? For which groups is the white area positive? What is it for the dihedral group of order $16$?
-\item Lean proofs of Theorems \ref{shapes}, \ref{vanish}, \ref{fate}, \ref{indep} and \ref{blank}. Theorem \ref{vanish} is the one where a formal proof would add most.
+\item Lean proofs of Theorems \ref{shapes}, \ref{fate}, \ref{indep} and \ref{blank}, and of the four hypotheses that stand between the Lean statement and Theorem \ref{vanish} (end of Section \ref{sec:vanish}).
 \item Let the axes be cut in any order that repeats after finitely many levels. We know three kinds of behaviour: the threshold $2^{D+1}$, no white box at all, and white everywhere for every power of two. Gemini conjectures that there is no fourth. It found none among $2628$ schedules: in dimension three all sequences of up to four orders and all sequences of six single cuts, in dimension four all pairs of orders. We have confirmed this count with a separate program. For the third kind one finite computation suffices (the test \texttt{fills} after Theorem \ref{order}).
 \item What have Terlep and Conant proved about other label groups? As far as we know nothing has been released. Any claim of novelty for the results on colours and groups should wait for the answer.
 \end{enumerate}
@@ -1504,7 +1573,7 @@ In a second round Claude wrote three briefs that asked it to break the facet inv
 \end{itemize}
 Claude checked each of these with separate programs. Corollary \ref{strict} and Theorem \ref{vanish} are Claude's. In the text these items are written out in Claude's words, and some proofs were shortened or completed on the way.
 
-After that Uriel, an AI collaborator that the author runs in separate sessions, took over as a second hostile referee. It started from Gemini's findings and the files in the repository, extended them, and wrote its own programs. It refuted the formula for $D(j)$, corrected the proof of Lemma \ref{nozero}, settled the gaps along the edges and the numbers $4,6,8$ at the end of Section \ref{sec:indep}, contributed the results on groups and cubes in Section \ref{sec:beyond}, later proved the cube threshold in Lean, and closed the gap in Lemma \ref{reach}. Claude reran its programs and checked the counterexample at $37$, the edge gaps, the bound in Lemma \ref{nozero}, Theorem \ref{groups} and the two shares in Theorem \ref{cubes} with programs of its own (\texttt{verify\_review.py}, \texttt{verify\_groups\_independent.py}).
+After that Uriel, an AI collaborator that the author runs in separate sessions, took over as a second hostile referee. It started from Gemini's findings and the files in the repository, extended them, and wrote its own programs. It refuted the formula for $D(j)$, corrected the proof of Lemma \ref{nozero}, settled the gaps along the edges and the numbers $4,6,8$ at the end of Section \ref{sec:indep}, contributed the results on groups and cubes in Section \ref{sec:beyond}, later proved the cube threshold in Lean, closed the gap in Lemma \ref{reach}, and then gave the proof of Lemma \ref{onedim} used here, the corner lemma, the treatment of the case $M\le m$ and the Lean files behind Section \ref{sec:vanish}. Claude reran its programs and checked the counterexample at $37$, the edge gaps, the bound in Lemma \ref{nozero}, Theorem \ref{groups} and the two shares in Theorem \ref{cubes} with programs of its own (\texttt{verify\_review.py}, \texttt{verify\_groups\_independent.py}).
 
 In a third round, led by the author, Co-Scientist and Uriel asked what cells remember, what samples of cells reveal, and what happens when the rule itself is varied. Three results belong here: Proposition \ref{fragile} and Theorem \ref{order} are Co-Scientist's discoveries, and Theorem \ref{oddweights} is due to Uriel. The proof of Theorem \ref{order} given above is Claude's, and so is its version in Lean. The other results of that round are in the companion paper \cite{memory}.
 
@@ -1544,7 +1613,7 @@ Cut and paste, \ref{graft} & Proof by hand & \textbf{Lean}; 600 random tests \\
 Exceptional family, \ref{z}, \ref{exception} & Proof plus finite checks & \textbf{Lean}, without the residues of $z$; Gemini, on an outline \\
 Bubbles for all $m$, \ref{weights}, \ref{exist} & Gemini's proof; computation modulo $4$ & \textbf{Lean}; Claude; explicit bubbles up to $2^{12}$ colours \\
 Strict loss at each doubling, \ref{strict} & Proof by hand from \ref{exist} & Claude only; the recipe followed up to $2^8$ colours \\
-Share tends to $0$, \ref{vanish} & Proof by hand plus one finite certificate & Claude and Gemini for Lemmas \ref{nozero} and \ref{reach}, each repaired by Uriel; the estimates in \ref{reach} partly in \textbf{Lean}; Gemini for Lemmas \ref{onedim} and \ref{algebra}, with two corrections to the first \\
+Share tends to $0$, \ref{vanish} & Proof by hand plus one finite check; Lemma \ref{onedim}, Steps 1 and 3 of \ref{reach}, the corner lemma and the limit argument in \textbf{Lean} & Claude and Gemini for Lemmas \ref{nozero} and \ref{reach}, each repaired by Uriel; Gemini for Lemma \ref{onedim} (first proof); Claude replayed Uriel's Lean through five checkers and recomputed (F) \\
 Conserved parity, \ref{parity} & Proof plus one $13\times13$ check & Lean for the invariance; uniqueness: Claude and Gemini; (b), (c): Claude only; $K\le16$ computed \\
 $\frac{17}{40}$, \ref{share} & Exact computation & \textbf{Lean}, by a second proof; Claude and Gemini \\
 Other exact shares, \ref{fractions} & Exact computation & New prime; Gemini's decimals agree for $(6,8)$, $(2,16)$ \\
@@ -1643,7 +1712,7 @@ Lean reports only its three standard axioms \texttt{propext}, \texttt{Classical.
 No statement of the paper turned out to be wrong. Three became stronger on the way: the converse in Theorem \ref{main} for every doodle, the last part of Theorem \ref{exception} for every $b$ instead of a check for $b=2,6,10$, and Theorem \ref{share} for every cell.
 
 \subsection*{Not formalized}
-Theorem \ref{vanish} with Lemmas \ref{series}--\ref{reach}, the longest proof here, is not in Lean as a whole. Uriel has formalized parts of Lemma \ref{reach} (folder \texttt{19-reach-budget}): the scaled space over $\mathbb Q_2$ and that $T_{e,f}$ does not increase sizes, the estimate \eqref{shell} and its iteration, and the bound of Step 3 with its sharpness, given bounds on the sources. Claude rebuilt these files, and their main theorems passed five checkers. Still missing are the series $\tau$ itself, the link to \eqref{model}, and the parts that use compactness and probability. Mathlib has the Fredholm alternative and L\'evy's zero--one law, so the plan is open. Also missing are the facets, the dimension, the fate law, the independence of the colours and Proposition \ref{fragile}.
+Theorem \ref{vanish}, the longest proof here, is in Lean only in conditional form: the four hypotheses listed at the end of Section \ref{sec:vanish} are open there. Uriel's files are in the folders \texttt{19-reach-budget}, \texttt{22-formal-review} and \texttt{23-decay}. They contain the scaled space over $\mathbb Q_2$, the series $\tau$ built from \eqref{tau}, the operators $T_{e,f}$, Lemma \ref{onedim}, the estimate \eqref{shell} for $\Lambda(r)=r+3$, Step 3 for the full recurrence \eqref{model}, the corner lemma, the case $M\le m$, the product measure and the limit argument (the main statement is \texttt{Page.dyadicDecay}). Claude rebuilt the last folder with its dependencies, and one export of its $260$ theorems passed the hardened Lean kernel and four other checkers, with only the three standard axioms. Not proved there are the substitution identities behind Lemma \ref{series}, which tie $T_{e,f}$ to the cell rule, and the four hypotheses. Also missing are the facets, the dimension, the fate law, the independence of the colours and Proposition \ref{fragile}.
 
 \subsection*{Cubes, weights and orders}
 Uriel proved Theorem \ref{cubes} without the two fractions (folders \texttt{11-cyclic-lean} and \texttt{12-grid-threshold}, Lean 4.37, no Mathlib). Its main statements are \texttt{Gasket.Grid.critical} and \texttt{Gasket.Grid.coexistence}. Claude rebuilt it, and the export of the second folder passed the hardened Lean kernel and four other checkers, with the three standard axioms. The folder \texttt{13-memory-and-weights} proves Theorem \ref{oddweights} (\texttt{Gasket.Odd.block}, \texttt{sync}, \texttt{bound}, \texttt{both}); it was rebuilt and checked in the same way. The file \texttt{3-checks/GridCylinders.lean} adds that the boxes of the second kind can be chosen so that no box inside them is ever white. Theorem \ref{order} is in the folder \texttt{22-cut-order}, which Claude wrote on Uriel's model of the grid (\texttt{part\_a}, \texttt{part\_a\_never}, \texttt{part\_b}, \texttt{part\_c}, and the test \texttt{fills} with \texttt{fills\_volume}, all in \texttt{Gasket.CutOrder}). Its export passed the hardened Lean kernel and the same four other checkers, with the three standard axioms.
@@ -1701,6 +1770,7 @@ Program & What it checks \\
 \texttt{verify\_reach.py} & \ref{reach}: the estimates of Steps 1 to 3 in a finite range \\
 \texttt{verify\_reach\_flow.py} & \ref{reach}: many large lines at once, for several $R$ \\
 \texttt{verify\_reach\_core.py} & the same with a full square of size $\frac12M$ \\
+\texttt{verify\_corner.py} & the finite check (F) and the one-variable facts in \ref{onedim} \\
 \texttt{verify\_review.py} & the depth at $37$, the edge gaps, the bound in \ref{nozero}, the shares in \ref{cubes} \\
 \texttt{verify\_groups\_independent.py} & \ref{groups}, from drawings only \\
 \texttt{verify\_twins.py} & \ref{twins}, the groups of order $16$, the strip for $S_3$ \\
