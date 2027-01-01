@@ -189,6 +189,7 @@ bedd5637ede93a979e02a3712db38913ca0a1a173a3dec4f87cbc2a91904f5ce  ./14-query-geo
 ac0086ad07a383c83e4465e48e639d8fac845f14b764b2c1305e90ddf927c3bb  ./14-query-geometry/Query.lean
 11b8d4419248f9d5ccad5359ac480a0a27d750f32d596e213256fc886577aeb1  ./14-query-geometry/README.md
 a67064a8030d29ae83df288a8c3d416b5518eb53c83c53d85d87bdfb1edd68d8  ./14-query-geometry/Rank.lean
+8f1465eacfff4598d52cbd740c38a6338e589efd1926e0569a4855c5ad0cea6c  ./14-query-geometry/RealRank.lean
 7b7b2f78609784167631d070da113b8b5948545072fdb63164d001285974df73  ./14-query-geometry/Region.lean
 dfac2cfb078b85c526c5f915d2c9cf62c1757106a884468ef59d9937b12ad09e  ./14-query-geometry/Strip.lean
 3a935ab61872224e58913acea1874c12a551e65af653dc5373a4c8365146d174  ./14-query-geometry/Trap.lean
@@ -408,6 +409,7 @@ be8cfbe24de5a87d42d87198c7ee35099f2c6c16a4dd55537cc90fd99e54865e  ./18-companion
 1be8fe58791c00be72c5cf3c3e9a5b8da1f9d73113ce3378ea6b83ed010a38d9  ./18-observation/Delay.lean
 abccedeaab4d8f0d9431cc7a1789ccacf0b0e9891d6c1b81767881da92d29541  ./18-observation/Designs.lean
 8d9477423185bac4ce753f49f5d2654daf71f782d60e1ce43531ea503b922381  ./18-observation/Evidence.md
+35854fd78283205c6fa9fe636449fe9737bbfd77a571fa2561d3b6538f2549fe  ./18-observation/GridBridge.lean
 5fa9f4b5e46114de862be2d93f6f07a118fce95b0ba4f80698e5b14333aa90e0  ./18-observation/Laws.lean
 0ec1d142d02fd88d8dcd99dab177e335cc0b162539548e5325cd0eef5329d6f3  ./18-observation/Motif.lean
 95a5fc6f519e248633eef623ef2fa281af18473d53eb10417051deaa90ecd215  ./18-observation/Population.lean
@@ -1058,11 +1060,20 @@ fb4922cdd7365c0e2f4af06128e04cd817f983ec3831514d8aa72ea391da77d5  ./33-power-law
 b6f51e0e57aaa415647ae665d753713b71e918658913017e258113e422d1ac49  ./33-power-law/R18Tau.lean
 349b8f7255d208b7e43f65752523e48c1946dc9f71b74d7ec4a1a300e136e611  ./33-power-law/README.md
 564a1226d2150113bb069c64aa9eb4f77f7c6a52eb7dd01586dc486c5b44cae6  ./33-power-law/REPLAY.md
-1f95821c3eb28e8e99e8a5a890ee616fef92398af91769aad9f73b871649ce6d  ./33-power-law/SHA256SUMS.txt
+f9b47e08c32c5cbbeb31fc17b560f4741a654044190165a4bdb92b0610a41fd1  ./33-power-law/SHA256SUMS.txt
 696d68c69b30192b7686e964c3d5edd83d7601129e2d23caafb4e2babc51d51e  ./33-power-law/Scale.lean
 a9829df42001cc610e7bc818527f6d8a03717497a8feafd08e41f80ed5a2d10d  ./33-power-law/Trials.lean
 d3ba5a2248952dc7f2e5834872e90c6fb91313a7468be1ec80e832828bb3f7a5  ./33-power-law/build.log
 137241b6f698128d586308927505786443c733f5f2a10497da6bff340d5b8fec  ./33-power-law/build.sh
+80ca7cc3894f0deb657602a7b12af0d4e14e718b471b5672e4f85d2bceabfd8b  ./33-power-law/companion/GridBridge.ext
+413e1e63b359c7f1e2c985c4077c6b8c2e01eab6cf66a4becbb4c907929a9c89  ./33-power-law/companion/GridBridge.sha256
+b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead  ./33-power-law/companion/GridBridge.std
+483137d9cf54f7ef33cb39f922eaba0ba6e2c4525bd82db721452dd67fe14bc6  ./33-power-law/companion/README.md
+06c280cffa8844f2bb664646ede21147de2a9b073e5998f13ed5c53a9ad3cda0  ./33-power-law/companion/RealRank.ext
+586eba3530734c956dc0671d7c93e06559a2995695f21fee91604702e5388c64  ./33-power-law/companion/RealRank.sha256
+b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead  ./33-power-law/companion/RealRank.std
+db600fd4741cbc2e02ff508ea84c5d7358c794815ce7577911158bba5dc935c3  ./33-power-law/companion/sources.sha256
+9b3c9a6c6458963efc5f131b60c7c1a4f424b91ecaa4f1a5a56cd4ca438566f9  ./33-power-law/companion/verify.sh
 8ef89f091193cfc3ac54628a523dbe7d5bc4aebe8b0e35766c7c9ea79a507b37  ./33-power-law/env
 b162fe315067ff68e163dc7efcc635ab21faf6e5c8c1edae3bfd1a30445bd4c2  ./33-power-law/experiments/RESULTS.md
 937fa524e97270906c995060bf4da3e373e3bcd4cdc37458257b373e7c83ebf2  ./33-power-law/experiments/census.cpp

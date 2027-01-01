@@ -1,0 +1,8 @@
+# Companion replay
+
+Run from clean scratch directories with the Lean 4.37.0 toolchain bin directory on PATH. Set CHECK to the absolute path to verify.sh in this directory. The script builds a fresh export, checks the included theorem names and axioms with kernels.py, and runs leanchecker plus the five additional checkers. Results go in the scratch directory under receipts.
+
+* For [RealRank](../../14-query-geometry/RealRank.lean), build the Rank import chain from folders 11 through 14 and include the pinned Mathlib on LEAN_PATH. Copy RealRank.lean next to the compiled Rank.olean and run `bash "$CHECK" RealRank Gasket.Query`. The Gram formula and exact rank hold for every Valid table. The concrete query construction uses n ≥ 3.
+* For [GridBridge](../../18-observation/GridBridge.lean), copy Reach.lean from folder 18 alongside GridBridge.lean in a separate directory. Use `export LEAN_PATH=.`, then `lean -o Reach.olean Reach.lean` and `bash "$CHECK" GridBridge Fold.Grid`. Do not mix this Reach with the plane module of the same name.
+
+GridBridge uses the full rotating strict-prefix register update. Each field is a function on bit lists. Only length-D masks are observed, so values on other lengths are immaterial. Rest identifies the triangular subfamily closed under the update. The relative bit is the XOR of the oldest history bit and the actual daughter. This is a bijection of the two daughters and can swap their order. The proof matches every reachable state on each side to one state on the other side at all finite depths. It does not assert a bijection between raw registers or equality of ordered types. The geometric interpretation of the register update is described in [Geometry](../../17-observation/Geometry.md).
