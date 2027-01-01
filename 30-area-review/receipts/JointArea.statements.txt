@@ -1,0 +1,45 @@
+Share.side {t x : ℕ} {a : ℝ} : a ∈ Set.Ico (↑x / 2 ^ t) ((↑x + 1) / 2 ^ t) ↔ 0 ≤ a ∧ ⌊a * 2 ^ t⌋₊ = x
+Share.inSquare {t x y : ℕ} {p : ℝ × ℝ} :
+  p ∈ Share.square t x y ↔ (0 ≤ p.1 ∧ ⌊p.1 * 2 ^ t⌋₊ = x) ∧ 0 ≤ p.2 ∧ ⌊p.2 * 2 ^ t⌋₊ = y
+Share.refine (a : ℝ) (t s : ℕ) : ⌊a * 2 ^ (t + s)⌋₊ / 2 ^ s = ⌊a * 2 ^ t⌋₊
+Share.regionLayers (k : ℕ) : Share.region k = ⋃ t, Share.layer k t
+Share.grows (k : ℕ) : Monotone (Share.layer k)
+Share.squareArea (t x y : ℕ) : MeasureTheory.volume (Share.square t x y) = ENNReal.ofReal (1 / 4 ^ t)
+Share.squareMeas (t x y : ℕ) : MeasurableSet (Share.square t x y)
+Share.layerArea (k t : ℕ) : (MeasureTheory.volume (Share.layer k t)).toReal = ↑(Ink.squares k t).card / 4 ^ t
+Share.onPage (k : ℕ) : Share.region k ⊆ Share.square 0 0 0
+Share.finite (k : ℕ) : MeasureTheory.volume (Share.region k) ≠ ⊤
+Share.areaLaw (k : ℕ) : MeasureTheory.volume (Share.region k) = Page.law (Ink.B k)
+Share.vanish :
+  Filter.Tendsto (fun k => MeasureTheory.volume (Share.region k)) Filter.atTop (nhds 0) ∧
+    MeasureTheory.volume (⋂ k, Share.region k) = 0
+Share.gridNull : MeasureTheory.volume Share.grid = 0
+Share.closedArea (k : ℕ) : MeasureTheory.volume (Share.closedRegion k) = MeasureTheory.volume (Share.region k)
+Share.vanishClosed : Filter.Tendsto (fun k => MeasureTheory.volume (Share.closedRegion k)) Filter.atTop (nhds 0)
+Cutoff.nested : Antitone Share.region
+Cutoff.closedLayers (k : ℕ) : Share.closedRegion k = ⋃ t, ⋃ g ∈ Ink.squares k t, Share.closedSquare t g.1 g.2
+Cutoff.nestedClosed : Antitone Share.closedRegion
+Cutoff.measurable (k : ℕ) : MeasurableSet (Share.region k)
+Cutoff.halfSub (k : ℕ) : Share.region k ⊆ Share.closedRegion k
+Cutoff.simultaneous : ∀ᵐ (z : ℝ × ℝ), ∀ (k : ℕ), z ∈ Share.region k ↔ z ∈ Share.closedRegion k
+Cutoff.vanishBoth :
+  Filter.Tendsto (fun k => MeasureTheory.volume (Share.closedRegion k)) Filter.atTop (nhds 0) ∧
+    MeasureTheory.volume (⋂ k, Share.closedRegion k) = 0
+Cutoff.threshold : ∀ᵐ (z : ℝ × ℝ), ∃ K, ∀ k ≥ K, z ∉ Share.closedRegion k
+Cutoff.noLaterBubble :
+  ∀ᵐ (z : ℝ × ℝ),
+    ∃ K,
+      ∀ k ≥ K,
+        ∀ (t x y : ℕ),
+          x < 2 ^ t →
+            y < 2 ^ t →
+              z ∈ Share.closedSquare t x y →
+                ¬Conant.Bubble 2 (Conant.levels 2 (Conant.blank (ZMod (2 ^ (k + 1)))) t) x y
+Cutoff.unitPage : MeasureTheory.volume (Share.square 0 0 0) = 1
+Cutoff.realShare :
+  Filter.Tendsto
+    (fun k => (MeasureTheory.volume (Share.region k)).toReal / (MeasureTheory.volume (Share.square 0 0 0)).toReal)
+    Filter.atTop (nhds 0)
+Cutoff.theorem810 :
+  MeasureTheory.volume (⋂ n, ⋂ (_ : 1 ≤ n), Cutoff.bubbles n) = 0 ∧
+    Filter.Tendsto (fun n => (MeasureTheory.volume (Cutoff.bubbles n)).toReal) Filter.atTop (nhds 0)

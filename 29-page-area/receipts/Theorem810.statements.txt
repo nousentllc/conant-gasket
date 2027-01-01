@@ -1,0 +1,223 @@
+Jet.trade (a b c d : ℕ) (B : ℝ) (hB : 0 ≤ B) (h : b + c ≤ a + d) : Reach.dy a * (2 ^ b * B) ≤ 2 ^ d * (Reach.dy c * B)
+Jet.nearP (e : Bool) (n : ℕ) : Reach.poly e.toNat (n + 1) (n + 2) = (n + 1) * 2 ^ n + e.toNat * 2 ^ (n + 1)
+Jet.pullLow (e : Bool) (q a : ℕ) (h : a < q) (hq : 2 ≤ q) : ‖Reach.pull e q a‖ ≤ Reach.dy (2 * q - 3)
+Jet.pullDiag (e : Bool) (q : ℕ) : Reach.pull e q q = 2 ^ q
+Jet.lineBound (A : Reach.Band) (u : ℕ → Six.K) (k : ℕ) (b : ℝ) (hb : 0 ≤ b) (h : ∀ i ≤ k + 1, ‖u i‖ ≤ b) :
+  ‖Jet.lineSum A u k‖ ≤ b
+Jet.lineScale (A : Reach.Band) (c : Six.K) (u : ℕ → Six.K) (k : ℕ) :
+  Jet.lineSum A (fun i => c * u i) k = c * Jet.lineSum A u k
+Jet.lineSub (A : Reach.Band) (u v : ℕ → Six.K) (k : ℕ) :
+  Jet.lineSum A u k - Jet.lineSum A v k = Jet.lineSum A (fun i => u i - v i) k
+Jet.rowFirst (A B : Reach.Band) (x : Reach.F) (n k : ℕ) :
+  ((Reach.tensor A B).op x) (n, k) = ∑ a ∈ Finset.range (n + 2), A.coeff n a * Jet.lineSum B (Reach.slice true x a) k
+Jet.colFirst (A B : Reach.Band) (x : Reach.F) (n k : ℕ) :
+  ((Reach.tensor A B).op x) (k, n) = ∑ a ∈ Finset.range (n + 2), B.coeff n a * Jet.lineSum A (Reach.slice false x a) k
+Jet.envSlice {h : Reach.F} {B : ℝ} (hB : 0 ≤ B) (env : Escape.envelope h B) (r : Bool) (n k m : ℕ) (hn : n ≤ m)
+  (hk : k ≤ m) : ‖Reach.slice r h n k‖ ≤ 2 ^ m * B
+Jet.normalPull {h : Reach.F} {B : ℝ} (hB : 0 ≤ B) (env : Escape.envelope h B) (r d : Bool) (A : Reach.Band) (q k : ℕ)
+  (hq : 8 ≤ q) (hk : k ≤ 6) :
+  ‖∑ a ∈ Finset.range (q + 2), Reach.pull d q a * Jet.lineSum A (Reach.slice r h a) k -
+        Jet.lineSum A (fun i => 2 ^ q * Reach.slice r h q i) k‖ ≤
+    2 ^ 10 * (Reach.dy q * B)
+Jet.convOne (a b k q : ℕ) (ha : a ≤ k) (hb : b ≤ q) :
+  Reach.convEntry Mult.tau (k, q) (a, b) = Mult.tau (k - a, q - b) * 2 ^ (a * (k - a) + b * (q - b))
+Jet.tauFar (i q : ℕ) : ‖Mult.tau (i, q)‖ ≤ Reach.dy (q - 3)
+Jet.tauFarX (i q : ℕ) : ‖Mult.tau (q, i)‖ ≤ Reach.dy (q - 3)
+Jet.weighted (t : Six.K) (ht : ‖t‖ ≤ 1) (n r : ℕ) (h : r ≤ n) : ‖t * 2 ^ n‖ ≤ Reach.dy r
+Jet.weightLe (t : Six.K) (n : ℕ) (b : ℝ) (h : ‖t‖ ≤ b) : ‖t * 2 ^ n‖ ≤ b
+Jet.spread (b q : ℕ) (h : 1 ≤ b) (hb : b < q) : q - 1 ≤ b * (q - b)
+Jet.colConv {h : Reach.F} {B : ℝ} (hB : 0 ≤ B) (env : Escape.envelope h B) (e f : Bool) (q k : ℕ) (hq : 8 ≤ q)
+  (hk : k ≤ 6) :
+  ‖((Reach.convolution Mult.tau Mult.unit).op ((Reach.tensor (Reach.J e) (Reach.P f)).op h)) (k, q) -
+        Jet.axisPart e (fun i => 2 ^ q * Reach.slice false h q i) k‖ ≤
+    2 ^ 10 * (Reach.dy q * B)
+Jet.tauOne (d : ℕ) (h : 0 < d) : Mult.tau (1, d) = 0
+Jet.axisOne : Mult.tau (1, 0) = 1
+Jet.rowConv {h : Reach.F} {B : ℝ} (hB : 0 ≤ B) (env : Escape.envelope h B) (e f : Bool) (q k : ℕ) (hq : 9 ≤ q)
+  (hk : k ≤ 6) :
+  ‖((Reach.convolution Mult.tau Mult.unit).op ((Reach.tensor (Reach.J e) (Reach.P f)).op h)) (q, k) -
+        1 / 2 * Jet.lineSum (Reach.P f) (fun i => 2 ^ q * Reach.slice true h q i) k‖ ≤
+    2 ^ 10 * (Reach.dy q * B)
+Jet.localForce {h : Reach.F} {B : ℝ} (hB : 0 ≤ B) (env : Escape.envelope h B) (r e f : Bool) (q k : ℕ) (hq : 9 ≤ q)
+  (hk : k ≤ 6) :
+  ‖Reach.slice r (Fast.leak e f h) q k - Jet.force r (Reach.along r e f) (fun i => 2 ^ q * Reach.slice r h q i) k‖ ≤
+    2 ^ 10 * (Reach.dy q * B)
+Jet.moveFast {h : Reach.F} {B : ℝ} (hB : 0 ≤ B) (env : Escape.envelope h B) (r e f : Bool) (m k : ℕ) (hm : 8 ≤ m)
+  (hk : k ≤ 6) :
+  ‖2 ^ m * Reach.slice r ((Fast.pureStep e f) h) m k -
+        1 / 2 * Reach.action (Reach.along r e f) (fun i => 2 ^ (m + 1) * Reach.slice r h (m + 1) i) k‖ ≤
+    2 ^ 3 * (Reach.dy (m + 1) * B)
+Jet.forceBound (r d : Bool) (u v : ℕ → Six.K) (k : ℕ) (b : ℝ) (hb : 0 ≤ b) (h : ∀ i ≤ k + 1, ‖u i - v i‖ ≤ b) :
+  ‖Jet.force r d u k - Jet.force r d v k‖ ≤ 2 * b
+Jet.eps6 : Mult.eps 6 = -63 / 256
+Jet.tauAxis (d : ℕ) : Mult.tau (d, 0) = Mult.eps d * 2 ^ ReachBudget.tri d
+Jet.t0 : Mult.tau (0, 0) = 0
+Jet.t1 : Mult.tau (1, 0) = 1
+Jet.t2 : Mult.tau (2, 0) = -1
+Jet.t3 : Mult.tau (3, 0) = 3
+Jet.t4 : Mult.tau (4, 0) = -20
+Jet.t5 : Mult.tau (5, 0) = 280
+Jet.t6 : Mult.tau (6, 0) = -8064
+Jet.a00 (u : ℕ → Six.K) : Jet.lineSum (Reach.J false) u 0 = 1 * u 1
+Jet.p00 (u : ℕ → Six.K) : Jet.lineSum (Reach.P false) u 0 = 1 * u 0
+Jet.a01 (u : ℕ → Six.K) : Jet.lineSum (Reach.J false) u 1 = 1 * u 1 + 1 * u 2
+Jet.p01 (u : ℕ → Six.K) : Jet.lineSum (Reach.P false) u 1 = 2 * u 1
+Jet.a02 (u : ℕ → Six.K) : Jet.lineSum (Reach.J false) u 2 = 3 * u 2 + 1 * u 3
+Jet.p02 (u : ℕ → Six.K) : Jet.lineSum (Reach.P false) u 2 = 2 * u 1 + 4 * u 2
+Jet.a03 (u : ℕ → Six.K) : Jet.lineSum (Reach.J false) u 3 = 4 * u 2 + 8 * u 3 + 1 * u 4
+Jet.p03 (u : ℕ → Six.K) : Jet.lineSum (Reach.P false) u 3 = 16 * u 2 + 8 * u 3
+Jet.a04 (u : ℕ → Six.K) : Jet.lineSum (Reach.J false) u 4 = 40 * u 3 + 20 * u 4 + 1 * u 5
+Jet.p04 (u : ℕ → Six.K) : Jet.lineSum (Reach.P false) u 4 = 32 * u 2 + 96 * u 3 + 16 * u 4
+Jet.a05 (u : ℕ → Six.K) : Jet.lineSum (Reach.J false) u 5 = 128 * u 3 + 288 * u 4 + 48 * u 5 + 1 * u 6
+Jet.p05 (u : ℕ → Six.K) : Jet.lineSum (Reach.P false) u 5 = 768 * u 3 + 512 * u 4 + 32 * u 5
+Jet.a06 (u : ℕ → Six.K) : Jet.lineSum (Reach.J false) u 6 = 3584 * u 4 + 1792 * u 5 + 112 * u 6 + 1 * u 7
+Jet.p06 (u : ℕ → Six.K) : Jet.lineSum (Reach.P false) u 6 = 4096 * u 3 + 12288 * u 4 + 2560 * u 5 + 64 * u 6
+Jet.a10 (u : ℕ → Six.K) : Jet.lineSum (Reach.J true) u 0 = 1 * u 0 + 1 * u 1
+Jet.p10 (u : ℕ → Six.K) : Jet.lineSum (Reach.P true) u 0 = 1 * u 0
+Jet.a11 (u : ℕ → Six.K) : Jet.lineSum (Reach.J true) u 1 = 2 * u 1 + 1 * u 2
+Jet.p11 (u : ℕ → Six.K) : Jet.lineSum (Reach.P true) u 1 = 1 * u 0 + 2 * u 1
+Jet.a12 (u : ℕ → Six.K) : Jet.lineSum (Reach.J true) u 2 = 2 * u 1 + 5 * u 2 + 1 * u 3
+Jet.p12 (u : ℕ → Six.K) : Jet.lineSum (Reach.P true) u 2 = 6 * u 1 + 4 * u 2
+Jet.a13 (u : ℕ → Six.K) : Jet.lineSum (Reach.J true) u 3 = 16 * u 2 + 12 * u 3 + 1 * u 4
+Jet.p13 (u : ℕ → Six.K) : Jet.lineSum (Reach.P true) u 3 = 8 * u 1 + 32 * u 2 + 8 * u 3
+Jet.a14 (u : ℕ → Six.K) : Jet.lineSum (Reach.J true) u 4 = 32 * u 2 + 104 * u 3 + 28 * u 4 + 1 * u 5
+Jet.p14 (u : ℕ → Six.K) : Jet.lineSum (Reach.P true) u 4 = 160 * u 2 + 160 * u 3 + 16 * u 4
+Jet.a15 (u : ℕ → Six.K) : Jet.lineSum (Reach.J true) u 5 = 768 * u 3 + 608 * u 4 + 64 * u 5 + 1 * u 6
+Jet.p15 (u : ℕ → Six.K) : Jet.lineSum (Reach.P true) u 5 = 512 * u 2 + 2304 * u 3 + 768 * u 4 + 32 * u 5
+Jet.a16 (u : ℕ → Six.K) : Jet.lineSum (Reach.J true) u 6 = 4096 * u 3 + 12800 * u 4 + 3328 * u 5 + 144 * u 6 + 1 * u 7
+Jet.p16 (u : ℕ → Six.K) : Jet.lineSum (Reach.P true) u 6 = 28672 * u 3 + 28672 * u 4 + 3584 * u 5 + 64 * u 6
+Jet.m0 (v : Six.I → Six.K) : Jet.modes v 0 = v 6 + v 7
+Jet.m1 (v : Six.I → Six.K) : Jet.modes v 1 = -1 * v 7
+Jet.m2 (v : Six.I → Six.K) : Jet.modes v 2 = 2 * v 7
+Jet.m3 (v : Six.I → Six.K) : Jet.modes v 3 = -8 * v 7
+Jet.m4 (v : Six.I → Six.K) : Jet.modes v 4 = 64 * v 7
+Jet.m5 (v : Six.I → Six.K) : Jet.modes v 5 = -1024 * v 7
+Jet.m6 (v : Six.I → Six.K) : Jet.modes v 6 = 32768 * v 7
+Jet.m7 (v : Six.I → Six.K) : Jet.modes v 7 = -2097152 * v 7
+Jet.s002 (S : ℕ → Six.K) (v : Six.I → Six.K) (h0 : S 2 + 2 * S 1 = v 0) (h1 : S 3 + -(8 * S 1) = v 1) :
+  Reach.Q (fun m => Jet.lineSum (Reach.J false) S m + Jet.force false false (Jet.modes v) m) 2 =
+    Six.act (Six.digit false false) v 0 / 2
+Jet.s003 (S : ℕ → Six.K) (v : Six.I → Six.K) (h0 : S 2 + 2 * S 1 = v 0) (h1 : S 3 + -(8 * S 1) = v 1)
+  (h2 : S 4 + 64 * S 1 = v 2) :
+  Reach.Q (fun m => Jet.lineSum (Reach.J false) S m + Jet.force false false (Jet.modes v) m) 3 =
+    Six.act (Six.digit false false) v 1 / 2
+Jet.s004 (S : ℕ → Six.K) (v : Six.I → Six.K) (h0 : S 2 + 2 * S 1 = v 0) (h1 : S 3 + -(8 * S 1) = v 1)
+  (h2 : S 4 + 64 * S 1 = v 2) (h3 : S 5 + -(1024 * S 1) = v 3) :
+  Reach.Q (fun m => Jet.lineSum (Reach.J false) S m + Jet.force false false (Jet.modes v) m) 4 =
+    Six.act (Six.digit false false) v 2 / 2
+Jet.s005 (S : ℕ → Six.K) (v : Six.I → Six.K) (h0 : S 2 + 2 * S 1 = v 0) (h1 : S 3 + -(8 * S 1) = v 1)
+  (h2 : S 4 + 64 * S 1 = v 2) (h3 : S 5 + -(1024 * S 1) = v 3) (h4 : S 6 + 32768 * S 1 = v 4) :
+  Reach.Q (fun m => Jet.lineSum (Reach.J false) S m + Jet.force false false (Jet.modes v) m) 5 =
+    Six.act (Six.digit false false) v 3 / 2
+Jet.s006 (S : ℕ → Six.K) (v : Six.I → Six.K) (h0 : S 2 + 2 * S 1 = v 0) (_h1 : S 3 + -(8 * S 1) = v 1)
+  (h2 : S 4 + 64 * S 1 = v 2) (h3 : S 5 + -(1024 * S 1) = v 3) (h4 : S 6 + 32768 * S 1 = v 4)
+  (h5 : S 7 + -(2097152 * S 1) = v 5) :
+  Reach.Q (fun m => Jet.lineSum (Reach.J false) S m + Jet.force false false (Jet.modes v) m) 6 =
+    Six.act (Six.digit false false) v 4 / 2
+Jet.s012 (S : ℕ → Six.K) (v : Six.I → Six.K) (h0 : S 2 + 2 * S 1 = v 0) (h1 : S 3 + -(8 * S 1) = v 1) :
+  Reach.Q (fun m => Jet.lineSum (Reach.J true) S m + Jet.force false true (Jet.modes v) m) 2 =
+    Six.act (Six.digit false true) v 0 / 2
+Jet.s013 (S : ℕ → Six.K) (v : Six.I → Six.K) (h0 : S 2 + 2 * S 1 = v 0) (h1 : S 3 + -(8 * S 1) = v 1)
+  (h2 : S 4 + 64 * S 1 = v 2) :
+  Reach.Q (fun m => Jet.lineSum (Reach.J true) S m + Jet.force false true (Jet.modes v) m) 3 =
+    Six.act (Six.digit false true) v 1 / 2
+Jet.s014 (S : ℕ → Six.K) (v : Six.I → Six.K) (h0 : S 2 + 2 * S 1 = v 0) (h1 : S 3 + -(8 * S 1) = v 1)
+  (h2 : S 4 + 64 * S 1 = v 2) (h3 : S 5 + -(1024 * S 1) = v 3) :
+  Reach.Q (fun m => Jet.lineSum (Reach.J true) S m + Jet.force false true (Jet.modes v) m) 4 =
+    Six.act (Six.digit false true) v 2 / 2
+Jet.s015 (S : ℕ → Six.K) (v : Six.I → Six.K) (h0 : S 2 + 2 * S 1 = v 0) (h1 : S 3 + -(8 * S 1) = v 1)
+  (h2 : S 4 + 64 * S 1 = v 2) (h3 : S 5 + -(1024 * S 1) = v 3) (h4 : S 6 + 32768 * S 1 = v 4) :
+  Reach.Q (fun m => Jet.lineSum (Reach.J true) S m + Jet.force false true (Jet.modes v) m) 5 =
+    Six.act (Six.digit false true) v 3 / 2
+Jet.s016 (S : ℕ → Six.K) (v : Six.I → Six.K) (h0 : S 2 + 2 * S 1 = v 0) (h1 : S 3 + -(8 * S 1) = v 1)
+  (h2 : S 4 + 64 * S 1 = v 2) (h3 : S 5 + -(1024 * S 1) = v 3) (h4 : S 6 + 32768 * S 1 = v 4)
+  (h5 : S 7 + -(2097152 * S 1) = v 5) :
+  Reach.Q (fun m => Jet.lineSum (Reach.J true) S m + Jet.force false true (Jet.modes v) m) 6 =
+    Six.act (Six.digit false true) v 4 / 2
+Jet.s102 (S : ℕ → Six.K) (v : Six.I → Six.K) (h0 : S 2 + 2 * S 1 = v 0) (h1 : S 3 + -(8 * S 1) = v 1) :
+  Reach.Q (fun m => Jet.lineSum (Reach.J false) S m + Jet.force true false (Jet.modes v) m) 2 =
+    Six.act (Six.digit true false) v 0 / 2
+Jet.s103 (S : ℕ → Six.K) (v : Six.I → Six.K) (h0 : S 2 + 2 * S 1 = v 0) (h1 : S 3 + -(8 * S 1) = v 1)
+  (h2 : S 4 + 64 * S 1 = v 2) :
+  Reach.Q (fun m => Jet.lineSum (Reach.J false) S m + Jet.force true false (Jet.modes v) m) 3 =
+    Six.act (Six.digit true false) v 1 / 2
+Jet.s104 (S : ℕ → Six.K) (v : Six.I → Six.K) (h0 : S 2 + 2 * S 1 = v 0) (h1 : S 3 + -(8 * S 1) = v 1)
+  (h2 : S 4 + 64 * S 1 = v 2) (h3 : S 5 + -(1024 * S 1) = v 3) :
+  Reach.Q (fun m => Jet.lineSum (Reach.J false) S m + Jet.force true false (Jet.modes v) m) 4 =
+    Six.act (Six.digit true false) v 2 / 2
+Jet.s105 (S : ℕ → Six.K) (v : Six.I → Six.K) (h0 : S 2 + 2 * S 1 = v 0) (h1 : S 3 + -(8 * S 1) = v 1)
+  (h2 : S 4 + 64 * S 1 = v 2) (h3 : S 5 + -(1024 * S 1) = v 3) (h4 : S 6 + 32768 * S 1 = v 4) :
+  Reach.Q (fun m => Jet.lineSum (Reach.J false) S m + Jet.force true false (Jet.modes v) m) 5 =
+    Six.act (Six.digit true false) v 3 / 2
+Jet.s106 (S : ℕ → Six.K) (v : Six.I → Six.K) (h0 : S 2 + 2 * S 1 = v 0) (_h1 : S 3 + -(8 * S 1) = v 1)
+  (h2 : S 4 + 64 * S 1 = v 2) (h3 : S 5 + -(1024 * S 1) = v 3) (h4 : S 6 + 32768 * S 1 = v 4)
+  (h5 : S 7 + -(2097152 * S 1) = v 5) :
+  Reach.Q (fun m => Jet.lineSum (Reach.J false) S m + Jet.force true false (Jet.modes v) m) 6 =
+    Six.act (Six.digit true false) v 4 / 2
+Jet.s112 (S : ℕ → Six.K) (v : Six.I → Six.K) (h0 : S 2 + 2 * S 1 = v 0) (h1 : S 3 + -(8 * S 1) = v 1) :
+  Reach.Q (fun m => Jet.lineSum (Reach.J true) S m + Jet.force true true (Jet.modes v) m) 2 =
+    Six.act (Six.digit true true) v 0 / 2
+Jet.s113 (S : ℕ → Six.K) (v : Six.I → Six.K) (h0 : S 2 + 2 * S 1 = v 0) (h1 : S 3 + -(8 * S 1) = v 1)
+  (h2 : S 4 + 64 * S 1 = v 2) :
+  Reach.Q (fun m => Jet.lineSum (Reach.J true) S m + Jet.force true true (Jet.modes v) m) 3 =
+    Six.act (Six.digit true true) v 1 / 2
+Jet.s114 (S : ℕ → Six.K) (v : Six.I → Six.K) (h0 : S 2 + 2 * S 1 = v 0) (h1 : S 3 + -(8 * S 1) = v 1)
+  (h2 : S 4 + 64 * S 1 = v 2) (h3 : S 5 + -(1024 * S 1) = v 3) :
+  Reach.Q (fun m => Jet.lineSum (Reach.J true) S m + Jet.force true true (Jet.modes v) m) 4 =
+    Six.act (Six.digit true true) v 2 / 2
+Jet.s115 (S : ℕ → Six.K) (v : Six.I → Six.K) (h0 : S 2 + 2 * S 1 = v 0) (h1 : S 3 + -(8 * S 1) = v 1)
+  (h2 : S 4 + 64 * S 1 = v 2) (h3 : S 5 + -(1024 * S 1) = v 3) (h4 : S 6 + 32768 * S 1 = v 4) :
+  Reach.Q (fun m => Jet.lineSum (Reach.J true) S m + Jet.force true true (Jet.modes v) m) 5 =
+    Six.act (Six.digit true true) v 3 / 2
+Jet.s116 (S : ℕ → Six.K) (v : Six.I → Six.K) (h0 : S 2 + 2 * S 1 = v 0) (h1 : S 3 + -(8 * S 1) = v 1)
+  (h2 : S 4 + 64 * S 1 = v 2) (h3 : S 5 + -(1024 * S 1) = v 3) (h4 : S 6 + 32768 * S 1 = v 4)
+  (h5 : S 7 + -(2097152 * S 1) = v 5) :
+  Reach.Q (fun m => Jet.lineSum (Reach.J true) S m + Jet.force true true (Jet.modes v) m) 6 =
+    Six.act (Six.digit true true) v 4 / 2
+Jet.modeStep (r d : Bool) (v : Six.I → Six.K) (k : ℕ) :
+  1 / 2 * Reach.action d (Jet.modes v) k = Jet.modes (fun i => Six.act (Six.digit r d) v i / 2) k
+Jet.rowExact (r d : Bool) (S : ℕ → Six.K) (v : Six.I → Six.K) (i : Six.I) (n : ℕ) (hn : n ≤ 7) (hi : ↑i + 3 ≤ n)
+  (h : ∀ (j : Six.I), ↑j < 6 → ↑j + 2 ≤ n → Reach.Q S (↑j + 2) = v j) :
+  Reach.Q (fun m => Reach.action d S m + Jet.force r d (Jet.modes v) m) (↑i + 2) = Six.act (Six.digit r d) v i / 2
+Jet.QQ (u : Fast.Line) (k : ℕ) : Reach.Q (Reach.Q u) k = Reach.Q u k
+Jet.startMode (R : ℕ) (x : Reach.F) (r : Bool) (n k : ℕ) (hk : k ≤ R) :
+  2 ^ n * Reach.slice r (Fast.initial R x) n k = Jet.modes (Fast.vecAt R x r n) k
+Jet.diagAlong (r d : Bool) : Reach.along r d d = d
+Jet.follow {R : ℕ} {x : Reach.F} {M : ℝ} (hR : 26 ≤ R) (p : 0 ≤ M) (l : Page.light R x M) (r : Bool) (n : ℕ)
+  (hn : R ≤ n) (w : List Bool) (len : w.length ≤ 4) (q : ℕ) (hq : q + w.length = n) :
+  Escape.envelope (Fast.pureWalk (Fast.initial R x) (List.reverse (Jet.pairs w))) (2 ^ w.length * M) ∧
+    (∀ (k : ℕ),
+        k + w.length ≤ 7 →
+          ‖2 ^ q * Reach.slice r (Fast.pureWalk (Fast.initial R x) (List.reverse (Jet.pairs w))) q k -
+                Jet.modes (Jet.iter r (Fast.vecAt R x r n) w) k‖ ≤
+            2 ^ w.length * (Reach.dy 20 * M)) ∧
+      ∃ S,
+        (∀ (k : ℕ), k + w.length ≤ 7 → ‖Fast.model R x r (Jet.pairs w) (q + 1) k - S k‖ ≤ Reach.dy 10 * M) ∧
+          ∀ (i : Six.I), ↑i < 6 → ↑i + 2 + w.length ≤ 7 → Reach.Q S (↑i + 2) = Jet.iter r (Fast.vecAt R x r n) w i
+Jet.actHalf (A : Six.Mat) (v : Six.I → Six.K) : (Six.act A fun i => v i / 2) = fun i => Six.act A v i / 2
+Jet.iterObserved (r : Bool) (v : Six.I → Six.K) (i : Six.I) :
+  Jet.iter r v ((!Six.first i) :: List.replicate (Six.count i) (Six.first i)) (Six.slot i) = Six.observed r v i
+Jet.pathPairs (i : Six.I) :
+  List.reverse (Fast.path i) = Jet.pairs ((!Six.first i) :: List.replicate (Six.count i) (Six.first i))
+Jet.matchAt {R : ℕ} {x : Reach.F} (hR : 26 ≤ R) (p : 0 < Fast.cap R x) : Fast.MatchAt R x
+Jet.estimate {R : ℕ} (hR : 26 ≤ R) : Fast.JetEstimate R
+Jet.signals : ∃ R ≥ 22, Fast.Signals R
+Jet.decay : Formal.Decay
+Share.side {t x : ℕ} {a : ℝ} : a ∈ Set.Ico (↑x / 2 ^ t) ((↑x + 1) / 2 ^ t) ↔ 0 ≤ a ∧ ⌊a * 2 ^ t⌋₊ = x
+Share.inSquare {t x y : ℕ} {p : ℝ × ℝ} :
+  p ∈ Share.square t x y ↔ (0 ≤ p.1 ∧ ⌊p.1 * 2 ^ t⌋₊ = x) ∧ 0 ≤ p.2 ∧ ⌊p.2 * 2 ^ t⌋₊ = y
+Share.refine (a : ℝ) (t s : ℕ) : ⌊a * 2 ^ (t + s)⌋₊ / 2 ^ s = ⌊a * 2 ^ t⌋₊
+Share.regionLayers (k : ℕ) : Share.region k = ⋃ t, Share.layer k t
+Share.grows (k : ℕ) : Monotone (Share.layer k)
+Share.squareArea (t x y : ℕ) : MeasureTheory.volume (Share.square t x y) = ENNReal.ofReal (1 / 4 ^ t)
+Share.squareMeas (t x y : ℕ) : MeasurableSet (Share.square t x y)
+Share.layerArea (k t : ℕ) : (MeasureTheory.volume (Share.layer k t)).toReal = ↑(Ink.squares k t).card / 4 ^ t
+Share.onPage (k : ℕ) : Share.region k ⊆ Share.square 0 0 0
+Share.finite (k : ℕ) : MeasureTheory.volume (Share.region k) ≠ ⊤
+Share.areaLaw (k : ℕ) : MeasureTheory.volume (Share.region k) = Page.law (Ink.B k)
+Share.vanish :
+  Filter.Tendsto (fun k => MeasureTheory.volume (Share.region k)) Filter.atTop (nhds 0) ∧
+    MeasureTheory.volume (⋂ k, Share.region k) = 0
+Share.gridNull : MeasureTheory.volume Share.grid = 0
+Share.closedArea (k : ℕ) : MeasureTheory.volume (Share.closedRegion k) = MeasureTheory.volume (Share.region k)
+Share.vanishClosed : Filter.Tendsto (fun k => MeasureTheory.volume (Share.closedRegion k)) Filter.atTop (nhds 0)

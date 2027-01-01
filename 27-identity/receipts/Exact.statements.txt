@@ -1,0 +1,151 @@
+Formal.read (r : Mult.Series) (i j : ℕ) : (PowerSeries.coeff j) ((PowerSeries.coeff i) (Formal.embed r)) = r (i, j)
+Formal.faithful : Function.Injective ⇑Formal.embed
+Formal.product (a b : Mult.Series) : Formal.embed (Formal.prod a b) = Formal.embed a * Formal.embed b
+Formal.multiply (s : Mult.Series) : Formal.embed (Ink.mulTau s) = Formal.tau * Formal.embed s
+Formal.axisNZ {R : Type} [CommRing R] (nz : 1 + 1 ≠ 0) : (1 + PowerSeries.X) ^ 2 - 1 ≠ 0
+Formal.regular : Function.Injective fun a => Formal.U * Formal.V * a
+Formal.q0 : PowerSeries.constantCoeff Formal.q = 0
+Formal.rt0 : PowerSeries.constantCoeff Formal.rt = 0
+Formal.eps0 : PowerSeries.constantCoeff Formal.eps = 0
+Formal.expand (a : Formal.W) (h : PowerSeries.constantCoeff a = 0) (f : Formal.W) (n : ℕ) :
+  (PowerSeries.coeff n) ((Formal.hom a h) f) =
+    ∑ i ∈ Finset.range (n + 1), (PowerSeries.coeff i) f * (PowerSeries.coeff n) (a ^ i)
+Formal.constHom (a : Formal.W) (h : PowerSeries.constantCoeff a = 0) (f : Formal.W) :
+  PowerSeries.constantCoeff ((Formal.hom a h) f) = PowerSeries.constantCoeff f
+Formal.mulDD (u v : Formal.W) (k : ℕ) :
+  (PowerSeries.coeff k) (u * v) = Mult.D k fun i j => (PowerSeries.coeff i) u * (PowerSeries.coeff j) v
+Formal.posProd (u v : Formal.W) (hu : PowerSeries.constantCoeff u = 0) (hv : PowerSeries.constantCoeff v = 0) (n : ℕ) :
+  (PowerSeries.coeff (n + 2)) (u * v) =
+    Mult.D n fun i j => (PowerSeries.coeff (i + 1)) u * (PowerSeries.coeff (j + 1)) v
+Formal.sqrtLaw : (1 + Formal.rt) ^ 2 = 1 + PowerSeries.X
+Formal.epsilonLaw : (1 + Formal.rt) * Formal.eps = PowerSeries.X
+Formal.sqX : Formal.sq PowerSeries.X = Formal.q
+Formal.sqRoot : Formal.sq Formal.rt = PowerSeries.X
+Formal.sqEps : (1 + PowerSeries.X) * Formal.sq Formal.eps = Formal.q
+Formal.undo (f : Formal.W) : Formal.sq (Formal.sr f) = f
+Formal.get (r : Mult.Series) (i j : ℕ) : (PowerSeries.coeff j) (Formal.row r i) = r (i, j)
+Formal.invol (r : Mult.Series) : Formal.flip (Formal.flip r) = r
+Formal.transposeProd (a b : Mult.Series) : Formal.flip (Formal.prod a b) = Formal.prod (Formal.flip a) (Formal.flip b)
+Formal.runY (f : Formal.W → Formal.W) (r : Mult.Series) (i : ℕ) : Formal.row (Formal.Ymap f r) i = f (Formal.row r i)
+Formal.rows {a b : Mult.Series} (h : ∀ (i : ℕ), Formal.row a i = Formal.row b i) : a = b
+Formal.rowProduct (a b : Mult.Series) (i : ℕ) :
+  Formal.row (Formal.prod a b) i = ∑ j ∈ Finset.range (i + 1), Formal.row a j * Formal.row b (i - j)
+Formal.yProduct (f : Formal.W →+* Formal.W) (a b : Mult.Series) :
+  Formal.Ymap (⇑f) (Formal.prod a b) = Formal.prod (Formal.Ymap (⇑f) a) (Formal.Ymap (⇑f) b)
+Formal.xProduct (f : Formal.W →+* Formal.W) (a b : Mult.Series) :
+  Formal.Xmap (⇑f) (Formal.prod a b) = Formal.prod (Formal.Xmap (⇑f) a) (Formal.Xmap (⇑f) b)
+Formal.rowAy (f : Formal.W) (i : ℕ) : Formal.row (Formal.ay f) i = if i = 0 then f else 0
+Formal.embedY (f : Formal.W) : Formal.embed (Formal.ay f) = PowerSeries.C f
+Formal.embedX (f : Formal.W) : Formal.embed (Formal.ax f) = (PowerSeries.map PowerSeries.C) f
+Formal.ayProduct (f : Formal.W) (r : Mult.Series) (i : ℕ) :
+  Formal.row (Formal.prod (Formal.ay f) r) i = f * Formal.row r i
+Formal.axProduct (f : Formal.W) (r : Mult.Series) (i j : ℕ) :
+  Formal.prod (Formal.ax f) r (i, j) = Mult.D i fun a b => (PowerSeries.coeff a) f * r (b, j)
+Formal.ayAxis (f : Formal.W →+* Formal.W) (a : Formal.W) : Formal.Ymap (⇑f) (Formal.ay a) = Formal.ay (f a)
+Formal.axFixed (f : Formal.W →+* Formal.W) (h : ∀ (c : Six.K), f (PowerSeries.C c) = PowerSeries.C c) (a : Formal.W) :
+  Formal.Ymap (⇑f) (Formal.ax a) = Formal.ax a
+Formal.sx (a : Formal.W) : Formal.Ymap (⇑Formal.sq) (Formal.Xmap (⇑Formal.sq) (Formal.ax a)) = Formal.ax (Formal.sq a)
+Formal.sy (a : Formal.W) : Formal.Ymap (⇑Formal.sq) (Formal.Xmap (⇑Formal.sq) (Formal.ay a)) = Formal.ay (Formal.sq a)
+Formal.swingProd (a b : Mult.Series) : Formal.swing (Formal.prod a b) = Formal.prod (Formal.swing a) (Formal.swing b)
+Formal.yAdd (f : Formal.W →+* Formal.W) (a b : Mult.Series) :
+  Formal.Ymap (⇑f) (a + b) = Formal.Ymap (⇑f) a + Formal.Ymap (⇑f) b
+Formal.swingAdd (a b : Mult.Series) : Formal.swing (a + b) = Formal.swing a + Formal.swing b
+Formal.swingSub (a b : Mult.Series) : Formal.swing (a - b) = Formal.swing a - Formal.swing b
+Formal.coeffRoot (i k : ℕ) : (PowerSeries.coeff k) (Formal.rt ^ i) = Mult.H i k
+Formal.yRoot (s : Mult.Series) (i j : ℕ) :
+  Formal.Ymap (⇑Formal.sr) s (i, j) = ∑ l ∈ Finset.range (j + 1), s (i, l) * Mult.H l j
+Formal.toRoot (s : Mult.Series) : Formal.subRoot s = Formal.Xmap (⇑Formal.sr) (Formal.Ymap (⇑Formal.sr) s)
+Formal.undoY (s : Mult.Series) : Formal.Ymap (⇑Formal.sq) (Formal.Ymap (⇑Formal.sr) s) = s
+Formal.returnRoot (s : Mult.Series) : Formal.swing (Formal.subRoot s) = s
+Formal.corrected (p s k m : ℕ) :
+  Mult.corr Mult.coeff p s k m = (Mult.coeff - Formal.ax Formal.eps) (p, s) * Formal.subRoot Mult.coeff (k, m)
+Formal.entry (i j : ℕ) :
+  Formal.factor (i, j) =
+    (Mult.D i fun l p => Mult.eps l * Mult.coeff (p, j)) +
+      Mult.D i fun p k => Mult.D j fun s m => Mult.corr Mult.coeff p s k m
+Formal.nextEntry (i j : ℕ) :
+  Formal.prod (Formal.ay Formal.eps) Formal.factor (i, j + 1) =
+    Mult.D j fun l z =>
+      (Mult.D i fun a p => Mult.eps (l + 1) * Mult.eps a * Mult.coeff (p, z)) +
+        Mult.D i fun p k => Mult.D z fun s m => Mult.eps (l + 1) * Mult.corr Mult.coeff p s k m
+Formal.fixedSeries : Mult.coeff = Formal.ax Formal.eps - Formal.prod (Formal.ay Formal.eps) Formal.factor
+Formal.shiftStar :
+  Formal.embed (Formal.swing Mult.coeff) =
+    Formal.embed (Formal.ax (Formal.sq Formal.eps)) -
+        Formal.embed (Formal.ax (Formal.sq Formal.eps)) * Formal.embed (Formal.ay (Formal.sq Formal.eps)) *
+          Formal.embed (Formal.swing Mult.coeff) -
+      Formal.embed (Formal.ay (Formal.sq Formal.eps)) *
+          (Formal.embed (Formal.swing Mult.coeff) - Formal.embed (Formal.ax (Formal.sq Formal.eps))) *
+        Formal.tau
+Formal.linSub (a : Ink.Mat) (f g : Formal.W) : Formal.lin a (f - g) = Formal.lin a f - Formal.lin a g
+Formal.rect (a b : Ink.Mat) (r : Mult.Series) :
+  Ink.two a b r = Formal.Ymap (Formal.lin b) (Formal.Xmap (Formal.lin a) r)
+Formal.revRect (a b : Ink.Mat) (r : Mult.Series) :
+  Ink.two a b r = Formal.Xmap (Formal.lin a) (Formal.Ymap (Formal.lin b) r)
+Formal.kapCoeff (e i n : ℕ) : ↑(Conant.kap 2 e i n) = (PowerSeries.coeff n) ((1 + PowerSeries.X) ^ e * Formal.q ^ i)
+Formal.trunc (n k : ℕ) (hk : k ≤ n) (f : Formal.W) :
+  (PowerSeries.coeff k) (Formal.sq f) =
+    (PowerSeries.coeff k) (∑ i ∈ Finset.range (n + 2), PowerSeries.C ((PowerSeries.coeff i) f) * Formal.q ^ i)
+Formal.pullFormula (e : ℕ) (f : Formal.W) :
+  Formal.lin (fun n i => ↑(Conant.kap 2 e i n)) f = (1 + PowerSeries.X) ^ e * Formal.sq f
+Formal.linPull (e : Bool) (f : Formal.W) : Formal.lin (Ink.PP e) f = (1 + PowerSeries.X) ^ e.toNat * Formal.sq f
+Formal.zeroJ (e : Bool) (g : Formal.W) :
+  Formal.lin (Ink.JJ e) (PowerSeries.X * g) = (1 + PowerSeries.X) ^ (1 + e.toNat) * Formal.sq g
+Formal.clearJ (e : Bool) (f : Formal.W) (h : PowerSeries.constantCoeff f = 0) :
+  Formal.q * Formal.lin (Ink.JJ e) f = (1 + PowerSeries.X) * Formal.lin (Ink.PP e) f
+Formal.onAxis (e : Bool) (f : Formal.W) : Formal.lin (Ink.JJ e) (Formal.eps * f) = Formal.lin (Ink.PP e) f
+Formal.pullZero (r : Mult.Series) : Ink.two (Ink.PP false) (Ink.PP false) r = Formal.swing r
+Formal.yLin (e : Bool) (r : Mult.Series) :
+  Formal.Ymap (Formal.lin (Ink.PP e)) r =
+    Formal.prod (Formal.ay ((1 + PowerSeries.X) ^ e.toNat)) (Formal.Ymap (⇑Formal.sq) r)
+Formal.xLin (e : Bool) (r : Mult.Series) :
+  Formal.Xmap (Formal.lin (Ink.PP e)) r =
+    Formal.prod (Formal.ax ((1 + PowerSeries.X) ^ e.toNat)) (Formal.Xmap (⇑Formal.sq) r)
+Formal.pullRule (e f : Bool) (r : Mult.Series) :
+  Formal.embed (Ink.two (Ink.PP e) (Ink.PP f) (Ink.mulTau r)) =
+    Formal.T * Formal.embed (Ink.two (Ink.PP e) (Ink.PP f) r)
+Formal.uX : Formal.U = Formal.embed (Formal.ax Formal.q)
+Formal.xA : Formal.x = Formal.embed (Formal.ax (1 + PowerSeries.X))
+Formal.vY : Formal.V = Formal.embed (Formal.ay Formal.q)
+Formal.yA : Formal.y = Formal.embed (Formal.ay (1 + PowerSeries.X))
+Formal.clearX (r : Mult.Series) (h : ∀ (k : ℕ), r (0, k) = 0) (e : Bool) :
+  Formal.prod (Formal.ax Formal.q) (Formal.Xmap (Formal.lin (Ink.JJ e)) r) =
+    Formal.prod (Formal.ax (1 + PowerSeries.X)) (Formal.Xmap (Formal.lin (Ink.PP e)) r)
+Formal.mulLeft (r : Mult.Series) : Ink.mulTau r = Formal.prod Mult.coeff r
+Formal.xLaw (e f : Bool) (r : Mult.Series) :
+  Formal.U * Formal.embed (Ink.two (Ink.JJ e) (Ink.PP f) (Ink.mulTau r)) =
+    Formal.x * Formal.embed (Ink.two (Ink.PP e) (Ink.PP f) (Ink.mulTau r))
+Formal.boundaryY (e : Bool) (r : Mult.Series) (i : ℕ) :
+  Formal.Xmap (Formal.lin (Ink.JJ e)) (Ink.mulTau r) (i, 0) = Formal.Xmap (Formal.lin (Ink.PP e)) r (i, 0)
+Formal.yLaw (e f : Bool) (r : Mult.Series) :
+  Formal.V *
+      (Formal.embed (Ink.two (Ink.JJ e) (Ink.JJ f) (Ink.mulTau r)) - Formal.embed (Ink.two (Ink.PP e) (Ink.JJ f) r)) =
+    Formal.y *
+      (Formal.embed (Ink.two (Ink.JJ e) (Ink.PP f) (Ink.mulTau r)) - Formal.embed (Ink.two (Ink.PP e) (Ink.PP f) r))
+Formal.xEps : Formal.U = Formal.x * Formal.embed (Formal.ax (Formal.sq Formal.eps))
+Formal.yEps : Formal.V = Formal.y * Formal.embed (Formal.ay (Formal.sq Formal.eps))
+Formal.shifted :
+  Formal.T =
+    Formal.embed (Formal.ax (Formal.sq Formal.eps)) -
+        Formal.embed (Formal.ax (Formal.sq Formal.eps)) * Formal.embed (Formal.ay (Formal.sq Formal.eps)) * Formal.T -
+      Formal.embed (Formal.ay (Formal.sq Formal.eps)) * (Formal.T - Formal.embed (Formal.ax (Formal.sq Formal.eps))) *
+        Formal.tau
+Formal.intertwine (e f : Bool) (r : Mult.Series) : Ink.Residual e f r
+Formal.substitution : Ink.Substitution
+Formal.origin : Ink.Origin
+Formal.counts (u : Escape.Address) : (Escape.walk Page.blank u) (0, 0) = ↑(Ink.countP u)
+Formal.events (k : ℕ) : Ink.B k = Page.ever (k + 1)
+Formal.viaExposure (h : ∃ R ≥ 22, Free.ExposureAt R) : Formal.Decay
+Formal.viaSignal (h : ∃ R ≥ 22, Fast.Signals R) : Formal.Decay
+Formal.viaTrees (h : Bit.NoHardTrees) : Formal.Decay
+Formal.hard :
+  ∀ᵐ (w : Page.Addr) ∂Page.law,
+    w ∈ Page.lost →
+      ∀ (R N : ℕ),
+        ∃ b,
+          ∀ t ≥ b,
+            ∀ (u : Escape.Address),
+              List.length u ≤ N →
+                have x := Escape.walk (Page.orbit w t) u;
+                x ≠ 0 ∧ Bit.thin x ∧ ∀ (a : Reach.Grid), Page.topAt R x a → ¬Page.light R x ‖x a‖
+Formal.fromHeavy {R r : ℕ} {c : ℝ} (hc : 0 < c) (h : Page.HeavyHits R r c Page.law) : Formal.Decay

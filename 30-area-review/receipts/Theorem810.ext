@@ -1,0 +1,138 @@
+Export SHA256 b25929e3d8905fdce8c5ec0b1d4df024d129003719bb491fbbee2e2771316af4
+117 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Jet.QQ
+Jet.a00
+Jet.a01
+Jet.a02
+Jet.a03
+Jet.a04
+Jet.a05
+Jet.a06
+Jet.a10
+Jet.a11
+Jet.a12
+Jet.a13
+Jet.a14
+Jet.a15
+Jet.a16
+Jet.actHalf
+Jet.axisOne
+Jet.colConv
+Jet.colFirst
+Jet.convOne
+Jet.decay
+Jet.diagAlong
+Jet.envSlice
+Jet.eps6
+Jet.estimate
+Jet.follow
+Jet.forceBound
+Jet.iterObserved
+Jet.lineBound
+Jet.lineScale
+Jet.lineSub
+Jet.localForce
+Jet.m0
+Jet.m1
+Jet.m2
+Jet.m3
+Jet.m4
+Jet.m5
+Jet.m6
+Jet.m7
+Jet.matchAt
+Jet.modeStep
+Jet.moveFast
+Jet.nearP
+Jet.normalPull
+Jet.p00
+Jet.p01
+Jet.p02
+Jet.p03
+Jet.p04
+Jet.p05
+Jet.p06
+Jet.p10
+Jet.p11
+Jet.p12
+Jet.p13
+Jet.p14
+Jet.p15
+Jet.p16
+Jet.pathPairs
+Jet.pullDiag
+Jet.pullLow
+Jet.rowConv
+Jet.rowExact
+Jet.rowFirst
+Jet.s002
+Jet.s003
+Jet.s004
+Jet.s005
+Jet.s006
+Jet.s012
+Jet.s013
+Jet.s014
+Jet.s015
+Jet.s016
+Jet.s102
+Jet.s103
+Jet.s104
+Jet.s105
+Jet.s106
+Jet.s112
+Jet.s113
+Jet.s114
+Jet.s115
+Jet.s116
+Jet.signals
+Jet.spread
+Jet.startMode
+Jet.t0
+Jet.t1
+Jet.t2
+Jet.t3
+Jet.t4
+Jet.t5
+Jet.t6
+Jet.tauAxis
+Jet.tauFar
+Jet.tauFarX
+Jet.tauOne
+Jet.trade
+Jet.weightLe
+Jet.weighted
+Share.areaLaw
+Share.closedArea
+Share.finite
+Share.gridNull
+Share.grows
+Share.inSquare
+Share.layerArea
+Share.onPage
+Share.refine
+Share.regionLayers
+Share.side
+Share.squareArea
+Share.squareMeas
+Share.vanish
+Share.vanishClosed
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+[anonymous]:thmDecl Cal.check2._proof_1_1: lean4lean took 1994
+[anonymous]:thmDecl Cal.check0._proof_1_1: lean4lean took 1821
+[anonymous]:thmDecl Cal.check1._proof_1_1: lean4lean took 1989
+checked 41444 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 1.8s (index 0.1s), check 43.6s
+con-leche: stats: check (one worker): 43.656s wall, 1 worker, 41447 records, busy 43.613s (99.9%)
+con-leche: accepted 41447 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 41447 declarations (--verified)
+con-ron exit 0

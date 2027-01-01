@@ -1,0 +1,26 @@
+Fast.tests {R : ℕ} {x : Reach.F} {M : ℝ} (hR : 5 ≤ R) (p : 0 ≤ M) :
+  Page.light R x M ↔ ∀ (r : Bool) (n k : ℕ), R < n → Reach.edge r n k → Fast.weight x r n k ≤ M
+Fast.attained {R : ℕ} {x : Reach.F} (hR : 5 ≤ R) (p : 0 < Fast.cap R x) :
+  ∃ r n k, R < n ∧ Reach.edge r n k ∧ Fast.weight x r n k = Fast.cap R x
+Fast.strictEnv {R : ℕ} {x : Reach.F} {B : ℝ} (p : 0 < B)
+  (h : ∀ (r : Bool) (n : ℕ), R < n → ∀ k < 2, ‖Reach.slice r x n k‖ / 2 ^ n < B) :
+  ∃ b, 0 ≤ b ∧ b < B ∧ Escape.envelope (Fast.initial R x) b
+Fast.same {u v : Six.K} {M : ℝ} (h : ‖u - v‖ < M) (hv : ‖v‖ = M) : ‖u‖ = M
+Fast.shiftHigh {z : Reach.F} {M : ℝ} (p : 0 < M) (u : ‖z‖ ≤ M) (r e : Bool) (n k : ℕ) (hn : 19 ≤ n) (hk : 3 ≤ k)
+  (h : ‖Reach.Q (Reach.slice r z (n + 1)) (k + 1)‖ = M) : ‖Reach.Q (Reach.slice r ((Escape.op e e) z) n) k‖ = M
+Fast.mixedPair : Fast.killing Fast.pair
+Fast.highSignal {R : ℕ} {x : Reach.F} {a : Reach.Grid} (hR : 24 ≤ R) (top : Page.topAt R x a)
+  (bad : ¬Page.light R x ‖x a‖) {b : ℝ} (hb : 0 ≤ b) (sm : b < Fast.cap R x / 4)
+  (env : Escape.envelope (Fast.initial R x) b) (r : Bool) (n k : ℕ) (hn : R < n + 2) (hk : 3 ≤ k)
+  (edgeK : Reach.edge r (n + 2) (k + 2)) (big : ‖Reach.Q (Reach.slice r x (n + 2)) (k + 2)‖ = Fast.cap R x) :
+  Fast.SignalAt R x
+Fast.pathFacts (i : Six.I) : Fast.killing (Fast.path i) ∧ List.length (Fast.path i) ≤ 4 ∧ ↑(Six.slot i) + 2 ≤ 3
+Fast.shortJets {R : ℕ} {x : Reach.F} {a : Reach.Grid} (hR : 26 ≤ R) (top : Page.topAt R x a)
+  (bad : ¬Page.light R x ‖x a‖) (close : Fast.MatchAt R x) (fail : ¬Fast.SignalAt R x) (r : Bool) (n : ℕ) (hn : R ≤ n)
+  (j : Six.I) : ‖Fast.vecAt R x r n j‖ < if ↑j < 6 then Fast.cap R x else Fast.cap R x / 4
+Fast.fastSmall {R : ℕ} {x : Reach.F} {r : Bool} {n : ℕ} (hn : R < n)
+  (h : ∀ (j : Six.I), ‖Fast.vecAt R x r n j‖ < if ↑j < 6 then Fast.cap R x else Fast.cap R x / 4) (k : ℕ) :
+  k < 2 → ‖Reach.slice r x n k‖ / 2 ^ n < Fast.cap R x / 4
+Fast.fromJets {R : ℕ} {x : Reach.F} {a : Reach.Grid} (hR : 26 ≤ R) (top : Page.topAt R x a)
+  (bad : ¬Page.light R x ‖x a‖) (close : Fast.MatchAt R x) : Fast.SignalAt R x
+Fast.jetReduction (est : ∃ R ≥ 26, Fast.JetEstimate R) : ∃ R ≥ 22, Fast.Signals R

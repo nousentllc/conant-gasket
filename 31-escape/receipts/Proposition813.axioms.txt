@@ -1,0 +1,6 @@
+'States.heavyHits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'States.bothCases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'States.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'States.limitForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'States.proposition813' depends on axioms: [propext, Classical.choice, Quot.sound]
+'States.lemma816' depends on axioms: [propext, Classical.choice, Quot.sound]

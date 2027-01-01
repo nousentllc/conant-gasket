@@ -1,0 +1,48 @@
+Export SHA256 6dd15fe60980ea9643cc33104539da6736b032d10fa659e64546348aae223e33
+27 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Cutoff.closedLayers
+Cutoff.halfSub
+Cutoff.measurable
+Cutoff.nested
+Cutoff.nestedClosed
+Cutoff.noLaterBubble
+Cutoff.realShare
+Cutoff.simultaneous
+Cutoff.theorem810
+Cutoff.threshold
+Cutoff.unitPage
+Cutoff.vanishBoth
+Share.areaLaw
+Share.closedArea
+Share.finite
+Share.gridNull
+Share.grows
+Share.inSquare
+Share.layerArea
+Share.onPage
+Share.refine
+Share.regionLayers
+Share.side
+Share.squareArea
+Share.squareMeas
+Share.vanish
+Share.vanishClosed
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+[anonymous]:thmDecl Cal.check2._proof_1_1: lean4lean took 2092
+[anonymous]:thmDecl Cal.check0._proof_1_1: lean4lean took 1822
+[anonymous]:thmDecl Cal.check1._proof_1_1: lean4lean took 2395
+checked 41429 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 1.6s (index 0.1s), check 43.0s
+con-leche: stats: check (one worker): 43.007s wall, 1 worker, 41432 records, busy 42.970s (99.9%)
+con-leche: accepted 41432 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 41432 declarations (--verified)
+con-ron exit 0

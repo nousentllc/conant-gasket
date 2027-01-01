@@ -1,0 +1,30 @@
+Export SHA256 dc94c93ed47ee445a586f472c1555879d4dcdd0895d1f21da7b3e093d27f5507
+12 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Fast.attained
+Fast.fastSmall
+Fast.fromJets
+Fast.highSignal
+Fast.jetReduction
+Fast.mixedPair
+Fast.pathFacts
+Fast.same
+Fast.shiftHigh
+Fast.shortJets
+Fast.strictEnv
+Fast.tests
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+checked 18774 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.3s (index 0.0s), check 5.6s
+con-leche: stats: check (one worker): 5.697s wall, 1 worker, 18778 records, busy 5.693s (99.9%)
+con-leche: accepted 18777 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 18777 declarations (--verified)
+con-ron exit 0

@@ -1,0 +1,179 @@
+diff --git a/0-paper/conant_gasket_complete.tex b/0-paper/conant_gasket_complete.tex
+index ce80a67..53dfc74 100644
+--- a/0-paper/conant_gasket_complete.tex
++++ b/0-paper/conant_gasket_complete.tex
+@@ -951,7 +951,7 @@ again a power series in $\lambda$. Write $J^x_e$ and $J^y_f$ when it acts on one
+ \mathbf R'=y^fQ(x,y^2),\qquad \mathbf P'=x^ey^f\,\mathbf P(x^2,y^2)+J^y_fQ .
+ \]
+ 
+-\begin{lemma}\label{series}\mk{By hand}
++\begin{lemma}\label{series}\mk{By hand; child rule and counts in \textbf{Lean}}
+ There is exactly one power series $\tau(x,y)$, divisible by $\lambda$, with
+ \begin{equation}\label{star}
+ \frac1{\tau(x^2,y^2)}=\frac x{x^2-1}+\frac1{\Theta(x,y)},\qquad \Theta(x,y)=\frac y{y^2-1}+\tau(x,y).
+@@ -1067,7 +1067,7 @@ Apply to these three solutions the three addresses $\emptyset$, $(0,0)$, $(0,1)$
+ \subsubsection*{Reaching the corner}
+ For $R\ge1$ let $|\varphi|_R$ be the maximum over the coefficients with $i,j\le R$ only.
+ 
+-\begin{lemma}\label{reach}\mk{By hand; Steps 1 and 3 in \textbf{Lean}}
++\begin{lemma}\label{reach}\mk{By hand; Steps 1 and 3 and part of Step 2 in \textbf{Lean}}
+ There are $R$, $r$ and $c_0>0$ such that for every $\varphi\ne0$, with probability at least $c_0$, some $\varphi_n\ne0$ satisfies $|\varphi_n|_R\ge2^{-r}|\varphi_n|$.
+ \end{lemma}
+ 
+@@ -1120,9 +1120,9 @@ The following proof of Proposition \ref{escape} is due to Uriel. It uses neither
+ \noindent\textbf{Finite check (F).} \emph{Every scaled coefficient of $\sigma$ is divisible by $4$, the one at $\lambda^2\mu^2$ is not divisible by $8$, and all other scaled coefficients with $i,j\ge2$ are divisible by $8$.}
+ \medskip
+ 
+-\noindent Outside the square $i,j\le5$ all scaled coefficients of $\sigma$ are divisible by $8$, because this property is preserved by every $T_{e,f}$ (\textbf{Lean}). So (F) is a statement about $36$ numbers modulo $8$, and modulo $8$ they depend only on the same $36$ numbers at each earlier stage. Two programs compute them: Uriel's \texttt{certificate.py}, whose matrices Lean then multiplies out, and our \texttt{verify\_corner.py}. That the matrices are those of $T_{e,f}$ has not been proved in Lean. By Lemma \ref{sizes}(c), applied to $\sigma/4$, (F) gives $|T_v\sigma|=\frac14$ for every address $v$.
++\noindent Outside the square $i,j\le5$ all scaled coefficients of $\sigma$ are divisible by $8$, because this property is preserved by every $T_{e,f}$ (\textbf{Lean}). So (F) is a statement about $36$ numbers modulo $8$, and modulo $8$ they depend only on the same $36$ numbers at each earlier stage. Uriel's \texttt{Cal.calibration} proves these comparisons in Lean for the actual operators. The programs \texttt{certificate.py} and \texttt{verify\_corner.py} give separate computations. By Lemma \ref{sizes}(c), applied to $\sigma/4$, (F) gives $|T_v\sigma|=\frac14$ for every address $v$.
+ 
+-\begin{cornerlemma}[Uriel]\mk{\textbf{Lean}, given (F)}
++\begin{cornerlemma}[Uriel]\mk{\textbf{Lean}}
+ Let $|\varphi|_n\ge2^{-r}|\varphi|>0$. Then for every address $v$ there is an address $w$ of length $n+r+9$ or $n+r+10$ with $|T_vT_w\varphi|>\frac1{16}|\varphi|_n$.
+ \end{cornerlemma}
+ 
+@@ -1148,7 +1148,7 @@ Hence $P(L(\varphi)>0)\ge c_0/(17\cdot16^{R+r+9})$.
+ \subsubsection*{Without Step 5}
+ The same tools treat the case $M\le m$ directly. This is also due to Uriel. Here $M$, $m$ and $R$ are those of the proof of Lemma \ref{reach}.
+ 
+-\begin{coreprop}[Uriel]\mk{\textbf{Lean}, given (F)}
++\begin{coreprop}[Uriel]\mk{\textbf{Lean}}
+ If $\varphi\ne0$ and $M\le m$, then $P(L(\varphi)>0)\ge1/(17\cdot16^{2R+12})$.
+ \end{coreprop}
+ 
+@@ -1160,13 +1160,7 @@ So the corner lemma applies to $z$ with $n=0$ and $r=R+2$: for every address $v$
+ 
+ Together with Steps 1 to 4 this proves Proposition \ref{escape} with no compactness at all. If $M>m$, Step 4 gives with probability at least $4^{-4}c_1=\frac1{512}$ a state with $|\varphi_n|_R\ge2^{-6}|\varphi_n|$, and the corner lemma then gives $P(L(\varphi)>0)\ge1/(512\cdot17\cdot16^{R+15})$. So on this route the proof of Theorem \ref{vanish} uses neither the Fredholm alternative, nor a limit of states, nor Lemma \ref{nozero}. The radius $R$ is the only constant that is not given as a number: Steps 2 and 4 ask only that it be large.
+ 
+-In Lean, Uriel's files go on to Theorem \ref{vanish} itself, with the product measure on the digit pairs and a direct limit argument in place of L\'evy's law. The Lean statement has four hypotheses, and until they are proved there the theorem is not Lean-checked:
+-\begin{enumerate}
+-\item (F), in the form of $36$ comparisons between the coefficients of $\sigma$ and the computed table;
+-\item every state reached from the blank page is $\mathbf P+\tau\mathbf R$ with integer sums and a constant term that is not $0$;
+-\item the conclusion of Steps 2 to 4: uniform probability of reaching a large coefficient in the square, when $M>m$;
+-\item almost every point of a bubble for $2^k$ colours reaches a ready cell (Theorem \ref{parity}(c)).
+-\end{enumerate}
++Uriel's Lean proof uses the product measure on digit pairs and a direct limit argument in place of L\'evy's law. For every finite address, \texttt{Formal.counts} identifies the constant coefficient with the integer count from the cell rule, viewed in $\mathbb Q_2$. For $2^{k+1}$ colours, \texttt{Formal.events} identifies the bubble event with the corresponding transfer event. The remaining hypothesis of \texttt{Formal.fromHeavy} is a uniform positive chance of reaching the square with a large coefficient from each reachable heavy state ($M>m$), for some fixed choice of the constants. It suffices to prove visibility at some radius $R\ge22$ (\texttt{Formal.viaExposure}). The all-state assertion of Lemma \ref{reach} remains open in Lean.
+ 
+ \begin{remark}
+ The proof uses compactness three times, so it gives no rate. The numbers suggest that the share is close to $0.8553\cdot2^{-(k-2)}$. For $b=6,10,\dots$ the same plan should work, but we have not carried it out. One part is known to carry over. The fifteen sums $X^iY^jP$ with $i,j\le2$ and $X^iY^jR$ with $i\le1$, $j\le2$ are closed modulo $2$, and for digits $0$ and $1$ their matrices are the same for $b=2,6,10,14$ (Gemini). The larger digits only help: for $b=6,10,14$ all but $16$ of the $2^{15}$ states are sent to $0$ with a chance between $\frac{b-2}{4(b-1)}$ and $\frac{3b-2}{4(b-1)}$, while for $b=2$ there are $256$ exceptions and the chance lies between $\frac14$ and $\frac34$. What is missing for a rate is a bound on how often a cell returns to the exceptional states.
+@@ -1548,7 +1542,7 @@ Several questions that earlier drafts left open have been answered since: bubble
+ \item Which aspect ratios can maximal symmetric patches have (Section \ref{sec:trains})?
+ \item Theorem \ref{unequalpower} says when unequal cuts fill the page. In the exceptional cases, are there bubbles for \emph{every} power of the prime, and does their share tend to $0$?
+ \item Does the blank page with labels in $S_3$ have a white block? For which groups is the white area positive? What is it for the dihedral group of order $16$?
+-\item Lean proofs of Theorems \ref{shapes}, \ref{fate}, \ref{indep} and \ref{blank}, and of the four hypotheses that stand between the Lean statement and Theorem \ref{vanish} (end of Section \ref{sec:vanish}).
++\item Lean proofs of Theorems \ref{shapes}, \ref{fate}, \ref{indep} and \ref{blank}, and of the remaining heavy case needed for Theorem \ref{vanish} (end of Section \ref{sec:vanish}).
+ \item Let the axes be cut in any order that repeats after finitely many levels. We know three kinds of behaviour: the threshold $2^{D+1}$, no white box at all, and white everywhere for every power of two. Gemini conjectures that there is no fourth. It found none among $2628$ schedules: in dimension three all sequences of up to four orders and all sequences of six single cuts, in dimension four all pairs of orders. We have confirmed this count with a separate program. For the third kind one finite computation suffices (the test \texttt{fills} after Theorem \ref{order}).
+ \item What have Terlep and Conant proved about other label groups? As far as we know nothing has been released. Any claim of novelty for the results on colours and groups should wait for the answer.
+ \end{enumerate}
+@@ -1623,7 +1617,7 @@ Cut and paste, \ref{graft} & Proof by hand & \textbf{Lean}; 600 random tests \\
+ Exceptional family, \ref{z}, \ref{exception} & Proof plus finite checks & \textbf{Lean}, without the residues of $z$; Gemini, on an outline \\
+ Bubbles for all $m$, \ref{weights}, \ref{exist} & Gemini's proof; computation modulo $4$ & \textbf{Lean}; Claude; explicit bubbles up to $2^{12}$ colours \\
+ Strict loss at each doubling, \ref{strict} & Proof by hand from \ref{exist} & Claude only; the recipe followed up to $2^8$ colours \\
+-Share tends to $0$, \ref{vanish} & Proof by hand plus one finite check; Lemma \ref{onedim}, Steps 1 and 3 of \ref{reach}, the corner lemma and the limit argument in \textbf{Lean} & Claude and Gemini for Lemmas \ref{nozero} and \ref{reach}, each repaired by Uriel; Gemini for Lemma \ref{onedim} (first proof); Claude replayed Uriel's Lean through five checkers and recomputed (F) \\
++Share tends to $0$, \ref{vanish} & By hand. In \textbf{Lean}: the cell identity, (F), Lemma \ref{onedim}, Steps 1 and 3 and part of Step 2 of \ref{reach}, the corner lemma and the conditional limit & Claude and Gemini for Lemmas \ref{nozero} and \ref{reach}, each repaired by Uriel; Gemini for Lemma \ref{onedim} (first proof); Claude replayed Uriel's Lean through five checkers and recomputed (F) \\
+ Conserved parity, \ref{parity} & Proof plus one $13\times13$ check & Lean for the invariance; uniqueness: Claude and Gemini; (b), (c): Claude only; $K\le16$ computed \\
+ $\frac{17}{40}$, \ref{share} & Exact computation & \textbf{Lean}, by a second proof; Claude and Gemini \\
+ Other exact shares, \ref{fractions} & Exact computation & New prime; Gemini's decimals agree for $(6,8)$, $(2,16)$ \\
+@@ -1680,7 +1674,7 @@ This paper is the product of a human--AI collaboration between the author and th
+ 
+ In separate sessions, OpenAI's ChatGPT through Uriel started from Gemini's findings and the files of the repository. It attacked the results with programs of its own, extended them, repaired the proofs of Lemmas \ref{nozero} and \ref{reach}, found Theorem \ref{oddweights}, proved Theorem \ref{unequalpower} (the exact shares and conserved quantities there are Gemini's), contributed most of Section \ref{sec:beyond}, and wrote the Lean proofs for Theorems \ref{cubes} and \ref{oddweights} and the conditional one for Theorem \ref{vanish}.
+ 
+-\emph{What was checked, and what was not.} Of the $59$ numbered statements, $18$ are proved in Lean and $11$ more in part, $5$ rest on finite computation and $25$ on proofs by hand; the mark on each statement and Table \ref{ledger} say which. Theorem \ref{vanish} is in Lean only under four hypotheses, and the identities that tie its operators to the cell rule are not in Lean. A proof assistant checks that a stated theorem follows from its definitions. Whether those definitions and statements say what the text says has been reviewed only by AI systems. The refereeing by Gemini and Uriel is AI criticism, not human review or peer review. In general the checks cannot be counted as independent: the systems were often given one another's work, and Claude often checked proofs that it had written itself. The author recalls that some cross-checks between Uriel and Co-Scientist were blind, but the record does not show, case by case, which inputs were withheld. The one finding claimed here as made separately is the gap in the first proof of Theorem \ref{shapes}, which Gemini and Claude each found before seeing the other's. No person has checked any of the mathematics, and the paper has not been peer reviewed. Exact model versions were not recorded for all of the work, so none are given.
++\emph{What was checked, and what was not.} Of the $59$ numbered statements, $18$ are proved in Lean and $12$ more in part, $5$ rest on finite computation and $24$ on proofs by hand; the mark on each statement and Table \ref{ledger} say which. Theorem \ref{vanish} still requires a heavy-case estimate in Lean. We count Lemma \ref{series} as partial for the child rule and integer counts. A proof assistant checks that a stated theorem follows from its definitions. Whether those definitions and statements say what the text says has been reviewed only by AI systems. The refereeing by Gemini and Uriel is AI criticism, not human review or peer review. In general the checks cannot be counted as independent: the systems were often given one another's work, and Claude often checked proofs that it had written itself. The author recalls that some cross-checks between Uriel and Co-Scientist were blind, but the record does not show, case by case, which inputs were withheld. The one finding claimed here as made separately is the gap in the first proof of Theorem \ref{shapes}, which Gemini and Claude each found before seeing the other's. No person has checked any of the mathematics, and the paper has not been peer reviewed. Exact model versions were not recorded for all of the work, so none are given.
+ 
+ Justin Candler retains responsibility for contributor attribution, interpretation, the final claims, and release.
+ 
+@@ -1741,7 +1735,7 @@ Lean reports only its three standard axioms \texttt{propext}, \texttt{Classical.
+ No statement of the paper turned out to be wrong. Three became stronger on the way: the converse in Theorem \ref{main} for every doodle, the last part of Theorem \ref{exception} for every $b$ instead of a check for $b=2,6,10$, and Theorem \ref{share} for every cell.
+ 
+ \subsection*{Not formalized}
+-Theorem \ref{vanish}, the longest proof here, is in Lean only in conditional form: the four hypotheses listed at the end of Section \ref{sec:vanish} are open there. Uriel's files are in the folders \texttt{19-reach-budget}, \texttt{22-formal-review} and \texttt{23-decay}. They contain the scaled space over $\mathbb Q_2$, the series $\tau$ built from \eqref{tau}, the operators $T_{e,f}$, Lemma \ref{onedim}, the estimate \eqref{shell} for $\Lambda(r)=r+3$, Step 3 for the full recurrence \eqref{model}, the corner lemma, the case $M\le m$, the product measure and the limit argument (the main statement is \texttt{Page.dyadicDecay}). Claude rebuilt the last folder with its dependencies, and one export of its $260$ theorems passed the hardened Lean kernel and four other checkers, with only the three standard axioms. Not proved there are the substitution identities behind Lemma \ref{series}, which tie $T_{e,f}$ to the cell rule, and the four hypotheses. Also missing are the facets, the dimension, the fate law, the independence of the colours and Proposition \ref{fragile}.
++Theorem \ref{vanish}, the longest proof here, is in Lean conditional on one further estimate (end of Section \ref{sec:vanish}). Uriel's files begin in the folders \texttt{19-reach-budget}, \texttt{22-formal-review} and \texttt{23-decay}. They contain the scaled space over $\mathbb Q_2$, the series $\tau$ built from \eqref{tau}, the operators $T_{e,f}$, Lemma \ref{onedim}, the estimate \eqref{shell} for $\Lambda(r)=r+3$, Step 3 for the full recurrence \eqref{model}, the corner lemma, the case $M\le m$, the product measure and the limit argument (the main statement is \texttt{Page.dyadicDecay}). Claude rebuilt the last folder with its dependencies, and one export of its $260$ theorems passed the hardened Lean kernel and four other checkers, with only the three standard axioms. The later folders \texttt{24-origin}, \texttt{26-closure} and \texttt{27-identity} prove (F) for the actual operators and supply the substitution and event identities. For the address law, \texttt{Formal.fromHeavy} leaves the heavy case alone. An alternative sufficient condition is \texttt{Fast.ModelHits} at some radius at least $22$. Its forced recurrence retains the exact contribution of the fast part. The projected error after at most four steps is bounded by $M/16$ under the hypotheses of \texttt{Fast.trackedQ}. To get the lower bound it now suffices to compare eight observations on every line with the corresponding entries from Step 3, with error strictly less than $M/2$ (\texttt{Fast.jetReduction}). This comparison is open in Lean. The address calculation does not formalize the identification of the digit law with planar area. Also missing are the facets, the dimension, the fate law, the independence of the colours and Proposition \ref{fragile}.
+ 
+ \subsection*{Cubes, weights and orders}
+ Uriel proved Theorem \ref{cubes} without the two fractions (folders \texttt{11-cyclic-lean} and \texttt{12-grid-threshold}, Lean 4.37, no Mathlib). Its main statements are \texttt{Gasket.Grid.critical} and \texttt{Gasket.Grid.coexistence}. Claude rebuilt it, and the export of the second folder passed the hardened Lean kernel and four other checkers, with the three standard axioms. The folder \texttt{13-memory-and-weights} proves Theorem \ref{oddweights} (\texttt{Gasket.Odd.block}, \texttt{sync}, \texttt{bound}, \texttt{both}); it was rebuilt and checked in the same way. The file \texttt{3-checks/GridCylinders.lean} adds that the boxes of the second kind can be chosen so that no box inside them is ever white. Theorem \ref{order} is in the folder \texttt{22-cut-order}, which Claude wrote on Uriel's model of the grid (\texttt{part\_a}, \texttt{part\_a\_never}, \texttt{part\_b}, \texttt{part\_c}, and the test \texttt{fills} with \texttt{fills\_volume}, all in \texttt{Gasket.CutOrder}). Its export passed the hardened Lean kernel and the same four other checkers, with the three standard axioms.
+diff --git a/2-lean/ConantGasket/COVERAGE.md b/2-lean/ConantGasket/COVERAGE.md
+index 337ebe0..f555189 100644
+--- a/2-lean/ConantGasket/COVERAGE.md
++++ b/2-lean/ConantGasket/COVERAGE.md
+@@ -44,20 +44,16 @@ Proposition 5.4(a), the invariance in Theorem 8.5(a), and two statements about `
+ | Theorem 11.4 | odd weights (`Gasket.Odd`) | `13-memory-and-weights` |
+ | Theorem 11.5 | the order of the cuts (`Gasket.CutOrder`) | `22-cut-order` |
+ 
+-## Theorem 8.10: in Lean only under hypotheses
++## Theorem 8.10 remains conditional
+ 
+-`23-decay` proves `Page.dyadicDecay`, a statement about its own transfer operators: under four hypotheses, the measure of a
+-family of events tends to 0. It also contains the corner lemma and the case `M <= m`, both given the finite check (F). It is **not** a Lean proof of
+-Theorem 8.10. Five things are open:
++The earlier `23-decay` statement had four inputs. The newer results use the actual cell rule.
+ 
+-1. `HeavyHits`: the heavy case of Lemma 8.17.
+-2. `Calibration`: 36 comparisons modulo 8 of the actual signal with the finite table.
+-3. The substitution identities behind Lemma 8.11: that the operators are the cell rule.
+-4. `PenWitness`: every orbit from the blank page is given by the two integer pen arrays, with a nonzero count at the origin.
+-5. Event inclusion: the bubbles lie in the "ready" events, and the law on addresses is area.
++- `24-origin` proves (F) on the actual operator (`Cal.calibration`).
++- `27-identity` proves the child substitution identity and the integer count at every finite address (`Formal.counts`). This covers part of Lemma 8.11. The event defined using `Conant.Bubble` for 2^(k+1) colours equals the transfer event (`Formal.events`).
++- `Formal.fromHeavy` needs one uniform reachability estimate for reachable heavy states. Visibility for some R ≥ 22 suffices. The threshold 22 comes from a return estimate. It does not prescribe the exterior radius in Lemma 8.17.
++- `Fast.trackedQ` bounds the projected error by M/16 in a forced model for short killing words. The remaining comparison in `Fast.JetEstimate` asks for errors strictly below M/2 at eight low coefficients per line, uniformly at every level and in both directions. The high-index case then follows from `Fast.fromJets`. The alternative `Formal.viaTrees` assumes `Bit.NoHardTrees`, also open.
+ 
+-`23-decay` does not import `ConantGasket`, so the final statement still has to be joined to `Bubble` in `Rule.lean`.
+-Both use Lean 4.37.0 and the same Mathlib commit.
++The limit concerns the product law on digit pairs. Its geometric interpretation as planar area is separate. Neither the all-state Lemma 8.17 nor Theorem 8.10 has a full Lean proof.
+ 
+ ## Not in Lean
+ 
+diff --git a/README.md b/README.md
+index d3ea50c..3eb72ca 100644
+--- a/README.md
++++ b/README.md
+@@ -8,7 +8,7 @@ At G4G16 (February 2026) Jim Conant showed a fractal drawn by weaving rays acros
+ 
+ **Weakest points:** attack these first. Theorem 8.10 of the paper (the share tends to 0) is the longest proof. Uriel found and repaired gaps in Lemmas 8.16 and 8.17 and has since found a second route that does without the compactness steps (paper, end of Section 8.5), which has had one reader, and on 31 December Gemini found an error in the proof of Lemma 8.16 (it claimed four solutions where there are three; the lemma stands, now with a better bound). Theorem 11.3 (cubes in every dimension): the threshold is in Lean, but the proof written into the paper is new and has had no second reader. Theorem 5.2 of the paper (the list of facet shapes): the list has survived every test, but its written proof has now been repaired twice, and only Claude has checked the present text. Theorem 9.1 for j >= 3 (a white block decides its own future). And two newer proofs that rest partly or wholly on hand work: Theorems 8.5 and 10.3. All AI review rounds are summarized in `5-red-team/review-rounds.md`. `5-red-team/brief.md` is self-contained and can be pasted into any tool; it predates the second round.
+ 
+-**New: the main theorems are now proved in Lean**, from the pen rule on: persistence, white area 1, the classification for every b and m, the exceptional family, 17/40, and cut and paste. See `2-lean/ConantGasket/COVERAGE.md` for exactly what is covered and what is not. Theorem 8.10 is not: Uriel's files in `23-decay` reach it in Lean only under four hypotheses that are still open there, and they are not yet tied to the cell rule. `COVERAGE.md` lists the five open pieces. Theorem 11.5 (the order of the cuts) is in Lean too, from the cube rule, in `22-cut-order`.
++**New: the main theorems are now proved in Lean**, from the pen rule on: persistence, white area 1, the classification for every b and m, the exceptional family, 17/40, and cut and paste. See `2-lean/ConantGasket/COVERAGE.md` for exactly what is covered and what is not. For Theorem 8.10, Lean proves the finite check on the actual operator, the exact cell counts and the bubble event identity. The probability limit still needs a heavy-case argument. The geometric interpretation is separate. Theorem 11.5 (the order of the cuts) is in Lean too, from the cube rule, in `22-cut-order`.
+ 
+ ## Read this
+ 
+@@ -45,7 +45,7 @@ b = parts each gap is cut into. m = number of pen colours. Conant's gasket is b
+ | A blank page has bubbles for every m whose primes divide b | paper, Thm 8.4 | **Lean**, by a shorter version of Co-Scientist's proof; explicit bubbles up to 2^12 colours |
+ | Once a cell is ready, one conserved parity Phi_K tells whether it fills when the number of colours doubles to 2^K | paper, Thm 8.5 | Invariance: Co-Scientist's, **proved in Lean** from the one-level rule. That it decides the fate: Claude's, by hand; computed for K up to 16 |
+ | b=2, m=8: bubbles cover exactly 17/40 of the page | classification, Thm 8 | **Lean**, by a new proof that gives the share in any cell of any picture. Exact computation on a 54-state walk; two other computations agree, one of them by Co-Scientist |
+-| b=2: the share covered by bubbles with 2^k colours tends to 0 as k grows | paper, Thm 8.10 | Proof by hand plus one finite check. Uriel repaired Lemmas 8.16 and 8.17, then gave a route without compactness. **Partly in Lean** (`23-decay`): the theorem there has four open hypotheses and is not yet tied to the cell rule, so it is **not** Lean-checked. Claude replayed those files through five checkers (`24-replay`). `3-checks/verify_corner.py`, `verify_vanishing.py` and `verify_fixed_space.py` check the finite steps |
++| b=2: the share covered by bubbles with 2^k colours tends to 0 as k grows | paper, Thm 8.10 | Proof by hand plus one finite check. Uriel repaired Lemmas 8.16 and 8.17, then gave a route without compactness. **Partly in Lean.** `27-identity` connects the pen rule to the operator. Uniform reachability for heavy states remains open. Claude’s earlier replay (`24-replay`) concerned `23-decay`. `3-checks/verify_corner.py`, `verify_vanishing.py` and `verify_fixed_space.py` check the finite steps |
+ | For b = 2 mod 4, residues of z with the same power of 2 are equally likely, modulo every power of 2 | classification, Prop 9 | **Co-Scientist's proof.** We checked the argument and reran its finite part |
+ | For b=2, a block left blank with 2^j colours already fixes what happens there with 2^(j+1) and 2^(j+2) colours. So each white block of Conant's own gasket is, with 8 colours, all blank (17/40 of the page) or never blank (23/40), and the gasket is the common boundary of the two | fate, Thm 1 and Cor 2 | By hand plus finite exact checks. Co-Scientist found and proved j = 1 on the blank page, and found no error in the rest when asked to break it |
+ | A random point waits 1097/38 = 28.87 levels on average before it is in a white block; nine classes of cell suffice | fate, Thm 3 | Co-Scientist's; recomputed exactly |
+@@ -136,7 +136,7 @@ They are listed because the same traps are easy to fall into again.
+ - We expected bubbles to fill the page whenever every prime of m divides b. The case b=2, m=8 refuted that.
+ - The routine that builds the state space for m = 4, 8, 9 once skipped some rows. It was repaired and everything that used it was rerun.
+ 
+-## Later work (folders 13 to 24)
++## Later work
+ 
+ **Status (31 December 2026).** These folders were merged from `conant-gasket-cosci-review` and `codex/conant-observation-r3`. The merged tree was not rebuilt as a whole. Folder by folder, Claude has rebuilt the Lean in 11 to 15, the twelve modules of `19-reach-budget`, the three of `20-observation`, `22-cut-order`, and `23-decay` with what it imports (`24-replay`). For 16 to 18 it read the statements and stored logs only. Each folder's README states its own evidence and limits. The two folders numbered 16 are separate projects. The main paper uses folders 11 and 12 (Theorem 11.3), 13 (Theorem 11.4), 19, 22-formal-review and 23 (Section 8.5), 21 (Theorem 6.7) and 22-cut-order (Theorem 11.5). The paper in `18-companion` uses folders 13 to 18 and 20.
+ 
+@@ -155,8 +155,11 @@ They are listed because the same traps are easy to fall into again.
+ | [21-unequal](21-unequal/README.md) | Unequal cuts with prime powers: thresholds, and rigorous bounds for 27 colours |
+ | [22-cut-order](22-cut-order/README.md) | The order of the cuts (Theorem 11.5) in Lean |
+ | [22-formal-review](22-formal-review/README.md) | Uriel's formal review: recurrences for prime-power cuts and the probability argument of Theorem 8.10 |
+-| [23-decay](23-decay/README.md) | Uriel: Theorem 8.10 in Lean under four hypotheses. Written as a review request; its links to the private repository do not open |
++| [23-decay](23-decay/README.md) | Uriel: Earlier four-hypothesis reduction for Theorem 8.10, superseded by `27-identity`. Written as a review request; its links to the private repository do not open |
+ | [24-replay](24-replay/README.md) | Claude's independent rebuild of `23-decay` and its five-checker run |
++| [24-origin](24-origin) | Finite check (F) on the actual operator and connection to the pen rule |
++| [26-closure](26-closure) | Return estimates and alternative reductions for Theorem 8.10 |
++| [27-identity](27-identity/README.md) | Exact counts and bubble events, free radius and projected error estimate |
+ | [18-companion](18-companion) | The companion paper, its LaTeX, figures and check programs |
+ 
+ ## Open questions
+@@ -166,7 +169,7 @@ They are listed because the same traps are easy to fall into again.
+ 3. Which aspect ratios can maximal symmetric patches have? With smaller concentric parts allowed, every positive rational ratio occurs.
+ 4. Unequal cuts for a prime power of colours: the thresholds are known (Theorem 6.7). In the exceptional cases, are there bubbles for every power, and does the share tend to 0?
+ 5. Does the gasket with labels in the symmetric group S3 have a white block? None down to level 13. For which groups is the white area positive?
+-6. Lean proofs of what is still missing, above all the five pieces left for Theorem 8.10 (listed in `2-lean/ConantGasket/COVERAGE.md`), then 9.1, 10.1, 10.3, the group results of Section 11 and the facets.
++6. Lean proofs of what is still missing, above all the remaining heavy-case argument for Theorem 8.10 (listed in `2-lean/ConantGasket/COVERAGE.md`), then 9.1, 10.1, 10.3, the group results of Section 11 and the facets.
+ 
+ Settled in the second round: bubbles for every m, the conserved parity, the count on the blank page, trains, and why the fate law is special to halves.
+ 

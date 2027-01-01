@@ -1,0 +1,3 @@
+'Share.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Share.whiteCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Share.eightColours' depends on axioms: [propext, Classical.choice, Quot.sound]

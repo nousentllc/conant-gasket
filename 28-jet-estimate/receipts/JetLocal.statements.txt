@@ -1,0 +1,84 @@
+Jet.nearby {a b c d : Six.K} {m : ℝ} (h : ‖a - b‖ ≤ m) (g : ‖c - d‖ ≤ m) : ‖a + c - (b + d)‖ ≤ m
+Jet.bdiff (A : Reach.Band) {u v : Fast.Line} {k : ℕ} {b : ℝ} (hb : 0 ≤ b) (h : ∀ i ≤ k + 1, ‖u i - v i‖ ≤ b) :
+  ‖Jet.band A u k - Jet.band A v k‖ ≤ b
+Jet.bsize (A : Reach.Band) {x : Reach.F} {B : ℝ} (p : 0 ≤ B) (env : Escape.envelope x B) (r : Bool) {n i k : ℕ}
+  (hi : i ≤ n) (hk : k + 1 ≤ n) : ‖Jet.band A (Reach.slice r x i) k‖ ≤ 2 ^ n * B
+Jet.expand (r : Bool) (A N : Reach.Band) (x : Reach.F) (n k : ℕ) :
+  Reach.slice r (Jet.tens r A N x) n k = ∑ i ∈ Finset.range (n + 2), N.coeff n i * Jet.band A (Reach.slice r x i) k
+Jet.lowPull (e : Bool) (q i : ℕ) (hq : 23 ≤ q) (hi : i < q) : ‖Reach.pull e q i‖ ≤ Reach.dy (13 + q)
+Jet.pLead (r e : Bool) (A : Reach.Band) {x : Reach.F} {B : ℝ} (p : 0 ≤ B) (env : Escape.envelope x B) (q k : ℕ)
+  (hq : 23 ≤ q) (hk : k ≤ 6) :
+  ‖Reach.slice r (Jet.tens r A (Reach.P e) x) q k - Jet.band A (Jet.scaled r x q) k‖ ≤ Reach.dy 13 * B
+Jet.jLead (r e : Bool) (A : Reach.Band) {x : Reach.F} {B : ℝ} (p : 0 ≤ B) (env : Escape.envelope x B) (n k : ℕ)
+  (hn : 22 ≤ n) (hk : k ≤ 6) :
+  ‖2 ^ n * Reach.slice r (Jet.tens r A (Reach.J e) x) n k - Jet.band A (Jet.scaled r x (n + 1)) k / 2‖ ≤ Reach.dy 20 * B
+Jet.axisScaled (k : ℕ) : Mult.tau (k, 0) = Mult.eps k * 2 ^ ReachBudget.tri k
+Jet.eps0 : Mult.eps 0 = 0
+Jet.eps1 : Mult.eps 1 = 1
+Jet.root1 : Mult.root 1 = 1 / 2
+Jet.root2 : Mult.root 2 = -1 / 8
+Jet.eps2 : Mult.eps 2 = -1 / 2
+Jet.root3 : Mult.root 3 = 1 / 16
+Jet.eps3 : Mult.eps 3 = 3 / 8
+Jet.root4 : Mult.root 4 = -5 / 128
+Jet.eps4 : Mult.eps 4 = -5 / 16
+Jet.root5 : Mult.root 5 = 7 / 256
+Jet.eps5 : Mult.eps 5 = 35 / 128
+Jet.eps6 : Mult.eps 6 = -63 / 256
+Jet.halfPair (r e : Bool) (v : Jet.Vec) (k : ℕ) : Reach.action e (Jet.pair v) k / 2 = Jet.pair (Jet.advance r e v) k
+Jet.stepC02 (u : Fast.Line) (v : Jet.Vec) :
+  Reach.Q (Jet.nextLine false false u v) 2 = Jet.advance false false (Jet.project u v) 0
+Jet.stepC03 (u : Fast.Line) (v : Jet.Vec) :
+  Reach.Q (Jet.nextLine false false u v) 3 = Jet.advance false false (Jet.project u v) 1
+Jet.stepC04 (u : Fast.Line) (v : Jet.Vec) :
+  Reach.Q (Jet.nextLine false false u v) 4 = Jet.advance false false (Jet.project u v) 2
+Jet.stepC05 (u : Fast.Line) (v : Jet.Vec) :
+  Reach.Q (Jet.nextLine false false u v) 5 = Jet.advance false false (Jet.project u v) 3
+Jet.stepC06 (u : Fast.Line) (v : Jet.Vec) :
+  Reach.Q (Jet.nextLine false false u v) 6 = Jet.advance false false (Jet.project u v) 4
+Jet.stepC12 (u : Fast.Line) (v : Jet.Vec) :
+  Reach.Q (Jet.nextLine false true u v) 2 = Jet.advance false true (Jet.project u v) 0
+Jet.stepC13 (u : Fast.Line) (v : Jet.Vec) :
+  Reach.Q (Jet.nextLine false true u v) 3 = Jet.advance false true (Jet.project u v) 1
+Jet.stepC14 (u : Fast.Line) (v : Jet.Vec) :
+  Reach.Q (Jet.nextLine false true u v) 4 = Jet.advance false true (Jet.project u v) 2
+Jet.stepC15 (u : Fast.Line) (v : Jet.Vec) :
+  Reach.Q (Jet.nextLine false true u v) 5 = Jet.advance false true (Jet.project u v) 3
+Jet.stepC16 (u : Fast.Line) (v : Jet.Vec) :
+  Reach.Q (Jet.nextLine false true u v) 6 = Jet.advance false true (Jet.project u v) 4
+Jet.stepR02 (u : Fast.Line) (v : Jet.Vec) :
+  Reach.Q (Jet.nextLine true false u v) 2 = Jet.advance true false (Jet.project u v) 0
+Jet.stepR03 (u : Fast.Line) (v : Jet.Vec) :
+  Reach.Q (Jet.nextLine true false u v) 3 = Jet.advance true false (Jet.project u v) 1
+Jet.stepR04 (u : Fast.Line) (v : Jet.Vec) :
+  Reach.Q (Jet.nextLine true false u v) 4 = Jet.advance true false (Jet.project u v) 2
+Jet.stepR05 (u : Fast.Line) (v : Jet.Vec) :
+  Reach.Q (Jet.nextLine true false u v) 5 = Jet.advance true false (Jet.project u v) 3
+Jet.stepR06 (u : Fast.Line) (v : Jet.Vec) :
+  Reach.Q (Jet.nextLine true false u v) 6 = Jet.advance true false (Jet.project u v) 4
+Jet.stepR12 (u : Fast.Line) (v : Jet.Vec) :
+  Reach.Q (Jet.nextLine true true u v) 2 = Jet.advance true true (Jet.project u v) 0
+Jet.stepR13 (u : Fast.Line) (v : Jet.Vec) :
+  Reach.Q (Jet.nextLine true true u v) 3 = Jet.advance true true (Jet.project u v) 1
+Jet.stepR14 (u : Fast.Line) (v : Jet.Vec) :
+  Reach.Q (Jet.nextLine true true u v) 4 = Jet.advance true true (Jet.project u v) 2
+Jet.stepR15 (u : Fast.Line) (v : Jet.Vec) :
+  Reach.Q (Jet.nextLine true true u v) 5 = Jet.advance true true (Jet.project u v) 3
+Jet.stepR16 (u : Fast.Line) (v : Jet.Vec) :
+  Reach.Q (Jet.nextLine true true u v) 6 = Jet.advance true true (Jet.project u v) 4
+Jet.crossBound (k i : Reach.Grid) (t : ℕ) (h : t ≤ Reach.cross k i) : ‖Reach.convEntry Mult.tau k i‖ ≤ Reach.dy t
+Jet.convDown (k i : Reach.Grid) (h : i.1 + 14 ≤ k.1 - i.1 - 3 + (k.2 - i.2 - 3) ∨ i.1 + 14 ≤ Reach.cross k i) :
+  ‖Reach.convEntry Mult.tau k i‖ ≤ Reach.dy (i.1 + 14)
+Jet.crossArith (n i : ℕ) (hn : 22 ≤ n) (hi : i < n) (p : i ≠ 0) : 21 ≤ i * (n - i)
+Jet.off (e : Bool) {x : Reach.F} {B : ℝ} (p : 0 ≤ B) (env : Escape.envelope x B) (k i : Reach.Grid)
+  (h : ‖Reach.convEntry Mult.tau k i‖ ≤ Reach.dy (i.1 + 14)) :
+  ‖Reach.convEntry Mult.tau k i * (Jet.jp e x) i‖ ≤ Reach.dy 13 * B
+Jet.edgeEq (q k j : ℕ) (hj : j ≤ k) : Reach.convEntry Mult.tau (k, q) (j, q) = Jet.edgeCoeff k j
+Jet.edgeUnit (k j : ℕ) (hj : j ≤ k) : ‖Jet.edgeCoeff k j‖ ≤ 1
+Jet.colConv (e : Bool) {x : Reach.F} {B : ℝ} (p : 0 ≤ B) (env : Escape.envelope x B) (q k : ℕ) (hq : 23 ≤ q)
+  (hk : k ≤ 6) : ‖(Jet.conv e x) (k, q) - Jet.extra false e (Jet.scaled false x q) k‖ ≤ Reach.dy 13 * B
+Jet.lastAxis (n k j : ℕ) (hj : j ≤ k) : Reach.convEntry Mult.tau (n + 1, k) (n, j) = if j = k then 2 ^ n else 0
+Jet.rowConv (e : Bool) {x : Reach.F} {B : ℝ} (p : 0 ≤ B) (env : Escape.envelope x B) (n k : ℕ) (hn : 22 ≤ n)
+  (hk : k ≤ 6) : ‖(Jet.conv e x) (n + 1, k) - Jet.extra true e (Jet.scaled true x (n + 1)) k‖ ≤ Reach.dy 13 * B
+Jet.localForce (r e : Bool) {x : Reach.F} {B : ℝ} (p : 0 ≤ B) (env : Escape.envelope x B) (q k : ℕ) (hq : 23 ≤ q)
+  (hk : k ≤ 6) : ‖Reach.slice r (Fast.leak e e x) q k - Jet.force r e (Jet.scaled r x q) k‖ ≤ Reach.dy 13 * B

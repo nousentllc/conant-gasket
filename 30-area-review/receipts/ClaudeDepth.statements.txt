@@ -1,0 +1,11 @@
+Cutoff.nestedSquares {k l : ℕ} (kl : k ≤ l) (t : ℕ) : Ink.squares l t ⊆ Ink.squares k t
+Cutoff.nestedUnion {α : Type} (s : ℕ → Reach.Grid → Set α) : Antitone fun k => ⋃ t, ⋃ g ∈ Ink.squares k t, s t g
+Cutoff.nullIntersection {α : Type} [MeasurableSpace α] {μ : MeasureTheory.Measure α} {s : ℕ → Set α}
+  (lim : Filter.Tendsto (fun k => μ (s k)) Filter.atTop (nhds 0)) : μ (⋂ k, s k) = 0
+Cutoff.eventuallyOut {α : Type} [MeasurableSpace α] {μ : MeasureTheory.Measure α} {s : ℕ → Set α} (nested : Antitone s)
+  (null : μ (⋂ k, s k) = 0) : ∀ᵐ (z : α) ∂μ, ∃ K, ∀ k ≥ K, z ∉ s k
+Cutoff.gridBound (k t : ℕ) : ↑(Ink.squares k t).card / 4 ^ t ≤ (Page.law (Ink.B k)).toReal
+Cutoff.realLimit : Filter.Tendsto (fun k => (Page.law (Ink.B k)).toReal) Filter.atTop (nhds 0)
+Cutoff.uniformDepth (ε : ℝ) (h : 0 < ε) : ∃ K, ∀ k ≥ K, ∀ (t : ℕ), ↑(Ink.squares k t).card / 4 ^ t < ε
+Cutoff.anyDepth (t : ℕ → ℕ) : Filter.Tendsto (fun k => ↑(Ink.squares k (t k)).card / 4 ^ t k) Filter.atTop (nhds 0)
+Cutoff.almostEveryAddress : ∀ᵐ (w : Page.Addr) ∂Page.law, ∃ K, ∀ k ≥ K, ∀ (n : ℕ), ¬Ink.white k (Page.pre w n)

@@ -1,0 +1,4 @@
+Share.positive (k : ℕ) : 0 < MeasureTheory.volume (Share.region k)
+Share.whiteCount (k t : ℕ) :
+  ↑(Ink.squares k t).card / 4 ^ t = Conant.whiteShare 2 (Conant.blank (ZMod (2 ^ (k + 1)))) 0 0 t
+Share.eightColours : (MeasureTheory.volume (Share.region 2)).toReal = 17 / 40

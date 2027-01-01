@@ -44,23 +44,29 @@ Proposition 5.4(a), the invariance in Theorem 8.5(a), and two statements about `
 | Theorem 11.4 | odd weights (`Gasket.Odd`) | `13-memory-and-weights` |
 | Theorem 11.5 | the order of the cuts (`Gasket.CutOrder`) | `22-cut-order` |
 
-## Theorem 8.10: in Lean only under hypotheses
+## Theorem 8.10: in Lean since 1 January 2027
 
-`Bit.endpoints` in `26-closure` is about `Bubble` from `Rule.lean`: under two hypotheses the share of white grid cells for
-`2^(k+1)` colours has a limit for each `k`, and these limits tend to 0. It is **not** a Lean proof of Theorem 8.10. Two things are open, and both are needed:
+`Cutoff.theorem810` in `30-area-review` is the theorem as printed: for the blank page with `b = 2`, the region covered by bubbles for
+`2^n` colours has an area that tends to 0, and the intersection over all `n >= 1` has area 0. Bubbles are `Bubble` from `Rule.lean`, area is
+Lebesgue measure on the plane, and there are no further hypotheses. `Share.vanish` in `29-page-area` is the same for `2^(k+1)` colours.
 
-1. `Ink.Origin`: for every address, the constant coefficient of the transferred state is the integer pen count. This is what ties
-   the operators to the cell rule (Lemma 8.11). `Ink.childIff` reduces the child identity to one equation, which is not proved.
-2. Either `Bit.Exposure` or `Bit.NoHardTrees`. The first says that a short prefix brings out a visible line, with the square fixed
-   at 22; it implies `Page.HeavyHits 22 6 (7/256)`. `Ink.bubbleDecay` accepts `Page.HeavyHits` with any constants, so a
-   counterexample at 22 would not refute the heavy case of Lemma 8.17.
+| Paper | Lean | Folder |
+|---|---|---|
+| Theorem 8.10 | `Cutoff.theorem810`, `Share.vanish` | `30-area-review`, `29-page-area` |
+| Proposition 8.13, for every nonzero state | `States.proposition813` | `31-escape` |
+| Lemma 8.16 | `States.lemma816` | `31-escape` |
+| Lemma 8.11, in part: the child rule and the integer counts | `Formal.intertwine`, `Formal.counts` | `27-identity` |
+| Lemma 8.17, in part: the case `M > m`, for every state | `States.heavyHits` | `31-escape` |
+| The corner lemma and the case `M <= m` after it | in `Corner.lean`, `Soft.lean`; the finite check (F) is `Cal.calibration` | `23-decay`, `24-origin` |
 
-Settled since `23-decay`, which had four hypotheses: `Calibration`, that is the finite check (F), is proved (`Cal.calibration`, `24-origin`),
-so the corner lemma and the case `M <= m` hold without it. Given `Ink.Origin`, the bubble events equal the norm events (`Ink.eventExact`).
-The law on addresses gives the limit of the grid-cell shares with no hypothesis (`Ink.area`). `Page.PenWitness` is not needed in this form.
+Two guards on the definition of the region: its area is positive for every `k` (`Share.positive`), and it is exactly 17/40 for eight colours
+(`Share.eightColours`), a value with a separate proof in `Eight.lean`.
 
-`24-origin`, `25-grid` and `26-closure`: 275 named theorems, each passed by five checkers in Uriel's run. Claude checked the logs, hashes and
-statements and did not rebuild them. All use Lean 4.37.0 and the same Mathlib commit.
+The estimate for `M > m` has two Lean versions, one by Uriel (`28-jet-estimate`) and one by Claude (`29-page-area`). Both follow the same proof
+by hand, so they are not two independent arguments. Each uses the namespace `Jet`, so they cannot be imported together.
+
+All of it uses Lean 4.37.0 and the same Mathlib commit. Each folder's theorems passed the five checkers with everything they use. Not in Lean: Lemma 8.17 for `M <= m`, which
+the proof does not need, and any rate.
 
 ## Not in Lean
 

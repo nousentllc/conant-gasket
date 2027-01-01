@@ -1,0 +1,17 @@
+Fast.snoc (x : Reach.F) (w : Escape.Address) (d : Bool × Bool) :
+  Escape.walk x (w ++ [d]) = (Escape.op d.1 d.2) (Escape.walk x w) ∧
+    Fast.pureWalk x (w ++ [d]) = (Fast.pureStep d.1 d.2) (Fast.pureWalk x w)
+Fast.tracking {R : ℕ} {x : Reach.F} {M : ℝ} (hR : 5 ≤ R) (p : 0 ≤ M) (l : Page.light R x M)
+  (core : ∀ (i : Reach.Grid), Reach.rad i ≤ R → ‖x i‖ ≤ M) (r : Bool) (w : Escape.Address) (n : ℕ) (hn : 19 ≤ n)
+  (start : R < n + List.length w) (len : List.length w ≤ 4) (k : ℕ) :
+  Reach.edge r n k →
+    ‖Reach.slice r (Escape.walk x (List.reverse w) - Fast.pureWalk (Fast.initial R x) (List.reverse w)) n k -
+          Fast.model R x r w n k‖ ≤
+      M / 16
+Fast.trackedQ {R : ℕ} {x : Reach.F} {M : ℝ} (hR : 5 ≤ R) (p : 0 ≤ M) (l : Page.light R x M)
+  (core : ∀ (i : Reach.Grid), Reach.rad i ≤ R → ‖x i‖ ≤ M) (r : Bool) (w : Escape.Address) (kill : Fast.killing w)
+  (n k : ℕ) (hn : 19 ≤ n) (start : R < n + List.length w) (len : List.length w ≤ 4) (hk : Reach.edge r n k) :
+  ‖Reach.Q (Reach.slice r (Escape.walk x w) n) k - Reach.Q (Fast.model R x r (List.reverse w) n) k‖ ≤ M / 16
+Fast.modelSignal {R : ℕ} {x : Reach.F} {a : Reach.Grid} (hR : 5 ≤ R) (top : Page.topAt R x a)
+  (bad : ¬Page.light R x ‖x a‖) (s : Fast.ModelHit R x) : Fast.SignalAt R x
+Fast.reduction (s : ∃ R ≥ 22, Fast.ModelHits R) : ∃ R ≥ 22, Fast.Signals R

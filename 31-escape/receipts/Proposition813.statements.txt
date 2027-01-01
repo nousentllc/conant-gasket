@@ -1,0 +1,20 @@
+States.heavyHits {x : Reach.F} {a : Reach.Grid} (top : Page.topAt 26 x a) (bad : ¬Page.light 26 x ‖x a‖) :
+  Page.Hits 26 6 (1 / 512) Page.law x
+States.bothCases (R r : ℕ) (ρ : ℝ) (hp : 0 < ρ)
+  (fast : ∀ (x : Reach.F) (a : Reach.Grid), Page.topAt R x a → ¬Page.light R x ‖x a‖ → Page.Hits R r ρ Page.law x) :
+  ∃ c, 0 < c ∧ ∀ (x : Reach.F), x ≠ 0 → c ≤ (Page.law (Page.stays x)).toReal
+States.uniform : ∃ c, 0 < c ∧ ∀ (x : Reach.F), x ≠ 0 → c ≤ (Page.law (Page.stays x)).toReal
+States.limitForm (x : Reach.F) (w : Page.Addr) :
+  w ∈ Page.stays x ↔ ∃ l, 0 < l ∧ Filter.Tendsto (fun t => ‖Escape.walk x (Page.pre w t)‖) Filter.atTop (nhds l)
+States.proposition813 :
+  ∃ c,
+    0 < c ∧
+      ∀ (x : Reach.F),
+        x ≠ 0 →
+          c ≤
+            (Page.law
+                {w |
+                  ∃ l, 0 < l ∧ Filter.Tendsto (fun t => ‖Escape.walk x (Page.pre w t)‖) Filter.atTop (nhds l)}).toReal
+States.lemma816 (x : Reach.F)
+  (h : ∀ᵐ (w : Page.Addr) ∂Page.law, Filter.Tendsto (fun t => ‖Escape.walk x (Page.pre w t)‖) Filter.atTop (nhds 0)) :
+  x = 0

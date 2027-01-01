@@ -1,0 +1,5 @@
+'Fast.snoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fast.tracking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fast.trackedQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fast.modelSignal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fast.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]

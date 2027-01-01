@@ -1,0 +1,107 @@
+Export SHA256 56b6d5290bc98c106b9dc480a123eaadfe12ba9a6815e89538a538a414c4c116
+86 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Formal.axFixed
+Formal.axProduct
+Formal.axisNZ
+Formal.ayAxis
+Formal.ayProduct
+Formal.boundaryY
+Formal.clearJ
+Formal.clearX
+Formal.coeffRoot
+Formal.constHom
+Formal.corrected
+Formal.counts
+Formal.embedX
+Formal.embedY
+Formal.entry
+Formal.eps0
+Formal.epsilonLaw
+Formal.events
+Formal.expand
+Formal.faithful
+Formal.fixedSeries
+Formal.fromHeavy
+Formal.get
+Formal.hard
+Formal.intertwine
+Formal.invol
+Formal.kapCoeff
+Formal.linPull
+Formal.linSub
+Formal.mulDD
+Formal.mulLeft
+Formal.multiply
+Formal.nextEntry
+Formal.onAxis
+Formal.origin
+Formal.posProd
+Formal.product
+Formal.pullFormula
+Formal.pullRule
+Formal.pullZero
+Formal.q0
+Formal.read
+Formal.rect
+Formal.regular
+Formal.returnRoot
+Formal.revRect
+Formal.rowAy
+Formal.rowProduct
+Formal.rows
+Formal.rt0
+Formal.runY
+Formal.shiftStar
+Formal.shifted
+Formal.sqEps
+Formal.sqRoot
+Formal.sqX
+Formal.sqrtLaw
+Formal.substitution
+Formal.swingAdd
+Formal.swingProd
+Formal.swingSub
+Formal.sx
+Formal.sy
+Formal.toRoot
+Formal.transposeProd
+Formal.trunc
+Formal.uX
+Formal.undo
+Formal.undoY
+Formal.vY
+Formal.viaExposure
+Formal.viaSignal
+Formal.viaTrees
+Formal.xA
+Formal.xEps
+Formal.xLaw
+Formal.xLin
+Formal.xProduct
+Formal.yA
+Formal.yAdd
+Formal.yEps
+Formal.yLaw
+Formal.yLin
+Formal.yProduct
+Formal.yRoot
+Formal.zeroJ
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+[anonymous]:thmDecl Cal.check2._proof_1_1: lean4lean took 1412
+[anonymous]:thmDecl Cal.check0._proof_1_1: lean4lean took 1318
+[anonymous]:thmDecl Cal.check1._proof_1_1: lean4lean took 1578
+checked 34501 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.9s (index 0.0s), check 23.4s
+con-leche: stats: check (one worker): 23.406s wall, 1 worker, 34504 records, busy 23.388s (99.9%)
+con-leche: accepted 34504 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 34504 declarations (--verified)
+con-ron exit 0

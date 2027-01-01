@@ -1,0 +1,30 @@
+Export SHA256 b43a327a1f2711623efd7ea44c94c6dbd23913a8307af7ab6bc823607ff7fa22
+9 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Cutoff.almostEveryAddress
+Cutoff.anyDepth
+Cutoff.eventuallyOut
+Cutoff.gridBound
+Cutoff.nestedSquares
+Cutoff.nestedUnion
+Cutoff.nullIntersection
+Cutoff.realLimit
+Cutoff.uniformDepth
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+[anonymous]:thmDecl Cal.check2._proof_1_1: lean4lean took 1970
+[anonymous]:thmDecl Cal.check0._proof_1_1: lean4lean took 1919
+[anonymous]:thmDecl Cal.check1._proof_1_1: lean4lean took 2035
+checked 34882 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 1.3s (index 0.1s), check 33.2s
+con-leche: stats: check (one worker): 33.213s wall, 1 worker, 34885 records, busy 33.187s (99.9%)
+con-leche: accepted 34885 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 34885 declarations (--verified)
+con-ron exit 0

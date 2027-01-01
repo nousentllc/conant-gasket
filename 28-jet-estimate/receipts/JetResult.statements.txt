@@ -1,0 +1,47 @@
+Jet.halfDiff {b : ℝ} {u v : Six.K} (h : ‖u - v‖ ≤ b) : ‖u / 2 - v / 2‖ ≤ 2 * b
+Jet.forceDiff (r e : Bool) {b : ℝ} {u v : Fast.Line} {k : ℕ} (p : 0 ≤ b) (h : ∀ i ≤ k + 1, ‖u i - v i‖ ≤ b) :
+  ‖Jet.force r e u k - Jet.force r e v k‖ ≤ 2 * b
+Jet.trackNext {q a : ℕ} {M : ℝ} {r : Bool} {x : Reach.F} {v : Jet.Vec} (p : 0 ≤ M) (h : Jet.tracks (q + 1) a M r x v)
+  (env : Escape.envelope x (2 ^ a * M)) (hq : 22 ≤ q) (e : Bool) :
+  Jet.tracks q (a + 1) M r ((Fast.pureStep e e) x) (Jet.advance r e v)
+Jet.closeNext {q a : ℕ} {M : ℝ} {r : Bool} {x : Reach.F} {v : Jet.Vec} (p : 0 ≤ M) (h : Jet.tracks q a M r x v)
+  (env : Escape.envelope x (2 ^ a * M)) (hq : 23 ≤ q) (ha : a ≤ 3) (e : Bool) (k : ℕ) (hk : k + a ≤ 6) :
+  ‖Reach.slice r (Fast.leak e e x) q k - Jet.force r e (Jet.pair v) k‖ ≤ M / 1024
+Jet.seed {R n : ℕ} (hR : 26 ≤ R) (hn : R ≤ n) (x : Reach.F) (r : Bool) :
+  Jet.tracks n 0 (Fast.cap R x) r (Fast.initial R x) (Fast.vecAt R x r n)
+Jet.step (r e : Bool) (u : Fast.Line) (v : Jet.Vec) (i : Six.I) (h : ↑i ≤ 4) :
+  Reach.Q (Jet.nextLine r e u v) (↑i + 2) = Jet.advance r e (Jet.project u v) i
+Jet.triangle (r e : Bool) (i j : Six.I) : ↑i ≤ 4 → ↑j < 6 → ↑i + 1 < ↑j → Six.digit r e i j = 0
+Jet.fitsNext {a : ℕ} {u : Fast.Line} {v : Jet.Vec} (h : Jet.fits a u v) (r e : Bool) :
+  Jet.fits (a + 1) (Jet.nextLine r e u v) (Jet.advance r e v)
+Jet.normalized (r : Bool) (v : Jet.Vec) (w : Escape.Address) :
+  Jet.runVec r v w = fun i => Jet.rawRun r v w i / 2 ^ List.length w
+Jet.pathRead (r : Bool) (v : Jet.Vec) (i : Six.I) :
+  Jet.runVec r v (List.reverse (Fast.path i)) (Six.slot i) = Six.observed r v i
+Jet.aligned (i : Six.I) (d : Bool × Bool) : d ∈ List.reverse (Fast.path i) → d.2 = d.1
+Jet.qAgain (u : Fast.Line) (i : ℕ) : Reach.Q (Reach.Q u) i = Reach.Q u i
+Jet.evolve {R : ℕ} (hR : 26 ≤ R) (x : Reach.F) (r : Bool) (w : Escape.Address) (align : ∀ d ∈ w, d.2 = d.1)
+  (len : List.length w ≤ 4) (q : ℕ) (start : R ≤ q + List.length w) :
+  have M := Fast.cap R x;
+  have v := Jet.runVec r (Fast.vecAt R x r (q + List.length w)) w;
+  have z := Fast.pureWalk (Fast.initial R x) (List.reverse w);
+  Escape.envelope z (2 ^ List.length w * M) ∧
+    Jet.tracks q (List.length w) M r z v ∧
+      ∃ u,
+        Jet.fits (List.length w) u v ∧
+          ∀ (k : ℕ), k + List.length w ≤ 7 → ‖Fast.model R x r w (q + 1) k - u k‖ ≤ M / 1024
+Jet.estimate {R : ℕ} (hR : 26 ≤ R) (x : Reach.F) (r : Bool) (n : ℕ) (hn : R ≤ n) (i : Six.I) :
+  ‖Six.observed r (Fast.vecAt R x r n) i - Fast.reading R x r n i‖ ≤ Fast.cap R x / 1024
+Jet.matchPositive {R : ℕ} (hR : 26 ≤ R) {x : Reach.F} (p : 0 < Fast.cap R x) : Fast.MatchAt R x
+Jet.fullError {R : ℕ} (hR : 26 ≤ R) {x : Reach.F} {a : Reach.Grid} (top : Page.topAt R x a)
+  (bad : ¬Page.light R x ‖x a‖) (r : Bool) (n : ℕ) (hn : R ≤ n) (i : Six.I) :
+  ‖Six.observed r (Fast.vecAt R x r n) i -
+        Reach.Q (Reach.slice r (Escape.walk x (Fast.path i)) (n + 1 - List.length (Fast.path i))) (↑(Six.slot i) + 2)‖ ≤
+    Fast.cap R x / 16
+Jet.heavy {R : ℕ} (hR : 26 ≤ R) {x : Reach.F} {a : Reach.Grid} (top : Page.topAt R x a) (bad : ¬Page.light R x ‖x a‖) :
+  Fast.SignalAt R x
+Jet.uniform {R : ℕ} (hR : 26 ≤ R) : Fast.JetEstimate R
+Jet.radius26 : Fast.JetEstimate 26
+Jet.signals26 : Fast.Signals 26
+Jet.decay : Formal.Decay
+Jet.addressLimit : Page.law (⋂ k, Ink.B k) = 0 ∧ Filter.Tendsto (⇑Page.law ∘ Ink.B) Filter.atTop (nhds 0)

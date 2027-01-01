@@ -1,0 +1,115 @@
+Separation 40 stored roots
+Forced 5 stored roots
+WindowProof 12 stored roots
+Exact 86 stored roots
+JetLocal 51 verified receipts
+JetResult 22 verified receipts
+TailBudget
+Six
+Recovery
+Space
+Operators
+Decay
+Shell
+Projection
+Moving
+Infinite
+Words
+Sharp
+Vanish
+Protected
+Radicals
+Growth
+Tau
+Multiplier
+Difference
+Low
+FilterD
+Cylinders
+Observe
+Signal
+Parity
+Invariant
+Corner
+Truncate
+Residue
+Uniform
+Restart
+Prepend
+Fair
+Envelope
+Soft
+Core
+Pens
+Reduction
+Bernoulli
+ConantGasket/Rule
+ConantGasket/NoBubble
+ConantGasket/NoBubble.lean:83:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+ConantGasket/NoBubble.lean:186:27: warning: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ConantGasket/Transfer
+Digits
+Coeffs
+TauSquare
+Formula
+Steps
+Lift
+Transport
+Calibrated
+Cells
+Coverage
+Origin
+Criterion
+Encode
+Tiles
+Pairing
+Peak
+Quotient
+Landing
+Count
+Return
+Bridge
+Bands
+Conjugacy
+Defect
+Cancellation
+EscapeTest
+Endpoints
+Radius
+Leakage
+Modes
+Layer
+Kill
+Threshold
+Tracking
+Attainment
+High
+JetWindow
+Realize
+RadicalLaw
+Rect
+RootMap
+SeriesBands
+Axes
+Identity
+Route
+JetBand
+JetIdeal
+JetCol0
+JetCol1
+JetRow0
+JetRow1
+JetConv
+JetTransport
+JetMatrix
+JetPath
+JetClosure
+Rebuilt 98 modules

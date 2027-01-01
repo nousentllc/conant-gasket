@@ -1,0 +1,69 @@
+Export SHA256 4aeb2e4e0619004de305aa187fb66746118a5fe7c88af4a69f73e46f2b49c5c1
+51 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Jet.axisScaled
+Jet.bdiff
+Jet.bsize
+Jet.colConv
+Jet.convDown
+Jet.crossArith
+Jet.crossBound
+Jet.edgeEq
+Jet.edgeUnit
+Jet.eps0
+Jet.eps1
+Jet.eps2
+Jet.eps3
+Jet.eps4
+Jet.eps5
+Jet.eps6
+Jet.expand
+Jet.halfPair
+Jet.jLead
+Jet.lastAxis
+Jet.localForce
+Jet.lowPull
+Jet.nearby
+Jet.off
+Jet.pLead
+Jet.root1
+Jet.root2
+Jet.root3
+Jet.root4
+Jet.root5
+Jet.rowConv
+Jet.stepC02
+Jet.stepC03
+Jet.stepC04
+Jet.stepC05
+Jet.stepC06
+Jet.stepC12
+Jet.stepC13
+Jet.stepC14
+Jet.stepC15
+Jet.stepC16
+Jet.stepR02
+Jet.stepR03
+Jet.stepR04
+Jet.stepR05
+Jet.stepR06
+Jet.stepR12
+Jet.stepR13
+Jet.stepR14
+Jet.stepR15
+Jet.stepR16
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+checked 18037 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.3s (index 0.0s), check 6.4s
+con-leche: stats: check (one worker): 6.478s wall, 1 worker, 18041 records, busy 6.473s (99.9%)
+con-leche: accepted 18040 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 18040 declarations (--verified)
+con-ron exit 0

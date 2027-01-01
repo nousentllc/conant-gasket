@@ -1,0 +1,64 @@
+Free.grow {x : Reach.F} {R : ℕ} (hR : 22 ≤ R) (h : Page.Hits 22 6 (1 / 512) Page.law x) :
+  Page.Hits R 6 (1 / 512) Page.law x
+Free.hit {x : Reach.F} {R : ℕ} (hR : 22 ≤ R) (w : Escape.Address) (hw : List.length w ≤ 4)
+  (p : Free.peak (Escape.walk x w)) : Page.Hits R 6 (1 / 512) Page.law x
+Free.heavy {R : ℕ} (hR : 22 ≤ R) (h : Free.ExposureAt R) : Page.HeavyHits R 6 (1 / 512) Page.law
+Free.decay (o : Ink.Origin) (h : ∃ R ≥ 22, Free.ExposureAt R) :
+  Page.law (⋂ k, Ink.B k) = 0 ∧ Filter.Tendsto (⇑Page.law ∘ Ink.B) Filter.atTop (nhds 0)
+Fast.exactSplit (e f : Bool) (x h : Reach.F) :
+  (Escape.op e f) x - (Fast.pureStep e f) h = (Escape.op e f) (x - h) + Fast.leak e f h
+Fast.pullGain (e : Bool) (k i : ℕ) : ‖Reach.pull e k i‖ ≤ Reach.dy i
+Fast.cancelWeight (i : ℕ) (b : ℝ) : Reach.dy i * (2 ^ i * b) = b
+Fast.scaledPP (e f : Bool) (h : Reach.F) (b : ℝ) (hb : 0 ≤ b) (env : Escape.envelope h b) :
+  ‖(Reach.tensor (Reach.P e) (Reach.P f)).op h‖ ≤ b
+Fast.scaledJP (e f : Bool) (h : Reach.F) (b : ℝ) (hb : 0 ≤ b) (env : Escape.envelope h b) (k : Reach.Grid) :
+  ‖((Reach.tensor (Reach.J e) (Reach.P f)).op h) k‖ ≤ 2 ^ k.1 * (2 * b)
+Fast.convGain (k i : Reach.Grid) : ‖Reach.convEntry Mult.tau k i‖ ≤ Reach.dy i.1
+Fast.leakBound (e f : Bool) (h : Reach.F) (b : ℝ) (hb : 0 ≤ b) (env : Escape.envelope h b) : ‖Fast.leak e f h‖ ≤ 2 * b
+Fast.propagation (w : Escape.Address) (x h : Reach.F) (b : ℝ) (hb : 0 ≤ b) (env : Escape.envelope h b)
+  (seed : ‖x - h‖ ≤ b) : ‖Escape.walk x w - Fast.pureWalk h w‖ ≤ 2 ^ List.length w * b
+Fast.deltaJ (e : Bool) (k : ℕ) : Reach.action e Fast.one k = if e = true then Fast.one k else 0
+Fast.jOne (i k : ℕ) : Conant.jap 2 1 (i + 1) k = Conant.kap 2 0 (i + 1) k + Conant.kap 2 0 i k
+Fast.telescope (k n : ℕ) : ∑ i ∈ Finset.range (n + 1), Conant.jap 2 1 i k * (-1) ^ i = Conant.kap 2 0 n k * (-1) ^ n
+Fast.jSum (i k : ℕ) : Conant.jap 2 0 i (k + 1) + Conant.jap 2 0 i k = Conant.jap 2 1 i (k + 1)
+Fast.jZeroInv (k : ℕ) : ∑ i ∈ Finset.range (k + 2), Conant.jap 2 0 i k * (-1) ^ i = -(-1) ^ k
+Fast.invJ (e : Bool) (k : ℕ) : Reach.action e Fast.inv k = if e = true then 0 else -Fast.inv k
+Fast.etaSmall (u : Fast.Line) {b : ℝ} (h0 : ‖u 0‖ ≤ b) (h1 : ‖u 1‖ ≤ b) (k : ℕ) :
+  ‖Fast.eta u k‖ ≤ Reach.dy (ReachBudget.tri k) * b
+Fast.stripEta (u : Fast.Line) (k : ℕ) : u k - Fast.eta u k = Reach.Q u k
+Fast.lineEst (R : ℕ) (r : Bool) (x : Reach.F) (n k : ℕ) {b : ℝ} (hb : 0 ≤ b) (h : ∀ i < 2, ‖Reach.slice r x n i‖ ≤ b) :
+  ‖Fast.linePart R r x n k‖ ≤ Reach.dy (ReachBudget.tri k) * b
+Fast.vanishing (R : ℕ) (r : Bool) (x : Reach.F) :
+  Filter.Tendsto (Fast.orient r (Fast.linePart R r x)) (Filter.cocompact Reach.Grid) (nhds 0)
+Fast.onLine (R : ℕ) (r : Bool) (x : Reach.F) (n k : ℕ) : Reach.slice r (Fast.layer R r x) n k = Fast.linePart R r x n k
+Fast.both (R : ℕ) (r : Bool) (x : Reach.F) (n k : ℕ) :
+  Reach.slice r (Fast.initial R x) n k = Fast.linePart R r x n k + Fast.linePart R (!r) x k n
+Fast.envLine {R : ℕ} {x : Reach.F} {M : ℝ} (p : 0 ≤ M) (l : Page.light R x M) (r : Bool) (n k : ℕ) :
+  ‖Fast.linePart R r x n k‖ ≤ Reach.dy (ReachBudget.tri k) * (2 ^ n * M)
+Fast.envInitial {R : ℕ} {x : Reach.F} {M : ℝ} (p : 0 ≤ M) (l : Page.light R x M) : Escape.envelope (Fast.initial R x) M
+Fast.crossTail {R : ℕ} {x : Reach.F} {M : ℝ} (hR : 5 ≤ R) (p : 0 ≤ M) (l : Page.light R x M) (r : Bool) (n k : ℕ)
+  (hn : R < n) (hk : Reach.edge r n k) :
+  ‖Reach.slice r (x - Fast.initial R x) n k - Reach.Q (Reach.slice r x n) k‖ ≤ Reach.dy R * M
+Fast.residualNorm {R : ℕ} {x : Reach.F} {M : ℝ} (hR : 5 ≤ R) (p : 0 ≤ M) (l : Page.light R x M)
+  (core : ∀ (i : Reach.Grid), Reach.rad i ≤ R → ‖x i‖ ≤ M) : ‖x - Fast.initial R x‖ ≤ M
+Fast.moveShape (r e f : Bool) (x : Reach.F) (a b : Fast.Line) (s : Fast.shape r x a b) :
+  Fast.shape r ((Fast.pureStep e f) x) (if Reach.along r e f = true then Fast.move (Reach.normal r e f) a else 0)
+    (if Reach.along r e f = true then 0 else -Fast.move (Reach.normal r e f) b)
+Fast.initialShape (R : ℕ) (r : Bool) (x : Reach.F) : ∃ a b, Fast.shape r (Fast.layer R r x) a b
+Fast.killShape (r : Bool) (w : Escape.Address) (x : Reach.F) (a b : Fast.Line) (s : Fast.shape r x a b)
+  (ha : a = 0 ∨ Fast.has r false w) (hb : b = 0 ∨ Fast.has r true w) : Fast.pureWalk x w = 0
+Fast.pureAdd (w : Escape.Address) (x y : Reach.F) : Fast.pureWalk (x + y) w = Fast.pureWalk x w + Fast.pureWalk y w
+Fast.killed (R : ℕ) (x : Reach.F) (w : Escape.Address) (hw : Fast.killing w) : Fast.pureWalk (Fast.initial R x) w = 0
+Fast.afterKill {R : ℕ} {x : Reach.F} {M : ℝ} (hR : 5 ≤ R) (p : 0 ≤ M) (l : Page.light R x M)
+  (core : ∀ (i : Reach.Grid), Reach.rad i ≤ R → ‖x i‖ ≤ M) (w : Escape.Address) (hw : Fast.killing w) :
+  ‖Escape.walk x w‖ ≤ 2 ^ List.length w * M
+Fast.shortBound {R : ℕ} {x : Reach.F} {M : ℝ} (hR : 5 ≤ R) (p : 0 ≤ M) (l : Page.light R x M)
+  (core : ∀ (i : Reach.Grid), Reach.rad i ≤ R → ‖x i‖ ≤ M) (w : Escape.Address) (hw : Fast.killing w)
+  (len : List.length w ≤ 4) : ‖Escape.walk x w‖ ≤ 16 * M
+Fast.feasible (R : ℕ) (x : Reach.F) : ‖x‖ ∈ Fast.budgets R x
+Fast.least (R : ℕ) (x : Reach.F) : Fast.cap R x ∈ Fast.budgets R x
+Fast.sharp {R : ℕ} {x : Reach.F} {a : Reach.Grid} (bad : ¬Page.light R x ‖x a‖) : ‖x a‖ < Fast.cap R x
+Fast.signalPeak {R : ℕ} (hR : 5 ≤ R) {x : Reach.F} {a : Reach.Grid} (top : Page.topAt R x a)
+  (bad : ¬Page.light R x ‖x a‖) (s : Fast.SignalAt R x) : ∃ w, List.length w ≤ 4 ∧ Free.peak (Escape.walk x w)
+Fast.fromSignals (o : Ink.Origin) (s : ∃ R ≥ 22, Fast.Signals R) :
+  Page.law (⋂ k, Ink.B k) = 0 ∧ Filter.Tendsto (⇑Page.law ∘ Ink.B) Filter.atTop (nhds 0)
