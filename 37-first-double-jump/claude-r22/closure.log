@@ -1,0 +1,28 @@
+J 3 columns 18 types after one step 3548
+types after (any step), flat 7828
+rises 0 new types 7828 | allow a jump: 0
+rises 1 new types 9472 | allow a jump: 0
+rises 2 new types 7680 | allow a jump: 8  0f3f3r3r2X 0f3f3r3r3X 0f1f1r1r0X 0f1f1r1r1X
+rises 3 new types 4088 | allow a jump: 12  0f3f3r3r2r3X 0f1f1r1r0r1X 0f0f2r2r2r0X 0f0f2r2r2r1X
+rises 4 new types 3068 | allow a jump: 16  0f0f2r2r2r1r0X 0f0f2r2r2r1r1X 0f0f2r2r2r0r2X 0f0f2r2r2r0r3X
+rises 5 new types 2044 | allow a jump: 4  0f0f2r2r2r0r3r3X 0f0f2r2r2r2r1r1X 0f3f1r1r1r1r2r2X 0f3f1r1r1r3r0r0X
+CLOSED types 34180 jumps 40
+J 4 columns 23 types after one step 3578
+types after (any step), flat 11996
+rises 0 new types 11996 | allow a jump: 0
+rises 1 new types 15488 | allow a jump: 0
+rises 2 new types 18432 | allow a jump: 0
+rises 3 new types 18432 | allow a jump: 4  0f1f1r1r1r0X 0f3f3r3r3r2X 1f0f0r0r0r1X 1f2f2r2r2r3X
+rises 4 new types 6268 | allow a jump: 4  0f1f1r1r1r0r1X 0f3f3r3r3r2r3X 1f0f0r0r0r1r0X 1f2f2r2r2r3r2X
+rises 5 new types 1024 | allow a jump: 4  0f1f1r1r1r0r0r1X 0f3f3r3r3r2r2r3X 1f0f0r0r0r1r1r0X 1f2f2r2r2r3r3r2X
+CLOSED types 71640 jumps 12
+J 5 columns 28 types after one step 3578
+types after (any step), flat 11996
+rises 0 new types 11996 | allow a jump: 0
+rises 1 new types 22144 | allow a jump: 0
+rises 2 new types 36800 | allow a jump: 0
+rises 3 new types 53824 | allow a jump: 0
+rises 4 new types 23424 | allow a jump: 0
+rises 5 new types 7232 | allow a jump: 0
+rises 6 new types 3840 | allow a jump: 0
+CLOSED types 159260 jumps 0

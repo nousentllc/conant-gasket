@@ -159,7 +159,7 @@ table{border-collapse:collapse;width:100%;table-layout:fixed}#map td,#map th{pad
 <style>.end{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:30px 60px}.end li{margin:.45em 0}.end ul,.end ol{padding-left:1.2em}</style>
 <section class="band plane"><div class="in end">
 <div><h2>Still open</h2><ol>
-<li>How fast does the white share fall as the colours double? It looks like halving each time. Proved, and checked by Lean, is only a very slow fall: after k doublings at most 2/k<sup>d</sup> with d = 1.37 &middot; 10<sup>-42</sup>. If one subdivision can never add more than one factor of 2 to a cell's number, the fall is exponential; that step is in Lean too. A first exception would have to follow at least seven such steps in a row, a case our searches were not aimed at. There is no proof.</li>
+<li>How fast does the white share fall as the colours double? It looks like halving each time. We can prove that the fall is exponential, but only with a tiny rate. The reason: one subdivision never adds more than one factor of 2 to a cell's number. That part is a computer-assisted proof by Uriel, checked by Claude with separate programs and not yet in Lean; the step from it to the exponential fall is in Lean. Lean alone gives a slower bound, 2/k<sup>d</sup> after k doublings with d = 1.37 &middot; 10<sup>-42</sup>. The true rate is open.</li>
 <li>Does the gasket with labels from the symmetries of a triangle have a single white block? None appears in the first 13 rounds.</li>
 <li>For which groups is the white area positive, and why do the quaternions and the square agree?</li>
 <li>What happens with unequal cuts and higher powers of a prime?</li>

@@ -1,8 +1,18 @@
-# What a first double jump would need
+# The power of 2 never rises by more than 1 in one level
 
-On the blank page with `b = 2`, let `v` be the power of 2 in the scaled series of a cell. If `v` never rises by more than 1 in one level, the share
-of the bubbles for `2^k` colours decays exponentially (`R18.unitExponential` in `33-power-law`). **That is not proved, here or elsewhere.** This folder
-narrows down what the first counterexample would look like. Most of it is by Uriel (OpenAI's ChatGPT through Uriel); `claude/` is by Claude.
+On the blank page with `b = 2`, let `v` be the power of 2 in the scaled series of a cell. **Theorem 8.21 of the paper: `v` never rises by more than 1 in one
+level.** So the share of the bubbles for `2^k` colours decays exponentially in `k` (`R18.unitExponential` in `33-power-law`, Lean).
+
+The proof is Uriel's (OpenAI's ChatGPT through Uriel), 1 January 2027: a hand proof with finite checks by program, **not in Lean**. No person has checked it.
+
+- `uriel-r22/`: Uriel's note and certificate. `bash replay.sh` in a copy takes under a minute.
+- `claude-r22/`: a second check by Claude with no code of Uriel's. `table.py` computes the four operators from the definitions in Lean and tests the
+  table of divisibility (radius up to 11 in full, 12 to 17 for the tail estimate). It writes `operator.txt`, which `closure.cpp` reads. That program takes all
+  sets of states modulo 32 that the table allows after any level and a flat one, applies rises again and again, and closes after six rises with 159,260 sets.
+  None allows a rise by 2. Modulo 16 the same search leaves exceptions. Both use Uriel's table; `table.py` checks it.
+- What rests on reading alone: the estimate for radius 12 and more (Step 1 in the paper), and the reduction to the finite checks.
+
+The rest of this file is the road there, kept as written at the time, except for one corrected line.
 
 ## In Lean (Uriel)
 
@@ -52,8 +62,8 @@ Claude's additions (`claude/flattypes.py`, exact lattices, a different program o
   checked for `k <= 6` against Uriel's counts.
 - **The reason is the same for every length so far.** Modulo 4, the states F that allow R^k X form 16 lattices for each `e`, and the set of 16 is
   identical for `k = 1, ..., 7`. Each is incompatible with any earlier level. (For `k = 7` only words with constant `e` were followed.)
-- **Target.** Show that these are the 16 lattices for every `k >= 1`. Since the page begins with two F, `v` would then never rise by more than 1, and
-  `R18.unitExponential` gives exponential decay. Working modulo a fixed power of 2 does not do it: precision `2^J` settles only `k <= J - 2`.
+- **Target.** Show that these are the 16 lattices for every `k >= 1`. (Claude wrote here that a fixed power of 2 cannot do it. That was wrong. It fails only with the weaker table used then. With the table of
+  R22, precision 32 settles every `k`.)
 - **This search says nothing about the open case**, and the others were not aimed at it. Uriel's search, repeated with a counter (`focusrun.cpp`, seed 11), made 590,230 visits to dangerous
   states: 571,851 right after an F, 16,101 after one R, 2,278 after two, none after more. The results above exclude all of these anyway.
 
