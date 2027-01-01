@@ -1,0 +1,7 @@
+D=2: steps 1 and 2 hold; the word W of Section 8 has image <z>
+D=3: every step holds; settling word of 27 sweeps; image <z>; z on K_1..K_D: [0, 1, 1]
+D=4: every step holds; settling word of 178 sweeps; image <z>; z on K_1..K_D: [0, 1, 0, 1]
+D=5: every step holds; settling word of 243 sweeps; image <z>; z on K_1..K_D: [0, 0, 0, 1, 1]
+transfer rows agree with sheets drawn cell by cell; top coefficient 2^j; parity reach j//2+b
+D=2, integers: weight lemma, shed bound, sum identities, forcing word and both endings hold; parities seen {0: 19, 1: 21}
+D=3, integers: weight lemma, shed bound, sum identities, forcing word and both endings hold; parities seen {0: 2, 1: 2}

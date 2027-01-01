@@ -1,0 +1,20 @@
+N=16, modulo 2^14
+  D on the indices i,j <= 1 : [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [2, 0, 0, 1]]
+  start at (0, 0): nonzero entries of (D-1)phi = [(1, 1, 2)]
+  start at (0, 1): nonzero entries of (D-1)phi = []
+  start at (1, 0): nonzero entries of (D-1)phi = []
+  start at (1, 1): nonzero entries of (D-1)phi = []
+  smallest valuation at l^2 m^2 among the results: 2
+  all nine results are multiples of one vector; its parity is 1
+  values at l^2 m^2 (scaled): [[9220, 16224, 8188], [15248, 632, 4956], [15808, 6724, 9572]]
+  determinant 4288: divisible by 2^6 exactly
+N=20, modulo 2^16
+  D on the indices i,j <= 1 : [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [2, 0, 0, 1]]
+  start at (0, 0): nonzero entries of (D-1)phi = [(1, 1, 2)]
+  start at (0, 1): nonzero entries of (D-1)phi = []
+  start at (1, 0): nonzero entries of (D-1)phi = []
+  start at (1, 1): nonzero entries of (D-1)phi = []
+  smallest valuation at l^2 m^2 among the results: 2
+  all nine results are multiples of one vector; its parity is 1
+  values at l^2 m^2 (scaled): [[65220, 20832, 50492], [36496, 34040, 51868], [29120, 260, 45604]]
+  determinant 23744: divisible by 2^6 exactly

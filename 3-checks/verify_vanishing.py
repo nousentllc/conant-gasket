@@ -180,6 +180,9 @@ for n in (8, 9, 11):
         p = todo.pop()
         if p: rk += 1; h = p.bit_length()-1; todo = [t ^ p if t >> h & 1 else t for t in todo]
     # basis of the stable part modulo 2^40, normalised at the four lowest coordinates
+    # NOTE (31 December 2026): only three of these four vectors solve phi = D phi. The one starting
+    # at (0,0) does not (see the 2 in the last row of the matrix printed below). The paper uses the
+    # other three; verify_fixed_space.py checks that version.
     low = [at[g] for g in ((0, 0), (0, 1), (1, 0), (1, 1))]; B = []
     for l in low:
         v = [int(k == l) for k in range(len(idx))]
