@@ -1,6 +1,6 @@
 # Conant gasket package
 
-By Justin Candler. Prepared with three AI systems, 31 December 2026: Claude, Gemini (in Google's AI Co-Scientist) and Uriel, an AI collaborator the author runs in separate sessions. Gemini and Uriel both red-teamed the work; Uriel built on Gemini's findings and extended them.
+By Justin Candler. Prepared with three AI systems, 31 December 2026: Claude, Gemini (in Google's AI Co-Scientist) and OpenAI's ChatGPT through Uriel, a research harness developed through the author's human–AI collaboration. Gemini and Uriel both red-teamed the work; Uriel built on Gemini's findings and extended them.
 
 At G4G16 (February 2026) Jim Conant showed a fractal drawn by weaving rays across a square, and asked for a convincing proof that its large empty blocks ("bubbles") survive for ever. This package holds a proof, a set of extensions, the checks, and the source material.
 

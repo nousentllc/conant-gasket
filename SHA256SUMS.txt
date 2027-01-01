@@ -1,6 +1,6 @@
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./.nojekyll
-de5b3606dc43c2bf07e453b5668c133f701500dbff33127d0adad6019f1ea991  ./0-paper/conant_gasket_complete.pdf
-5f922f772508624154829cfb2c035aa3550b4ba4a76c1310b54c56f74f2ca733  ./0-paper/conant_gasket_complete.tex
+f373a0b7608a03dc541defd64e3b9b899959217c9447fdfabd34184377002035  ./0-paper/conant_gasket_complete.pdf
+9d996a54737fc87b9688c5c76fe482dcb53a4719ee1261e126c10e033268789a  ./0-paper/conant_gasket_complete.tex
 d24ffbcb7b393f06f5cf9a87ca865522c334a9b097e040482cefbddca5c32735  ./0-paper/figures/bubbles.png
 c4dc3366ecf47cba9a6f23b6e83da7a6e919d54f68ef4e26a5af9ce2bf19142e  ./0-paper/figures/classification.png
 ae14c7f7d0f07a688003a3810b622de2b1104c768a265f10c9c1af78e8c51a82  ./0-paper/figures/colour_family.png
@@ -375,8 +375,8 @@ eb0b4a5faab7f4bee2b6734cb4d8248bb872f25392d7630a004f256ac81ac95e  ./17-observati
 9e8450d8efb6ec49b47bd310bde10071d0267bc6437665617b0ef73c1592ce09  ./17-observation/requirements.txt
 e87392589c2a9c240f059abc8f3690d2617af0231e15120ab3b739325cb00a81  ./17-observation/verification.log
 ccab5bde6cf193f4120c683786c7a0b031199389dff37195fd69ea646a7e3ff4  ./17-observation/verify.sh
-3460fa25361cc355e99fe3caefd54888941b439c260d006c7a72ab9f815f5418  ./18-companion/conant_gasket_memory.pdf
-008abe60c5f10938c4233ee0487ab1fb4454255f78b296b8375f252426c52331  ./18-companion/conant_gasket_memory.tex
+97b5feed5b314a765262a403b4a72af894b63c4e683fd9f2c147b993b0ef037f  ./18-companion/conant_gasket_memory.pdf
+0a226d1681c0b7f19a11506c268ae2fadca298cf35e038ca69764c2fd8755cfd  ./18-companion/conant_gasket_memory.tex
 5346a0fe632f87bf25ab393c3dde9d60d43170d5e811799a1165a358e6b04557  ./18-companion/figures/fig_entropy.png
 5cdee4b7d150c115ec31c74ea603a73ab1cd29d24f08ba1ec18405308a0d26bb  ./18-companion/figures/fig_ranks.png
 3d42c53496d484b7543757dc5a707ec681fa311ca2cf5809d06298ac635f224d  ./18-companion/figures/fig_strips.png
@@ -1042,8 +1042,8 @@ b8d95e0e82b74a029cc6a95320a268e690e8d355a48c2da0586ee3ccb9784fe1  ./9-co-scienti
 c40fcd440e125f453091cd54ea35aa42d48e475961486f26fa9a5f6e6effd7fd  ./9-co-scientist-review/sources/replay_cosci.txt
 43eeea3f683d6beb80e1ae0ad774d101a889721e26684a0b56aa18ec3d9edba5  ./9-co-scientist-review/sources/verify_all_k_theorems.py
 de820865969c9398f50e477b4b7e62848d8187a125edbf14c8d820b00eb6bbe0  ./CLAUDE-HANDOFF.md
-66a096f8ed28bc8b7f6912e7f8c3154db400299f8049d7c54f4db4f896048a2b  ./README.md
-b004815ad775d3970130b4e85ae3a063e7661ed36335140afbda542fbfaf2742  ./index.html
+087d9f369c46eff2796d126996582750f6a28734a5639dffa895a1a24e41078d  ./README.md
+77d6f343b19d9dfa3a751708ab26fa97048ffac58fd9e710a4c541cd0442f40b  ./index.html
 c6ef1c3509d5bff1042a15041d37f2cedd35da77a869e841673ce5cb2fbcc904  ./landing/clay.webp
 6312298b4ba18e0345dfe4502b0c09049d860c75823699f531d9482cd76c87d1  ./landing/corners.webp
 46458117f0a68d8330cc99e7b7604fafaffae173503c56fabeb171c45f3d40ab  ./landing/nine.webp
