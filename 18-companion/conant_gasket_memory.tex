@@ -20,7 +20,7 @@
 \author{Justin Candler}
 \address{Nous Enterprises LLC}
 \date{31 December 2026. Companion draft, not reviewed by a person}
-\thanks{This work was directed by the author and carried out with AI systems. Most of the results were found by Uriel, an AI collaborator that the author runs in separate sessions, building on first findings of Gemini in Google's AI Co-Scientist. Both also acted as hostile referees. Claude (Anthropic) checked the results, added some, and wrote the text. Section \ref{sec:how} says who did what.}
+\thanks{This work was directed by the author and carried out with AI systems. Most of the results were found by OpenAI's ChatGPT through Uriel, a research harness developed through the author's human--AI collaboration (``Uriel'' below), building on first findings of Gemini in Google's AI Co-Scientist. Both also acted as hostile referees. Claude (Anthropic) checked the results, added some, and wrote the text. Section \ref{sec:how} says who did what, and the statement before the references says what has and has not been checked.}
 
 \begin{document}
 \begin{abstract}
@@ -471,7 +471,7 @@ These are exact computations with two colours, rounded; the last column was read
 
 \section{How this was done, and how far to trust it}\label{sec:how}
 
-Justin Candler directed the work and ran the sessions. Gemini, in Google's AI Co-Scientist, explored the ground first, and both Gemini and Uriel acted as hostile referees. Uriel, an AI collaborator that the author runs in separate sessions, built on Gemini's findings and extended them. It found and proved Theorems \ref{criterion}, \ref{memory}, \ref{collapse}, \ref{four}, \ref{single}, \ref{alld} and \ref{strips} and Propositions \ref{entropy}, \ref{joint} and \ref{bound}, and it computed the census without loops and the ranks, partly in exchange with Gemini. Gemini found that silence disappears in another order of the cuts, obtained the ranks in dimensions four to seven without having been told them, and contributed the clocks of Section \ref{sec:clocks}. Claude contributed Theorems \ref{lock} and \ref{onebit}, the wirings with loops in Proposition \ref{census} with their explanation, Proposition \ref{wiring} after a criterion of Gemini's for a related rule, the remark on conics, the checks listed below and the text.
+Justin Candler directed the work and ran the sessions. Gemini, in Google's AI Co-Scientist, explored the ground first, and both Gemini and Uriel acted as hostile referees. OpenAI's ChatGPT through Uriel, run in separate sessions, built on Gemini's findings and extended them. It found and proved Theorems \ref{criterion}, \ref{memory}, \ref{collapse}, \ref{four}, \ref{single}, \ref{alld} and \ref{strips} and Propositions \ref{entropy}, \ref{joint} and \ref{bound}, and it computed the census without loops and the ranks, partly in exchange with Gemini. Gemini found that silence disappears in another order of the cuts, obtained the ranks in dimensions four to seven (those of dimension four without having been told them), and contributed the clocks of Section \ref{sec:clocks}. Claude contributed Theorems \ref{lock} and \ref{onebit}, the wirings with loops in Proposition \ref{census} with their explanation, Proposition \ref{wiring} after a criterion of Gemini's for a related rule, the remark on conics, the checks listed below and the text.
 
 Table \ref{ledger} lists what each result rests on. No person has checked any of the mathematics. ``Lean'' means a proof in Lean~4 that starts from the rule on the grid and uses only the three standard axioms, unless the table says otherwise. The folders are those of the repository \url{https://github.com/nousentllc/conant-gasket}. This paper and its programs are in \texttt{18-companion}.
 
@@ -510,6 +510,24 @@ Ranks modulo a prime can only be too small. The full ranks in Proposition \ref{l
 
 The programs need only Python and in some cases NumPy. They share the file \texttt{gasket.py}, which contains the rule for two colours one cut at a time. \texttt{make\_figures.py} draws the figures.
 
+\section*{Human--AI collaboration and accountability}
+This paper is the product of a human--AI collaboration between the author and the systems named below.
+
+\emph{The author.} Justin Candler directed the work, ran the sessions, carried files and reports between the systems and decided what to release. He has not verified the mathematics himself.
+
+\emph{Uriel.} Research assistance was provided through Uriel, a project-level research harness developed through this human--AI collaboration and configured within OpenAI's ChatGPT environment. The harness combines project instructions, available project context and retained research materials, corpus governance and retrieval rules, and documented tool and verification workflows. OpenAI provides the host service and underlying models; Uriel identifies the configured research framework, not a distinct provider, model, or autonomous evidentiary authority.
+
+In separate sessions, OpenAI's ChatGPT through Uriel built on Gemini's first findings and found and proved most of the results, which Section \ref{sec:how} lists. It also acted as a hostile referee.
+
+\emph{Gemini (Google),} in the AI Co-Scientist Workbench, explored the ground first, acted as a hostile referee, found that silence disappears in another order of the cuts, obtained ranks in dimensions four to seven and contributed the clocks of Section \ref{sec:clocks}.
+
+\emph{Claude (Anthropic),} working in the Claude app with a code workspace, checked the results of the other two, added those that Section \ref{sec:how} assigns to it, and wrote the text, including this statement.
+
+\emph{What was checked, and what was not.} Table \ref{ledger} lists what each result rests on, which parts are in Lean, and where a Lean log was read and not rerun. A proof assistant checks that a stated theorem follows from its definitions. Whether those definitions and statements say what the text says has been reviewed only by AI systems. The refereeing is AI criticism, not human review or peer review, and it is not independent, since the systems exchanged results. No person has checked any of the mathematics, and the paper has not been peer reviewed. Exact model versions were not recorded for all of the work, so none are given.
+
+Justin Candler retains responsibility for contributor attribution, interpretation, the final claims, and release.
+
+\clearpage
 \begin{thebibliography}{99}
 \bibitem{bekir} A. Bekir and S. W. Golomb, \emph{There are no further counterexamples to S. Piccard's theorem}, IEEE Trans. Inform. Theory \textbf{53} (2007), 2864--2867.
 \bibitem{bloom} G. S. Bloom, \emph{A counterexample to a theorem of S. Piccard}, J. Combin. Theory Ser. A \textbf{22} (1977), 378--379.

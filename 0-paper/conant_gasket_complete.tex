@@ -24,7 +24,7 @@
 \author{Justin Candler}
 \address{Nous Enterprises LLC}
 \date{31 December 2026. Draft, not reviewed by a person}
-\thanks{This work was directed by the author and carried out with three AI systems. Claude (Anthropic) wrote most of the proofs, the programs and the text. Gemini, in Google's AI Co-Scientist, and Uriel, an AI collaborator that the author runs in separate sessions, both attacked the results as hostile referees. Gemini found and proved several of them. Uriel built on Gemini's work and extended it, repaired two proofs and contributed most of Section \ref{sec:beyond}. Section \ref{sec:how} says who did what.}
+\thanks{This work was directed by the author and carried out with three AI systems. Claude (Anthropic) wrote most of the proofs, the programs and the text. Gemini, in Google's AI Co-Scientist, and OpenAI's ChatGPT through Uriel, a research harness developed through the author's human--AI collaboration (``Uriel'' below), attacked the results as hostile referees. Gemini found and proved several of them. Uriel built on Gemini's work and extended it, repaired two proofs and contributed most of Section \ref{sec:beyond}. Section \ref{sec:how} says who did what, and the statement before the references says what has and has not been checked.}
 
 \begin{document}
 \begin{abstract}
@@ -1557,7 +1557,7 @@ Several questions that earlier drafts left open have been answered since: bubble
 \section{How this was done, and how far to trust it}\label{sec:how}
 
 \subsection*{Who did what}
-Justin Candler took up Conant's question, chose the directions, ran the Co-Scientist sessions and asked for the pictures that led to Section \ref{sec:fate} and Theorem \ref{indep}. Claude wrote the proofs unless stated otherwise, the programs, most figures and this text. Google's AI Co-Scientist refereed Theorems \ref{shapes}, \ref{families}, \ref{none}, \ref{exception}, Lemma \ref{z} and Corollary \ref{late}. It also found
+Justin Candler took up Conant's question, chose the directions, ran the Co-Scientist sessions, in some of them with Claude entering the prompts for him, and asked for the pictures that led to Section \ref{sec:fate} and Theorem \ref{indep}. Claude wrote the proofs unless stated otherwise, the programs, most figures and this text. Google's AI Co-Scientist refereed Theorems \ref{shapes}, \ref{families}, \ref{none}, \ref{exception}, Lemma \ref{z} and Corollary \ref{late}. It also found
 \begin{itemize}
 \item the origin of the factor $5$ in $\frac{17}{40}$, Proposition \ref{odd} with its proof, and part (b) of Proposition \ref{unequal};
 \item the case $j=1$ of Theorem \ref{fate} on the blank page, with the formula in Corollary \ref{twokinds} and a proof by three conserved quantities, and that it fails for some doodles;
@@ -1573,7 +1573,7 @@ In a second round Claude wrote three briefs that asked it to break the facet inv
 \end{itemize}
 Claude checked each of these with separate programs. Corollary \ref{strict} and Theorem \ref{vanish} are Claude's. In the text these items are written out in Claude's words, and some proofs were shortened or completed on the way.
 
-After that Uriel, an AI collaborator that the author runs in separate sessions, took over as a second hostile referee. It started from Gemini's findings and the files in the repository, extended them, and wrote its own programs. It refuted the formula for $D(j)$, corrected the proof of Lemma \ref{nozero}, settled the gaps along the edges and the numbers $4,6,8$ at the end of Section \ref{sec:indep}, contributed the results on groups and cubes in Section \ref{sec:beyond}, later proved the cube threshold in Lean, closed the gap in Lemma \ref{reach}, and then gave the proof of Lemma \ref{onedim} used here, the corner lemma, the treatment of the case $M\le m$ and the Lean files behind Section \ref{sec:vanish}. Claude reran its programs and checked the counterexample at $37$, the edge gaps, the bound in Lemma \ref{nozero}, Theorem \ref{groups} and the two shares in Theorem \ref{cubes} with programs of its own (\texttt{verify\_review.py}, \texttt{verify\_groups\_independent.py}).
+After that OpenAI's ChatGPT through Uriel, run in separate sessions, took over as a second hostile referee. It started from Gemini's findings and the files in the repository, extended them, and wrote its own programs. It refuted the formula for $D(j)$, corrected the proof of Lemma \ref{nozero}, settled the gaps along the edges and the numbers $4,6,8$ at the end of Section \ref{sec:indep}, contributed the results on groups and cubes in Section \ref{sec:beyond}, later proved the cube threshold in Lean, closed the gap in Lemma \ref{reach}, and then gave the proof of Lemma \ref{onedim} used here, the corner lemma, the treatment of the case $M\le m$ and the Lean files behind Section \ref{sec:vanish}. Claude reran its programs and checked the counterexample at $37$, the edge gaps, the bound in Lemma \ref{nozero}, Theorem \ref{groups} and the two shares in Theorem \ref{cubes} with programs of its own (\texttt{verify\_review.py}, \texttt{verify\_groups\_independent.py}).
 
 In a third round, led by the author, Co-Scientist and Uriel asked what cells remember, what samples of cells reveal, and what happens when the rule itself is varied. Three results belong here: Proposition \ref{fragile} and Theorem \ref{order} are Co-Scientist's discoveries, and Theorem \ref{oddweights} is due to Uriel. The proof of Theorem \ref{order} given above is Claude's, and so is its version in Lean. The other results of that round are in the companion paper \cite{memory}.
 
@@ -1657,6 +1657,24 @@ Theorems \ref{main} and \ref{blocks} would fall only with the model of the rule.
 \subsection*{Earlier work}
 McIlroy \cite{M} found recurrences for the drawn segments in 2020 and wrote the 2023 report on which Section \ref{sec:facets} builds. The search for prior work covered the OEIS entries, Open Math Agents, and web and literature searches by Claude and Gemini on 30 and 31 December 2026. It found nothing on the inventory of shapes beyond McIlroy's report, and nothing on the results about colours except the mention of Terlep's work. Two ingredients are standard: the dimension of automatic sets \cite{mw,bgs}, and the random walk behind the two thirds after Corollary \ref{cf} \cite{as}. That each family of facets grows by doubling is already suggested in McIlroy's report. The search was not exhaustive.
 
+\section*{Human--AI collaboration and accountability}
+This paper is the product of a human--AI collaboration between the author and the systems named below.
+
+\emph{The author.} Justin Candler took up Conant's question and directed the work. He supplied the slide and transcript of Conant's talk and McIlroy's report, chose the directions and priorities, ran the Co-Scientist and Uriel sessions, in some Co-Scientist sessions with Claude entering the prompts for him, carried files and reports between the systems and decided what to release. He has not verified the mathematics himself.
+
+\emph{Claude (Anthropic),} working in the Claude app with a code workspace, wrote most of the proofs, the programs, most figures, the Lean proofs that Appendix \ref{app:lean} assigns to it, and the text of this paper, including this statement. It checked findings of the other two systems with programs of its own, as Table \ref{ledger} records.
+
+\emph{Gemini (Google),} in the AI Co-Scientist Workbench, attacked the statements and proofs as a hostile referee and discovered and proved several of the results, which Section \ref{sec:how} lists.
+
+\emph{Uriel.} Research assistance was provided through Uriel, a project-level research harness developed through this human--AI collaboration and configured within OpenAI's ChatGPT environment. The harness combines project instructions, available project context and retained research materials, corpus governance and retrieval rules, and documented tool and verification workflows. OpenAI provides the host service and underlying models; Uriel identifies the configured research framework, not a distinct provider, model, or autonomous evidentiary authority.
+
+In separate sessions, OpenAI's ChatGPT through Uriel started from Gemini's findings and the files of the repository. It attacked the results with programs of its own, extended them, repaired the proofs of Lemmas \ref{nozero} and \ref{reach}, found Theorem \ref{oddweights}, proved Theorem \ref{unequalpower} (the exact shares and conserved quantities there are Gemini's), contributed most of Section \ref{sec:beyond}, and wrote the Lean proofs for Theorems \ref{cubes} and \ref{oddweights} and the conditional one for Theorem \ref{vanish}.
+
+\emph{What was checked, and what was not.} Of the $59$ numbered statements, $18$ are proved in Lean and $11$ more in part, $5$ rest on finite computation and $25$ on proofs by hand; the mark on each statement and Table \ref{ledger} say which. Theorem \ref{vanish} is in Lean only under four hypotheses, and the identities that tie its operators to the cell rule are not in Lean. A proof assistant checks that a stated theorem follows from its definitions. Whether those definitions and statements say what the text says has been reviewed only by AI systems. The refereeing by Gemini and Uriel is AI criticism, not human review or peer review. The checks are not independent of one another: the systems were given one another's work, and Claude often checked proofs that it had written itself. The one finding claimed as made separately is the gap in the first proof of Theorem \ref{shapes}, which Gemini and Claude each found before seeing the other's. No person has checked any of the mathematics, and the paper has not been peer reviewed. Exact model versions were not recorded for all of the work, so none are given.
+
+Justin Candler retains responsibility for contributor attribution, interpretation, the final claims, and release.
+
+\clearpage
 \begin{thebibliography}{99}
 \bibitem{as} G. Alkauskas and J. Steuding, \emph{Statistical properties of the Calkin--Wilf tree: real and $p$-adic distribution}, preprint (2007), arXiv:0801.0054.
 \bibitem{bgs} A. Block Gorman and C. Schulz, \emph{Fractal dimensions of $k$-automatic sets}, J. Symb. Logic \textbf{89} (2024), 1128--1157.
@@ -1673,6 +1691,7 @@ McIlroy \cite{M} found recurrences for the drawn segments in 2020 and wrote the 
 \bibitem{serre} J.-P. Serre, \emph{Endomorphismes compl\`etement continus des espaces de Banach $p$-adiques}, Publ. Math. IH\'ES \textbf{12} (1962), 69--85.
 \bibitem{whyburn} G. T. Whyburn, \emph{Topological characterization of the Sierpi\'nski curve}, Fund. Math. \textbf{45} (1958), 320--324.
 \end{thebibliography}
+\clearpage
 
 \appendix
 
