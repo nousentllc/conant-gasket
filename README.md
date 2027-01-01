@@ -179,7 +179,7 @@ They are listed because the same traps are easy to fall into again.
 
 ## Open questions
 
-1. For b=2 the share tends to 0 (paper, Thm 8.10, new). How fast? It roughly halves each time m doubles: 2^(k-2) times the share is 0.8500, 0.8555, 0.8553. The rate proved in Lean is a power of k with a tiny exponent (`33-power-law`). Exponential decay would follow if v never rose by more than 1 in one level; every search so far agrees, and `37-first-double-jump` says what the first exception would look like. The case b = 6, 10, ... is open.
+1. For b=2 the share tends to 0 (paper, Thm 8.10, new). How fast? It roughly halves each time m doubles: 2^(k-2) times the share is 0.8500, 0.8555, 0.8553. The rate proved in Lean is a power of k with a tiny exponent (`33-power-law`). Exponential decay would follow if v never rose by more than 1 in one level; a first exception would need at least seven such rises in a row just before it (`37-first-double-jump`), a case our searches were not aimed at. The case b = 6, 10, ... is open.
 2. What is the depth in the fate law for every j? Known up to 70; it grows like the square root of j.
 3. Which aspect ratios can maximal symmetric patches have? With smaller concentric parts allowed, every positive rational ratio occurs.
 4. Unequal cuts for a prime power of colours: the thresholds are known (Theorem 6.7). In the exceptional cases, are there bubbles for every power, and does the share tend to 0?

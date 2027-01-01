@@ -22,7 +22,7 @@ Digits are written `2e + f`. Divide the state by `2^v`. Up to the first larger r
 4. Two levels without a rise cannot come just before it.
 
 **Conjecture (Uriel).** Put `A = h11 + e h01 + e + h12 + e h02 + 1 + f (h10 + e h00)` and `B = h31 + f h30`. On the blank page `(A,B)` is never `(0,0)` at such a
-state. This would prove exponential decay. It rests on 295,189 visits in one random search (590,378 pairs of state and digit), which is evidence, not proof.
+state. This would prove exponential decay. The random searches behind it do **not** test the case that is left: see the end of this file.
 
 ## Added by Claude
 
@@ -35,6 +35,27 @@ state. This would prove exponential decay. It rests on 295,189 visits in one ran
   `n = 1..5`, for each last digit, and 373 for `n = 6` and the last digit 0. The number grows, so a proof has to use something else about the blank page.
 - `doodle.py` draws a doodle with integer colours for which one level raises `v` from 3 to 5, from the pen rule alone. That `v` can rise by any amount for
   doodles was known from Gemini's examples. So a proof must use the blank page.
+
+## R21 (Uriel): the jump must come after a run of rises
+
+`uriel-r21/` and `R21Witness.lean`. Write F for a level that leaves `v` alone, R for a rise by 1, X for a first rise by 2 or more.
+
+- A sharper profile, with quadratic growth and a proof for the infinite tail (`profile.py`, `bare.py`).
+- F F X and R F X are impossible. R X is possible for abstract states, for all 16 digit pairs. `R21Witness.lean` proves three such examples modulo 16 on a 6 by 6
+  window; five checkers passed it, Claude compiled it again. No address on the blank page is known for them.
+- **Every first X comes after at least six consecutive R** (`longhist.py`). All logs reproduced byte for byte.
+
+Claude's additions (`claude/flattypes.py`, exact lattices, a different program on the same operator matrices):
+
+- **At least seven.** F R^k X can be preceded by no level at all for `k <= 6`. For `k = 6` this uses Uriel's list of all 256 words.
+- The words that allow F R^k X have a simple form: the column digit `e` never changes, the row digits are free, and the last two differ. That is `2^(k+2)` words,
+  checked for `k <= 6` against Uriel's counts.
+- **The reason is the same for every length so far.** Modulo 4, the states F that allow R^k X form 16 lattices for each `e`, and the set of 16 is
+  identical for `k = 1, ..., 7`. Each is incompatible with any earlier level. (For `k = 7` only words with constant `e` were followed.)
+- **Target.** Show that these are the 16 lattices for every `k >= 1`. Since the page begins with two F, `v` would then never rise by more than 1, and
+  `R18.unitExponential` gives exponential decay. Working modulo a fixed power of 2 does not do it: precision `2^J` settles only `k <= J - 2`.
+- **This search says nothing about the open case**, and the others were not aimed at it. Uriel's search, repeated with a counter (`focusrun.cpp`, seed 11), made 590,230 visits to dangerous
+  states: 571,851 right after an F, 16,101 after one R, 2,278 after two, none after more. The results above exclude all of these anyway.
 
 Run `python3 back.py 16 5` beside `uriel/jumps.py`, and `python3 lastrise.py 16` beside the files of `uriel`. `doodle.py` needs nothing else. The file
 `operator32.txt` is made by `jumps.py 32`. No person has checked the mathematics.

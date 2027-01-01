@@ -1,0 +1,9 @@
+16 13 56
+e 0 rises 0 targets 14 flat predecessors 16 words 2 same e True last two differ True | types mod 4 16 union so far 16 equal to the set at k = [] parities 12 | excluded with any earlier step 16 0.2
+e 0 rises 1 targets 28 flat predecessors 32 words 4 same e True last two differ True | types mod 4 16 union so far 32 equal to the set at k = [] parities 12 | excluded with any earlier step 16 0.5
+e 0 rises 2 targets 42 flat predecessors 64 words 8 same e True last two differ True | types mod 4 16 union so far 32 equal to the set at k = [1] parities 12 | excluded with any earlier step 16 1.1
+e 0 rises 3 targets 56 flat predecessors 128 words 16 same e True last two differ True | types mod 4 16 union so far 32 equal to the set at k = [1, 2] parities 12 | excluded with any earlier step 16 2.6
+e 0 rises 4 targets 112 flat predecessors 256 words 32 same e True last two differ True | types mod 4 16 union so far 32 equal to the set at k = [1, 2, 3] parities 12 | excluded with any earlier step 16 7.3
+e 0 rises 5 targets 224 flat predecessors 512 words 64 same e True last two differ True | types mod 4 16 union so far 32 equal to the set at k = [1, 2, 3, 4] parities 12 | excluded with any earlier step 16 20.2
+e 0 rises 6 targets 448 flat predecessors 1024 words 128 same e True last two differ True | types mod 4 16 union so far 32 equal to the set at k = [1, 2, 3, 4, 5] parities 12 | excluded with any earlier step 16 67.3
+e 0 rises 7 targets 896 flat predecessors 2048 words 256 same e True last two differ True | types mod 4 16 union so far 32 equal to the set at k = [1, 2, 3, 4, 5, 6] parities 12 | excluded with any earlier step 16 248.4
