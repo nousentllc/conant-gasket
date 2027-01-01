@@ -255,3 +255,14 @@ Four threads in Google's Co-Scientist took up open questions of the paper, and a
 **Uriel on the decay proof.** `21-unequal` withholds clearance of Theorem 8.10 because of a missing estimate in Lemma 8.17. It cites the older text. The estimate is Step 1 of the present proof, which Uriel's own `19-reach-budget` supplied. Claude ran the exact case of the objection, a square of size M/2, and found errors of 2^-20 M at R = 24. Lemmas 8.14 and 8.15 still have had one reader.
 
 Not archived here: the texts and files of these five threads, which exist only in the Workbench.
+
+
+# Round 18: Theorem 8.10 in Lean (31 December to 1 January)
+
+Gemini reread Lemmas 8.14, 8.15 and 8.16 and rebuilt the list of facet types. It found an error in the proof of Lemma 8.16 (four solutions claimed, three exist) and two slips in Lemma 8.14. The lemmas stand. This settles the remarks above that 8.14 and 8.15 had one reader.
+
+Uriel then reduced Theorem 8.10 in Lean from four hypotheses to none, in the folders `24-origin`, `26-closure`, `27-identity` and `28-jet-estimate`. Claude checked Uriel's proof by hand of the last estimate, computed its worst case exactly on finitely many lines, proved it again in Lean, and added the step from addresses to area (`29-page-area`) and Proposition 8.13 and Lemma 8.16 for every state (`31-escape`). Uriel replayed Claude's part and added the statement as printed and two consequences (`30-area-review`).
+
+Claude reported in between that Lean lacked the fact tau(1,d) = 0 for d = 6. That was wrong; `Mult.linearX` has it for every d.
+
+Still with one reader: the printed proofs of Theorems 5.2 and 5.3, Theorem 8.5(b) and (c), Corollary 8.6, and Theorems 3.2 and 6.7 of the companion paper. `8-independent-review/Rates.md` has a conditional upper bound for the rate of decay. Its conditions are probably met now, but nobody has checked that.

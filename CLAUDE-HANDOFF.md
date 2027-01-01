@@ -43,4 +43,4 @@ The [$S_3$ correction](10-open-problems/s3/S3.md) rules out permanent bubbles th
 | [21-unequal](21-unequal/README.md) | Unequal cuts with prime powers. Its remarks on the decay proof concern an older Lemma 8.17; see the note in the folder |
 | [18-companion](18-companion) | Companion paper and its programs |
 
-Still to do, in this order: a second reader for Lemmas 8.14 and 8.15 of the paper, on which Theorem 8.10 rests (8.17 is done, see `19-reach-budget`); Theorem 11.5(a) in Lean; clean Lean builds on this tree.
+Still to do: a second reader for the proofs of Theorems 5.2, 5.3, 8.5(b), (c) and Corollary 8.6, and for Theorems 3.2 and 6.7 of the companion paper. Theorem 8.10 and Theorem 11.5 are in Lean.

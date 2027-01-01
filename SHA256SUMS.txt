@@ -1,6 +1,6 @@
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./.nojekyll
-ded6dc9bc2df8f01c0530fa772c109c7e6d92b5f7c92882f1b901481effd8714  ./0-paper/conant_gasket_complete.pdf
-d146c5b02ac3e1fb9469b6ec0f6421de25c84da32450adaf413450d9f33330ab  ./0-paper/conant_gasket_complete.tex
+bb786dade1c09a281754692aab1f1d7ad6bda39ba0c43bfa378be18864ea41a5  ./0-paper/conant_gasket_complete.pdf
+ebdf3c5f0a35011de2ff1e1383acc50cbf889ec673801f5445ff25b2429e4e53  ./0-paper/conant_gasket_complete.tex
 d24ffbcb7b393f06f5cf9a87ca865522c334a9b097e040482cefbddca5c32735  ./0-paper/figures/bubbles.png
 c4dc3366ecf47cba9a6f23b6e83da7a6e919d54f68ef4e26a5af9ce2bf19142e  ./0-paper/figures/classification.png
 ae14c7f7d0f07a688003a3810b622de2b1104c768a265f10c9c1af78e8c51a82  ./0-paper/figures/colour_family.png
@@ -1020,7 +1020,7 @@ eea75004fbf278c3eb40ee925343f620b97d757255208fe01848b685727ba0eb  ./4-sources/sl
 491a0d60dc9c7ebc808cd2cdc4a2ea0825bec12e83407a732093b178c08be8af  ./4-sources/sloane/notes-on-the-conant-gasket.txt
 74be670b51e9a281c6f4498259f334bf59e2b9e80af4ea4aedf33f44cb31a5c0  ./4-sources/sloane/odd-conant-lattice.pdf
 d3d8b6fa764ee3c69e4273dea989e6c3b16634a33abc8da32cc9ad4198a6b4f5  ./5-red-team/brief.md
-d0d63c50eead0d9ed94022c3982bf4ef7c5abed122d129f916b4d6f74adc9372  ./5-red-team/review-rounds.md
+348be6b87904a78059559796644694d6c90c42d11780690024d003cda5a3c432  ./5-red-team/review-rounds.md
 fea46d11966ae2e65a74fdbe7ccfd4b061eeb32eee737c50b668acbffb364c16  ./5-red-team/second-round-briefs.md
 1cd293a94d85f8ca6a758e8e7f366b7a827b3c9dabf7b9cc5d7edf73e48333a4  ./5-red-team/wave3-review.md
 b3eccd90fd3e0b69a26c8528fbb8b6b9655471f72d12d092479b56c5e51c1e59  ./6-history/01-first-guess-WRONG-RULE.csv
@@ -1280,7 +1280,7 @@ b8d95e0e82b74a029cc6a95320a268e690e8d355a48c2da0586ee3ccb9784fe1  ./9-co-scienti
 20b15682760597d835b5435906e428dd9753bd64c33ad4ec83f86fa250025135  ./9-co-scientist-review/sources/open_problems_part2_all_k_proofs.md
 c40fcd440e125f453091cd54ea35aa42d48e475961486f26fa9a5f6e6effd7fd  ./9-co-scientist-review/sources/replay_cosci.txt
 43eeea3f683d6beb80e1ae0ad774d101a889721e26684a0b56aa18ec3d9edba5  ./9-co-scientist-review/sources/verify_all_k_theorems.py
-de820865969c9398f50e477b4b7e62848d8187a125edbf14c8d820b00eb6bbe0  ./CLAUDE-HANDOFF.md
+c92b3571873fbad7572f9bda4415c0926046983caff12e1208121ef47bc19765  ./CLAUDE-HANDOFF.md
 6f555df94b6a28d89fe91ff652b0a5f26c5df36c0444a1d983bb8c4fa04c42b8  ./README.md
 5d5527db7a70f2b8d7f3e226f7cedb382336fcb09498a8fa78daa382c620fe34  ./index.html
 c6ef1c3509d5bff1042a15041d37f2cedd35da77a869e841673ce5cb2fbcc904  ./landing/clay.webp
