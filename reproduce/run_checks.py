@@ -7,12 +7,14 @@
 verify_grid_model needs a sample printed by Lean; it runs if reproduce/build_lean.py has built the cube files.  Not run here:
 compare_lean_matrix (Lean 4.15), compare_terlep_slide (needs his slides), the make_*.py plates and survey_g15.c (see the README).
 """
-import concurrent.futures as cf, os, subprocess, sys, time
+import concurrent.futures as cf, os, re, subprocess, sys, time
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent; D = ROOT / "3-checks"; OUT = ROOT / "reproduce/out/checks"
 ARGS = {"verify_fixed_space": ["--big"]}
 SKIP = {"compare_lean_matrix", "compare_terlep_slide"}
 MORE = ["exact_shares", "compare_rectangle", "check_against_conant"]
+
+clean = lambda s: re.sub(r" +\d+ ?s$", "", s, flags=re.M)     # run times at the end of a line do not count
 
 def sample():
     cube = ROOT / "reproduce/out/cube"; out = OUT / "sample.jsonl"
@@ -31,7 +33,7 @@ def run(name):
     exp = D / "expected-output" / f"{name}.txt"
     if r.returncode: res = "FAILED"
     elif not exp.exists(): res = "passed (no stored output)"
-    else: res = "same output" if exp.read_text() == r.stdout else "passed, OUTPUT DIFFERS"
+    else: res = "same output" if clean(exp.read_text()) == clean(r.stdout) else "passed, OUTPUT DIFFERS"
     return name, res, time.time() - t
 
 OUT.mkdir(parents=True, exist_ok=True)
