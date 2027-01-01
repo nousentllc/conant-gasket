@@ -23,6 +23,7 @@ Everything here is by others and is unchanged, apart from file names.
 - Conant's p5.js program, shown at the end of the talk. We did not find it published.
 - Conant's first post, "Bridges - Art and Mathematics" Facebook group, 5 October 2019.
 - Conant's LinkedIn post about Art Terlep's generalization, 2026. The page could not be opened by our tools.
+- T. Arthur Terlep, *Binary Cyclic Codes with Polygons*, slides of a talk at G4G16: https://artterlep.com/g4g16.html. Pages 2 to 4 show Conant's gasket with lines of i.
 - N. J. A. Sloane, Rutgers Experimental Mathematics Seminar, 10 September 2020 (video): https://vimeo.com/457349959
 - Christian Lawson-Perfect's interactive drawing: https://conant-gasket.think.somethingorotherwhatever.com/
 - John's NodeBox version, May 2025: https://forum.nodebox.net/t/8997016862/conant-gasket

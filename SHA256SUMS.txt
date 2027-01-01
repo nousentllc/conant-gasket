@@ -1,6 +1,6 @@
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./.nojekyll
-37c6344f17e485f9e4ca1f1ce4947052047c8fe1b8f4f57ea0f359bbcc6bd060  ./0-paper/conant_gasket_complete.pdf
-9c9b16656b6a11ceaa927a0ed0fac2fc4e518dcc6d74b937c639c43f8ed1ecb2  ./0-paper/conant_gasket_complete.tex
+4538c21d1dfb4d30b42a12e01c0c1b56729b22d4bb1cd69283aad1dedc3a48c1  ./0-paper/conant_gasket_complete.pdf
+ed60ce6e5c727f6b9f189b7847b97068001766d8f510122caec9638f4526c06e  ./0-paper/conant_gasket_complete.tex
 0c36ed6dd522b2b83c0e777d719c73645e51c2b469de8ac2622df0a0f0dfb60e  ./0-paper/conant_gasket_supplement.pdf
 047a510bc37553ac4ce411f8c9bb8a88184bdbc902f9ed6117609e9a5cf05f5e  ./0-paper/conant_gasket_supplement.tex
 d24ffbcb7b393f06f5cf9a87ca865522c334a9b097e040482cefbddca5c32735  ./0-paper/figures/bubbles.png
@@ -878,6 +878,7 @@ c6ea56df102ef8634657f64c35c8044ae9a2e31229a187be7430327c00df5e61  ./3-checks/Gri
 a72dbf91964c2b4faa21d9cd60076de5ba339d1f7059c10ff673822248cc66a1  ./3-checks/check_against_conant.py
 a5633d4fcf2aadcaecd0cb821a8853125a4598e90b5a3e10c73fcabbf29713e0  ./3-checks/compare_lean_matrix.py
 31fab8dcb5e0e537c09f85fc23464199debc711acc395445ef6789a3b614c154  ./3-checks/compare_rectangle.py
+74139a1f3278ce52a79984afd28392c16bbe2a852568f4756d9cf7a94c74f153  ./3-checks/compare_terlep_slide.py
 37c8031da6ae3004864373bb49d1f082381d2f94f3fd4bc5f51e163048a1de22  ./3-checks/exact_shares.py
 2cfd7e98d6960599151a619c3120e4e99053b7d514dab67b73e254399b8ecb30  ./3-checks/expected-output/check_against_conant.txt
 5b7c60822be4f54cfc2ec39caace95f33654453378e47dd4230921e4f15efb20  ./3-checks/expected-output/compare_lean_matrix.txt
@@ -1196,7 +1197,7 @@ f58a66685574ef4340bf299bd70196ca3b1a09960ee47a745518bcb84356d682  ./35-power-law
 edd07faf8b3ca02bd78f6a03516132cd9529fb472fe6741d264dd13524ff652f  ./35-power-law-second-proof/receipts/PowerLaw.ext
 f39fc38282413eb56d9a5571cde7954f507ad9d8c7e69a9b6022265e6384d1fd  ./35-power-law-second-proof/receipts/PowerLaw.statements.txt
 8f6e1e1a38fd02f50660c9c5352fa5882531dd2948dcba074f2cb33640a06e1c  ./35-power-law-second-proof/receipts/standard.log
-d6cb7cdbf83169bdf2a6f8506c97557638d2d892034c1683ccf4c7e6ddeff772  ./4-sources/SOURCES.md
+eacd3725a4e7545b8af09dede861ac9596e8843b05d53d6cf14dc0c4ae0aa496  ./4-sources/SOURCES.md
 db164a7001b819470a436d91171e8e3ce8b61232e5ca5d1bf8bbb03a8df0aa08  ./4-sources/conant/conant-2019-mathematica.txt
 dfd0521cf786ab46d95a3da42f1ab1b86ad9ea7c6c6b4aa4c48c87f193ea1348  ./4-sources/conant/oeis-illustration-a10.png
 0f9f768ca6e232c6710dadd0749446c3cae88877ea68fdda2e5b0d24d8580d8f  ./4-sources/conant/oeis-illustration-a4.png
@@ -1484,8 +1485,8 @@ b8d95e0e82b74a029cc6a95320a268e690e8d355a48c2da0586ee3ccb9784fe1  ./9-co-scienti
 c40fcd440e125f453091cd54ea35aa42d48e475961486f26fa9a5f6e6effd7fd  ./9-co-scientist-review/sources/replay_cosci.txt
 43eeea3f683d6beb80e1ae0ad774d101a889721e26684a0b56aa18ec3d9edba5  ./9-co-scientist-review/sources/verify_all_k_theorems.py
 ce45e9e6f43c6f5d1ff19890874619e75dcdf8141a73c4b4e87fa3964a49df41  ./CLAUDE-HANDOFF.md
-6a2ed106cc03e13d09dc477c18f3d1a793794774631abf394c2146752449f6cd  ./README.md
-f99a0fbd97fa122fe36af4f00fce4695f0a96bdae05f69cb6f237f647d67c61e  ./index.html
+0883da4145e4dd3af871378ad54b4f712b78262e6aed853d7f8d8d5da469a060  ./README.md
+5b24303a8eb90601c7f9f6cd5123053529214a011a36ae67881f212076d556e4  ./index.html
 c6ef1c3509d5bff1042a15041d37f2cedd35da77a869e841673ce5cb2fbcc904  ./landing/clay.webp
 6312298b4ba18e0345dfe4502b0c09049d860c75823699f531d9482cd76c87d1  ./landing/corners.webp
 46458117f0a68d8330cc99e7b7604fafaffae173503c56fabeb171c45f3d40ab  ./landing/nine.webp
