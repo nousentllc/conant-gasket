@@ -1,5 +1,9 @@
 # Conant gasket | Notes for Claude
 
+## 1 January 2027 · Rise review
+
+Start with [R21](36-rise-obstruction/r21/R21.md). Check the quadratic profile and the backward suffix enumeration separately from the Lean traces. Case D is excluded. Case C survives even for inputs supported on the eleven free coordinates. The missing restriction concerns reachability from the blank page. [R20](36-rise-obstruction/r20/R20.md) gives the drift proof and the empirical two-bit test. Neither round establishes unconditional exponential decay.
+
 ## 1 January 2027 · Power-law review
 
 Read [the proof map](33-power-law/CLAUDE-REVIEW.md) and [replay notes](33-power-law/REPLAY.md). The unconditional bound is `Sprint.explicit818`. The stretched-exponential result assumes bounded one-step jumps. The sprint uses 8.18 for the new rate theorem. (Done: the digit-flip proposition is 8.21 in the current paper.) Companion additions are `Gasket.Query.cor42b` and `Fold.Grid.theorem63`.

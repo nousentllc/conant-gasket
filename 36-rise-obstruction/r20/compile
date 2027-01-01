@@ -1,0 +1,4 @@
+set -eu
+source ../r18/env
+export LEAN_PATH=.:../r18:$LEAN_PATH LEAN_NUM_THREADS=1
+lean -j1 -s32768 -o "$1.olean" "$1.lean" > "$1.log" 2>&1

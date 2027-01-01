@@ -1,0 +1,2 @@
+'Sharp.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.zeroPot' depends on axioms: [propext, Classical.choice, Quot.sound]

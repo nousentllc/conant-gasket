@@ -1,0 +1,37 @@
+Export SHA256 a33667c6eb8f94daa9bf8ad37e2cfac6a7befb9ff354bbdded60702543fed211
+19 theorem roots with proofs. Axioms ['Quot.sound', 'propext']
+R21.depthC0
+R21.depthC1
+R21.depthC2
+R21.depthFC0
+R21.depthFC1
+R21.depthFC2
+R21.depthFC3
+R21.depthRC0
+R21.depthRC1
+R21.depthRC2
+R21.stepC1
+R21.stepC2
+R21.stepFC1
+R21.stepFC2
+R21.stepFC3
+R21.stepRC1
+R21.stepRC2
+R21.stepRC3
+R21.zeroRC3
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+checked 778 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.0s (index 0.0s), check 1.9s
+con-leche: stats: check (one worker): 1.994s wall, 1 worker, 782 records, busy 1.994s (99.9%)
+con-leche: accepted 781 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 781 declarations (--verified)
+con-ron exit 0
