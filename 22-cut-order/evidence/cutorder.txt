@@ -1,0 +1,114 @@
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e  lean-toolchain
+c6f0d94127a815b08fbfcb2015af6bae7ac53b1613675f99915ebd639b3f8021  ../11-cyclic-lean/Control.lean
+6c21e011518992d23347d3a1c484ce076532ade9121ac0975a384f0dcf37a893  ../11-cyclic-lean/Drop.lean
+19b7e78593d8765fc854784420c483548b2880e34748b4a80ede6c476639abaf  ../11-cyclic-lean/High.lean
+4fe9a146507216391bb69cd429fd418bee298fe8b5ade6bbbd7d8618748bf49d  ../11-cyclic-lean/Settlement.lean
+feb3e292e3f55d33d3680f9ff776dcb26a26dbaac11328ed4b3922a2d499aa6a  ../11-cyclic-lean/Bands.lean
+d76d94d856ec6ff90b53390c913b728599ada72a6a1a81b3e7e6e1faf4dda59f  ../11-cyclic-lean/Pulses.lean
+30da040b169cd365f7b71df37622b7aea37dd1d0bb43c0ba824c9fb431016cde  ../11-cyclic-lean/Reach.lean
+fb40a65c2b29d56f601c0aa0f95a3ddbbe08d24d6363b6ce0562e9b18ada76d4  ../11-cyclic-lean/Lift.lean
+8f0dbaebeac2be335b7d19c0e0394778134a89af090eb8caea3ffc210f29086c  ../11-cyclic-lean/Seed.lean
+85c2a494ea0d5ad5ac89524e62349a0d8c3c8f2e52d348e1b0687aee52cf3bd3  ../11-cyclic-lean/Project.lean
+996b5d9cba38d65b3d96b9a15d71bdaf7c4f571d04940274f8ccf0cb94a00e67  ../11-cyclic-lean/Align.lean
+46bef31f59b113ff64b65c3c976f4868321127a09ff70848387f335754843107  ../11-cyclic-lean/Canonical.lean
+b813dc59a8a1f6b70f270f11c2b1ae6a3ac07bdba667a0e95916f7a4b5790a55  ../11-cyclic-lean/Synth.lean
+1f7ea2580c7bf78c0034c1e8388ba0db15b6994adec1b1c890b6d860b178b401  ../11-cyclic-lean/Direct.lean
+6fe57419c83f91d9b23206a18ed9b496e7c55e0bb641ab8cdc103026f068ddda  ../11-cyclic-lean/Kernel.lean
+d4959a70bfeba4cea146a13cfa68c5e319d595af2539c9202986df20447f56ff  ../11-cyclic-lean/Interval.lean
+72c5f34d3bf144fc2349d64409ec2d211d7ade7e7ae435d6da38806d3fce37af  ../11-cyclic-lean/Dual.lean
+536b02f2a1e6a85efe7dc96d6298af024bdb4029b18921c4ed307d22bd5a23a3  ../11-cyclic-lean/Realize.lean
+a0cadcfd386c3a0af22481a56bb2ec02ad560886a495384295ac04a35be46eeb  ../11-cyclic-lean/Two.lean
+5b2af4ca59f847627996fb171ef8a8c9125312961d04bcb1633572fd26102387  ../11-cyclic-lean/Cyclic.lean
+b5973c58d6667d0315438f9b880cb76adf7e43bf4ebe3dda4c4c6697cf59415f  ../11-cyclic-lean/Cylinders.lean
+e3324dbdd0ffa0f9c1ba8d41822a0b5f6de3c6c205752408e9a8ac75bba50ee9  ../12-grid-threshold/Sheet.lean
+180e49a8d4521e748d0d45a2ed7807f63813d9b62b881c283644ec0f9ddc4b78  ../12-grid-threshold/Machine.lean
+53f19627db08eb3310933816ee140da4dc4b64d5ff1487ef017bfa4a8837127e  ../12-grid-threshold/Weight.lean
+82a09e8e094c51f32043f8ad97ac54b822db2ff5c7ee5ea68bc49d8a786416bb  ../12-grid-threshold/Clear.lean
+c3b48c9a13d3126eebc56b8b466d85cbd0694086d635ae11b82855bc6ce5ed15  ../12-grid-threshold/Promote.lean
+ad6bc3231042c7cf6ffae369abe6f03015567f878b2b3f4caffd0cac157cb3bb  ../12-grid-threshold/Silence.lean
+18f913f6982282271231c26d82a312c6985cfb462ae991b0086b95ba77ed5bf9  ../12-grid-threshold/Expose.lean
+19a7177e83bc70c65f71d643b02d79f739e8bfbdda10eac566d2478c38569b32  ../12-grid-threshold/Threshold.lean
+6d29d70f42260f7d951ab6cd2f0a2a676be53eb16d0a626dbf19953a8cdf07b8  ../12-grid-threshold/Volume.lean
+a02b78543d5b86f7060371d0666691de817cd21841db40763316c36ac2ca3485  ../12-grid-threshold/Grid.lean
+2a9fca1d526cfb233f72a6f15506938f5027b12c54155040191d1a85183b8047  CutOrder.lean
+c3b96864f035c55f52d0502025ae864a1b442662087c7c1a816a87b2e4c51c55  cutorder.roots
+replaying CutOrder
+@Gasket.CutOrder.part_a : ∀ {n : Nat} (hn : 2 ≤ n) (o p : Fin n → Fin n),
+  (∀ (a : Fin n), o (p a) = a) →
+    (∀ (t : Fin n), p (o t) = t) →
+      (∀ (c : Nat), ∃ t, ↑(o t) ≠ (c + ↑t) % n) →
+        ∀ (w u : List Bool) (len : u.length = n),
+          ∃ k,
+            k < n ∧
+              Gasket.Grid.color
+                    (Gasket.CutOrder.follow (Gasket.CutOrder.periodic ⋯ o) 0 (w ++ List.take k u) (Gasket.Grid.blank n))
+                    (Gasket.CutOrder.periodic ⋯ o (w.length + k)) %
+                  2 =
+                1
+'Gasket.CutOrder.part_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Gasket.CutOrder.part_a_never : ∀ {n : Nat} (hn : 2 ≤ n) (o p : Fin n → Fin n),
+  (∀ (a : Fin n), o (p a) = a) →
+    (∀ (t : Fin n), p (o t) = t) →
+      (∀ (c : Nat), ∃ t, ↑(o t) ≠ (c + ↑t) % n) →
+        ∀ (M : Nat),
+          2 ∣ M → ∀ (w : List Bool), ¬Gasket.CutOrder.white (Gasket.CutOrder.periodic ⋯ o) M w (Gasket.Grid.blank n)
+'Gasket.CutOrder.part_a_never' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Gasket.CutOrder.fills : ∀ {n : Nat} (ax : Nat → Fin n) (P : Nat),
+  (∀ (t : Nat), ax (t + P) = ax t) →
+    (∀ (i : Fin n), ∃ t, t < P ∧ ax t = i) →
+      ∀ (W : List Bool),
+        P ∣ W.length →
+          (∀ (x : Gasket.Machine.State n), Gasket.CutOrder.Low 2 2 (Gasket.CutOrder.mfollow ax 0 W x)) →
+            ∀ (h : Nat), ∃ V, P ∣ V.length ∧ ∀ (s : Gasket.Grid.Cell n), Gasket.CutOrder.white ax (2 ^ h) V s
+'Gasket.CutOrder.fills' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Gasket.CutOrder.fills_volume : ∀ {n : Nat} (ax : Nat → Fin n) (P : Nat),
+  (∀ (t : Nat), ax (t + P) = ax t) →
+    ∀ (M : Nat) (V : List Bool),
+      P ∣ V.length →
+        0 < V.length →
+          (∀ (s : Gasket.Grid.Cell n), Gasket.CutOrder.white ax M V s) →
+            ∀ (s : Gasket.Grid.Cell n) (m : Nat), ∃ N, ∀ (j : Nat), N ≤ j → m * Gasket.CutOrder.dirty ax M j s ≤ 2 ^ j
+'Gasket.CutOrder.fills_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.CutOrder.part_b : ∀ (h : Nat),
+  (∃ V, 6 ∣ V.length ∧ ∀ (s : Gasket.Grid.Cell 3), Gasket.CutOrder.white Gasket.CutOrder.sched3 (2 ^ h) V s) ∧
+    ∀ (s : Gasket.Grid.Cell 3) (m : Nat),
+      ∃ N, ∀ (j : Nat), N ≤ j → m * Gasket.CutOrder.dirty Gasket.CutOrder.sched3 (2 ^ h) j s ≤ 2 ^ j
+'Gasket.CutOrder.part_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.CutOrder.part_c : ∀ (h : Nat),
+  (∃ V, 4 ∣ V.length ∧ ∀ (s : Gasket.Grid.Cell 2), Gasket.CutOrder.white Gasket.CutOrder.sched2 (2 ^ h) V s) ∧
+    ∀ (s : Gasket.Grid.Cell 2) (m : Nat),
+      ∃ N, ∀ (j : Nat), N ≤ j → m * Gasket.CutOrder.dirty Gasket.CutOrder.sched2 (2 ^ h) j s ≤ 2 ^ j
+'Gasket.CutOrder.part_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.CutOrder.example_a : ∀ (M : Nat),
+  2 ∣ M →
+    ∀ (w : List Bool),
+      ¬Gasket.CutOrder.white (Gasket.CutOrder.periodic ⋯ Gasket.CutOrder.swap) M w (Gasket.Grid.blank 3)
+'Gasket.CutOrder.example_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+Export SHA256 82ed04199b41cdbfbb059a23256f500d09eee85b93b33fa8875f81104c1b835c
+7 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Gasket.CutOrder.example_a
+Gasket.CutOrder.fills
+Gasket.CutOrder.fills_volume
+Gasket.CutOrder.part_a
+Gasket.CutOrder.part_a_never
+Gasket.CutOrder.part_b
+Gasket.CutOrder.part_c
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+[anonymous]:thmDecl Gasket.CutOrder.zero3: lean4lean took 1129
+checked 2703 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.0s (index 0.0s), check 2.5s
+con-leche: stats: check (one worker): 2.512s wall, 1 worker, 2707 records, busy 2.511s (99.9%)
+con-leche: stats: peak RSS 0.18 GiB
+con-leche: accepted 2706 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 2706 declarations (--verified)
+con-ron exit 0

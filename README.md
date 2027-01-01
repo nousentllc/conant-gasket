@@ -8,7 +8,7 @@ At G4G16 (February 2026) Jim Conant showed a fractal drawn by weaving rays acros
 
 **Weakest points:** attack these first. Theorem 8.10 of the paper (the share tends to 0) is the longest proof. Uriel found and repaired gaps in Lemmas 8.16 and 8.17, and on 31 December Gemini found an error in the proof of Lemma 8.16 (it claimed four solutions where there are three; the lemma stands, now with a better bound). Theorem 11.3 (cubes in every dimension): the threshold is in Lean, but the proof written into the paper is new and has had no second reader. Theorem 5.2 of the paper (the list of facet shapes): the list has survived every test, but its written proof has now been repaired twice, and only Claude has checked the present text. Theorem 9.1 for j >= 3 (a white block decides its own future). And the newest proofs: Theorems 8.4, 8.5 and 10.3. All AI review rounds are summarized in `5-red-team/review-rounds.md`. `5-red-team/brief.md` is self-contained and can be pasted into any tool; it predates the second round.
 
-**New: the main theorems are now proved in Lean**, from the pen rule on: persistence, white area 1, the classification for every b and m, the exceptional family, 17/40, and cut and paste. See `2-lean/ConantGasket/COVERAGE.md` for exactly what is covered and what is not. Theorem 8.10 is not.
+**New: the main theorems are now proved in Lean**, from the pen rule on: persistence, white area 1, the classification for every b and m, the exceptional family, 17/40, and cut and paste. See `2-lean/ConantGasket/COVERAGE.md` for exactly what is covered and what is not. Theorem 8.10 is not. Theorem 11.5 (the order of the cuts) is in Lean too, from the cube rule, in `22-cut-order`.
 
 ## Read this
 
@@ -58,7 +58,7 @@ b = parts each gap is cut into. m = number of pen colours. Conant's gasket is b 
 | Groups whose labels satisfy h^4 = v^4 = 1 with a central commutator of order 2 all have the same white area, and up to area 0 the same white points | paper, Thm 11.2 | Explained by Gemini; short proof by hand by Claude |
 | Labels in a group: the quaternion gasket and the dihedral gasket of order 8 have different drawings but the same white area, 0.0790686320..., an exact fraction, and up to area 0 the same white points | paper, Thm 11.1; `9-co-scientist-review/groups` | Uriel: exact finite computation. Claude, from drawings only: 0 of 400,000 random points differ, share 0.07896 +- 0.00043. **Lean** for six early white cells |
 | In dimension D white boxes first fail to fill the cube at 2^(D+1) colours; 294619023251/569055820288 = 51.7733% for D=3, 49.2503% for D=4 | paper, Thm 11.3; `10-open-problems/cubes`, `11-cyclic-lean`, `12-grid-threshold` | **Lean** (Uriel; rebuilt by Claude) for the threshold 2^(D+1), as counts of boxes; the paper now gives the proof by hand too. Passage to volumes by hand. The two fractions: exact computations, not in Lean |
-| In dimension D >= 3 any fixed order of the cuts other than the natural one leaves no white box, for every even number of colours. In space the orders 123 and 132 in turn fill the cube for every power of two. In the plane, taking turns is the rule with b = 4 | paper, Thm 11.5 | Found by Co-Scientist. Proof by hand by Claude, finite check of a 27-digit address; all orders for D = 3, 4 and three for D = 5 enumerated. Not in Lean |
+| In dimension D >= 3 any fixed order of the cuts other than the natural one leaves no white box, for every even number of colours. In space the orders 123 and 132 in turn fill the cube for every power of two. In the plane, taking turns is the rule with b = 4 | paper, Thm 11.5; `22-cut-order` | Found by Co-Scientist. **Lean**, all three parts, five checkers; proof by hand by Claude; all orders for D = 3, 4 and three for D = 5 enumerated. Passage from counts of boxes to volumes by hand |
 | Odd weights on the sheets do not change the threshold or, at 2^(D+1) colours, the white points | paper, Thm 11.4; `13-memory-and-weights` | **Lean** (Uriel; rebuilt by Claude), as counts of boxes |
 | b=2, m=8: on average 5903/240 = 24.6 binary digits of a point reverse its fate when flipped alone | paper, Prop 8.18 | Co-Scientist's exact computation; Claude agrees numerically from the rule |
 | Order of the gaps along the bottom and right edges, all levels | paper, Section 4; `8-independent-review` | Uriel: proof by induction. Claude checked it to level 18 |
@@ -152,6 +152,7 @@ They are listed because the same traps are easy to fall into again.
 | [20-observation](20-observation/README.md) | The ranks for one and two paths in every dimension, and why three paths always suffice |
 | [20-observation-recovered](20-observation-recovered/README.md) | The original Lean files of that round, and the smallest pair relation up to dimension 8 |
 | [21-unequal](21-unequal/README.md) | Unequal cuts with prime powers: thresholds, and rigorous bounds for 27 colours |
+| [22-cut-order](22-cut-order/README.md) | The order of the cuts (Theorem 11.5) in Lean |
 | [18-companion](18-companion) | The companion paper, its LaTeX, figures and check programs |
 
 ## Open questions
@@ -161,7 +162,7 @@ They are listed because the same traps are easy to fall into again.
 3. Which aspect ratios can maximal symmetric patches have? With smaller concentric parts allowed, every positive rational ratio occurs.
 4. Unequal cuts for a prime power of colours: the thresholds are known (Theorem 6.7). In the exceptional cases, are there bubbles for every power, and does the share tend to 0?
 5. Does the gasket with labels in the symmetric group S3 have a white block? None down to level 13. For which groups is the white area positive?
-6. Lean proofs of what is still missing, above all Theorem 8.10, then 9.1, 10.1, 10.3, Section 11 and the facets.
+6. Lean proofs of what is still missing, above all Theorem 8.10, then 9.1, 10.1, 10.3, the group results of Section 11 and the facets.
 
 Settled in the second round: bubbles for every m, the conserved parity, the count on the blank page, trains, and why the fate law is special to halves.
 
