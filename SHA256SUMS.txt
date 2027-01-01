@@ -1,5 +1,6 @@
-40bb7729366385d69fb85cf4ae4d0a4c800a040a18eb0cd722b095499f858ead  ./0-paper/conant_gasket_complete.pdf
-7606c40bdc5e8f6117f4f388f2e2539e7a054ff6c17eda50c8d0eb5c213d2d75  ./0-paper/conant_gasket_complete.tex
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./.nojekyll
+5a719f15c282a13e0810c92d77e676ed71188c028f4d45202c7eae0f73bc4b3b  ./0-paper/conant_gasket_complete.pdf
+b681c851c304e6f8ef694a6ca6feb2532b4f0d013e85a625fac29d26e9fb01d3  ./0-paper/conant_gasket_complete.tex
 d24ffbcb7b393f06f5cf9a87ca865522c334a9b097e040482cefbddca5c32735  ./0-paper/figures/bubbles.png
 c4dc3366ecf47cba9a6f23b6e83da7a6e919d54f68ef4e26a5af9ce2bf19142e  ./0-paper/figures/classification.png
 ae14c7f7d0f07a688003a3810b622de2b1104c768a265f10c9c1af78e8c51a82  ./0-paper/figures/colour_family.png
@@ -57,6 +58,7 @@ cf476133df755f88be4c90322f101d704d7da8a6a096f7dbcc10930c800fb52f  ./1-notes/cona
 ba176d08228e82bf0d076cb0cd8174997fcc47a900b80e4881f68bd4968d75c9  ./1-notes/conant_odd.tex
 8aa61114c57f4e0b90b235dc2e4af48ace60a13dd56de3d790a0e4cd617bec50  ./1-notes/grafts.png
 3af6511cdc30246017f45dd5db2a68faecaff5021cae63aae1e779d778d91005  ./10-open-problems/README.md
+71df1a8f1dc02f9ee7fffc4711acdd8a8cb39c9a8c18bf1665c6c898a72db0f1  ./10-open-problems/SHA256SUMS.txt
 11fab1289288d3a5038db056bb4ef1b597d29e2f78bf2fc9e12d9d04a1e28596  ./10-open-problems/cubes/Cyclic.md
 f245ff03efe3ce4b31628de6166f4af54c41c50d88f0673e65d7f65884461c4e  ./10-open-problems/cubes/balance.py
 d672b221babdfc28684c0bf223b0608586bff6ab9095de2e94b8c84840539f1c  ./10-open-problems/cubes/balance.txt
@@ -111,6 +113,7 @@ d76d94d856ec6ff90b53390c913b728599ada72a6a1a81b3e7e6e1faf4dda59f  ./11-cyclic-le
 69f4a96b6f46ea44fa7f9fddbe1088222aa68dc400737fbcaa655417ebdec76d  ./11-cyclic-lean/README.md
 30da040b169cd365f7b71df37622b7aea37dd1d0bb43c0ba824c9fb431016cde  ./11-cyclic-lean/Reach.lean
 536b02f2a1e6a85efe7dc96d6298af024bdb4029b18921c4ed307d22bd5a23a3  ./11-cyclic-lean/Realize.lean
+09c1e1da12d54485c58dcdcf16a4cacc691f83c111e1fed43ee7a002e8eee2fb  ./11-cyclic-lean/SHA256SUMS.txt
 8f0dbaebeac2be335b7d19c0e0394778134a89af090eb8caea3ffc210f29086c  ./11-cyclic-lean/Seed.lean
 4fe9a146507216391bb69cd429fd418bee298fe8b5ade6bbbd7d8618748bf49d  ./11-cyclic-lean/Settlement.lean
 b813dc59a8a1f6b70f270f11c2b1ae6a3ac07bdba667a0e95916f7a4b5790a55  ./11-cyclic-lean/Synth.lean
@@ -143,6 +146,7 @@ a02b78543d5b86f7060371d0666691de817cd21841db40763316c36ac2ca3485  ./12-grid-thre
 180e49a8d4521e748d0d45a2ed7807f63813d9b62b881c283644ec0f9ddc4b78  ./12-grid-threshold/Machine.lean
 c3b48c9a13d3126eebc56b8b466d85cbd0694086d635ae11b82855bc6ce5ed15  ./12-grid-threshold/Promote.lean
 bb9e6d4078e61127364062f60661f710e7318ed4de546f4fe89dc8a61a22f59e  ./12-grid-threshold/README.md
+a8058a5bd3ed220d88e2706889d52fdade5c6257fce15cdeefd2f2adf031d265  ./12-grid-threshold/SHA256SUMS.txt
 8b41b60cd7883422eb020c0d6244607a487102213dc743b001478cc95bc34599  ./12-grid-threshold/Sample.lean
 e3324dbdd0ffa0f9c1ba8d41822a0b5f6de3c6c205752408e9a8ac75bba50ee9  ./12-grid-threshold/Sheet.lean
 ad6bc3231042c7cf6ffae369abe6f03015567f878b2b3f4caffd0cac157cb3bb  ./12-grid-threshold/Silence.lean
@@ -905,7 +909,12 @@ c40fcd440e125f453091cd54ea35aa42d48e475961486f26fa9a5f6e6effd7fd  ./9-co-scienti
 43eeea3f683d6beb80e1ae0ad774d101a889721e26684a0b56aa18ec3d9edba5  ./9-co-scientist-review/sources/verify_all_k_theorems.py
 de820865969c9398f50e477b4b7e62848d8187a125edbf14c8d820b00eb6bbe0  ./CLAUDE-HANDOFF.md
 77c1fa249010232a0589ae8f168dcf6fdb0c3c990e2802525ac23e6b37566332  ./README.md
-5e430427034a06ae6792b7507ac39ac97e75afb0d442f2b4c4a5780a9ae131af  ./index.html
-a8058a5bd3ed220d88e2706889d52fdade5c6257fce15cdeefd2f2adf031d265  ./12-grid-threshold/SHA256SUMS.txt
-09c1e1da12d54485c58dcdcf16a4cacc691f83c111e1fed43ee7a002e8eee2fb  ./11-cyclic-lean/SHA256SUMS.txt
-71df1a8f1dc02f9ee7fffc4711acdd8a8cb39c9a8c18bf1665c6c898a72db0f1  ./10-open-problems/SHA256SUMS.txt
+25fb7e57510375c6b43813652ba11ce6a1fc4a5448c3bc4623f8f40d003891f2  ./index.html
+c6ef1c3509d5bff1042a15041d37f2cedd35da77a869e841673ce5cb2fbcc904  ./landing/clay.webp
+6312298b4ba18e0345dfe4502b0c09049d860c75823699f531d9482cd76c87d1  ./landing/corners.webp
+46458117f0a68d8330cc99e7b7604fafaffae173503c56fabeb171c45f3d40ab  ./landing/nine.webp
+4e8df6af620491ae8c3467e05f9bca48a3b15cb363f9e2b215c2cbcf7a19d1f3  ./landing/shapes.webp
+baca31dccde001ef098febf97e6ee74e0194a7b94bc56ab39849642a9e1aa0ba  ./landing/sums.webp
+dd32542105c86183981cebbc5f476dd45d42bbdc0b555c27e5b561d391102b90  ./landing/tapestry.webp
+76665654e691e8e88841e2ab34928a77651f3fe332329513c6771c1927b5ec32  ./landing/thirds.webp
+c314b7b60648cd3c24f84bb9fea05bc665dc64969304c34f04e27c899d87e188  ./landing/tower.webp

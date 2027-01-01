@@ -24,6 +24,7 @@ img{max-width:100%;height:auto;display:block;background:#fff}
 <body>
 
 <style>
+.acts{display:grid;gap:0;margin:20px 0 0;border-top:1.5px solid var(--line)}.acts button{display:flex;gap:14px;text-align:left;border:0;border-bottom:1.5px solid var(--line);padding:9px 10px;font-weight:600;font-size:18px;align-items:center}.acts b{font-weight:600;min-width:1em}.acts button[aria-pressed=true]{background:var(--yes);color:var(--on)}.ctl[hidden]{display:none}#word{width:8.5em;text-transform:uppercase;letter-spacing:.08em}input[type=text]{font:inherit;font-size:18px;min-height:44px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:0;padding:6px 10px}.key{display:flex;align-items:center;gap:10px;font-size:14.5px;margin-top:6px}.key i{display:block;height:14px;width:180px;background:linear-gradient(90deg,#160b39,#57106e,#bc3754,#f98e09,#ffe100)}
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,64px);align-items:start}
 #g{width:100%;aspect-ratio:1;display:block;image-rendering:pixelated;border:2px solid var(--line)}
 .ctl{display:flex;flex-wrap:wrap;gap:10px 16px;margin:14px 0 8px;align-items:end}.ctl label{font-size:14px;display:grid;gap:3px}
@@ -31,19 +32,27 @@ select,button,input[type=range]{font:inherit;font-size:16px;min-height:44px;colo
 button{cursor:pointer}button:hover{background:var(--ink);color:var(--bg)}
 #say{min-height:3.2em;margin:.3em 0}#say b{background:var(--yes);color:var(--on);padding:0 .25em;font-weight:600}
 .go{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}.go a{border:1.5px solid var(--line);padding:10px 16px;text-decoration:none;font-weight:600}.go a:first-child{background:var(--yes);color:var(--on);border-color:var(--on)}.go a:hover{text-decoration:underline}
-@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.lead{display:contents}.hero{gap:14px}.hero h1{order:1}.acts{order:2;margin:0}.stage{order:3}.hero .go{margin:0}.hero .lead>p,.go{order:4;margin:0}.acts{grid-template-columns:1fr 1fr}.acts button{font-size:15.5px;line-height:1.2;gap:9px}h1{font-size:31px}}
 </style>
 <header class="band"><div class="in hero">
-<div>
+<div class="lead">
 <h1>The white blocks in Conant's gasket stay white for ever</h1>
-<p>Take a square. Shoot rays down from the top edge, then across from the left, halving every gap each round. A ray starts with its pen down and flips the pen each time it meets a line. Jim Conant found the picture by hand, and at G4G16 in February 2026 he asked for a convincing proof that its large empty blocks survive.</p>
-<p>Here is one. It fits on a page, and a computer has checked it down to the pen rule. Then we changed the rule, and things got strange.</p>
+<p>Shoot rays down from the top edge of a square, then across from the left, halving every gap each round. A ray flips its pen each time it meets a line. In February 2026 Jim Conant asked for a convincing proof that the big empty blocks survive. Here is one, checked by computer down to the pen rule.</p>
+<div class="acts" role="group" aria-label="Four things to try">
+<button data-act="grow"><b>1</b><span>Watch it grow</span></button>
+<button data-act="write"><b>2</b><span>Write your name in it</span></button>
+<button data-act="chance"><b>3</b><span>Gamble on eight colours</span></button>
+<button data-act="rule"><b>4</b><span>Change the rule</span></button>
+</div>
 <div class="go"><a href="0-paper/conant_gasket_complete.pdf">Read the paper</a><a href="#odd">The odd results</a><a href="#files">Lean, data and code</a></div>
 <p class="small">Justin Candler, Nous Enterprises LLC, 31 December 2026. Written with AI systems; no person has reviewed the mathematics yet. <a href="#sure">How sure are we?</a></p>
 </div>
-<div>
+<div class="stage">
 <canvas id="g" width="1024" height="1024" role="img" aria-label="Live drawing of the gasket"></canvas>
-<div class="ctl">
+<div class="ctl" data-for="grow"><button id="again">Play again</button><label>Round <input id="gn" type="range" min="1" max="8" value="8"></label></div>
+<div class="ctl" data-for="write" hidden><label>Up to five letters or digits<input id="word" type="text" maxlength="5" autocomplete="off" spellcheck="false"></label><button id="wipe">Clear</button><button id="link">Copy link</button></div>
+<div class="ctl" data-for="chance" hidden><button id="drop">Drop 20,000 points</button><button id="map2">Show the chances</button></div>
+<div class="ctl" data-for="rule" hidden>
 <label>Cut each gap into<select id="b"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
 <label>Pen<select id="m"></select></label>
 <label>Rounds <input id="n" type="range" min="1" max="9" value="6"></label>
@@ -52,6 +61,15 @@ button{cursor:pointer}button:hover{background:var(--ink);color:var(--bg)}
 <p id="say" aria-live="polite"></p>
 </div>
 </div></header>
+
+<style>.labs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 18px;margin-top:24px}.labs a{text-decoration:none;display:block}.labs img{width:100%;aspect-ratio:1;object-fit:cover;border:1.5px solid var(--line)}.labs b{display:block;font-weight:600;line-height:1.25;margin:9px 0 2px}.labs a:hover b{text-decoration:underline}.labs span{font-size:14.5px;line-height:1.4;display:block;color:var(--soft)}@media(max-width:900px){.labs{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
+<section class="band" id="labs" style="padding-top:0"><div class="in">
+<h2>Take it apart</h2>
+<p>Google's AI Co-Scientist built sixteen interactive pages while attacking this work. These eight are the best to play with; all sixteen are <a href="#play">listed below</a>.</p>
+<div class="labs" id="lab"></div>
+<p class="small">The pages are as it made them, written for experts. Where one differs from the paper, the paper is right.</p>
+</div></section>
+
 
 <style>.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(24px,4vw,56px)}.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}.steps canvas{width:100%;aspect-ratio:1;border:1.5px solid var(--line);image-rendering:pixelated;background:var(--bg)}.steps figcaption{font-size:14.5px}.steps figure{margin:0}@media(max-width:560px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
 <section class="band plane"><div class="in">
@@ -96,8 +114,8 @@ table{border-collapse:collapse;width:100%;table-layout:fixed}#map td,#map th{pad
 <div><table id="map" aria-label="Which rules leave white blocks"></table><p class="small">Down: parts per gap. Across: number of pen colours.</p></div></article>
 
 <article><div><h3>You can write a name in it</h3>
-<p>Any shape made of cells can be turned white for ever by changing lines only within one cell of it. Every new line elsewhere is drawn as before. We made this one for Jim.</p>
-<p>Some white you cannot get rid of. Whatever you scribble on the page first, sixteen small squares of side 1/128, always in the same places, stay white for ever.</p>
+<p>Any shape made of cells can be turned white for ever by changing lines only within one cell of it. Every new line elsewhere is drawn as before. We made this one for Jim; <a href="#write">write your own</a>.</p>
+<p>Some white you cannot get rid of. Scribble any lines you like on a grid first. Inside every cell of the grid, sixteen small squares, each 1/128 as wide as the cell and always in the same places, stay white for ever.</p>
 <p class="small">Proved in Lean; the count of sixteen is a computation. Theorems 6.9 and 7.1.</p></div>
 <img class="pic" src="0-paper/figures/plate_jim.png" loading="lazy" alt="Conant's gasket with the letters JIM kept empty and tinted yellow."></article>
 
@@ -163,8 +181,8 @@ const cyc=m=>({mul:(a,b)=>(a+b)%m,k:m,h:1%m,v:1%m});
 const two=(al,be)=>({k:8,h:1,v:2,mul:(x,y)=>{const a=x&1,b=x>>1&1,c=y&1,d=y>>1&1;return (a^c)|((b^d)<<1)|(((x>>2)^(y>>2)^(al&a&c)^(b&c)^(be&b&d))<<2)}});
 const pens={Q:two(1,1),D:two(0,1)};
 const pen=m=>pens[m]||cyc(+m);
-function draw(b,p,n){const t=new Uint8Array(p.k*p.k);for(let i=0;i<p.k;i++)for(let j=0;j<p.k;j++)t[i*p.k+j]=p.mul(i,j);
- const M=(x,y)=>t[x*p.k+y];let N=1,V=Uint8Array.of(p.v),H=Uint8Array.of(p.h);
+function draw(b,p,n,from){const t=new Uint8Array(p.k*p.k);for(let i=0;i<p.k;i++)for(let j=0;j<p.k;j++)t[i*p.k+j]=p.mul(i,j);
+ const M=(x,y)=>t[x*p.k+y];let {N,V,H}=from||{N:1,V:Uint8Array.of(p.v),H:Uint8Array.of(p.h)};
  for(let r=0;r<n;r++){const L=N*b,W=new Uint8Array(L*N),T=new Uint8Array(L*N),V2=new Uint8Array(L*L),H2=new Uint8Array(L*L);
   for(let x=0;x<N;x++){let c=0;for(let q=0;q<N;q++){c=M(c,H[x*N+q]);W[x*b*N+q]=V[x*N+q];for(let e=1;e<b;e++)W[(x*b+e)*N+q]=c}}
   for(let q=0;q<N;q++){let c=0;for(let X=0;X<L;X++){c=M(c,W[X*N+q]);T[X*N+q]=c}}
@@ -193,14 +211,15 @@ const top={2:9,3:5,4:4,5:3,6:3},bs=$('b'),ms=$('m'),ns=$('n');
 ms.innerHTML=[2,3,4,5,6,7,8,9,10,12].map(m=>`<option value="${m}">${m===2?'on / off':m+' colours'}</option>`).join('')+'<option value="Q">quaternion group</option><option value="D">symmetries of a square</option>';
 function say(b,m,tint){if(isNaN(m))return b==2?'In the end <b>7.9068632%</b> of the page is white, the same points for both groups. Hardly any of it shows yet: most of it appears between rounds 20 and 100.':'Group labels with other cuts have not been studied. Draw at your own risk.';
  const k=kind(b,+m);return k==='z'?`${primes(+m).find(p=>b%p)} does not divide ${b}. So no block stays white: every empty cell is crossed later.`:k==='f'?`The white blocks <b>fill the page</b>: together they have area 1.${tint?' Yellow cells are settled already.':''}`:`The white blocks cover <b>only part</b> of the page${b==2&&+m===8?', exactly 17/40 of it':''}. The rest is crossed at every scale.`}
-function go(){const b=+bs.value,m=ms.value;ns.max=top[b];const n=Math.min(+ns.value,top[b]);ns.value=n;const pic=draw(b,pen(m),n),t=!isNaN(m)&&b%m===0?empty(pic,+m):null;paint($('g'),pic,m,t);$('say').innerHTML=say(b,m,t);
+function go(){if(mode!=='rule')return;const b=+bs.value,m=ms.value;ns.max=top[b];const n=Math.min(+ns.value,top[b]);ns.value=n;const pic=draw(b,pen(m),n),t=!isNaN(m)&&b%m===0?empty(pic,+m):null;paint($('g'),pic,m,t);$('say').innerHTML=say(b,m,t);
  document.querySelectorAll('#map button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===b+','+m))}
 function set(b,m,n){bs.value=b;ms.value=m;ns.max=top[b];ns.value=n??Math.min(top[b],b===2?6:4);go()}
 [bs,ms,ns].forEach(e=>e.addEventListener('input',go));$('pre').addEventListener('input',e=>{const[b,m,n]=e.target.value.split(',');set(+b,m,+n)});
+let mode='';
 /* ---- table */
 const cols=[2,3,4,5,6,7,8,9,10,12];
 $('map').innerHTML='<tr><th></th>'+cols.map(m=>`<th scope="col">${m}</th>`).join('')+'</tr>'+[2,3,4,5,6].map(b=>`<tr><th scope="row">${b}</th>`+cols.map(m=>{const k=kind(b,m);return`<td><button class="${k}" data-k="${b},${m}" aria-label="${b} parts, ${m} colours: ${k==='f'?'fill the page':k==='p'?'part of the page':'none'}" title="${b} parts, ${m} colours"></button></td>`}).join('')+'</tr>').join('');
-$('map').addEventListener('click',e=>{const k=e.target.dataset.k;if(k){const[b,m]=k.split(',');set(+b,m);$('g').scrollIntoView({behavior:'smooth',block:'center'})}});
+$('map').addEventListener('click',e=>{const k=e.target.dataset.k;if(k){const[b,m]=k.split(',');set(+b,m);act('rule',1);$('g').scrollIntoView({behavior:'smooth',block:'center'})}});
 /* ---- small drawings */
 $('steps').innerHTML=[1,3,5,7].map(n=>`<figure><canvas width="512" height="512" data-n="${n}" role="img" aria-label="The gasket after ${n} rounds"></canvas></figure>`).join('');
 const small=()=>document.querySelectorAll('#steps canvas').forEach(c=>{const p=draw(2,cyc(2),+c.dataset.n);paint(c,p,2,empty(p,2))});
@@ -211,8 +230,65 @@ const li=(u,t,d)=>`<li><a href="${u}">${t}</a>${d?`<span>${d}</span>`:''}</li>`,
 $('read').innerHTML=[['0-paper/conant_gasket_complete.pdf','The paper (PDF)','All results, proofs, what each rests on, and a visual appendix'],[REPO+'0-paper/conant_gasket_complete.tex','Its LaTeX source'],['18-companion/conant_gasket_memory.pdf','Companion paper (PDF)','What single cells remember, and what samples of cells reveal'],[REPO+'README.md','Guide to the package','Every claim with its support'],[TREE+'1-notes','Earlier notes','Five short papers this grew out of'],[REPO+'5-red-team/review-rounds.md','Review log','What each round of attack found, mistakes included'],[TREE+'8-independent-review','Independent review, 1','Depth law, repaired certificate, unequal cuts, edge gaps'],[TREE+'9-co-scientist-review','Independent review, 2','Groups and dimensions'],[TREE+'10-open-problems','Independent review, 3','Cubes, the triangle group, decay'],[TREE+'12-grid-threshold','Lean: the cube threshold','From the grid rule to 2^(D+1), for every D of at least 2']].map(x=>li(...x)).join('');
 $('check').innerHTML=[[TREE+'2-lean/ConantGasket','Lean project','The main theorems from the pen rule on, 3,400 lines'],[REPO+'2-lean/ConantGasket/COVERAGE.md','What Lean covers','Result by result, with what is missing'],[REPO+'2-lean/Conant.lean','The first Lean proof','Persistence only, no libraries, a few seconds'],[TREE+'10-open-problems/lean','Lean for group cells','Six permanent white cells'],[TREE+'3-checks','Programs','Each finite step can be rerun; expected output included'],['https://github.com/nousentllc/conant-gasket/archive/refs/heads/main.zip','Everything in one zip','Both papers, pages, pictures, tables, programs and Lean files'],[REPO+'SHA256SUMS.txt','Checksums'],[REPO+'4-sources/SOURCES.md','Sources','What others made, and where to find it']].map(x=>li(...x)).join('');
 $('play').innerHTML=[['conant_gasket_discovery_terminal','Overview'],['01_cut_paste_forced_bubbles','Cut, paste and forced squares'],['02_seventeen_fortieths_anatomy','Where 17/40 comes from'],['03_theorem2_red_team_debugger','Attacking the no-white theorem'],['04_shaving_telescope_bubble_atlas','How the big squares are shaved'],['05_spectral_portrait_barker_conjecture','Counting and the dimension'],['06_sl2_shear_continued_fractions','Thirds and continued fractions'],['07_never_blank_tapestry_isomorphism','The two big squares with eight colours'],['08_2adic_tower_bubble_collapse','Doubling the colours'],['09_sierpinski_carpet_bubble_topology','Not a Sierpiński carpet'],['10_binary_digit_matrix_pattern_decider','Reading the picture from digits'],['11_even_odd_lattice_mcilroy_facets','Lattices and facets'],['12_clayboard_scratchpad_axiom_breaker','Break the rule yourself'],['13_operator_rectangle_phase_atlas','Independent colours'],['14_q9_fiber_bundle_spectral_folding','Nine kinds of cell'],['15_v9_mirror_fracture_lab','Mirror states']].map(([f,t])=>li(cp+f+'.html',t)).join('');
-const all=()=>{go();small()};set(2,'2',6);small();
+const all=()=>{show();small()};
+/* ---- the four acts. "Write" and "gamble" are rebuilt from Co-Scientist's pages 01 and 02 */
+const cv=$('g'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let clock=0;
+const stop=()=>{clearTimeout(clock);cancelAnimationFrame(clock)};
+/* 1. grow */
+const cache={};const stageOf=n=>cache[n]??=(()=>{const p=draw(2,cyc(2),n);return[p,empty(p,2)]})();
+function grow(n){$('gn').value=n;paint(cv,...[stageOf(n)[0],2,stageOf(n)[1]]);const t=stageOf(n)[1],a=t.reduce((x,y)=>x+y,0)/t.length;
+ $('say').innerHTML=n<3?`Round ${n}. Nothing is safe yet.`:`Round ${n}. <b>Yellow</b> cells will never be crossed again: ${(100*a).toFixed(1)}% of the page so far, and in the end all of it except a set of area 0.`}
+function play(){stop();if(calm)return grow(8);let n=1;const f=()=>{if(mode!=='grow')return;grow(n);if(n++<8)clock=setTimeout(f,n<5?650:850)};f()}
+/* 2. write: on a 64 x 64 grid, set the running sums of the chosen cells to zero and undo the sums (Theorem 7.1) */
+const G=64,S=new Uint8Array(G*G),font={A:'0e11111f111111',B:'1e11111e11111e',C:'0f10101010100f',D:'1e11111111111e',E:'1f10101e10101f',F:'1f10101e101010',G:'0f10101311110f',H:'1111111f111111',I:'1f04040404041f',J:'0f02020202120c',K:'11121418141211',L:'1010101010101f',M:'111b1515111111',N:'11191915131311',O:'0e11111111110e',P:'1e11111e101010',Q:'0e11111115120d',R:'1e11111e141211',S:'0f10100e01011e',T:'1f040404040404',U:'1111111111110e',V:'111111110a0a04',W:'11111115151b11',X:'11110a040a1111',Y:'11110a04040404',Z:'1f01020408101f',0:'0e11131519110e',1:'040c040404041f',2:'0e11010204081f',3:'1e01010e01011e',4:'02060a121f0202',5:'1f101e0101111e',6:'0610101e11110e',7:'1f010204080808',8:'0e11110e11110e',9:'0e11110f01020c'};
+const clean=w=>(w||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5);
+function letters(w){S.fill(0);const k=w.length;if(!k)return;const z=Math.min(6,Math.floor(58/(6*k-1))),x0=Math.max(3,Math.round((G-(6*k-1)*z)/2)+1),y0=Math.round((G-7*z)/2)+1;
+ [...w].forEach((c,i)=>{for(let r=0;r<7;r++){const row=parseInt(font[c].substr(2*r,2),16);for(let q=0;q<5;q++)if(row>>(4-q)&1)for(let a=0;a<z;a++)for(let b=0;b<z;b++){const x=x0+(6*i+q)*z+a,y=y0+r*z+b;if(x<G&&y<G)S[x*G+y]=1}}})}
+let base;
+function graft(){base??=draw(2,cyc(2),6);const at=(x,y)=>x*G+y,A=new Uint8Array(G*G),B=new Uint8Array(G*G),g=(F,x,y)=>x<0||y<0?0:F[at(x,y)];
+ const P=new Uint8Array(G*G),R=new Uint8Array(G*G);
+ for(let x=0;x<G;x++)for(let y=0;y<G;y++){P[at(x,y)]=g(P,x,y-1)^base.H[at(x,y)];R[at(x,y)]=g(R,x-1,y)^base.V[at(x,y)]}
+ for(let x=0;x<G;x++)for(let y=0;y<G;y++){A[at(x,y)]=P[at(x,y)]^g(A,x-1,y)^g(A,x,y-1)^g(A,x-1,y-1);B[at(x,y)]=R[at(x,y)]^g(B,x,y-1)}
+ for(let x=1;x<G;x++)for(let y=1;y<G;y++)if(S[at(x,y)]){A[at(x,y)]=A[at(x-1,y)]=A[at(x,y-1)]=A[at(x-1,y-1)]=0;B[at(x,y)]=B[at(x,y-1)]=0}
+ const V=new Uint8Array(G*G),H=new Uint8Array(G*G);
+ for(let x=0;x<G;x++)for(let y=0;y<G;y++){P[at(x,y)]=g(A,x,y)^g(A,x-1,y)^g(A,x,y-1)^g(A,x-1,y-1);R[at(x,y)]=g(B,x,y)^g(B,x,y-1)}
+ for(let x=0;x<G;x++)for(let y=0;y<G;y++){H[at(x,y)]=P[at(x,y)]^g(P,x,y-1);V[at(x,y)]=R[at(x,y)]^g(R,x-1,y)}
+ return{N:G,V,H}}
+function write(){const pic=draw(2,cyc(2),2,graft()),t=new Uint8Array(pic.N*pic.N),any=S.some(v=>v);
+ for(let x=0;x<pic.N;x++)for(let y=0;y<pic.N;y++)t[x*pic.N+y]=S[(x>>2)*G+(y>>2)];
+ paint(cv,pic,2,t);$('say').innerHTML=any?'Every <b>yellow</b> cell now stays white for ever. Only lines touching your shape or one cell away were changed, and the rest of the gasket grows as before. You can also draw on the picture with a finger or the mouse.':'Type something, or draw on the picture with a finger or the mouse.'}
+let pen1=null;const spot=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
+function dab(e){const[x,y]=spot(e).map(t=>Math.floor(t*G));for(let i=-1;i<2;i++)for(let j=-1;j<2;j++){const p=x+i,q=y+j;if(p>1&&q>1&&p<G&&q<G)S[p*G+q]=pen1}stop();clock=requestAnimationFrame(write)}
+cv.addEventListener('pointerdown',e=>{if(mode!=='write')return;e.preventDefault();cv.setPointerCapture(e.pointerId);const[x,y]=spot(e).map(t=>Math.min(G-1,Math.floor(t*G)));pen1=S[x*G+y]?0:1;dab(e)});
+cv.addEventListener('pointermove',e=>{if(mode==='write'&&pen1!==null)dab(e);if(mode==='chance')peek(e)});
+for(const k of['pointerup','pointercancel'])cv.addEventListener(k,()=>pen1=null);
+$('word').addEventListener('input',()=>{const w=clean($('word').value);letters(w);write();history.replaceState(null,'','#write='+w)});
+$('wipe').onclick=()=>{$('word').value='';S.fill(0);write();history.replaceState(null,'','#write')};
+$('link').onclick=async()=>{const u=location.href.split('#')[0]+'#write='+clean($('word').value);try{await navigator.clipboard.writeText(u);$('link').textContent='Copied';setTimeout(()=>$('link').textContent='Copy link',1600)}catch{$('say').textContent=u}};
+/* 3. gamble: 726 kinds of cell, the four kinds each one splits into, and its exact chance (one of 13) of ending white */
+const CH='000102030405060708090a0b0c0d0e0f00010g0h04050i0j0k0l0m0n0o0p0q0r000102030s0t0u0v08090a0b0w0x0y0z101112131415161718191a1b1c1d1e1f1g1h1i1j1k1l1m1n1o1p1q1r1s1t1u1v1w1x1y1z20210e0f22232425262728292a2b2c2d2e2f2g2h2i2j2k2k2l2m12132n2o2p2q26272r2s2t2u2v2w2x2x2k2k2y2z303132332g2h34350a0b36370y0z38393a3b3c3d0i0j3e3f3g3h0o0p0q0r3i3j3k3l3m3n3o3p3q3r3s3t3u3v3w3x3y3z40414243444546471a1b48491u1v2t2u4a4b1m1n1m1n4c4d0a0b20210e0f4e4f3k3l4g4h4i4j3q3r3s3t4k4l4m4n4o4p4q4r42434s4t2x2x2x2x1m1n1m1n2t2u4u4v1m1n4w4x4y4z1q1r48491u1v5051525304050i0j54551a1b1s1t1u1v565758595a5b5c5d5e5f1y1z0w0x0y0z5g5h5i5j20215k5l22235m5n5o5p5q5r58590m0n5s5t5u5v00015w5x0s0t5y5z60616263646528292a2b66672e2f68696a6b6c6d6e6f6g6h4e4f6i6j2e2f2g2h6k6l6m6n36370y0z4o4p4q4r6o6p2r2s2x2x2k2k6q6r3a3b04050i0j2n2o40415o5p5q5r6s6t0s0t5s5t6u6v60614q4r64652r2s6w6x6y6z707172736a6b6c6d4k4l74752x2x2x2x4o4p4q4r767778792x2x2k2k7a7b7c7d3i3j6i6j32332g2h7e7f02037g7h0u0v7i7j30312e2f2g2h10117k7l7m7m7n7o7p7q7r7s7t7u3w3x7e7f0g0h3c3d0i0j7v7w7x7y7z8081823e3f3g3h83845u5v3i3j3k3l3233686985868788898a8b8c7m7m7n7o141516178d8e8f8g8h8i8j8k000102038l8m8n8o1g1h1i1j2i2j2x2x8p8q8r8s8t8u8v8w8x8y7r7s3u3v3w3x3y3z404176775q5r46471a1b8z9091927e7f5w5x93941c1d95969798999a9b9c2n2o40419d9e44459f9g9h9i9j9k9l9m6a6b9n9o4k4l4m4n91926s6t5a5b5c5d4e4f3k3l2e2f68699p9p7n7o1g1h1i1j8d8e8f8g9q9r6u6v8p8q8r8s707172738x8y7r7s4k4l4m4n2y2z9s9t32339u9v9w9x4q4r9y9z2r2s60614q4ra0a14s4ta2a3a4a5a6a7a8a95g5haaab2021acad22235m5n9d9e44455051aeaf04050607agah4a4b1k1l1m1naiajakal1m1n4w4x1w1x1y1zamanaoapaqaraqarasatauav7v7wawax5a5bayazb0b12425646528295051aeaf0s0t0u0v5g5hb2b3amanb4b57p7qb6b7b8b9babbbcbd0s0t8h8i8j8k4y4z1q1r8z9091922n2obebf5o5pbgbhbibjbkblbmbnbobpbqbrbsbtbubvbwbxbybz3g3h9q9r5u5v0809c0c10c0dacad2t2u4a4b2x2x2x2xc2c3c4c5c6c7c8c99w9x62639y9z28299192cacb5a5bayaza2a3a4a5898a8b8ccccdcecf2l2m7k7l5051aeaf8l8m8n8oagah2v2w2i2j2k2kcgch6m6ncicjckclcmcn6263cocpcqcr3q3rcsct6e6f6g6hcucvcwcxcyczd0d1d2d3d4d5d6d7d8d97e7f5w5x7g7h5y5z2l2m7k7l9p9p7n7o9p9p9p9pasatauavbybzdadb9q9r6u6v2t2u4u4v2x2xdcdd4y4z1q1rdedfdgdhdidjdkdl70717273dmdndodp4k4l4m4n8x8yb6b74k4l74753y3zbebf7677bgbhdqdr7r7sdsdt7i7j7v7w7x7ydudvdwdx3e3f3g3hdydze0e17e7f02033c3d06073y3z2p2q6o6p2r2scmcn4q4r5o5p78793e3fdadb0o0pe2e37m7m9p9p2n2oe4e55o5pe6e75g5hb2b3cicje8e97p7q7r7seaeb4m4neced6e6f3m3n3o3p7v7w7x7y5a5beeef3e3fdadbegeh8j8k7v7wawax7z80eiejekelaqar999aauavaqaremen1g1h1i1j4e4f3k3leoepeqer85868788esetd8d9cecfeuev7a7bewexeyez8788f0f18b8cf2f3f4f593940k0lf6f78f8g83846u6v1w1xbsbt20215k5lbybzdadb8h8i8j8k00010g0h8l8mf8f90k0l0m0ndydze0e18p8qfafb7071fcfdfefffgfhfifjfkfldidjdkdl8t8u8v8wdmdndodp3u3v3w3x2l2m7k7lfkflfmfnfofp4a4bfqfq2x2x4c4d0a0bamanaoap3y3z2p2q42434s4tfrfs7x7y9j9k9l9mftfufvfw1s1tfxfyfzg0g1g28t8u8v8w8586g3g4g5g6g7g800015w5xg9ga1c1dbqbr1y1zbubvaoap2223gbgc9d9e4s4tfqfqdcdd9596gdgegfgga4a5bmbnd8d9agah4a4b2i2j2x2x9p9p9p9p1w1xbsbtamanbwbx2x2x2x2x7a7bghgi6k6lgjgk3637glgmdidjc4c5gngoc8c9gpgqcacbgrgsayaz9192cacb7z80eiej2a2b6667eoepeqera2a3a4a5esetd8d9gtgugvgw5a5bayazgxgy9p9paiajakal9s9tbkbld6d7bobp1819gzh01c1dh1h25e5f1y1z0c0d0e0f2a2b66674g4h4i4jfzg0g1g27071727385868788a6a7a8a95g5h5i5jamanbwbx18191a1b5y5z9192aqaraqar9p9p9p9p4e4f3k3lh3h43o3p85868788g5g6h5h6ftfufvfw9h9ih1h2b0b1gbgc64652r2sfofp4u4v959697987p7q7r7sb8b97i7jbcbdh7h89q9r5u5v7p7qb6b7eaeb7475cucvfgfh7m7m9p9pcmcn62635o5pe6e77m7m9p9p1415auav4647gzh08z90h9habibjgngobmbnd8d9fqfq2x2xhbhcghgi5g5haaabhdheglgmhfhghhhi5o5pbgbheyezg3g4bmbnbobp9f9g5859grgs5c5dagah2v2w10111213hjhk5i5jbubvbwbxbcbd0s0t9q9r6u6v38393a3b93940k0l0809c0c10w0xglgmc2c3c4c5hlhmfcfd9w9x4q4rhnhohphqhjhkhrhshthu0y0zhvhwhxhy9p9phzhz9p9phzhzasat9b9ci0i1i2i36o6p2r2scecfcecf2x2x2x2xcgchi4i5amanb4b5didji6i7i8i9iaib34350a0bicidckcl7i7j9s9t2e2f9u9v2n2obebfcocpieifdqdrb6b7iaib6g6h1g1hd0d12i2j2k2kf2f3f4f53c3d0i0jf6f78f8g0o0pe2e33i3j3k3ligih4i4j3q3rcsct4k4l7475cecfcecf7a7bghgicgch6m6nhdhe0y0zi0i1hhhi7677bgbheyez8788bmbnd8d93e3fdadb83846u6v5g5haaabamaniiij9f9g9h9iikildwdx54551a1bimindgdhdidjc4c57071fcfdioipgdgefifjfkflhvhwcwcxfkflfmfniqirdodpeaeb4m4nhjhkb2b3isite8e9hvhwfgfh9p9p9p9p2x2xdcdd7a7bewexgfgga4a5f0f18b8c2a2b2c2deoepiuiv2i2j2k2kiwix7c7d2i2j2x2x2l2m7k7l6s6th7h85s5t5u5vdqdrb6b7dsdtbabbcyczd0d1iwix7c7deced6e6figih4i4ji0i1i2i376777879ekelaqaraiajakalaqaremenasat1617b0b1gbgca0a14s4tbqbr1y1zhthu0y0z222324255o5pe6e74e4f6i6jeoepiuivcccdcecfiwixghgicecfeuevioipgdgecgchgjgkamaniiijftfuiyizimindgdhj0j1g1g2j2j3j4j5hfhghhhicocpieifcucvcwcx7m7m7n7oiqirdodp7t7u3w3xgtguj6j77z8081821o1p1q1rimindgdhj8j9i2i3hnhohphqj4j5jajba6a7jcjdgtguj6j7jejf9l9mjgjhjijj1s1t1u1vjkjl0a0bisitckcl9p9p9p9pfkflfkfl2n2oe4e5cocpcqcrjmjn6y6zhlhm7273fqfq2x2xfrfs7x7ygrgseeefdidjc4c58t8ujojpioip9798gxgyhzhz5455gzh01s1tfxfyaiajakal2x2xdcdd46471a1bdedfdgdh8586g3g4esetbobpgtgugvgw7z80eiejgxgyhzhz999a9b9c2n2o2p2q9d9e4s4t5859jqjr5s5t6u6vftfuiyiz1s1t1u1vjmjn6y6zj2j3j4j53e3fdadbdydzjsjtd2d3jajbd6d7bobp3435c0c13637glgm5g5hhrhshdhe0y0zjkjl0a0bbubvaoapfrfsawaxgrgsayazgtguj6j75a5beeefjgjhjujv9h9ih1h2jkjl0a0bhthu0y0z4647gzh04849fxfy4c4dc0c12021acad9p9p7n7oasat1617gxgy9p9p999aauav2n2oe4e5262728294c4dc0c1amaniiijfrfs7x7yikildwdxdidji6i7gngodsdtjwjxd2d32e2f9u9vfeffhxhyjyjzk0k1hjhkb2b3bubvb4b5c2c3dkdlhlhm7273jyjzk0k1hbhcewexdqdr7r7siaibk2k39s9tgngod6d7d8d9c2c3i6i7c6c7dsdtk4k5f4f504050i0jjgjhjujv1s1tfxfy9p9phzhzecedd2d332339u9vj8j9i2i39y9z2r2siqirdodpb8b97i7j9w9x6263hnhocqcr5g5hhrhscicjckclhvhwfgfhfkflfkfl7i7j3031eoepiuivbibjgngof0f18b8c7m7m7n7ocycz1i1j1819gzh05y5zh9hafqfqdcddhbhcewex505152538l8mf8f97v7w7x7yjejf9l9mcgchi4i5cicje8e9c2c3i6i7j2j3iaib6k6l6m6nicidckcl6q6r3a3b8l8mf8f9ioipgdgegxgy9p9pjyjzakalfqfqdcddhjhkhrhsisitckclhfhgi2i3cocphphqf6f78f8gegeh8j8k8p8qfafbgngoc8c9cgchgjgkhdheglgmgxgyhzhzaiajk0k12x2xdcddioipgdge8p8qfafb8t8ujojpfefffgfhgxgy9p9pgpgq6s6tgrgs5c5dfofp4u4vfqfqdcddj4j5jajbg5g6g7g82223gbgc26272r2s2i2j2x2xiwixghgifeffhxhygxgyhzhzhfhgi2i35o5p7879j0j1g1g2hlhm72738586g3g4a6a7jcjdcmcn4q4rcocphphqhvhwcwcx9p9p7n7o',CL='44353363423366426133666644166660243393933939354460663939660061443333a8339933a84299333644536609333a8993939066064442246b883399993333b6884461999933424266356339a833b688999924999939663544616166c6887942998aa8423324798835608a99a8331644616666366624426bc6886144999999338a939344666693c66978869999988b6b633331644969979883363886b99996b60666693933939426666164461c7906538aa8a8333388b62442353939399942cc39399679668aa8886c66c6422406665344a86699a896338897666cc66600998a3324338a61939339390666534499666333886b6b88976c1644441616a88a666966b6b6796666441616669336536b8899339769939366cc6639099886b3361443388b666a893369324336666889996664466b6b66666938a24669999668a248a9393c24998a97666c2424b642163393978a53936b616666998a66b616886ba8616966166b663939666b',odds=['0','1/4','3/8','2/5','17/40','9/20','1/2','11/20','23/40','3/5','5/8','3/4','1'],num=odds.map(o=>{const[a,b]=o.split('/');return a/(b||1)}),
+kid=(s,d)=>parseInt(CH.substr(8*s+2*d,2),36),cl=s=>parseInt(CL[s],36),Q=128;
+const ramp=t=>{const c=[[22,11,57],[87,16,110],[188,55,84],[249,142,9],[255,225,0]],i=Math.min(3,Math.floor(t*4)),u=t*4-i;return'rgb('+c[i].map((a,k)=>Math.round(a+(c[i+1][k]-a)*u))+')'};
+let kinds;function field(){if(kinds)return;let N=1,g=[0];while(N<Q){const M=2*N,h=new Uint16Array(M*M);for(let x=0;x<N;x++)for(let y=0;y<N;y++)for(let d=0;d<4;d++)h[(2*x+(d>>1))*M+2*y+(d&1)]=kid(g[x*N+y],d);N=M;g=h}kinds=g}
+function odd(){field();stop();const c=cv.getContext('2d'),s=cv.width/Q;for(let x=0;x<Q;x++)for(let y=0;y<Q;y++){c.fillStyle=ramp(num[cl(kinds[x*Q+y])]);c.fillRect(x*s,y*s,s,s)}
+ $('say').innerHTML='Use eight pen colours and a point may or may not end up in white. Colour shows the exact chance for a random point of each small cell. Only 13 values ever occur. Point at the picture to read them.<span class="key">never <i></i> always</span>'}
+function peek(e){if(dropped)return;const[x,y]=spot(e).map(t=>Math.min(Q-1,Math.max(0,Math.floor(t*Q)))),o=odds[cl(kinds[x*Q+y])];$('say').innerHTML=(o==='0'?'A point here never ends up white.':o==='1'?'A point here always ends up white, with probability 1.':`A random point of this cell ends up white with chance <b>${o}</b>.`)+'<span class="key">never <i></i> always</span>'}
+let dropped=0;
+function drop(){field();stop();dropped=1;const c=cv.getContext('2d'),W=cv.width,cs=getComputedStyle(document.body);c.fillStyle=cs.backgroundColor;c.fillRect(0,0,W,W);let n=0,w=0;const T=20000,ink=cs.color;
+ const f=()=>{if(mode!=='chance')return;const k=calm?T:n<400?8:200;for(let i=0;i<k&&n<T;i++,n++){const x=Math.random(),y=Math.random();let s=kinds[Math.floor(x*Q)*Q+Math.floor(y*Q)];while(cl(s)%12)s=kid(s,Math.random()*4|0);const ok=cl(s)===12;w+=ok;c.fillStyle=ok?'#ffe100':ink;c.globalAlpha=ok?1:.55;c.fillRect(x*W-3,y*W-3,ok?7:4,ok?7:4)}c.globalAlpha=1;
+  $('say').innerHTML=`${w.toLocaleString('en')} of ${n.toLocaleString('en')} random points end up white: <b>${(100*w/n).toFixed(1)}%</b>. The exact answer is 17/40, or 42.5%. With two or four colours it would be 100%.`;if(n<T)clock=requestAnimationFrame(f)};f()}
+$('drop').onclick=drop;$('map2').onclick=()=>{dropped=0;odd()};$('again').onclick=play;$('gn').addEventListener('input',e=>{stop();grow(+e.target.value)});
+function show(){stop();cv.style.touchAction=mode==='write'?'none':'';cv.style.cursor=mode==='write'||mode==='chance'?'crosshair':'';if(mode==='grow')grow(+$('gn').value);if(mode==='write')write();if(mode==='chance'){dropped=0;odd()}if(mode==='rule')go()}
+function act(a,w){const first=mode!==a;mode=a;stop();document.querySelectorAll('[data-act]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.act===a));document.querySelectorAll('[data-for]').forEach(x=>x.hidden=x.dataset.for!==a);
+ if(a==='write'&&(first||w!==undefined)){const t=w!==undefined?clean(w):clean($('word').value)||'JIM';$('word').value=t;letters(t)}
+ if(a==='rule'&&w!==1&&first&&!act.seen){act.seen=1;$('pre').value='3,3,4';return set(3,'3',4)}
+ if(a==='grow')play();else show()}
+document.querySelectorAll('[data-act]').forEach(x=>x.onclick=()=>{act(x.dataset.act);history.replaceState(null,'',x.dataset.act==='grow'?location.pathname+location.search:'#'+x.dataset.act);const r=cv.getBoundingClientRect();if(innerWidth<821)cv.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'})});
+$('lab').innerHTML=[['04_shaving_telescope_bubble_atlas','shapes','Every region, by shape','Hover to measure one; watch the big squares being shaved'],['14_q9_fiber_bundle_spectral_folding','nine','77 kinds of cell, really nine','Press Animate Collapse'],['12_clayboard_scratchpad_axiom_breaker','clay','Break one part of the rule','Change the order of the rays and see what dies'],['conant_gasket_discovery_terminal','sums','The running sums in 3D','Turn them round; everything else is on this page too'],['08_2adic_tower_bubble_collapse','tower','Doubling the colours','Which blocks are left at 4, 8, 16 and 32'],['09_sierpinski_carpet_bubble_topology','corners','Blocks that touch at a corner','Why this is not a Sierpiński carpet'],['07_never_blank_tapestry_isomorphism','tapestry','Two look-alike squares','With eight colours both big squares fill with lines, but differently'],['06_sl2_shear_continued_fractions','thirds','Cut into thirds','Each line colour is read off a continued fraction']].map(([f,i,t,d])=>`<a href="7-co-scientist/project-files/conant_gasket_viz/${f}.html"><img src="landing/${i}.webp" width="560" height="560" loading="lazy" alt=""><b>${t}</b><span>${d}</span></a>`).join('');
+
+small();
 const mo=new MutationObserver(all);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme: dark)').addEventListener('change',all);
+const route=()=>{const[h,w]=location.hash.slice(1).split('=');if(h==='write')act('write',w);else if(h==='chance'||h==='rule')act(h);else return 0;return 1};addEventListener('hashchange',()=>{if(route())$('g').scrollIntoView({block:'center'})});if(!route())act('grow');
 }
 </script>
 </body>
