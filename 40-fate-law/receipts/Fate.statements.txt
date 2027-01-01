@@ -1,0 +1,562 @@
+Fate.k00p00.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 0 0 v).p 0 0 = v.p 0 0 + v.p 1 1 + v.r 0 1
+Fate.k00p01.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 0 0 v).p 0 1 = 2 * v.p 0 1 + v.p 1 1 + 2 * v.p 1 2 + v.r 0 1 + 2 * v.r 0 2
+Fate.k00p02.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 0 0 v).p 0 2 = v.p 0 1 + 4 * v.p 0 2 + 3 * v.p 1 2 + 4 * v.p 1 3 + 3 * v.r 0 2 + 4 * v.r 0 3
+Fate.k00p10.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 0 0 v).p 1 0 = 2 * v.p 1 0 + v.p 1 1 + 2 * v.p 2 1 + 2 * v.r 1 1
+Fate.k00p11.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 0 0 v).p 1 1 = 5 * v.p 1 1 + 2 * v.p 1 2 + 2 * v.p 2 1 + 4 * v.p 2 2 + 2 * v.r 1 1 + 4 * v.r 1 2
+Fate.k00p12.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 0 0 v).p 1 2 =
+    2 * v.p 1 1 + 11 * v.p 1 2 + 4 * v.p 1 3 + 6 * v.p 2 2 + 8 * v.p 2 3 + 6 * v.r 1 2 + 8 * v.r 1 3
+Fate.k00p20.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 0 0 v).p 2 0 = v.p 1 0 + 4 * v.p 2 0 + 3 * v.p 2 1 + 4 * v.p 3 1 + v.r 1 1 + 4 * v.r 2 1
+Fate.k00p21.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 0 0 v).p 2 1 =
+    2 * v.p 1 1 + 11 * v.p 2 1 + 6 * v.p 2 2 + 4 * v.p 3 1 + 8 * v.p 3 2 + v.r 1 1 + 2 * v.r 1 2 + 4 * v.r 2 1 +
+      8 * v.r 2 2
+Fate.k00p22.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 0 0 v).p 2 2 =
+    v.p 1 1 + 4 * v.p 1 2 + 4 * v.p 2 1 + 25 * v.p 2 2 + 12 * v.p 2 3 + 12 * v.p 3 2 + 16 * v.p 3 3 + 3 * v.r 1 2 +
+          4 * v.r 1 3 +
+        12 * v.r 2 2 +
+      16 * v.r 2 3
+Fate.k00r00.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) : (Conant.St.child 2 0 0 v).r 0 0 = v.p 1 0 + v.r 0 0
+Fate.k00r01.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 0 0 v).r 0 1 = 2 * v.p 1 1 + 2 * v.r 0 1
+Fate.k00r02.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 0 0 v).r 0 2 = v.p 1 1 + 4 * v.p 1 2 + v.r 0 1 + 4 * v.r 0 2
+Fate.k00r10.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 0 0 v).r 1 0 = v.p 1 0 + 2 * v.p 2 0 + 2 * v.r 1 0
+Fate.k00r11.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 0 0 v).r 1 1 = 2 * v.p 1 1 + 4 * v.p 2 1 + 4 * v.r 1 1
+Fate.k00r12.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 0 0 v).r 1 2 = v.p 1 1 + 4 * v.p 1 2 + 2 * v.p 2 1 + 8 * v.p 2 2 + 2 * v.r 1 1 + 8 * v.r 1 2
+Fate.k00r20.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 0 0 v).r 2 0 = 3 * v.p 2 0 + 4 * v.p 3 0 + v.r 1 0 + 4 * v.r 2 0
+Fate.k00r21.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 0 0 v).r 2 1 = 6 * v.p 2 1 + 8 * v.p 3 1 + 2 * v.r 1 1 + 8 * v.r 2 1
+Fate.k00r22.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 0 0 v).r 2 2 =
+    3 * v.p 2 1 + 12 * v.p 2 2 + 4 * v.p 3 1 + 16 * v.p 3 2 + v.r 1 1 + 4 * v.r 1 2 + 4 * v.r 2 1 + 16 * v.r 2 2
+Fate.k01p00.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 0 1 v).p 0 0 = v.p 0 0 + v.p 1 0 + v.p 1 1 + v.r 0 0 + v.r 0 1
+Fate.k01p01.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 0 1 v).p 0 1 = v.p 0 0 + 2 * v.p 0 1 + 2 * v.p 1 1 + 2 * v.p 1 2 + 2 * v.r 0 1 + 2 * v.r 0 2
+Fate.k01p02.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 0 1 v).p 0 2 =
+    3 * v.p 0 1 + 4 * v.p 0 2 + v.p 1 1 + 5 * v.p 1 2 + 4 * v.p 1 3 + v.r 0 1 + 5 * v.r 0 2 + 4 * v.r 0 3
+Fate.k01p10.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 0 1 v).p 1 0 = 3 * v.p 1 0 + v.p 1 1 + 2 * v.p 2 0 + 2 * v.p 2 1 + 2 * v.r 1 0 + 2 * v.r 1 1
+Fate.k01p11.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 0 1 v).p 1 1 =
+    2 * v.p 1 0 + 6 * v.p 1 1 + 2 * v.p 1 2 + 4 * v.p 2 1 + 4 * v.p 2 2 + 4 * v.r 1 1 + 4 * v.r 1 2
+Fate.k01p12.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 0 1 v).p 1 2 =
+    7 * v.p 1 1 + 13 * v.p 1 2 + 4 * v.p 1 3 + 2 * v.p 2 1 + 10 * v.p 2 2 + 8 * v.p 2 3 + 2 * v.r 1 1 + 10 * v.r 1 2 +
+      8 * v.r 1 3
+Fate.k01p20.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 0 1 v).p 2 0 =
+    v.p 1 0 + 7 * v.p 2 0 + 3 * v.p 2 1 + 4 * v.p 3 0 + 4 * v.p 3 1 + v.r 1 0 + v.r 1 1 + 4 * v.r 2 0 + 4 * v.r 2 1
+Fate.k01p21.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 0 1 v).p 2 1 =
+    v.p 1 0 + 2 * v.p 1 1 + 4 * v.p 2 0 + 14 * v.p 2 1 + 6 * v.p 2 2 + 8 * v.p 3 1 + 8 * v.p 3 2 + 2 * v.r 1 1 +
+          2 * v.r 1 2 +
+        8 * v.r 2 1 +
+      8 * v.r 2 2
+Fate.k01p22.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 0 1 v).p 2 2 =
+    3 * v.p 1 1 + 4 * v.p 1 2 + 15 * v.p 2 1 + 31 * v.p 2 2 + 12 * v.p 2 3 + 4 * v.p 3 1 + 20 * v.p 3 2 + 16 * v.p 3 3 +
+                v.r 1 1 +
+              5 * v.r 1 2 +
+            4 * v.r 1 3 +
+          4 * v.r 2 1 +
+        20 * v.r 2 2 +
+      16 * v.r 2 3
+Fate.k01r00.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) : (Conant.St.child 2 0 1 v).r 0 0 = v.p 1 0 + v.r 0 0
+Fate.k01r01.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 0 1 v).r 0 1 = v.p 1 0 + 2 * v.p 1 1 + v.r 0 0 + 2 * v.r 0 1
+Fate.k01r02.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 0 1 v).r 0 2 = 3 * v.p 1 1 + 4 * v.p 1 2 + 3 * v.r 0 1 + 4 * v.r 0 2
+Fate.k01r10.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 0 1 v).r 1 0 = v.p 1 0 + 2 * v.p 2 0 + 2 * v.r 1 0
+Fate.k01r11.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 0 1 v).r 1 1 = v.p 1 0 + 2 * v.p 1 1 + 2 * v.p 2 0 + 4 * v.p 2 1 + 2 * v.r 1 0 + 4 * v.r 1 1
+Fate.k01r12.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 0 1 v).r 1 2 = 3 * v.p 1 1 + 4 * v.p 1 2 + 6 * v.p 2 1 + 8 * v.p 2 2 + 6 * v.r 1 1 + 8 * v.r 1 2
+Fate.k01r20.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 0 1 v).r 2 0 = 3 * v.p 2 0 + 4 * v.p 3 0 + v.r 1 0 + 4 * v.r 2 0
+Fate.k01r21.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 0 1 v).r 2 1 =
+    3 * v.p 2 0 + 6 * v.p 2 1 + 4 * v.p 3 0 + 8 * v.p 3 1 + v.r 1 0 + 2 * v.r 1 1 + 4 * v.r 2 0 + 8 * v.r 2 1
+Fate.k01r22.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 0 1 v).r 2 2 =
+    9 * v.p 2 1 + 12 * v.p 2 2 + 12 * v.p 3 1 + 16 * v.p 3 2 + 3 * v.r 1 1 + 4 * v.r 1 2 + 12 * v.r 2 1 + 16 * v.r 2 2
+Fate.k10p00.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 1 0 v).p 0 0 = v.p 0 0 + v.p 0 1 + v.p 1 1 + v.r 0 1
+Fate.k10p01.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 1 0 v).p 0 1 = 3 * v.p 0 1 + 2 * v.p 0 2 + v.p 1 1 + 2 * v.p 1 2 + v.r 0 1 + 2 * v.r 0 2
+Fate.k10p02.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 1 0 v).p 0 2 =
+    v.p 0 1 + 7 * v.p 0 2 + 4 * v.p 0 3 + 3 * v.p 1 2 + 4 * v.p 1 3 + 3 * v.r 0 2 + 4 * v.r 0 3
+Fate.k10p10.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 1 0 v).p 1 0 = v.p 0 0 + 2 * v.p 1 0 + 2 * v.p 1 1 + 2 * v.p 2 1 + v.r 0 1 + 2 * v.r 1 1
+Fate.k10p11.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 1 0 v).p 1 1 =
+    2 * v.p 0 1 + 6 * v.p 1 1 + 4 * v.p 1 2 + 2 * v.p 2 1 + 4 * v.p 2 2 + v.r 0 1 + 2 * v.r 0 2 + 2 * v.r 1 1 +
+      4 * v.r 1 2
+Fate.k10p12.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 1 0 v).p 1 2 =
+    v.p 0 1 + 4 * v.p 0 2 + 2 * v.p 1 1 + 14 * v.p 1 2 + 8 * v.p 1 3 + 6 * v.p 2 2 + 8 * v.p 2 3 + 3 * v.r 0 2 +
+          4 * v.r 0 3 +
+        6 * v.r 1 2 +
+      8 * v.r 1 3
+Fate.k10p20.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 1 0 v).p 2 0 =
+    3 * v.p 1 0 + v.p 1 1 + 4 * v.p 2 0 + 5 * v.p 2 1 + 4 * v.p 3 1 + 3 * v.r 1 1 + 4 * v.r 2 1
+Fate.k10p21.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 1 0 v).p 2 1 =
+    7 * v.p 1 1 + 2 * v.p 1 2 + 13 * v.p 2 1 + 10 * v.p 2 2 + 4 * v.p 3 1 + 8 * v.p 3 2 + 3 * v.r 1 1 + 6 * v.r 1 2 +
+        4 * v.r 2 1 +
+      8 * v.r 2 2
+Fate.k10p22.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 1 0 v).p 2 2 =
+    3 * v.p 1 1 + 15 * v.p 1 2 + 4 * v.p 1 3 + 4 * v.p 2 1 + 31 * v.p 2 2 + 20 * v.p 2 3 + 12 * v.p 3 2 + 16 * v.p 3 3 +
+            9 * v.r 1 2 +
+          12 * v.r 1 3 +
+        12 * v.r 2 2 +
+      16 * v.r 2 3
+Fate.k10r00.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 1 0 v).r 0 0 = v.p 0 0 + v.p 1 0 + v.r 0 0
+Fate.k10r01.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 1 0 v).r 0 1 = 2 * v.p 0 1 + 2 * v.p 1 1 + 2 * v.r 0 1
+Fate.k10r02.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 1 0 v).r 0 2 = v.p 0 1 + 4 * v.p 0 2 + v.p 1 1 + 4 * v.p 1 2 + v.r 0 1 + 4 * v.r 0 2
+Fate.k10r10.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 1 0 v).r 1 0 = 2 * v.p 1 0 + 2 * v.p 2 0 + v.r 0 0 + 2 * v.r 1 0
+Fate.k10r11.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 1 0 v).r 1 1 = 4 * v.p 1 1 + 4 * v.p 2 1 + 2 * v.r 0 1 + 4 * v.r 1 1
+Fate.k10r12.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 1 0 v).r 1 2 =
+    2 * v.p 1 1 + 8 * v.p 1 2 + 2 * v.p 2 1 + 8 * v.p 2 2 + v.r 0 1 + 4 * v.r 0 2 + 2 * v.r 1 1 + 8 * v.r 1 2
+Fate.k10r20.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 1 0 v).r 2 0 = v.p 1 0 + 5 * v.p 2 0 + 4 * v.p 3 0 + 3 * v.r 1 0 + 4 * v.r 2 0
+Fate.k10r21.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 1 0 v).r 2 1 = 2 * v.p 1 1 + 10 * v.p 2 1 + 8 * v.p 3 1 + 6 * v.r 1 1 + 8 * v.r 2 1
+Fate.k10r22.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 1 0 v).r 2 2 =
+    v.p 1 1 + 4 * v.p 1 2 + 5 * v.p 2 1 + 20 * v.p 2 2 + 4 * v.p 3 1 + 16 * v.p 3 2 + 3 * v.r 1 1 + 12 * v.r 1 2 +
+        4 * v.r 2 1 +
+      16 * v.r 2 2
+Fate.k11p00.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 1 1 v).p 0 0 = 2 * v.p 0 0 + v.p 0 1 + v.p 1 0 + v.p 1 1 + v.r 0 0 + v.r 0 1
+Fate.k11p01.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 1 1 v).p 0 1 =
+    v.p 0 0 + 4 * v.p 0 1 + 2 * v.p 0 2 + 2 * v.p 1 1 + 2 * v.p 1 2 + 2 * v.r 0 1 + 2 * v.r 0 2
+Fate.k11p02.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 1 1 v).p 0 2 =
+    4 * v.p 0 1 + 9 * v.p 0 2 + 4 * v.p 0 3 + v.p 1 1 + 5 * v.p 1 2 + 4 * v.p 1 3 + v.r 0 1 + 5 * v.r 0 2 + 4 * v.r 0 3
+Fate.k11p10.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 1 1 v).p 1 0 =
+    v.p 0 0 + 4 * v.p 1 0 + 2 * v.p 1 1 + 2 * v.p 2 0 + 2 * v.p 2 1 + v.r 0 0 + v.r 0 1 + 2 * v.r 1 0 + 2 * v.r 1 1
+Fate.k11p11.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 1 1 v).p 1 1 =
+    v.p 0 0 + 2 * v.p 0 1 + 2 * v.p 1 0 + 8 * v.p 1 1 + 4 * v.p 1 2 + 4 * v.p 2 1 + 4 * v.p 2 2 + 2 * v.r 0 1 +
+          2 * v.r 0 2 +
+        4 * v.r 1 1 +
+      4 * v.r 1 2
+Fate.k11p12.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 1 1 v).p 1 2 =
+    3 * v.p 0 1 + 4 * v.p 0 2 + 8 * v.p 1 1 + 18 * v.p 1 2 + 8 * v.p 1 3 + 2 * v.p 2 1 + 10 * v.p 2 2 + 8 * v.p 2 3 +
+                v.r 0 1 +
+              5 * v.r 0 2 +
+            4 * v.r 0 3 +
+          2 * v.r 1 1 +
+        10 * v.r 1 2 +
+      8 * v.r 1 3
+Fate.k11p20.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 1 1 v).p 2 0 =
+    4 * v.p 1 0 + v.p 1 1 + 9 * v.p 2 0 + 5 * v.p 2 1 + 4 * v.p 3 0 + 4 * v.p 3 1 + 3 * v.r 1 0 + 3 * v.r 1 1 +
+        4 * v.r 2 0 +
+      4 * v.r 2 1
+Fate.k11p21.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 1 1 v).p 2 1 =
+    3 * v.p 1 0 + 8 * v.p 1 1 + 2 * v.p 1 2 + 4 * v.p 2 0 + 18 * v.p 2 1 + 10 * v.p 2 2 + 8 * v.p 3 1 + 8 * v.p 3 2 +
+            6 * v.r 1 1 +
+          6 * v.r 1 2 +
+        8 * v.r 2 1 +
+      8 * v.r 2 2
+Fate.k11p22.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 1 1 v).p 2 2 =
+    10 * v.p 1 1 + 17 * v.p 1 2 + 4 * v.p 1 3 + 17 * v.p 2 1 + 41 * v.p 2 2 + 20 * v.p 2 3 + 4 * v.p 3 1 +
+                    20 * v.p 3 2 +
+                  16 * v.p 3 3 +
+                3 * v.r 1 1 +
+              15 * v.r 1 2 +
+            12 * v.r 1 3 +
+          4 * v.r 2 1 +
+        20 * v.r 2 2 +
+      16 * v.r 2 3
+Fate.k11r00.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 1 1 v).r 0 0 = v.p 0 0 + v.p 1 0 + v.r 0 0
+Fate.k11r01.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 1 1 v).r 0 1 = v.p 0 0 + 2 * v.p 0 1 + v.p 1 0 + 2 * v.p 1 1 + v.r 0 0 + 2 * v.r 0 1
+Fate.k11r02.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 1 1 v).r 0 2 = 3 * v.p 0 1 + 4 * v.p 0 2 + 3 * v.p 1 1 + 4 * v.p 1 2 + 3 * v.r 0 1 + 4 * v.r 0 2
+Fate.k11r10.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 1 1 v).r 1 0 = 2 * v.p 1 0 + 2 * v.p 2 0 + v.r 0 0 + 2 * v.r 1 0
+Fate.k11r11.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 1 1 v).r 1 1 =
+    2 * v.p 1 0 + 4 * v.p 1 1 + 2 * v.p 2 0 + 4 * v.p 2 1 + v.r 0 0 + 2 * v.r 0 1 + 2 * v.r 1 0 + 4 * v.r 1 1
+Fate.k11r12.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 1 1 v).r 1 2 =
+    6 * v.p 1 1 + 8 * v.p 1 2 + 6 * v.p 2 1 + 8 * v.p 2 2 + 3 * v.r 0 1 + 4 * v.r 0 2 + 6 * v.r 1 1 + 8 * v.r 1 2
+Fate.k11r20.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 1 1 v).r 2 0 = v.p 1 0 + 5 * v.p 2 0 + 4 * v.p 3 0 + 3 * v.r 1 0 + 4 * v.r 2 0
+Fate.k11r21.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 1 1 v).r 2 1 =
+    v.p 1 0 + 2 * v.p 1 1 + 5 * v.p 2 0 + 10 * v.p 2 1 + 4 * v.p 3 0 + 8 * v.p 3 1 + 3 * v.r 1 0 + 6 * v.r 1 1 +
+        4 * v.r 2 0 +
+      8 * v.r 2 1
+Fate.k11r22.{u_1} {A : Type u_1} [CommRing A] (v : Conant.St A) :
+  (Conant.St.child 2 1 1 v).r 2 2 =
+    3 * v.p 1 1 + 4 * v.p 1 2 + 15 * v.p 2 1 + 20 * v.p 2 2 + 12 * v.p 3 1 + 16 * v.p 3 2 + 9 * v.r 1 1 + 12 * v.r 1 2 +
+        12 * v.r 2 1 +
+      16 * v.r 2 2
+Fate.k0a.{u_1} {A : Type u_1} [CommRing A] {v : Conant.St A} (h : Fate.Q0 v)
+  (hc : ∀ e < 2, ∀ f < 2, Fate.Q0 (Conant.St.child 2 e f v)) : Fate.K0a v
+Fate.k0.{u_1} {A : Type u_1} [CommRing A] {v : Conant.St A} (h : Fate.K0a v)
+  (hc : ∀ e < 2, ∀ f < 2, Fate.K0a (Conant.St.child 2 e f v)) : Fate.K0 v
+Fate.down1.{u_1} {A : Type u_1} [CommRing A] {v : Conant.St A} (h : Fate.K0 v) (e : ℕ) :
+  e < 2 →
+    ∀ f < 2,
+      (Conant.St.child 2 e f v).r 0 0 = 0 ∧
+        (Conant.St.child 2 e f v).r 1 0 = 0 ∧ (Conant.St.child 2 e f v).r 0 1 = 0 ∧ (Conant.St.child 2 e f v).r 0 2 = 0
+Fate.k1.{u_1} {A : Type u_1} [CommRing A] {v : Conant.St A} (h : Fate.K0 v) (h00 : v.r 0 0 = 0) (h10 : v.r 1 0 = 0)
+  (h01 : v.r 0 1 = 0) (h02 : v.r 0 2 = 0) : Fate.K1 v
+Fate.down2.{u_1} {A : Type u_1} [CommRing A] {v : Conant.St A} (h : Fate.K1 v) (e : ℕ) :
+  e < 2 → ∀ f < 2, (Conant.St.child 2 e f v).r 1 1 = 0 ∧ (Conant.St.child 2 e f v).r 1 2 = 0
+Fate.k2.{u_1} {A : Type u_1} [CommRing A] {v : Conant.St A} (h : Fate.K1 v) (h11 : v.r 1 1 = 0) (h12 : v.r 1 2 = 0) :
+  Fate.K2 v
+Fate.down3.{u_1} {A : Type u_1} [CommRing A] {v : Conant.St A} (h : Fate.K2 v)
+  (hc : ∀ e < 2, ∀ f < 2, Fate.K2 (Conant.St.child 2 e f v)) (e : ℕ) :
+  e < 2 →
+    ∀ f < 2,
+      2 * (Conant.St.child 2 e f v).r 2 0 = 0 ∧
+        2 * (Conant.St.child 2 e f v).r 2 1 = 0 ∧ 2 * (Conant.St.child 2 e f v).r 2 2 = 0
+Fate.law1.{u_1} {A : Type u_1} [CommRing A] {v : Conant.St A} (h : Fate.K1 v) (h4 : Fate.Four 3 v) : Fate.Law v
+Fate.law0.{u_1} {A : Type u_1} [CommRing A] {v : Conant.St A} (h : Fate.B0 v) (h4 : Fate.Four 3 v) : Fate.Law v
+Fate.at_q0.{u_1} {A : Type u_1} [CommRing A] {s : Conant.Pic A} {p q : ℕ} (h : Conant.Bubble 2 s p q) :
+  Exact.At 2 s p q 0 Fate.Q0
+Fate.at_k0.{u_1} {A : Type u_1} [CommRing A] {s : Conant.Pic A} {p q : ℕ} (h : Conant.Bubble 2 s p q) :
+  Exact.At 2 s p q 0 Fate.K0
+Fate.at_k1.{u_1} {A : Type u_1} [CommRing A] {s : Conant.Pic A} {p q : ℕ} (h : Conant.Bubble 2 s p q) :
+  Exact.At 2 s p q 1 Fate.K1
+Fate.at_k2.{u_1} {A : Type u_1} [CommRing A] {s : Conant.Pic A} {p q : ℕ} (h : Conant.Bubble 2 s p q) :
+  Exact.At 2 s p q 2 Fate.K2
+Fate.at_four.{u_1} {A : Type u_1} [CommRing A] {s : Conant.Pic A} {p q : ℕ} (h : Conant.Bubble 2 s p q) :
+  Exact.At 2 s p q 3 (Fate.Four 2)
+Fate.low_up {m : ℕ} (hm : 2 ≤ m) {v : Conant.St (ZMod 2)} (h : Conant.St.Low m v) (e f : ℕ) :
+  Conant.St.Low (m + 1) (Conant.St.child 2 e f v)
+Fate.Ev.child {j : ℕ} {hj : 1 ≤ j} {i m : ℕ} (hm : 2 ≤ m) {v : Conant.St (ZMod (2 ^ j))} (h : Fate.Ev hj i m v)
+  (e f : ℕ) : Fate.Ev hj i (m + 1) (Conant.St.child 2 e f v)
+Fate.to2_zero {j : ℕ} (hj : 1 ≤ j) (y : ZMod (2 ^ j)) : (Conant.Exc.to2 hj) y = 0 ↔ ∃ z, y = 2 * z
+Fate.two_pow_mul_zero {j i : ℕ} (hi : i < j) (y : ZMod (2 ^ j)) (h : 2 ^ i * y = 0) : ∃ z, y = 2 * z
+Fate.Ev.mul {j : ℕ} {hj : 1 ≤ j} {i : ℕ} {v : Conant.St (ZMod (2 ^ j))} (h : Fate.Ev hj i j v) : Fate.Mul (i + 1) v
+Fate.Mul.ev {j : ℕ} {hj : 2 ≤ j} {i : ℕ} (hi : i + 2 < j) {v : Conant.St (ZMod (2 ^ j))} (h : Fate.Mul i v)
+  (h4 : Fate.Four 2 v) : Fate.Ev ⋯ i 2 v
+Fate.at_four_all {j : ℕ} (hj : 2 ≤ j) {s : Conant.Pic (ZMod (2 ^ j))} {p q : ℕ} (h : Conant.Bubble 2 s p q) :
+  Exact.At 2 s p q (3 + (j - 2) * (j - 2)) (Fate.Four j)
+Fate.at_law {j : ℕ} (hj : 1 ≤ j) {s : Conant.Pic (ZMod (2 ^ j))} {p q : ℕ} (h : Conant.Bubble 2 s p q) :
+  Exact.At 2 s p q (Fate.depth j) Fate.Law
+Fate.col_levels (k : ℕ) (s : Conant.Pic ℤ) (n : ℕ) : Conant.levels 2 (Fate.col k s) n = Fate.col k (Conant.levels 2 s n)
+Fate.col_st (k : ℕ) (s : Conant.Pic ℤ) (x y : ℕ) :
+  Conant.st (Fate.col k s) x y = Conant.St.map (Int.castRingHom (ZMod (2 ^ k))) (Conant.st s x y)
+Fate.c_map.{u_1, u_2} {A : Type u_1} {B : Type u_2} [CommRing A] [CommRing B] (φ : A →+* B) (v : Conant.St A) :
+  Fate.c (Conant.St.map φ v) = φ (Fate.c v)
+Fate.cast_dvd {j i : ℕ} (hi : i ≤ j) {a b : ℤ} (h : ↑a = ↑b ∨ ↑a = -↑b) : 2 ^ i ∣ a ↔ 2 ^ i ∣ b
+Fate.LawAt.child {j i : ℕ} (hi : i ≤ j) {s : Conant.Pic ℤ} {x y : ℕ} (h : Fate.LawAt j s x y) {e f : ℕ} (he : e < 2)
+  (hf : f < 2) : 2 ^ i ∣ Fate.cz (Conant.step 2 s) (2 * x + e) (2 * y + f) ↔ 2 ^ i ∣ Fate.cz s x y
+Fate.LawAt.z {j i : ℕ} (hi : i ≤ j) {s : Conant.Pic ℤ} {x y : ℕ} (h : Fate.LawAt j s x y) :
+  2 ^ i ∣ (Conant.st (Conant.step 2 s) (2 * x + 1) (2 * y + 1)).p 2 2 ↔ 2 ^ i ∣ Fate.cz s x y
+Fate.LawIn.const {j i : ℕ} (hi : i ≤ j) {s : Conant.Pic ℤ} {p q : ℕ} (h : Fate.LawIn j s p q) (n x y : ℕ) :
+  Conant.Inside 2 n p q x y → (2 ^ i ∣ Fate.cz (Conant.levels 2 s n) x y ↔ 2 ^ i ∣ Fate.cz s p q)
+Fate.LawIn.z {j i : ℕ} (hi : i ≤ j) {s : Conant.Pic ℤ} {p q : ℕ} (h : Fate.LawIn j s p q) {n x y : ℕ}
+  (hin : Conant.Inside 2 n p q x y) :
+  Conant.Inside 2 (n + 1) p q (2 * x + 1) (2 * y + 1) ∧
+    (2 ^ i ∣ (Conant.st (Conant.levels 2 s (n + 1)) (2 * x + 1) (2 * y + 1)).p 2 2 ↔ 2 ^ i ∣ Fate.cz s p q)
+Fate.cast_cast {k i : ℕ} (hd : 2 ^ i ∣ 2 ^ k) (a : ℤ) :
+  (ZMod.castHom hd (ZMod (2 ^ i))) ((Int.castRingHom (ZMod (2 ^ k))) a) = ↑a
+Fate.LawIn.noWhite {j k : ℕ} (hk : 2 ≤ k) (hj : k ≤ j + 2) {s : Conant.Pic ℤ} {p q : ℕ} (h : Fate.LawIn j s p q)
+  (hc : ¬2 ^ (k - 2) ∣ Fate.cz s p q) : Fate.NoWhite k s p q
+Fate.allWhite_two (s : Conant.Pic ℤ) (p q : ℕ) {k : ℕ} (hk : k ≤ 2) : Fate.AllWhite k s p q
+Fate.LawIn.allWhite {j k : ℕ} (hk : 3 ≤ k) (hj : k ≤ j + 2) {s : Conant.Pic ℤ} {p q : ℕ} (h : Fate.LawIn j s p q)
+  (hc : 2 ^ (k - 2) ∣ Fate.cz s p q) : Fate.AllWhite k s p q
+Fate.LawIn.kind {j : ℕ} (hj : 1 ≤ j) {s : Conant.Pic ℤ} {p q : ℕ} (h : Fate.LawIn j s p q) : Fate.Kind j s p q
+Fate.lawIn {j : ℕ} (hj : 1 ≤ j) {s : Conant.Pic ℤ} {p q : ℕ} (h : Conant.Bubble 2 (Fate.col j s) p q) {n x y : ℕ}
+  (hn : Fate.depth j ≤ n) (hin : Conant.Inside 2 n p q x y) : Fate.LawIn j (Conant.levels 2 s n) x y
+Fate.fate {j : ℕ} (hj : 1 ≤ j) (s : Conant.Pic ℤ) {p q : ℕ} (h : Conant.Bubble 2 (Fate.col j s) p q) (n : ℕ) :
+  n ≥ Fate.depth j → ∀ (x y : ℕ), Conant.Inside 2 n p q x y → Fate.Kind j (Conant.levels 2 s n) x y
+Fate.fate_one (s : Conant.Pic ℤ) (p q : ℕ) : ¬Fate.NoWhite 2 s p q
+Fate.not_both_kinds {k : ℕ} {s : Conant.Pic ℤ} {p q : ℕ} (h : Fate.AllWhite k s p q) : ¬Fate.NoWhite k s p q
+Fate.AllWhite.mono {k l : ℕ} (hkl : k ≤ l) {s : Conant.Pic ℤ} {p q : ℕ} (h : Fate.AllWhite l s p q) :
+  Fate.AllWhite k s p q
+Fate.T.of_all {f : ℕ → Bool} {t : Fate.T} (h : Fate.T.all f t = true) {x : ℕ} (hx : t.mem x = true) : f x = true
+Fate.dec_enc {m : ℕ} (hm : 0 < m) (l : List ℕ) : Fate.dec m l.length (Fate.enc m l) = List.map (fun x => x % m) l
+Fate.Has.step {t t' : Fate.T} {m k k' : ℕ} (hm : 0 < m) {F : List ℕ → List ℕ} {F' : List (ZMod m) → List (ZMod m)}
+  (hF : ∀ (n : ℕ), F' (List.map Nat.cast (Fate.dec m k n)) = List.map Nat.cast (F (Fate.dec m k n)))
+  (hk : ∀ (n : ℕ), (F (Fate.dec m k n)).length = k')
+  (hc : Fate.T.all (fun n => t'.mem (Fate.enc m (F (Fate.dec m k n)))) t = true) {l : List (ZMod m)}
+  (h : Fate.Has t m k l) : Fate.Has t' m k' (F' l)
+Fate.Has.steps {t t' : Fate.T} {m k k' : ℕ} (hm : 0 < m) {F : ℕ → ℕ → List ℕ → List ℕ}
+  {F' : ℕ → ℕ → List (ZMod m) → List (ZMod m)}
+  (hF :
+    ∀ (n e : ℕ),
+      e < 2 → ∀ f < 2, F' e f (List.map Nat.cast (Fate.dec m k n)) = List.map Nat.cast (F e f (Fate.dec m k n)))
+  (hk : ∀ (n e : ℕ), e < 2 → ∀ f < 2, (F e f (Fate.dec m k n)).length = k')
+  (hc :
+    Fate.T.all
+        (fun n =>
+          t'.mem (Fate.enc m (F 0 0 (Fate.dec m k n))) &&
+            (t'.mem (Fate.enc m (F 0 1 (Fate.dec m k n))) &&
+              (t'.mem (Fate.enc m (F 1 0 (Fate.dec m k n))) && t'.mem (Fate.enc m (F 1 1 (Fate.dec m k n))))))
+        t =
+      true)
+  {l : List (ZMod m)} (h : Fate.Has t m k l) (e : ℕ) : e < 2 → ∀ f < 2, Fate.Has t' m k' (F' e f l)
+Fate.g4_child (v : Conant.St (ZMod 4)) (e : ℕ) :
+  e < 2 → ∀ f < 2, Fate.g4 (Conant.St.child 2 e f v) = Fate.s4 e f (Fate.g4 v)
+Fate.s4_cast (n e : ℕ) :
+  e < 2 → ∀ f < 2, Fate.s4 e f (List.map Nat.cast (Fate.dec 4 12 n)) = List.map Nat.cast (Fate.s4 e f (Fate.dec 4 12 n))
+Fate.g2_child (v : Conant.St (ZMod 2)) (e : ℕ) :
+  e < 2 → ∀ f < 2, Fate.g2 (Conant.St.child 2 e f v) = Fate.s2 e f (Fate.g2 v)
+Fate.s2_cast (n e : ℕ) :
+  e < 2 → ∀ f < 2, Fate.s2 e f (List.map Nat.cast (Fate.dec 2 8 n)) = List.map Nat.cast (Fate.s2 e f (Fate.dec 2 8 n))
+Fate.gL_child (v : Conant.St (ZMod 2)) (e : ℕ) :
+  e < 2 → ∀ f < 2, Fate.gL (Conant.St.child 2 e f v) = Fate.sL e f (Fate.gL v)
+Fate.sL_cast (n e : ℕ) :
+  e < 2 → ∀ f < 2, Fate.sL e f (List.map Nat.cast (Fate.dec 2 9 n)) = List.map Nat.cast (Fate.sL e f (Fate.dec 2 9 n))
+Fate.gU_child (v : Conant.St (ZMod 2)) (e : ℕ) :
+  e < 2 → ∀ f < 2, Fate.gU (Conant.St.child 2 e f v) = Fate.sU e f (Fate.gU v)
+Fate.sU_cast (n e : ℕ) :
+  e < 2 → ∀ f < 2, Fate.sU e f (List.map Nat.cast (Fate.dec 2 10 n)) = List.map Nat.cast (Fate.sU e f (Fate.dec 2 10 n))
+Fate.gT_child (v : Conant.St (ZMod 2)) (e : ℕ) :
+  e < 2 → ∀ f < 2, Fate.gT (Conant.St.child 2 e f v) = Fate.sT e f (Fate.gT v)
+Fate.sT_cast (n e : ℕ) :
+  e < 2 → ∀ f < 2, Fate.sT e f (List.map Nat.cast (Fate.dec 2 6 n)) = List.map Nat.cast (Fate.sT e f (Fate.dec 2 6 n))
+Fate.gA_child (v : Conant.St (ZMod 2)) (e : ℕ) :
+  e < 2 → ∀ f < 2, Fate.gA (Conant.St.child 2 e f v) = Fate.sA e f (Fate.gA v)
+Fate.sA_cast (n e : ℕ) :
+  e < 2 → ∀ f < 2, Fate.sA e f (List.map Nat.cast (Fate.dec 2 18 n)) = List.map Nat.cast (Fate.sA e f (Fate.dec 2 18 n))
+Fate.root.{u_1} (A : Type u_1) [CommRing A] :
+  Conant.low (Conant.st (Conant.blank A) 0 0) =
+    { p00 := 1, p01 := 0, p02 := 0, p10 := 0, p11 := 0, p12 := 0, p20 := 0, p21 := 0, p22 := 0, r00 := 1, r01 := 0,
+      r02 := 0, r10 := 0, r11 := 0, r12 := 0, r20 := 0, r21 := 0, r22 := 0 }
+Fate.page_has {m : ℕ} {t : Fate.T} {k : ℕ} {g : Conant.St (ZMod m) → List (ZMod m)}
+  (h0 : Fate.Has t m k (g (Conant.st (Conant.blank (ZMod m)) 0 0)))
+  (h1 :
+    ∀ (v : Conant.St (ZMod m)), Fate.Has t m k (g v) → ∀ e < 2, ∀ f < 2, Fate.Has t m k (g (Conant.St.child 2 e f v)))
+  (n x y : ℕ) :
+  Conant.Inside 2 n 0 0 x y → Fate.Has t m k (g (Conant.st (Conant.levels 2 (Conant.blank (ZMod m)) n) x y))
+Fate.closed4 :
+  Fate.T.all
+      (fun n =>
+        Fate.T4.mem (Fate.enc 4 (Fate.s4 0 0 (Fate.dec 4 12 n))) &&
+          (Fate.T4.mem (Fate.enc 4 (Fate.s4 0 1 (Fate.dec 4 12 n))) &&
+            (Fate.T4.mem (Fate.enc 4 (Fate.s4 1 0 (Fate.dec 4 12 n))) &&
+              Fate.T4.mem (Fate.enc 4 (Fate.s4 1 1 (Fate.dec 4 12 n))))))
+      Fate.T4 =
+    true
+Fate.root4 : Fate.T4.mem 257 = true
+Fate.step4 {l : List (ZMod 4)} (h : Fate.Has Fate.T4 4 12 l) (e : ℕ) :
+  e < 2 → ∀ f < 2, Fate.Has Fate.T4 4 12 (Fate.s4 e f l)
+Fate.has4 (n x y : ℕ) :
+  Conant.Inside 2 n 0 0 x y →
+    Fate.Has Fate.T4 4 12 (Fate.g4 (Conant.st (Conant.levels 2 (Conant.blank (ZMod 4)) n) x y))
+Fate.zero4 :
+  Fate.T.all
+      (fun n =>
+        match Fate.dec 4 12 n with
+        | [p00, p01, p10, p11, r00, r01, head, head_1, head_2, head_3, c, d] =>
+          bif
+              (p00 % 4).beq 0 &&
+                ((p01 % 4).beq 0 &&
+                  (((p10 + r00) % 4).beq 0 &&
+                    (((p11 + r01) % 4).beq 0 &&
+                      (((3 * r00 + c) % 4).beq 0 && ((2 * r00 + 3 * r01 + d) % 4).beq 0)))) then
+            n.beq 0
+          else true
+        | x => false)
+      Fate.T4 =
+    true
+Fate.closed2 :
+  Fate.T.all
+      (fun n =>
+        Fate.T2.mem (Fate.enc 2 (Fate.s2 0 0 (Fate.dec 2 8 n))) &&
+          (Fate.T2.mem (Fate.enc 2 (Fate.s2 0 1 (Fate.dec 2 8 n))) &&
+            (Fate.T2.mem (Fate.enc 2 (Fate.s2 1 0 (Fate.dec 2 8 n))) &&
+              Fate.T2.mem (Fate.enc 2 (Fate.s2 1 1 (Fate.dec 2 8 n))))))
+      Fate.T2 =
+    true
+Fate.root2 : Fate.T2.mem 17 = true
+Fate.has2 (n x y : ℕ) :
+  Conant.Inside 2 n 0 0 x y → Fate.Has Fate.T2 2 8 (Fate.g2 (Conant.st (Conant.levels 2 (Conant.blank (ZMod 2)) n) x y))
+Fate.zero2' :
+  Fate.T.all
+      (fun n =>
+        match Fate.dec 2 8 n with
+        | [p00, p01, p10, p11, r00, r01, head, head_1] =>
+          bif
+              (p00 % 2).beq 0 &&
+                ((p01 % 2).beq 0 &&
+                  (((p10 + r00) % 2).beq 0 && (((p11 + r01) % 2).beq 0 && ((r00 % 2).beq 0 && (r01 % 2).beq 0)))) then
+            n.beq 0
+          else true
+        | x => false)
+      Fate.T2 =
+    true
+Fate.beq_of_cast {m a : ℕ} (h : ↑a = 0) : (a % m).beq 0 = true
+Fate.g4_zero {v : Conant.St (ZMod 4)} (h : Fate.Has Fate.T4 4 12 (Fate.g4 v)) (k : Fate.K0 v) :
+  Fate.g4 v = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+Fate.g2_zero {v : Conant.St (ZMod 2)} (h : Fate.Has Fate.T2 2 8 (Fate.g2 v)) (k : Fate.K0 v) :
+  Fate.g2 v = [0, 0, 0, 0, 0, 0, 0, 0]
+Fate.law4 {n x y : ℕ} (hin : Conant.Inside 2 n 0 0 x y)
+  (h : Conant.Bubble 2 (Conant.levels 2 (Conant.blank (ZMod 4)) n) x y) :
+  Fate.Law (Conant.st (Conant.levels 2 (Conant.blank (ZMod 4)) n) x y)
+Fate.law2 {n x y : ℕ} (hin : Conant.Inside 2 n 0 0 x y)
+  (h : Conant.Bubble 2 (Conant.levels 2 (Conant.blank (ZMod 2)) n) x y) :
+  Fate.Law (Conant.st (Conant.levels 2 (Conant.blank (ZMod 2)) n) x y)
+Fate.col_page (k n : ℕ) : Fate.col k (Fate.page n) = Conant.levels 2 (Conant.blank (ZMod (2 ^ k))) n
+Fate.law_page {j : ℕ} (hj : j = 1 ∨ j = 2) {n x y : ℕ} (hin : Conant.Inside 2 n 0 0 x y)
+  (h : Conant.Bubble 2 (Fate.col j (Fate.page n)) x y) : Fate.LawIn j (Fate.page n) x y
+Fate.fate_blank {j : ℕ} (hj : j = 1 ∨ j = 2) {n x y : ℕ} (hin : Conant.Inside 2 n 0 0 x y)
+  (h : Conant.Bubble 2 (Fate.col j (Fate.page n)) x y) : Fate.Kind j (Fate.page n) x y
+Fate.st2 (n x y : ℕ) :
+  Conant.st (Fate.page2 n) x y = Conant.St.map (Int.castRingHom (ZMod 2)) (Conant.st (Fate.page n) x y)
+Fate.bubble_col (n x y : ℕ) : Conant.Bubble 2 (Fate.col 1 (Fate.page n)) x y ↔ Conant.Bubble 2 (Fate.page2 n) x y
+Fate.White.zero {n x y : ℕ} (h : Fate.White n x y) : Fate.g2 (Conant.st (Fate.page2 n) x y) = [0, 0, 0, 0, 0, 0, 0, 0]
+Fate.White.law {n x y : ℕ} (h : Fate.White n x y) : Fate.LawIn 1 (Fate.page n) x y
+Fate.White.key_iff {n x y : ℕ} (h : Fate.White n x y) : 2 ∣ Fate.cz (Fate.page n) x y ↔ Even (Fate.key n x y)
+Fate.all_eight {n x y : ℕ} (h : Fate.AllWhite 3 (Fate.page n) x y) :
+  Filter.Tendsto (Conant.whiteShare 2 (Fate.page8 n) x y) Filter.atTop (nhds 1)
+Fate.no_eight {n x y : ℕ} (h : Fate.NoWhite 3 (Fate.page n) x y) : Conant.NoBubbleInside 2 (Fate.page8 n) x y
+Fate.even_kind {n x y : ℕ} (h : Fate.White n x y) (he : Even (Fate.key n x y)) :
+  Filter.Tendsto (Conant.whiteShare 2 (Fate.page8 n) x y) Filter.atTop (nhds 1)
+Fate.odd_kind {n x y : ℕ} (h : Fate.White n x y) (ho : ¬Even (Fate.key n x y)) :
+  Conant.NoBubbleInside 2 (Fate.page8 n) x y
+Fate.hIn_cast (o : ℕ) (ho : o < 2) (n : ℕ) :
+  Fate.hIn o (List.map Nat.cast (Fate.dec 2 9 n)) = List.map Nat.cast (Fate.hIn o (Fate.dec 2 9 n))
+Fate.hX_cast (o : ℕ) (ho : o < 2) (n : ℕ) :
+  Fate.hX o (List.map Nat.cast (Fate.dec 2 15 n)) = List.map Nat.cast (Fate.hX o (Fate.dec 2 15 n))
+Fate.vIn_cast (o : ℕ) (ho : o < 2) (n : ℕ) :
+  Fate.vIn o (List.map Nat.cast (Fate.dec 2 10 n)) = List.map Nat.cast (Fate.vIn o (Fate.dec 2 10 n))
+Fate.vX_cast (o : ℕ) (ho : o < 2) (n : ℕ) :
+  Fate.vX o (List.map Nat.cast (Fate.dec 2 16 n)) = List.map Nat.cast (Fate.vX o (Fate.dec 2 16 n))
+Fate.closedL :
+  Fate.T.all
+      (fun n =>
+        Fate.TL.mem (Fate.enc 2 (Fate.sL 0 0 (Fate.dec 2 9 n))) &&
+          (Fate.TL.mem (Fate.enc 2 (Fate.sL 0 1 (Fate.dec 2 9 n))) &&
+            (Fate.TL.mem (Fate.enc 2 (Fate.sL 1 0 (Fate.dec 2 9 n))) &&
+              Fate.TL.mem (Fate.enc 2 (Fate.sL 1 1 (Fate.dec 2 9 n))))))
+      Fate.TL =
+    true
+Fate.closedU :
+  Fate.T.all
+      (fun n =>
+        Fate.TU.mem (Fate.enc 2 (Fate.sU 0 0 (Fate.dec 2 10 n))) &&
+          (Fate.TU.mem (Fate.enc 2 (Fate.sU 0 1 (Fate.dec 2 10 n))) &&
+            (Fate.TU.mem (Fate.enc 2 (Fate.sU 1 0 (Fate.dec 2 10 n))) &&
+              Fate.TU.mem (Fate.enc 2 (Fate.sU 1 1 (Fate.dec 2 10 n))))))
+      Fate.TU =
+    true
+Fate.rootL : Fate.TL.mem 17 = true
+Fate.rootU : Fate.TU.mem 17 = true
+Fate.hIn_ok (o : ℕ) (ho : o < 2) :
+  Fate.T.all (fun n => Fate.TH.mem (Fate.enc 2 (Fate.hIn o (Fate.dec 2 9 n)))) Fate.TL = true
+Fate.hX_ok (o : ℕ) (ho : o < 2) :
+  Fate.T.all (fun n => Fate.TH.mem (Fate.enc 2 (Fate.hX o (Fate.dec 2 15 n)))) Fate.TH = true
+Fate.vIn_ok (o : ℕ) (ho : o < 2) :
+  Fate.T.all (fun n => Fate.TV.mem (Fate.enc 2 (Fate.vIn o (Fate.dec 2 10 n)))) Fate.TU = true
+Fate.vX_ok (o : ℕ) (ho : o < 2) :
+  Fate.T.all (fun n => Fate.TV.mem (Fate.enc 2 (Fate.vX o (Fate.dec 2 16 n)))) Fate.TV = true
+Fate.hasL (n x y : ℕ) : Conant.Inside 2 n 0 0 x y → Fate.Has Fate.TL 2 9 (Fate.gL (Conant.st (Fate.page2 n) x y))
+Fate.hasU (n x y : ℕ) : Conant.Inside 2 n 0 0 x y → Fate.Has Fate.TU 2 10 (Fate.gU (Conant.st (Fate.page2 n) x y))
+Fate.part (n p q : ℕ) {e f : ℕ} (he : e < 2) (hf : f < 2) :
+  Conant.st (Fate.page2 (n + 1)) (2 * p + e) (2 * q + f) = Conant.St.child 2 e f (Conant.st (Fate.page2 n) p q)
+Fate.hasH (n x y : ℕ) :
+  Conant.Inside 2 n 0 0 x y →
+    Conant.Inside 2 n 0 0 (x + 1) y →
+      Fate.Has Fate.TH 2 15 (Fate.gL (Conant.st (Fate.page2 n) x y) ++ Fate.gT (Conant.st (Fate.page2 n) (x + 1) y))
+Fate.hasV (n x y : ℕ) :
+  Conant.Inside 2 n 0 0 x y →
+    Conant.Inside 2 n 0 0 x (y + 1) →
+      Fate.Has Fate.TV 2 16 (Fate.gU (Conant.st (Fate.page2 n) x y) ++ Fate.gT (Conant.st (Fate.page2 n) x (y + 1)))
+Fate.okH :
+  Fate.T.all
+      (fun n =>
+        match Fate.dec 2 15 n with
+        | [a0, a1, a2, a3, a4, a5, p02, p12, head, b0, b1, b2, b3, b4, b5] =>
+          bif (a0 + a1 + a2 + a3 + a4 + a5 + b0 + b1 + b2 + b3 + b4 + b5).beq 0 then ((p02 + p12) % 2).beq 0 else true
+        | x => false)
+      Fate.TH =
+    true
+Fate.okV :
+  Fate.T.all
+      (fun n =>
+        match Fate.dec 2 16 n with
+        | [a0, a1, a2, a3, a4, a5, p20, p21, head, head_1, b0, b1, b2, b3, b4, b5] =>
+          bif (a0 + a1 + a2 + a3 + a4 + a5 + b0 + b1 + b2 + b3 + b4 + b5).beq 0 then ((p20 + p21) % 2).beq 0 else true
+        | x => false)
+      Fate.TV =
+    true
+Fate.dig {a : ℕ} (h : 0 = ↑(a % 2)) : a % 2 = 0
+Fate.White.p02 {n x y : ℕ} (h : Fate.White n x y) (h' : Fate.White n (x + 1) y) :
+  (Conant.st (Fate.page2 n) x y).p 0 2 + (Conant.st (Fate.page2 n) x y).p 1 2 = 0
+Fate.White.p20 {n x y : ℕ} (h : Fate.White n x y) (h' : Fate.White n x (y + 1)) :
+  (Conant.st (Fate.page2 n) x y).p 2 0 + (Conant.st (Fate.page2 n) x y).p 2 1 = 0
+Fate.S_next.{u_1} {A : Type u_1} [CommRing A] (F : ℕ → A) (a p : ℕ) :
+  Conant.S^[a + 1] F (p + 1) = Conant.S^[a + 1] F p + Conant.S^[a] F p
+Fate.right (s : Conant.Pic ℤ) (x y a i : ℕ) :
+  (Conant.st s (x + 1) y).p (a + 1) i = (Conant.st s x y).p (a + 1) i + (Conant.st s x y).p a i
+Fate.below (s : Conant.Pic ℤ) (x y a i : ℕ) :
+  (Conant.st s x (y + 1)).p a (i + 1) = (Conant.st s x y).p a (i + 1) + (Conant.st s x y).p a i
+Fate.touch_same {n x y x' y' : ℕ} (h : Fate.White n x y) (h' : Fate.White n x' y') (ht : Fate.Touch x y x' y') :
+  Even (Fate.key n x y) ↔ Even (Fate.key n x' y')
+Fate.side_white {n x y : ℕ} (h : Fate.White n x y) :
+  (Fate.White n (x + 1) y → (Fate.page2 n).v (x + 1) y = 0) ∧ (Fate.White n x (y + 1) → (Fate.page2 n).h x (y + 1) = 0)
+Fate.block_same {n : ℕ} {u w : ℕ × ℕ} (h : Fate.SameBlock n u w) : Even (Fate.key n u.1 u.2) ↔ Even (Fate.key n w.1 w.2)
+Fate.bubble82 {n x y : ℕ} (h : Conant.Bubble 2 (Fate.page8 n) x y) : Conant.Bubble 2 (Fate.page2 n) x y
+Fate.sig8 (n x y : ℕ) : Conant.Eight.σ (Fate.page8 n) x y = Conant.low (Conant.st (Fate.page2 n) x y)
+Fate.page8_add (N n : ℕ) : Conant.levels 2 (Fate.page8 N) n = Fate.page8 (N + n)
+Fate.page2_add (N n : ℕ) : Conant.levels 2 (Fate.page2 N) n = Fate.page2 (N + n)
+Fate.white_even {n x y : ℕ} (h : Fate.White n x y) (he : Even (Fate.key n x y)) :
+  Conant.Eight.white (Conant.Eight.σ (Fate.page8 n) x y) = 480
+Fate.kinds_share {N p q : ℕ} (hin : Conant.Inside 2 N 0 0 p q) :
+  Filter.Tendsto (fun n => ↑(Fate.evens N p q n).card / (2 ^ n) ^ 2) Filter.atTop
+      (nhds (↑(Conant.Eight.white (Conant.Eight.σ (Fate.page8 N) p q)) / 480)) ∧
+    Filter.Tendsto (fun n => ↑(Fate.odds N p q n).card / (2 ^ n) ^ 2) Filter.atTop
+      (nhds (1 - ↑(Conant.Eight.white (Conant.Eight.σ (Fate.page8 N) p q)) / 480))
+Fate.areas :
+  Filter.Tendsto (fun n => ↑(Fate.evens 0 0 0 n).card / (2 ^ n) ^ 2) Filter.atTop (nhds (17 / 40)) ∧
+    Filter.Tendsto (fun n => ↑(Fate.odds 0 0 0 n).card / (2 ^ n) ^ 2) Filter.atTop (nhds (23 / 40))
+Fate.closedA :
+  Fate.T.all
+      (fun n =>
+        Fate.TA.mem (Fate.enc 2 (Fate.sA 0 0 (Fate.dec 2 18 n))) &&
+          (Fate.TA.mem (Fate.enc 2 (Fate.sA 0 1 (Fate.dec 2 18 n))) &&
+            (Fate.TA.mem (Fate.enc 2 (Fate.sA 1 0 (Fate.dec 2 18 n))) &&
+              Fate.TA.mem (Fate.enc 2 (Fate.sA 1 1 (Fate.dec 2 18 n))))))
+      Fate.TA =
+    true
+Fate.rootA : Fate.TA.mem 513 = true
+Fate.hasA (n x y : ℕ) : Conant.Inside 2 n 0 0 x y → Fate.Has Fate.TA 2 18 (Fate.gA (Conant.st (Fate.page2 n) x y))
+Fate.okA : Fate.T.all Fate.chkA Fate.TA = true
+Fate.crossed_both {N p q : ℕ} (hin : Conant.Inside 2 N 0 0 p q) (h : ¬Fate.White N p q) :
+  ∃ t,
+    1 / 4 ≤ t ∧
+      t ≤ 3 / 4 ∧
+        Filter.Tendsto (fun n => ↑(Fate.evens N p q n).card / (2 ^ n) ^ 2) Filter.atTop (nhds t) ∧
+          Filter.Tendsto (fun n => ↑(Fate.odds N p q n).card / (2 ^ n) ^ 2) Filter.atTop (nhds (1 - t))
+Fate.B1_odd : Conant.NoBubbleInside 2 (Fate.page8 3) 5 3 ∧ Conant.NoBubbleInside 2 (Fate.page8 3) 6 7

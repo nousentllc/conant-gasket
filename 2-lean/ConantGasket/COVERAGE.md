@@ -87,6 +87,8 @@ Folder `33-power-law` (Uriel; rebuilt by Claude). `Share.region (K-1)` is the re
 | Lemma 8.19 | the half-step rule, its uniqueness, the denominators | `Sprint.lemma819`, `Sprint.uniqueHalf`, `R18.rawTau` |
 | Corollary 8.20 | `C exp(-a sqrt K)`, if no step raises `v` by more than `J` | `Sprint.paper820`, hypothesis `Sprint.Jump J` |
 | Theorem 8.21 | `v` never rises by more than 1 in one level; exponential decay | `UnitStep.unitJump`, `UnitStep.printed` in `38-unit-jump/UnitJump.lean` |
+| Theorem 9.1 | the three kinds, for every doodle and every `j`, with the printed depth; the blank page | `Fate.fate`, `Fate.fate_one`, `Fate.fate_blank` in `40-fate-law` |
+| Corollary 9.2 | the parity, one kind for each block, the areas, cells that are not white | `Fate.even_kind`, `Fate.odd_kind`, `Fate.block_same`, `Fate.areas`, `Fate.crossed_both`, `Fate.B1_odd` in `40-fate-law` |
 | Theorem 8.21(b) from (a) | exponential decay, if no step raises `v` by more than 1 | `unitExponential` in `R18Rate.lean`, hypothesis `UnitJump` |
 
 Folder `35-power-law-second-proof` (Claude): the local facts again, by another route (`Local.localData`), and `3 K^-d` with `d = 7.5e-42` (`Printed.power818`).
@@ -127,7 +129,7 @@ rate that comes near the observed one.
   which others proved in Lean (Open Math Agents).
 - 6.5, 6.6 and 6.10; Theorem 6.7 apart from its binary recurrences (`21-unequal`).
 - 8.8 (the other exact shares), 8.9 and 8.22. Corollary 8.20 only under its assumption.
-- Section 9 apart from the two statements in the old files.
+- In Section 9 the least depths, the remarks on other `b`, and the examples for unequal cuts and other doodles.
 - The value of the area in Theorem 11.1 (six white cells are in `10-open-problems/lean`), and the two fractions of Theorem 11.3.
 
 The companion paper lists its own support in its Table 2.

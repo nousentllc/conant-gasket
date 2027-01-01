@@ -1,0 +1,235 @@
+Export SHA256 357a419a607db022583d7f7af376e8a871676d376458939b96c627e6dbec9837
+197 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Fate.AllWhite.mono
+Fate.B1_odd
+Fate.Ev.child
+Fate.Ev.mul
+Fate.Has.step
+Fate.Has.steps
+Fate.LawAt.child
+Fate.LawAt.z
+Fate.LawIn.allWhite
+Fate.LawIn.const
+Fate.LawIn.kind
+Fate.LawIn.noWhite
+Fate.LawIn.z
+Fate.Mul.ev
+Fate.S_next
+Fate.T.of_all
+Fate.White.key_iff
+Fate.White.law
+Fate.White.p02
+Fate.White.p20
+Fate.White.zero
+Fate.allWhite_two
+Fate.all_eight
+Fate.areas
+Fate.at_four
+Fate.at_four_all
+Fate.at_k0
+Fate.at_k1
+Fate.at_k2
+Fate.at_law
+Fate.at_q0
+Fate.below
+Fate.beq_of_cast
+Fate.block_same
+Fate.bubble82
+Fate.bubble_col
+Fate.c_map
+Fate.cast_cast
+Fate.cast_dvd
+Fate.closed2
+Fate.closed4
+Fate.closedA
+Fate.closedL
+Fate.closedU
+Fate.col_levels
+Fate.col_page
+Fate.col_st
+Fate.crossed_both
+Fate.dec_enc
+Fate.dig
+Fate.down1
+Fate.down2
+Fate.down3
+Fate.even_kind
+Fate.fate
+Fate.fate_blank
+Fate.fate_one
+Fate.g2_child
+Fate.g2_zero
+Fate.g4_child
+Fate.g4_zero
+Fate.gA_child
+Fate.gL_child
+Fate.gT_child
+Fate.gU_child
+Fate.hIn_cast
+Fate.hIn_ok
+Fate.hX_cast
+Fate.hX_ok
+Fate.has2
+Fate.has4
+Fate.hasA
+Fate.hasH
+Fate.hasL
+Fate.hasU
+Fate.hasV
+Fate.k0
+Fate.k00p00
+Fate.k00p01
+Fate.k00p02
+Fate.k00p10
+Fate.k00p11
+Fate.k00p12
+Fate.k00p20
+Fate.k00p21
+Fate.k00p22
+Fate.k00r00
+Fate.k00r01
+Fate.k00r02
+Fate.k00r10
+Fate.k00r11
+Fate.k00r12
+Fate.k00r20
+Fate.k00r21
+Fate.k00r22
+Fate.k01p00
+Fate.k01p01
+Fate.k01p02
+Fate.k01p10
+Fate.k01p11
+Fate.k01p12
+Fate.k01p20
+Fate.k01p21
+Fate.k01p22
+Fate.k01r00
+Fate.k01r01
+Fate.k01r02
+Fate.k01r10
+Fate.k01r11
+Fate.k01r12
+Fate.k01r20
+Fate.k01r21
+Fate.k01r22
+Fate.k0a
+Fate.k1
+Fate.k10p00
+Fate.k10p01
+Fate.k10p02
+Fate.k10p10
+Fate.k10p11
+Fate.k10p12
+Fate.k10p20
+Fate.k10p21
+Fate.k10p22
+Fate.k10r00
+Fate.k10r01
+Fate.k10r02
+Fate.k10r10
+Fate.k10r11
+Fate.k10r12
+Fate.k10r20
+Fate.k10r21
+Fate.k10r22
+Fate.k11p00
+Fate.k11p01
+Fate.k11p02
+Fate.k11p10
+Fate.k11p11
+Fate.k11p12
+Fate.k11p20
+Fate.k11p21
+Fate.k11p22
+Fate.k11r00
+Fate.k11r01
+Fate.k11r02
+Fate.k11r10
+Fate.k11r11
+Fate.k11r12
+Fate.k11r20
+Fate.k11r21
+Fate.k11r22
+Fate.k2
+Fate.kinds_share
+Fate.law0
+Fate.law1
+Fate.law2
+Fate.law4
+Fate.lawIn
+Fate.law_page
+Fate.low_up
+Fate.no_eight
+Fate.not_both_kinds
+Fate.odd_kind
+Fate.okA
+Fate.okH
+Fate.okV
+Fate.page2_add
+Fate.page8_add
+Fate.page_has
+Fate.part
+Fate.right
+Fate.root
+Fate.root2
+Fate.root4
+Fate.rootA
+Fate.rootL
+Fate.rootU
+Fate.s2_cast
+Fate.s4_cast
+Fate.sA_cast
+Fate.sL_cast
+Fate.sT_cast
+Fate.sU_cast
+Fate.side_white
+Fate.sig8
+Fate.st2
+Fate.step4
+Fate.to2_zero
+Fate.touch_same
+Fate.two_pow_mul_zero
+Fate.vIn_cast
+Fate.vIn_ok
+Fate.vX_cast
+Fate.vX_ok
+Fate.white_even
+Fate.zero2'
+Fate.zero4
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+[anonymous]:thmDecl Conant.exists_address_prime: lean4lean took 2404
+[anonymous]:thmDecl Conant.four_check._proof_1_1: lean4lean took 11796
+[anonymous]:thmDecl Conant.Eight.settle_check._proof_1_1: lean4lean took 3079
+[anonymous]:thmDecl Fate.closed4._proof_1_1: lean4lean took 49068
+[anonymous]:thmDecl Fate.zero4._proof_1_1: lean4lean took 4424
+[anonymous]:thmDecl Fate.closedA._proof_1_1: lean4lean took 12775
+[anonymous]:thmDecl Fate.okA._proof_1_1: lean4lean took 126340
+[anonymous]:thmDecl Conant.Eight.check_tr._proof_1_1: lean4lean took 25016
+[anonymous]:thmDecl Conant.Eight.check_wt._proof_1_1: lean4lean took 3767
+[anonymous]:thmDecl Fate.hX_ok._proof_1_1: lean4lean took 3102
+[anonymous]:thmDecl Fate.vIn_ok._proof_1_1: lean4lean took 1398
+[anonymous]:thmDecl Fate.vIn_ok._proof_1_2: lean4lean took 1405
+[anonymous]:thmDecl Fate.okH._proof_1_1: lean4lean took 1211
+[anonymous]:thmDecl Fate.hX_ok._proof_1_2: lean4lean took 3233
+[anonymous]:thmDecl Fate.closedL._proof_1_1: lean4lean took 1919
+[anonymous]:thmDecl Fate.closedU._proof_1_1: lean4lean took 1943
+[anonymous]:thmDecl Fate.vX_ok._proof_1_1: lean4lean took 1742
+[anonymous]:thmDecl Fate.vX_ok._proof_1_2: lean4lean took 1755
+checked 20768 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.6s (index 0.0s), check 225.6s
+con-leche: stats: check (one worker): 225.662s wall, 1 worker, 20771 records, busy 225.649s (99.9%)
+con-leche: stats: slowest checks: 121.790s theorem Fate.okA._proof_1_1 (#20744); 33.894s theorem Fate.closed4._proof_1_1 (#20116); 24.114s theorem Conant.Eight.check_tr._proof_1_1 (#20434); 10.641s theorem Fate.closedA._proof_1_1 (#20732)
+con-leche: stats: peak RSS 11.14 GiB
+con-leche: accepted 20771 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 20771 declarations (--verified)
+con-ron exit 0

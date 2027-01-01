@@ -18,6 +18,13 @@
 # R18.unitExponential: after Corollary 8.20, conditional
 # UnitStep.unitJump: Theorem 8.21(a): v never rises by more than 1
 # UnitStep.printed: Theorem 8.21(b): exponential decay, as printed
+# Fate.fate: Theorem 9.1, every doodle
+# Fate.fate_blank: Theorem 9.1, the blank page
+# Fate.even_kind: Corollary 9.2, even
+# Fate.odd_kind: Corollary 9.2, odd
+# Fate.block_same: Corollary 9.2, one kind for each block
+# Fate.areas: Corollary 9.2, 17/40 and 23/40
+# Fate.crossed_both: Corollary 9.2, last sentence
 # Printed.power818: Theorem 8.18 by the second proof
 # Conant.Doubling.area_strict: Corollary 8.6
 # Conant.Waiting.line_within: Corollary 6.3
@@ -132,6 +139,38 @@ UnitStep.unitJump : R18.UnitJump
 UnitStep.printed : ∀ (K : ℕ),
   7 ≤ K → (MeasureTheory.volume (Share.region (K - 1))).toReal ≤ (1 - 1 / (10 * 4 ^ 64)) ^ ((K - 7) / 178257920)
 'UnitStep.printed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Fate.fate : ∀ {j : ℕ},
+  1 ≤ j →
+    ∀ (s : Conant.Pic ℤ) {p q : ℕ},
+      Conant.Bubble 2 (Fate.col j s) p q →
+        ∀ n ≥ Fate.depth j, ∀ (x y : ℕ), Conant.Inside 2 n p q x y → Fate.Kind j (Conant.levels 2 s n) x y
+'Fate.fate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Fate.fate_blank : ∀ {j : ℕ},
+  j = 1 ∨ j = 2 →
+    ∀ {n x y : ℕ},
+      Conant.Inside 2 n 0 0 x y → Conant.Bubble 2 (Fate.col j (Fate.page n)) x y → Fate.Kind j (Fate.page n) x y
+'Fate.fate_blank' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Fate.even_kind : ∀ {n x y : ℕ},
+  Fate.White n x y →
+    Even (Fate.key n x y) → Filter.Tendsto (Conant.whiteShare 2 (Fate.page8 n) x y) Filter.atTop (nhds 1)
+'Fate.even_kind' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Fate.odd_kind : ∀ {n x y : ℕ}, Fate.White n x y → ¬Even (Fate.key n x y) → Conant.NoBubbleInside 2 (Fate.page8 n) x y
+'Fate.odd_kind' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Fate.block_same : ∀ {n : ℕ} {u w : ℕ × ℕ},
+  Fate.SameBlock n u w → (Even (Fate.key n u.1 u.2) ↔ Even (Fate.key n w.1 w.2))
+'Fate.block_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fate.areas : Filter.Tendsto (fun n => ↑(Fate.evens 0 0 0 n).card / (2 ^ n) ^ 2) Filter.atTop (nhds (17 / 40)) ∧
+  Filter.Tendsto (fun n => ↑(Fate.odds 0 0 0 n).card / (2 ^ n) ^ 2) Filter.atTop (nhds (23 / 40))
+'Fate.areas' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Fate.crossed_both : ∀ {N p q : ℕ},
+  Conant.Inside 2 N 0 0 p q →
+    ¬Fate.White N p q →
+      ∃ t,
+        1 / 4 ≤ t ∧
+          t ≤ 3 / 4 ∧
+            Filter.Tendsto (fun n => ↑(Fate.evens N p q n).card / (2 ^ n) ^ 2) Filter.atTop (nhds t) ∧
+              Filter.Tendsto (fun n => ↑(Fate.odds N p q n).card / (2 ^ n) ^ 2) Filter.atTop (nhds (1 - t))
+'Fate.crossed_both' depends on axioms: [propext, Classical.choice, Quot.sound]
 Printed.power818 : ∀ (k : ℕ), (MeasureTheory.volume (Share.region k)).toReal ≤ 3 * ↑(k + 1) ^ (-(7.5 * 10 ^ (-42)))
 'Printed.power818' depends on axioms: [propext, Classical.choice, Quot.sound]
 @Conant.Doubling.area_strict : ∀ {b k : ℕ},

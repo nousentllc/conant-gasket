@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 BASE = ROOT / "2-lean/ConantGasket"
 # folders of each world, the first folder that has a file of the wanted name wins
 WORLDS = {
-    "plane": ["38-unit-jump", "33-power-law", "34-by-hand-to-lean", "36-exact-statements", "37-first-double-jump", "35-power-law-second-proof", "32-unrestricted/compat", "32-unrestricted", "31-escape", "30-area-review",
+    "plane": ["40-fate-law", "38-unit-jump", "33-power-law", "34-by-hand-to-lean", "36-exact-statements", "37-first-double-jump", "35-power-law-second-proof", "32-unrestricted/compat", "32-unrestricted", "31-escape", "30-area-review",
               "29-page-area", "28-jet-estimate", "27-identity", "26-closure", "24-origin", "23-decay", "22-formal-review", "19-reach-budget", "25-grid"],
     "cube": ["12-grid-threshold", "11-cyclic-lean", "13-memory-and-weights", "14-query-geometry", "22-cut-order"],
     "companion": ["18-observation"],
@@ -43,6 +43,13 @@ HEADLINES = {   # world: [(module, theorem, what it is)]
         ("R18Rate", "R18.unitExponential", "after Corollary 8.20, conditional"),
         ("UnitJump", "UnitStep.unitJump", "Theorem 8.21(a): v never rises by more than 1"),
         ("UnitJump", "UnitStep.printed", "Theorem 8.21(b): exponential decay, as printed"),
+        ("FateLaw", "Fate.fate", "Theorem 9.1, every doodle"),
+        ("FatePage", "Fate.fate_blank", "Theorem 9.1, the blank page"),
+        ("FateBlocks", "Fate.even_kind", "Corollary 9.2, even"),
+        ("FateBlocks", "Fate.odd_kind", "Corollary 9.2, odd"),
+        ("FateBlocks", "Fate.block_same", "Corollary 9.2, one kind for each block"),
+        ("FateAreas", "Fate.areas", "Corollary 9.2, 17/40 and 23/40"),
+        ("FateAreas", "Fate.crossed_both", "Corollary 9.2, last sentence"),
         ("Printed", "Printed.power818", "Theorem 8.18 by the second proof"),
         ("DoublingArea", "Conant.Doubling.area_strict", "Corollary 8.6"),
         ("Waiting", "Conant.Waiting.line_within", "Corollary 6.3"),

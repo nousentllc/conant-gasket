@@ -49,7 +49,7 @@ b = parts each gap is cut into. m = number of pen colours. Conant's gasket is b 
 | b=2: that share is at most C k^-δ, with a tiny δ | paper, Thm 8.18 | **Lean**, with C = 2 and δ = 1.37e-42: Uriel's [`Sprint.explicit818`](33-power-law/R19Explicit.lean), rebuilt by Claude; a second proof of the local part is in `35-power-law-second-proof`. Also a proof by hand, refereed by Gemini. If v never rises by more than a fixed J in one level, the share falls at least like exp(-a sqrt k) (Cor 8.20, **Lean**), and for J = 1 exponentially. `3-checks/verify_power_law.py` checks the finite steps |
 | b=2, blank page: v never rises by more than 1 in one level, so that share falls **exponentially** in k (with a tiny rate) | paper, Thm 8.21; [38-unit-jump](38-unit-jump/README.md) | **Lean**, with no assumption: [`UnitStep.unitJump` and `UnitStep.printed`](38-unit-jump/UnitJump.lean) (Claude), from Uriel's proof and certificate; the step from the first half to the second is Uriel's `R18.unitExponential`. Also by hand with finite checks |
 | For b = 2 mod 4, residues of z with the same power of 2 are equally likely, modulo every power of 2 | classification, Prop 9 | **Co-Scientist's proof.** We checked the argument and reran its finite part |
-| For b=2, a block left blank with 2^j colours already fixes what happens there with 2^(j+1) and 2^(j+2) colours. So each white block of Conant's own gasket is, with 8 colours, all blank (17/40 of the page) or never blank (23/40), and the gasket is the common boundary of the two | fate, Thm 1 and Cor 2 | By hand plus finite exact checks. Co-Scientist found and proved j = 1 on the blank page, and found no error in the rest when asked to break it |
+| For b=2, a block left blank with 2^j colours already fixes what happens there with 2^(j+1) and 2^(j+2) colours. So each white block of Conant's own gasket is, with 8 colours, all blank (17/40 of the page) or never blank (23/40), and the gasket is the common boundary of the two | paper, Thm 9.1 and Cor 9.2; [40-fate-law](40-fate-law/README.md) | **Lean**, for every starting picture and every j, with an explicit depth: [`Fate.fate`](40-fate-law/FateLaw.lean), `Fate.fate_blank`, `Fate.block_same`, `Fate.areas` (Claude), by a new and shorter proof. That the gasket is the common boundary follows by hand. Co-Scientist found and proved j = 1 on the blank page |
 | A random point waits 1097/38 = 28.87 levels on average before it is in a white block; nine classes of cell suffice | fate, Thm 3 | Co-Scientist's; recomputed exactly |
 | White blocks never share an edge but some touch at corners, so the gasket is not a Sierpinski carpet | fate, Thm 4 | Co-Scientist's at level 8; finite check for all levels by us |
 | When a prime p does not divide b(b-1), k subdivisions give k^2+k+2 independent colour functions mod p | paper, Thm 10.1 | Pattern found by Co-Scientist. **Lean** (`36-exact-statements`), and a proof by hand (a continued fraction of power series); exact algebra in 12 cases. Co-Scientist's 60 functions, measured on drawings, agree in every coefficient. On the blank page the count is exact too, so no finite automaton reading base-b digits computes the picture: paper, Thm 10.3, **Co-Scientist's proof**, and **Lean** (`34-by-hand-to-lean`, the count in `36-exact-statements`) |
@@ -177,16 +177,17 @@ They are listed because the same traps are easy to fall into again.
 | [36-exact-statements](36-exact-statements/README.md) | Claude, after a list by Gemini: Lemmas 2.2, 2.3, 8.1, 8.11, 10.2 and Theorems 8.2, 8.5, 10.1, 10.3 exactly as printed |
 | [37-first-double-jump](37-first-double-jump/README.md) | Uriel, with a second check by Claude: on the blank page v never rises by more than 1 in one level. This gives exponential decay (paper, Thm 8.21). Programs and searches |
 | [38-unit-jump](38-unit-jump/README.md) | Claude: Theorem 8.21 in Lean, from Uriel's proof and certificate |
+| [40-fate-law](40-fate-law/README.md) | Claude: Theorem 9.1 and Corollary 9.2 (the fate of a white block) in Lean, by a new proof |
 | [18-companion](18-companion) | The companion paper, its LaTeX, figures and check programs |
 
 ## Open questions
 
 1. For b=2 the share tends to 0 (paper, Thm 8.10, new). How fast? It roughly halves each time m doubles: 2^(k-2) times the share is 0.8500, 0.8555, 0.8553. Proved, in Lean, is exponential decay in k with a tiny rate (Thm 8.21, `38-unit-jump`). The true rate is open. The case b = 6, 10, ... is open.
-2. What is the depth in the fate law for every j? Known up to 70; it grows like the square root of j.
+2. What is the least depth in the fate law for every j? Proved, in Lean: 3 + (j-2)^2 is enough. The least one is known up to 70; it grows like the square root of j.
 3. Which aspect ratios can maximal symmetric patches have? With smaller concentric parts allowed, every positive rational ratio occurs.
 4. Unequal cuts for a prime power of colours: the thresholds are known (Theorem 6.7). In the exceptional cases, are there bubbles for every power, and does the share tend to 0?
 5. Does the gasket with labels in the symmetric group S3 have a white block? None down to level 13. For which groups is the white area positive?
-6. Lean proofs of what is still missing, above all the facets (5.2), the fate law (9.1) and the count in 10.1.
+6. Lean proofs of what is still missing, above all the facets (5.2).
 
 Settled in the second round: bubbles for every m, the conserved parity, the count on the blank page, trains, and why the fate law is special to halves.
 
