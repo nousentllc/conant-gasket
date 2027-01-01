@@ -266,3 +266,18 @@ Uriel then reduced Theorem 8.10 in Lean from four hypotheses to none, in the fol
 Claude reported in between that Lean lacked the fact tau(1,d) = 0 for d = 6. That was wrong; `Mult.linearX` has it for every d.
 
 Still with one reader: the printed proofs of Theorems 5.2 and 5.3, Theorem 8.5(b) and (c), Corollary 8.6, and Theorems 3.2 and 6.7 of the companion paper. Uriel's `32-unrestricted` then proved Lemma 8.17 for every state and a first explicit rate, a very weak one. Claude checked the receipts and rebuilt its 14 files. A better rate, a power of k, is argued in `8-independent-review/Rates.md` under conditions that now seem to be met. That argument has not had a second reader.
+
+## Round 19 (1 January 2027): Gemini on the proofs with one reader, and on the power law
+
+Gemini, in Google's AI Co-Scientist, refereed the written proofs of Theorems 5.2, 5.3 and 8.5 and Corollary 8.6, and of Theorems 3.2 and 6.7 of the companion paper, sentence by sentence. Claude read its final answers, not its full report files, and mended the text.
+
+- No theorem was refuted.
+- Theorem 5.2: one sentence was false as printed. At the two ends of a strip the slabs can have another width than 2. The argument does not need it. Several reasons were added.
+- Theorem 5.3: the proof said only "inspection". It now says what is inspected and why that is enough. `verify_facets.py` also checks that all other new facets have a side of length 1.
+- Theorem 8.5 and Corollary 8.6: reasons added, above all for almost every point in part (c) and for K = 3.
+- Companion, Theorem 6.7: the list of laws leaves out one coordinate. Taken literally, the step "at most one relation" failed for the groups with Z = U. With the total mass of a law it holds for all groups by one argument.
+- Companion, Theorem 3.2: reasons added, and an example of Gemini's that shows why one of them is needed.
+
+The power law (Theorem 8.18) went through three sessions. Uriel had written the argument under conditions. Claude shortened it. Gemini found that Claude's definition of a locked path was wrong without the condition S = 0, and repaired the count of trials. A fourth session gave another proof, which Claude has not checked. The printed proof has a new short proof of the bound on the denominators of tau.
+
+Gemini has not seen the mended texts.

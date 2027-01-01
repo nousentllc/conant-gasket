@@ -66,9 +66,8 @@ Every numbered statement carries a mark.
 \item \mk{\textbf{Lean}} A proof assistant has checked a proof that starts from the pen rule, or for cubes from the rule of Section \ref{sec:beyond}. What is left to trust is the statement.
 \item \mk{By hand} The proof is in the text. With \emph{finite check}, a program verifies finitely many cases that the proof names.
 \item \mk{Computed} The statement is the result of a computation, in exact arithmetic unless the mark says otherwise.
-\item \emph{One reader} means that nobody but the author of the proof, in each case Claude, has examined its present form.
 \end{itemize}
-Mixed marks say which part is which. Of the 59 numbered statements, 18 are in Lean and 11 more in part, 5 are computed, and 25 are proved by hand. No person has checked our proofs yet. Table \ref{ledger} says who examined what.
+Mixed marks say which part is which. Of the 62 numbered statements, 22 are in Lean and 10 more in part, 5 are computed, and 25 are proved by hand. No person has checked our proofs yet. Table \ref{ledger} says who examined what.
 
 The classification (D), the persistence and area statements in (A) and (B), the value $\frac{17}{40}$, the dichotomy behind (E) and cut and paste (H) have been proved in Lean~4 with Mathlib, starting from the pen rule itself. A second project, without Mathlib, works with cubes: it proves the threshold $2^{D+1}$, also with odd weights on the sheets, and what the order of the cuts changes. Appendix \ref{app:lean} says exactly what is covered and what is not. Theorem \ref{vanish}, the longest proof here, is now covered too. The main gaps are the facets, the fate law and the independence of the colours (Theorems \ref{shapes}, \ref{fate} and \ref{indep}). Some other results rest on finite computations. The text says which, and Table \ref{ledger} lists the support for each result. ``Gemini'' and ``Co-Scientist'' both mean Google's AI Co-Scientist, which runs on Gemini; ``Uriel'' means OpenAI's ChatGPT through Uriel (Section \ref{sec:how}); and ``the script'' means the program named in Appendix \ref{app:prog}. What single cells remember of their past, and what can be reconstructed from samples of cells, is the subject of a companion paper \cite{memory}. The number of regions and the machine with $81$ states were settled first by others (Section \ref{sec:facets}). The idea of replacing the on/off pen by labels from other groups is due to Art Terlep, according to a post by Conant that we know only in excerpt \cite{terlep}; we do not know what they have proved.
 
@@ -307,7 +306,7 @@ This theorem is not ours. It was proved in Lean in the project Open Math Agents:
 
 \subsection{The inventory of shapes}
 
-\begin{theorem}\label{shapes}\mk{By hand, finite check; one reader}
+\begin{theorem}\label{shapes}\mk{By hand, finite check}
 Every facet of every $G_n$ with both sides at least $3$ has one of the shapes
 \[
 R_k\times R_k,\quad R_k\times R_{k+1},\quad R_k\times2R_k,\quad R_{k+1}\times2R_k,\quad 2R_k\times R_{k+2},\quad 2R_k\times R_{k+1}.
@@ -327,25 +326,25 @@ McIlroy's list, found by a survey up to $G_{15}$, has the first five classes. Th
 \begin{proof}
 Lines are never erased, so each facet of $G_{n+1}$ lies in the double of one facet $F$ of $G_n$. What is drawn there, and the parities of all its cells, depend only on the array of tallies of the cells of $F$. So we may follow single facets.
 
-\emph{New lines in a facet.} No line is drawn inside $F$, so in $F$ the value $P$ depends only on the column and $R$ only on the row. Hence a new vertical runs through the whole height of $F$ or is not drawn at all. Between two neighbouring verticals $R+XP+eP$ is constant along each row, so a new horizontal crosses the whole slab or is not drawn in it. In particular the new facets are rectangles.
+\emph{New lines in a facet.} No line is drawn inside $F$, so in $F$ the value $P$ depends only on the column and $R$ only on the row. Hence a new vertical, which has colour $P$, runs through the whole height of $F$ or is not drawn at all. Between two neighbouring verticals $R+XP+eP$, the colour of a new horizontal, is constant along each row: it changes only by the colours of the verticals that are crossed. So a new horizontal crosses the whole slab or is not drawn in it. In particular the new facets are rectangles.
 
-\emph{Strips.} Let $L\ge3$ consecutive columns of the array have period at most $2$. Comparing $XP$ in columns $p$ and $p+2$ gives $P(p)=P(p+1)$, so $P$ is constant on the strip. If $P=0$ there, no new vertical is drawn in the strip, and every new facet that meets the strip crosses it. If $P=1$, a new vertical is drawn in the middle of every column, and the strip is cut into slabs of width $2$ whose contents repeat with period two slabs. In both cases a strip longer by two columns gives only copies of facets that were there before, except that the facets crossing the strip become $4$ wider. The same holds for rows: comparing $YR$ and $XYP$ in rows $q$ and $q+2$ shows that $R$ and $XP$ are constant along the strip, so in each half column either all new horizontals of the strip are drawn or none.
+\emph{Strips.} Let $L\ge3$ consecutive columns of the array have period at most $2$. Comparing $XP$ in columns $p$ and $p+2$ gives $P(p)+P(p+1)=0$, so $P$ is constant on the strip. If $P=0$ there, no new vertical is drawn in the strip, $R+XP+eP$ does not change along it, and every new facet that meets the strip crosses it. If $P=1$, a new vertical is drawn in the middle of every column. The $L$ new verticals bound $L-1\ge2$ slabs of width $2$, whose contents repeat with period two slabs. To the left of the first and to the right of the last, the slab reaches beyond the strip and can have another width; it depends only on the end column and on what lies outside. Two more columns change neither end, because the contents have period $2$, and they add two slabs of width $2$ like two that are there already. So in both cases a strip longer by two columns gives only copies of facets that were there before, except that the facets crossing the strip become $4$ wider. The same holds for rows: comparing $YR$ and $XYP$ in rows $q$ and $q+2$ shows that $R$ and $XP$ are constant along the strip, so in each half column either all new horizontals of the strip are drawn or none. If a strip of columns and a strip of rows are both lengthened, apply this twice: lengthening one of them does not change the period of the other.
 
-\emph{Types.} We shorten every strip of more than $9$ lines to $8$ or $9$, two lines at a time. The \emph{type} of a facet consists of the shortened array; for each side its exact length, or if it was shortened the form $2^i+1$ or $2^i+2$ of its true length; the difference of the two exponents if both sides were shortened; and the exponent itself if only one was and the other side is at least $3$. When only one side was shortened and the other is $1$ or $2$, and when both were shortened, the exponent itself is not recorded. A new facet inside such an $F$ could need it, if just one of its sides is shortened and the other is at least $3$; the computer checks that this happens for none of the types that occur. Shortening columns does not change which rows are equal, so the order of the two shortenings does not matter.
+\emph{Types.} Two different maximal strips share at most one line, because two common lines would continue the period from one to the other. So we can shorten every maximal strip of more than $9$ lines to $8$ or $9$, two lines at a time. The \emph{type} of a facet consists of the shortened array; for each side its exact length, or if it was shortened the form $2^i+1$ or $2^i+2$ of its true length; the difference of the two exponents if both sides were shortened; and the exponent itself if only one was and the other side is at least $3$. When only one side was shortened and the other is $1$ or $2$, and when both were shortened, the exponent itself is not recorded. A new facet inside such an $F$ could need it, if just one of its sides is shortened and the other is at least $3$; the computer checks that this happens for none of the types that occur. If both sides of $F$ were shortened and a new facet crosses only one of the strips, its other side has at most $4$ fine lines outside the other strip and $2$ inside, as no shortened side is longer than $10$. So it is not shortened, and no exponent is missing. Shortening columns does not change which rows are equal, so the order of the two shortenings does not matter.
 
 The types of the new facets depend only on the type of $F$, provided one more thing holds. In a new facet that crosses a strip, the lines of the strip repeat with period $4$, and we can shorten it only if they repeat with period at most $2$. (Period $4$ is possible for artificial arrays: take $P=0$ and $YP=1$ on the strip.) Here is why it holds whenever no shortened side is longer than $10$, which the computer checks. Let $S$ be the strip in the shortened array. It has at least $8$ lines, so at most $2$ lines of $F$ lie outside $S$. The new facet has $|2S|\ge16$ fine lines in the strip and $r\le4$ others. If its shortened side is at most $10$, some of its runs of period $2$ were shortened. Two such runs overlap in at most one line and each keeps at least $8$, so two of them would leave at least $15$ lines. So exactly one run $T$ was shortened, and $|2S|+r-|T|\le2$. Hence $T$ covers at least $14$ consecutive lines of $2S$. As $2S$ has period $4$, all of it has period $2$, and it lies in $T$, because $T$ is maximal. Lengthening $S$ by two lines therefore lengthens $T$ by four and does not change the shortened array of the new facet.
 
 Finally, a true side $2^i+a$ of $F$ becomes $2^{i+1}+2a-\delta$ in the crossing facet, with $\delta$ depending only on the type; the computer checks that $2a-\delta$ is again $1$ or $2$, and that a side which is shortened for the first time also has the form $2^i+1$ or $2^i+2$.
 
-\emph{Computation.} Starting with $G_0$ the computer finds $260$ types. The last new ones appear at level $10$, all children of the $260$ types are again among them, and no shortened side is longer than $10$. The sides are as stated for all $260$ types. (With strips cut to $10$ or $11$ lines instead of $8$ or $9$ the search closes with $260$ types again, and with $16$ or $17$ it closes with $298$, with the same shapes.)
+\emph{Computation.} Starting with $G_0$ the computer finds $260$ types. The last new ones appear at level $10$, all children of the $260$ types are again among them, and no shortened side is longer than $10$. By induction on $n$ every facet of every $G_n$ has one of these types. The sides are as stated for all $260$ types. (With strips cut to $10$ or $11$ lines instead of $8$ or $9$ the search closes with $260$ types again, and with $16$ or $17$ it closes with $298$, with the same shapes.)
 \end{proof}
 
-\begin{theorem}\label{families}\mk{By hand, finite check; one reader}
+\begin{theorem}\label{families}\mk{By hand, finite check}
 Let $F$ be a facet of $G_n$ of size $w\times h$ with $w,h\ge3$. Then exactly one facet of $G_{n+1}$ inside its double has size at least $(2w-2)\times(2h-2)$. It is in the same class as $F$ with $k$ increased by one, except that some $3\times3$ facets are followed by a $4\times5$ facet. So $F$ starts an infinite family.
 \end{theorem}
 
 \begin{proof}
-Inspection of the $68$ types with both sides at least $3$.
+By the proof of Theorem \ref{shapes} the type of $F$ decides the types of the facets in its double. A side that crosses a strip goes from $2^i+a$ to $2^{i+1}+2a-\delta$ with $2a-\delta\in\{1,2\}$, and a side that crosses none does not depend on the exponent. So it is enough to inspect the $68$ types with both sides at least $3$. Each has exactly one new facet of the size stated, and all its other new facets have a side of length $1$. In $64$ types the large one is in the same class with $k+1$ for $k$. In the other four $F$ is $3\times3$ and the large one is $4\times5$. (Gemini found the same with its own program.) As $2w-2\ge4$ and $2h-2\ge4$, the step can be repeated for ever.
 \end{proof}
 
 A facet with a side of length $1$ or $2$ need not be followed by one that is larger in both directions. For example, no facet of width at least $3$ and height $2$ is. This answers McIlroy's question whether all facet families are infinite: yes, from the first member with both sides at least $3$ on. In the limit each family fills a white block with sides in ratio $1:1$ or $1:2$, the longer side being vertical, in agreement with Theorem \ref{shape}. His questions about symmetry are taken up next.
@@ -835,7 +834,7 @@ Let $K\ge3$. Call a cell \emph{$K$-ready} if every sum $g$ with $w(g)<K$ is divi
 \Phi_K=\sum_{\substack{a,c\ge2\\ \binom a2+\binom c2<K}}\bigl(\widetilde{X^aY^cP}+\widetilde{X^{a-1}Y^cR}\bigr)\in\Z/2 .
 \]
 
-\begin{theorem}\label{parity}\mk{Invariance: \textbf{Lean}; the rest by hand, finite check; (b), (c): one reader}
+\begin{theorem}\label{parity}\mk{Invariance: \textbf{Lean}; the rest by hand, finite check}
 Let $b\equiv2\pmod4$ and $K\ge3$, and start from any doodle.
 \begin{enumerate}
 \item[(a)] All descendants of a $K$-ready cell are $K$-ready and have the same $\Phi_K$. No other nonzero linear function of the parities $\tilde g$ is conserved by all digits.
@@ -851,19 +850,19 @@ Consider first $g'=X^aY^cR$ of positive weight, so $a\ge1$ or $c\ge2$. In $T_e$ 
 
 For uniqueness, let $\varphi$ be a conserved linear function. The $13$ sums of weight at most $1$ receive nothing from rows of larger weight. For digits $0,1$ the $13\times13$ matrices are the same for all $b\equiv2\pmod4$, and they have no common fixed row vector except $0$ (a finite check). So $\varphi$ is $0$ on these sums. An odd entry between two sums of the same weight at least $2$ can occur only in the row of $z$, by the above, at $z$ and $XY^2R$. Hence the coefficients of $\varphi$ in weight $2,3,\dots$ are determined one after the other by the coefficient at $z$.
 
-(b) $P$, $R$ and $XP$ have weight $0$, so all later colours are divisible by $2^{K-1}$. The rows of $X^{a-1}Y^cR$ are $0$, and the rows of $X^aY^cP$ of weight at least $3$ lead only to larger weights. So after at most $K$ levels all terms of $\Phi_K$ vanish except $\tilde z$. Hence $\Phi_K$ is the parity of $z/2^{K-3}$ there, and Theorem \ref{exception} with $k=K$ gives the claim.
+(b) By (a) all descendants are $K$-ready. The later colours are $P$ and $R+(b-1)XP+eP$, and $P$, $R$ and $XP$ have weight $0$. So they are divisible by $2^{K-1}$. Now take the terms of $\Phi_K$, where $a,c\ge2$. By the above the rows of $X^{a-1}Y^cR$ are $0$, and the rows of $X^aY^cP$ of weight at least $3$ have odd entries only at larger weights. So after at most $K$ levels all terms of $\Phi_K$ vanish except $\tilde z$, and they stay $0$. From then on $\Phi_K$ is the parity of $z/2^{K-3}$. If $\Phi_K=0$, then $z\equiv0\pmod{2^{K-2}}$ at all these cells. This excludes case (ii) of Theorem \ref{exception} with $k=K$, so almost every point is in a bubble. If $\Phi_K=1$, then $z\not\equiv0\pmod{2^{K-2}}$ at all of them. A bubble for $2^K$ colours inside the cell would contain some of them, against Lemma \ref{z}.
 
-(c) By the proof of Theorem \ref{exception} for $k=K-1$, almost every point of such a bubble reaches a cell where (at once if $K=3$) all sums of order at most $K$ are $2^{K-3}\tau$ and $\tau$ evolves modulo $4$. After the address in Case 3 of Theorem \ref{fill} the sums of weight $0$ in $\tau$ are $0$ modulo $4$ and those of weight $1$ are even. That cell is $K$-ready.
+(c) Almost every point of such a bubble reaches a cell where all sums of order at most $K$ are $2^{K-3}\tau$ and $\tau$ evolves modulo $4$. For $K=3$ this is Lemma \ref{finite} with $4$ colours, and every cell will do. For $K\ge4$ it is shown in the proof of Theorem \ref{exception} for $k=K-1$; the other outcome, an odd $z$ in some round, is impossible inside a bubble by Lemma \ref{z}. The form $2^{K-3}\tau$ persists, and the digits of a random point are independent. So almost every point later runs through the address in Case 3 of Theorem \ref{fill}, which works from every vector $\tau$ and not only from doodles. Its first part $u$ leads to a settled cell, and descendants of a settled cell are settled. So at the end the sums of weight $0$ in $\tau$ are $0$ modulo $4$ and those of weight $1$ are even. A sum of weight less than $K$ has order less than $K$, since $\binom m2\ge m$ for $m\ge3$. So all of them are divisible by $2^{K-3}$, which is all that is asked in weight $2$ and more, and the cell is $K$-ready.
 \end{proof}
 
 Parts (b) and (c) are Claude's addition. So at every doubling of the number of colours a single bit decides, and it can be read as soon as the cell is ready.
 
-\begin{corollary}[Every doubling loses area]\label{strict}\mk{By hand; one reader}
+\begin{corollary}[Every doubling loses area]\label{strict}\mk{By hand}
 Let $b\equiv2\pmod4$, let $k\ge3$, and start from a blank page. Some cell is a bubble for $2^{k-1}$ colours and contains no bubble for $2^k$ colours. So the bubbles for $2^k$ colours cover strictly less of the page than those for $2^{k-1}$ colours.
 \end{corollary}
 
 \begin{proof}
-Let $r=k-2$ and follow the proof of Theorem \ref{exist}, but choose the column $p$ with $f(p)\equiv2^{r-1}\pmod{2^r}$. Then $z\equiv2^{r-1}$ modulo $2^r$ at the end of $A$, so the first $r-1$ rounds find even values of $z(\sigma)$, and the last one an odd value. Let $C$ be the cell reached by the address $s$ of the last round. There the sums of order at most $k+1$ are $2^{r-1}\tau$ with $z(\tau)$ odd, and $z(\tau)$ stays odd. By Case 3 of Theorem \ref{fill}, applied to $\tau$ modulo $4$, some cell inside $C$ has only colours divisible by $2^{r-1}\cdot4=2^{k-1}$ inside it. It is a bubble for $2^{k-1}$ colours. Everywhere in it $z\equiv2^{k-3}\pmod{2^{k-2}}$, so by Lemma \ref{z} it contains no bubble for $2^k$ colours. A bubble for $2^k$ colours is one for $2^{k-1}$, so the areas differ by at least the area of this cell.
+Let $r=k-2$ and follow the proof of Theorem \ref{exist}, but choose the column $p$ with $f(p)\equiv2^{r-1}\pmod{2^r}$. Then $z\equiv2^{r-1}$ modulo $2^r$ at the end of $A$, so the first $r-1$ rounds find even values of $z(\sigma)$, and the last one an odd value. Let $C$ be the cell reached by the address $s$ of the last round. There the sums of order at most $k+1$ are $2^{r-1}\tau$ with $z(\tau)$ odd, where $\tau$ evolves modulo $2^{k-r+1}=8$. As $s$ is a settling address, $z(\tau)$ stays odd. By Case 3 of Theorem \ref{fill}, applied to the vector $\tau$ modulo $4$, some cell inside $C$ has only colours divisible by $2^{r-1}\cdot4=2^{k-1}$ inside it. It is a bubble for $2^{k-1}$ colours. Everywhere in it $z\equiv2^{k-3}\pmod{2^{k-2}}$, so by Lemma \ref{z} it contains no bubble for $2^k$ colours. Nor does it lie in one, since then it would be one itself. A bubble for $2^k$ colours is one for $2^{k-1}$, so the areas differ by at least the area of this cell.
 \end{proof}
 
 \subsection{The share $\frac{17}{40}$}
@@ -1183,8 +1182,74 @@ p_k\le\Bigl(1-\frac1{10\cdot4^{64}}\Bigr)^{j}\qquad\text{for all }k\ge E_{2j+3}.
 \]
 The proof gives a sharper sequence of thresholds in place of $E_{2j+3}$, but these too grow like a power tower. The reason is the time at which half of the bubbles have been found. The proof bounds it by the number of states modulo $2^{k+1}$, which is very wasteful. So the bound shows that a rate can be computed and says little about its size.
 
+\subsubsection*{A power of $k$}
+The waiting time can be bounded far better. In this part $\mu_k$ is the area covered by the bubbles for $2^k$ colours, and $|\varphi_n|=2^{-v_n}$ for the cell of level $n$ around a random point. So $\mu_k$ is the probability that $v_n\ge k$ for some $n$.
+
+\begin{theorem}\label{power}\mk{By hand, finite check; the floor in \textbf{Lean}}
+Let $b=2$ and start from a blank page. There are $C,\delta>0$ with $\mu_k\le C\,k^{-\delta}$ for all $k\ge1$. One can take $C=2$ and $\delta=1.37\cdot10^{-42}$.
+\end{theorem}
+
+The argument is Uriel's. It needs a \emph{floor}, which Uriel proved later and in Lean under the name \texttt{FloorBound.floorAt}. With $m$ and $M$ as above for $R=26$ and $c=1/(5\cdot4^{64})$ it says: if $64\cdot2^{-h}\le\max(m,M)$, then with probability at least $c$ all later states have size at least $2^{-h}$. Claude shortened the argument, and Gemini found a mistake in the shorter version and repaired it. Gemini also has a second proof, with another kind of trials, which we have not checked.
+
+\begin{lemma}\label{halfstep}\mk{By hand, finite check}
+$\tau(x,y)=\varepsilon(x)/\bigl(1+\varepsilon(x)\,\tau(y,\sqrt x)\bigr)$. The coefficient of $\tau$ at $\lambda^p\mu^q$, $p\ge1$, has at most $2^{2p+q-2+pq/2}$ in the denominator.
+\end{lemma}
+
+\begin{proof}
+The first equation determines a series $\sigma$ in place of $\tau$, degree by degree. Inserting it into itself once gives \eqref{tau} for $\sigma$, so $\sigma=\tau$. For the second claim use induction on the degree. The coefficient of $(\sqrt x-1)^k$ at $\lambda^i$ has at most $2^{2i-k}$ in the denominator. So the one of $G=\tau(y,\sqrt x)$ at $\lambda^i\mu^j$, $j\ge1$, has at most $2^{\kappa}$ with $\kappa=2j+k-2+\frac{jk}2+2i-k\le2i+2j-2+\frac{ij}2$, because $k\le i$. The coefficient of $\varepsilon^{n+1}$ at $\lambda^{i'}$, $i'\ge n+1$, has at most $2^{2i'-2n-2}$. Now $\tau=\sum_n(-1)^n\varepsilon^{n+1}G^n$. For $n=0$ the claim holds. In a product with $n\ge1$ we have $i'+i=p$ and $i'\ge n+1$, and the exponents add up to at most
+\[
+2p+2q-4n-2+\tfrac{(p-n-1)q}2=\Bigl(2p+q-2+\tfrac{pq}2\Bigr)-4n-\tfrac{(n-1)q}2 .\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{power}]
+All coefficients are scaled, and $v$ of a coefficient is the exponent of $2$ in it. For an index put $d(a,c)=\max(0,\max(a,c)-3)$.
+
+\emph{Step 1: drift.} If the entry of $T_{e,f}$ from input $(i,l)$ to output $(a,c)$ is divisible by $2^t$ and not by $2^{t+1}$, then
+\[
+d(a,c)\le\max(0,d(i,l)-1)+t .
+\]
+Let $n=\max(a,c)\ge4$. In one variable $J_e\lambda^i=x^{1+e}(2+\lambda)^{i-1}\lambda^{i-1}$ for $i\ge1$, and $J_e1=e$. So $J_e$ has no entry from $i$ to $a>0$ unless $1\le i\le a+1$. For $i\le a$ the entry is divisible by $2^{a-2}$: for $i=a$ this is a factor of $(2+\lambda)^{a-1}$ at $\lambda$, and for $i<a$ the scaling gives $2^{a-1}$. In the same way $F\mapsto x^eF(x^2)$ has entries divisible by $2^a$ for $a\ge3$. All these entries are integral. The scaled coefficient of $\tau$ with indices $(p,q)$ is divisible by $2^{\max(0,p-3)+\max(0,q-3)}$, as noted in the proof of Lemma \ref{reach}. Now take the three terms of $T_{e,f}$. In $J^y_fJ^x_e$, in the direction of the larger output index, either the input index is larger by one, or $t\ge n-2$. In the second term $t\ge n$. The third is the product of $\tau$ with $y^f(J^x_e\varphi)(x,y^2)$. Let $(a',c')$ be the index taken from the second factor. Then $a'<a$, because $\tau$ is divisible by $\lambda$, and the scaling gives the factor $2^{(a-a')a'+(c-c')c'}$. If $n=a$, this is at least $2^{a-1}$ for $a'\ge1$, and for $a'=0$ the coefficient of $\tau$ is divisible by $2^{a-3}$. If $n=c$, it is at least $2^{c-1}$ for $1\le c'<c$, for $c'=0$ the coefficient of $\tau$ is divisible by $2^{c-3}$, and for $c'=c$ the substitution gives $2^c$.
+
+\emph{Step 2: a potential.} Let $S_n$ be the maximum of $0$ and of $d(a,c)-(u-v_n)$ over the nonzero coefficients of $\varphi_n$, where $u$ is the $v$ of the coefficient at $(a,c)$. Step 1 gives
+\begin{equation}\label{potential}
+S_{n+1}\le\max(0,S_n-1)+(v_{n+1}-v_n).
+\end{equation}
+At the start $\varphi_0=1+\tau$, so $v_0=S_0=0$. If $S_n=0$, all coefficients of full size have both indices at most $3$.
+
+\emph{Step 3: locking.} Let $S_n=0$ and consider $2^{-v_n}\varphi_n$ modulo $2$. It is a vector on the square $0\le a,c\le3$, and by Step 1 one level maps the square to itself modulo $2$. The sum of the coefficients at $(2,2),(2,3),(3,2),(3,3)$ is conserved modulo $2$; it is the only such sum. If it is odd, call the path \emph{locked} at $n$. Then $v$ never changes again, and by \eqref{potential} $S$ stays $0$. If it is even, the address $(0,0),(0,0),(1,0),(0,1),(0,1),(1,1),(0,0),(1,0)$ sends the vector to $0$ modulo $2$, so $v$ rises within $8$ levels. This is a finite check on $16$ unit vectors. (Without $S_n=0$ the parity of these four coefficients says nothing; Gemini has an example, drawn by the rule.)
+
+\emph{Step 4: bounds.} $\mathbf P$ and $\mathbf R$ have integral coefficients. By Lemma \ref{halfstep} the scaled coefficient of $\varphi_n=\mathbf P+\tau\mathbf R$ at $(a,c)$, $a\ge1$, therefore has
+\[
+u\ge\tbinom a2+\tbinom c2-2a-c+2-\tfrac{ac}2\ge\tfrac18(3j^2-26j+7),\qquad j=\max(a,c)\ge4,
+\]
+and $u\ge\binom c2$ for $a=0$. So a coefficient with $u=v_n$ has indices at most $N_n=\lfloor\frac13(13+\sqrt{148+24v_n})\rfloor$, and $S_n\le\frac13(4+\sqrt{148+24v_n})$. The constant term of $\varphi_n$ is the integer $P\ge1$, and $P\le2^{n^2+n}$ (in \textbf{Lean}). So $v_n\le n^2+n$. With $H_n=N_n+6$ this gives $S_n\le6n$ and $H_n+1\le16n$ for $n\ge1$.
+
+\emph{Step 5: the floor.} Let a coefficient of size $2^{-v_n}$ have larger index $j\le N_n$. If $j\le26$, then $m\ge2^{-v_n}$. Otherwise it lies on a line with number $j$, whose coefficients have size at most $2^jM$. So $\max(m,M)\ge2^{-v_n-N_n}$, and the floor says: from every prefix, with probability at least $c$, $v$ never exceeds $v_n+H_n$.
+
+\emph{Step 6: the waiting time.} Take a prefix of length $n\ge1$ that is not locked. Let $\sigma$ be the first level at which the path is locked or $v$ exceeds $v_n+H_n$. Summing \eqref{potential} up to level $\sigma-2$, which leaves out the last rise, we find at most $S_n+H_n+1$ levels before $\sigma$ with $S>0$. Divide the levels with $S=0$ into trials: a trial lasts $8$ levels, or until $v$ rises. By Step 3 a trial that starts before $\sigma$ ends in a rise with probability at least $4^{-8}$, whatever happened before. There are at most $H_n+1$ rises up to $\sigma$, so the expected number of trials is at most $4^8(H_n+1)$; to avoid infinite times, argue first for $\min(\sigma,T)$ and let $T\to\infty$. Hence the expected value of $\sigma-n$ is at most
+\[
+S_n+H_n+1+8\cdot4^8(H_n+1)\le Bn,\qquad B=8\,388\,630 .
+\]
+Let $A=1+2B/c$, an integer. By Markov's inequality $\sigma>An$ has probability at most $\frac c2$. So by Step 5, with probability at least $\frac c2$, we have $\sigma\le An$ and $v$ never exceeds $v_n+H_n$. Then the path is locked at level $\sigma$.
+
+\emph{Step 7: conclusion.} By induction the path is not locked by level $A^r$ with probability at most $(1-\frac c2)^r$. If it is locked at a level $n\le A^r$, then $v$ never exceeds $n^2+n\le2A^{2r}$, and for $r\ge1$ this is strict. So $\mu_k\le(1-\frac c2)^r$ whenever $2A^{2r}\le k$. The largest such $r$ gives the theorem with $\delta=-\log(1-\frac c2)/(2\log A)$.
+\end{proof}
+
+The exponent is absurdly small, and almost all of that comes from $c$. But no choice of constants turns this argument into more than a power of $k$, because the waiting time in Step 6 is compared with $n$. The obstacle to more is a single level at which $v$ rises by a large amount.
+
+\begin{corollary}\label{stretched}\mk{By hand; conditional}
+Suppose that there is a $J$ such that on the blank page $v$ never rises by more than $J$ in one level. Then $\mu_k\le C\,e^{-\alpha\sqrt k}$ for some $C,\alpha>0$.
+\end{corollary}
+
+\begin{proof}
+Let $K_0=1$ and $K_{r+1}=K_r+J+\lceil9\sqrt{K_r+J}\,\rceil+6$. At the first level with $v\ge K_r$ we have $v<K_r+J$ by assumption, and $N\le9\sqrt{v+1}$. By Step 5 $v$ then stays below $K_{r+1}$ with probability at least $c$. So $\mu_{K_r}\le(1-c)^r$, and $K_r$ grows like $r^2$.
+\end{proof}
+
+Gemini asked for such a $J$ and argues that it would even give exponential decay; we have not checked that step. For doodles there is no $J$: Gemini has examples with arbitrarily large rises. On the blank page we have only seen $J=1$. That holds for all cells up to level $7$, and for $3933$ rises up to $v=16$, where the search was started again and again from cells that had just risen.
+
 \begin{remark}
-The first proof uses compactness three times. The second uses none. It gives a number for $c$ and a rate, but an extremely weak one. The numbers suggest that the share is close to $0.8553\cdot2^{-(k-2)}$. For $b=6,10,\dots$ the same plan should work, but we have not carried it out. One part is known to carry over. The fifteen sums $X^iY^jP$ with $i,j\le2$ and $X^iY^jR$ with $i\le1$, $j\le2$ are closed modulo $2$, and for digits $0$ and $1$ their matrices are the same for $b=2,6,10,14$ (Gemini). The larger digits only help: for $b=6,10,14$ all but $16$ of the $2^{15}$ states are sent to $0$ with a chance between $\frac{b-2}{4(b-1)}$ and $\frac{3b-2}{4(b-1)}$, while for $b=2$ there are $256$ exceptions and the chance lies between $\frac14$ and $\frac34$. What is missing for a rate is a bound on how often a cell returns to the exceptional states.
+The first proof uses compactness three times. The second uses none. It gives a number for $c$, and with Theorem \ref{power} a power of $k$. The numbers suggest that the share is close to $0.8553\cdot2^{-(k-2)}$. For $b=6,10,\dots$ the same plan should work, but we have not carried it out. One part is known to carry over. The fifteen sums $X^iY^jP$ with $i,j\le2$ and $X^iY^jR$ with $i\le1$, $j\le2$ are closed modulo $2$, and for digits $0$ and $1$ their matrices are the same for $b=2,6,10,14$ (Gemini). The larger digits only help: for $b=6,10,14$ all but $16$ of the $2^{15}$ states are sent to $0$ with a chance between $\frac{b-2}{4(b-1)}$ and $\frac{3b-2}{4(b-1)}$, while for $b=2$ there are $256$ exceptions and the chance lies between $\frac14$ and $\frac34$. What is missing for an exponential rate is a bound on how often a cell returns to the exceptional states.
 \end{remark}
 
 \subsection{How fragile the outcome is}\label{sec:fragile}
@@ -1558,7 +1623,7 @@ Part (c) says that in the plane the order brings nothing new. Any sequence of ha
 Several questions that earlier drafts left open have been answered since: bubbles for every number of colours (Theorem \ref{exist}), the conserved parity (Theorem \ref{parity}), the count on the blank page (Theorem \ref{blank}), the vanishing of the share (Theorem \ref{vanish}), trains (Section \ref{sec:trains}), unequal cuts (Theorems \ref{unequalall} and \ref{unequalpower}), the common white area of several groups (Theorem \ref{twins}), why the fate law is special to halving (Section \ref{sec:fate}), the gaps along the edges (Section \ref{sec:geom}), and the formula for the depth in the fate law, which is false (Section \ref{sec:fate}). These remain.
 
 \begin{enumerate}
-\item For $b=2$ the share of the bubbles with $2^k$ colours tends to $0$ (Theorem \ref{vanish}). How fast? The numbers suggest $0.8553\cdot2^{-(k-2)}$, and simulations by Gemini agree up to $k=8$ (Figure \ref{cs:scaling}). The rate that is proved (Section \ref{sec:vanish}) is far weaker than any power of $k$. Uriel proves the lower bound $0.86\cdot4^{-(k-2)}$ for large $k$, far below that. Does the share also tend to $0$ for $b=6,10,\dots$?
+\item For $b=2$ the share of the bubbles with $2^k$ colours tends to $0$ (Theorem \ref{vanish}). How fast? The numbers suggest $0.8553\cdot2^{-(k-2)}$, and simulations by Gemini agree up to $k=8$ (Figure \ref{cs:scaling}). Proved is a power of $k$ with a tiny exponent (Theorem \ref{power}). Is there a bound for the rise of $v$ in one level of the blank page (Corollary \ref{stretched})? Uriel proves the lower bound $0.86\cdot4^{-(k-2)}$ for large $k$, far below that. Does the share also tend to $0$ for $b=6,10,\dots$?
 \item What is the depth $D(j)$ in Theorem \ref{fate} for every $j$?
 \item Which aspect ratios can maximal symmetric patches have (Section \ref{sec:trains})?
 \item Theorem \ref{unequalpower} says when unequal cuts fill the page. In the exceptional cases, are there bubbles for \emph{every} power of the prime, and does their share tend to $0$?
@@ -1626,7 +1691,7 @@ Persistence, \ref{main}, \ref{blocks} & Proof by hand & \textbf{Lean} \\
 Rectangles and their count, \ref{junction} & Proof by hand & Claude and Gemini; drawings for ten rules \\
 Shaving, size, shapes, waits, \ref{shave}--\ref{shape} & Finite exact computations & Claude; partly Gemini; \textbf{Lean} for area $1$ \\
 Counting facets, \ref{count} & Proof plus finite check & Proved in Lean by others \\
-Inventory and families of facets, \ref{shapes}, \ref{families} & Proof plus 260 types; surveys of $G_{15}$ and $G_{16}$ & Gemini attacked statements and proof, and later recomputed the list with its own program; the proof as repaired here: Claude only \\
+Inventory and families of facets, \ref{shapes}, \ref{families} & Proof plus 260 types; surveys of $G_{15}$ and $G_{16}$ & Gemini attacked statements and proof, and later recomputed the list with its own program; Gemini refereed the repaired proof sentence by sentence on 1 January 2027; the text here mends what it found \\
 Mirror images and trains, \ref{mirror}, \ref{trains} & Linear algebra; finite check & Claude and Gemini; drawings; Lean for \ref{mirror}(a) \\
 No bubbles, \ref{none} & Proof by hand & \textbf{Lean}; Claude and Gemini \\
 Waiting times, fractions, \ref{late}--\ref{unequal} & Proof by hand & Claude and Gemini \\
@@ -1637,9 +1702,11 @@ Dimensions for $m=b\le7$, \ref{dims} & Partly numerical & Claude only \\
 Cut and paste, \ref{graft} & Proof by hand & \textbf{Lean}; 600 random tests \\
 Exceptional family, \ref{z}, \ref{exception} & Proof plus finite checks & \textbf{Lean}, without the residues of $z$; Gemini, on an outline \\
 Bubbles for all $m$, \ref{weights}, \ref{exist} & Gemini's proof; computation modulo $4$ & \textbf{Lean}; Claude; explicit bubbles up to $2^{12}$ colours \\
-Strict loss at each doubling, \ref{strict} & Proof by hand from \ref{exist} & Claude only; the recipe followed up to $2^8$ colours \\
+Strict loss at each doubling, \ref{strict} & Proof by hand from \ref{exist} & Claude and Gemini; the recipe followed up to $2^8$ colours \\
 Share tends to $0$, \ref{nozero}, \ref{reach}, \ref{escape}, \ref{vanish} & \textbf{Lean}, by the second route; also a proof by hand plus one finite check & Hand proof: Claude and Gemini for Lemmas \ref{nozero} and \ref{reach}, each repaired by Uriel; Gemini for Lemma \ref{onedim} (first proof). Lean: written by Uriel and Claude; Uriel and Claude each rebuilt the other's part of the last step \\
-Conserved parity, \ref{parity} & Proof plus one $13\times13$ check & Lean for the invariance; uniqueness: Claude and Gemini; (b), (c): Claude only; $K\le16$ computed \\
+Conserved parity, \ref{parity} & Proof plus one $13\times13$ check & Lean for the invariance; the rest: Claude and Gemini; $K\le16$ computed \\
+A power of $k$, \ref{halfstep}, \ref{power} & Uriel's proof by hand, shortened by Claude; the floor in \textbf{Lean}; finite checks & Claude; Gemini, in three sessions, on earlier versions; \texttt{verify\_power\_law.py} \\
+Faster, if $v$ rises slowly, \ref{stretched} & Proof by hand from \ref{power} & Claude only \\
 $\frac{17}{40}$, \ref{share} & Exact computation & \textbf{Lean}, by a second proof; Claude and Gemini \\
 Other exact shares, \ref{fractions} & Exact computation & New prime; Gemini's decimals agree for $(6,8)$, $(2,16)$ \\
 Odd residues, \ref{odd} & Gemini's proof & Claude only \\
@@ -1677,7 +1744,7 @@ The list is here because the same traps are easy to fall into again.
 \end{itemize}
 
 \subsection*{What would overturn the conclusions}
-Theorems \ref{main} and \ref{blocks} would fall only with the model of the rule. A program of Conant's own, from the OEIS entry, was ported and agrees with it segment by segment for stages 2 to 20, and Sigrist's published counts agree through stage 42. The results most exposed to error are the repaired proof of Theorem \ref{shapes}, the reduction to $j=2$ in Theorem \ref{fate}, and the newer proofs that Lean does not cover in full, those of Theorems \ref{parity} and \ref{blank}. Theorem \ref{vanish} no longer rests on its long proof by hand, in which three gaps or errors were found and repaired. It would fall only if the definitions in Lean do not say what the text says. The written proofs of Theorems \ref{shapes} and \ref{families} in their repaired form, of parts (b) and (c) of Theorem \ref{parity}, and of Corollary \ref{strict} have had only one reader, and so has the proof of Theorem \ref{cubes} written out here, whose threshold is in Lean. Gemini has rebuilt the list of Theorem \ref{shapes} with its own notion of type. A single facet of another shape, a white block of the blank page with both eight-colour fates, two $K$-ready cells with the same $\Phi_K$ and different fates, or fewer than $k^2+k+2$ independent colours on the blank page for some $k$ would refute them.
+Theorems \ref{main} and \ref{blocks} would fall only with the model of the rule. A program of Conant's own, from the OEIS entry, was ported and agrees with it segment by segment for stages 2 to 20, and Sigrist's published counts agree through stage 42. The results most exposed to error are the repaired proof of Theorem \ref{shapes}, the reduction to $j=2$ in Theorem \ref{fate}, and the newer proofs that Lean does not cover in full, those of Theorems \ref{parity} and \ref{blank}. Theorem \ref{vanish} no longer rests on its long proof by hand, in which three gaps or errors were found and repaired. It would fall only if the definitions in Lean do not say what the text says. On 1 January 2027 Gemini refereed the written proofs of Theorems \ref{shapes}, \ref{families} and \ref{parity}, of Corollary \ref{strict} and of Theorem \ref{power}, sentence by sentence. It found no false theorem, one false sentence in the proof of Theorem \ref{shapes}, a wrong definition in an earlier version of the proof of Theorem \ref{power}, and many missing reasons. These are mended here, and Gemini has not seen the mended text. The proof of Theorem \ref{cubes} written out here, whose threshold is in Lean, and that of Corollary \ref{stretched} have had only one reader. Gemini has rebuilt the list of Theorem \ref{shapes} with its own notion of type. A single facet of another shape, a white block of the blank page with both eight-colour fates, two $K$-ready cells with the same $\Phi_K$ and different fates, or fewer than $k^2+k+2$ independent colours on the blank page for some $k$ would refute them.
 
 \subsection*{Earlier work}
 McIlroy \cite{M} found recurrences for the drawn segments in 2020 and wrote the 2023 report on which Section \ref{sec:facets} builds. The search for prior work covered the OEIS entries, Open Math Agents, and web and literature searches by Claude and Gemini on 30 and 31 December 2026. It found nothing on the inventory of shapes beyond McIlroy's report, and nothing on the results about colours except the mention of Terlep's work. Two ingredients are standard: the dimension of automatic sets \cite{mw,bgs}, and the random walk behind the two thirds after Corollary \ref{cf} \cite{as}. That each family of facets grows by doubling is already suggested in McIlroy's report. The search was not exhaustive.
@@ -1695,7 +1762,7 @@ This paper is the product of a human--AI collaboration between the author and th
 
 In separate sessions, OpenAI's ChatGPT through Uriel started from Gemini's findings and the files of the repository. It attacked the results with programs of its own, extended them, repaired the proofs of Lemmas \ref{nozero} and \ref{reach}, found Theorem \ref{oddweights}, proved Theorem \ref{unequalpower} (the exact shares and conserved quantities there are Gemini's), contributed most of Section \ref{sec:beyond}, and wrote the Lean proofs for Theorems \ref{cubes} and \ref{oddweights}. For Theorem \ref{vanish} it found the route that Lean follows and wrote most of the Lean files. Claude wrote a second version of the last estimate, the step from addresses to area, and the Lean proof of Proposition \ref{escape} for every state.
 
-\emph{What was checked, and what was not.} Of the $59$ numbered statements, $22$ are proved in Lean and $9$ more in part, $5$ rest on finite computation and $23$ on proofs by hand; the mark on each statement and Table \ref{ledger} say which. A proof assistant checks that a stated theorem follows from its definitions. Whether those definitions and statements say what the text says has been reviewed only by AI systems. The refereeing by Gemini and Uriel is AI criticism, not human review or peer review. In general the checks cannot be counted as independent: the systems were often given one another's work, and Claude often checked proofs that it had written itself. The author recalls that some cross-checks between Uriel and Co-Scientist were blind, but the record does not show, case by case, which inputs were withheld. The one finding claimed here as made separately is the gap in the first proof of Theorem \ref{shapes}, which Gemini and Claude each found before seeing the other's. No person has checked any of the mathematics, and the paper has not been peer reviewed. Exact model versions were not recorded for all of the work, so none are given.
+\emph{What was checked, and what was not.} Of the $62$ numbered statements, $22$ are proved in Lean and $10$ more in part, $5$ rest on finite computation and $25$ on proofs by hand; the mark on each statement and Table \ref{ledger} say which. A proof assistant checks that a stated theorem follows from its definitions. Whether those definitions and statements say what the text says has been reviewed only by AI systems. The refereeing by Gemini and Uriel is AI criticism, not human review or peer review. In general the checks cannot be counted as independent: the systems were often given one another's work, and Claude often checked proofs that it had written itself. The author recalls that some cross-checks between Uriel and Co-Scientist were blind, but the record does not show, case by case, which inputs were withheld. The one finding claimed here as made separately is the gap in the first proof of Theorem \ref{shapes}, which Gemini and Claude each found before seeing the other's. No person has checked any of the mathematics, and the paper has not been peer reviewed. Exact model versions were not recorded for all of the work, so none are given.
 
 Justin Candler retains responsibility for contributor attribution, interpretation, the final claims, and release.
 
@@ -1822,6 +1889,7 @@ Program & What it checks \\
 \texttt{verify\_mod4\_bases.py} & the fifteen sums for $b=2,6,10,14$ in the remark after \ref{escape} \\
 \texttt{verify\_limit\_share.py} & the limit share and the $151$ states in Section \ref{sec:exc} \\
 \texttt{verify\_referee.py} & the recurrence against drawings, \ref{weights}, the step in \ref{exception} and \ref{fate} about odd orders, \ref{strict} \\
+\texttt{verify\_power\_law.py} & \ref{halfstep}, \ref{power}: the half-step rule for $\tau$, its denominators, the drift inequality for all entries with indices up to $16$, the square modulo $2$ and the constants \\
 \texttt{verify\_vanishing.py} & \ref{series}--\ref{reach}: the series $\tau$, the bounds and the identities (its $4\times4$ certificate is superseded) \\
 \texttt{verify\_fixed\_space.py} & \ref{nozero}: the three solutions and the $3\times3$ matrix, from the equation that defines $\tau$ \\
 \texttt{verify\_cubes\_proof.py} & \ref{cubes}: the steps of the proof, run on the rule \\

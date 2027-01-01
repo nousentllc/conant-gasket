@@ -1,6 +1,6 @@
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./.nojekyll
-3c52a938d1626fc351ca97858f30f68c70fb95ddc24647c172c36690bb56cd1d  ./0-paper/conant_gasket_complete.pdf
-b22a2b0d2ebddc745c0494ebd4c2f77b38a4baa8fa39b11f8c836f8d8304bc90  ./0-paper/conant_gasket_complete.tex
+db0c118e3437f0d4946e2bf9c5c65c76e68aef6961b71ff189e2a6eb09021453  ./0-paper/conant_gasket_complete.pdf
+0eb1baec853cddf28044d276f1165a627b45d2c0a743775f138f818ed1ce1efe  ./0-paper/conant_gasket_complete.tex
 d24ffbcb7b393f06f5cf9a87ca865522c334a9b097e040482cefbddca5c32735  ./0-paper/figures/bubbles.png
 c4dc3366ecf47cba9a6f23b6e83da7a6e919d54f68ef4e26a5af9ce2bf19142e  ./0-paper/figures/classification.png
 ae14c7f7d0f07a688003a3810b622de2b1104c768a265f10c9c1af78e8c51a82  ./0-paper/figures/colour_family.png
@@ -375,8 +375,8 @@ eb0b4a5faab7f4bee2b6734cb4d8248bb872f25392d7630a004f256ac81ac95e  ./17-observati
 9e8450d8efb6ec49b47bd310bde10071d0267bc6437665617b0ef73c1592ce09  ./17-observation/requirements.txt
 e87392589c2a9c240f059abc8f3690d2617af0231e15120ab3b739325cb00a81  ./17-observation/verification.log
 ccab5bde6cf193f4120c683786c7a0b031199389dff37195fd69ea646a7e3ff4  ./17-observation/verify.sh
-4b47a6159bcaa9fff4a0861c58091f5391f2d5cfeec1533286142d932fa3659e  ./18-companion/conant_gasket_memory.pdf
-2ef021712ccaf19967cd6693177e336014c855a888179f826df9b8be454ec034  ./18-companion/conant_gasket_memory.tex
+e053b8e9d4a0ef04fa9d231bc6ca05d9e6ee5e3c6df6e42d99847b93f13f6698  ./18-companion/conant_gasket_memory.pdf
+455f1051b96c1958e6d9297a0ee3e8dbc6fb35a1bb6235abf30fcb434e223f1f  ./18-companion/conant_gasket_memory.tex
 5346a0fe632f87bf25ab393c3dde9d60d43170d5e811799a1165a358e6b04557  ./18-companion/figures/fig_entropy.png
 5cdee4b7d150c115ec31c74ea603a73ab1cd29d24f08ba1ec18405308a0d26bb  ./18-companion/figures/fig_ranks.png
 3d42c53496d484b7543757dc5a707ec681fa311ca2cf5809d06298ac635f224d  ./18-companion/figures/fig_strips.png
@@ -468,7 +468,7 @@ ed36ef0cb36fc57a3f7e3ae91cbb91424903285b4b9632b966a9970cdcb3ac12  ./19-reach-bud
 39bdf98a9262f529262eab50bc4c6433c7921198c250360a95ff95bc2b271b6a  ./2-lean/Conant.lean
 8bd58a21b76d79f5dc5e5f62703d439b090810523a9189f54b9cf34a4562634e  ./2-lean/ConantExtensions.lean
 9122bd91f3cdb88343e7dcda18c2807c9ae7e636905ca42cc3f4b60d5512a354  ./2-lean/ConantGasket/Audit.lean
-dadd4eeb0ec4844b7633b92a82858a0070591b25bb337aaf1a660ea189423710  ./2-lean/ConantGasket/COVERAGE.md
+5a6c1dc08bacb0d52a6aef9933a0584b644e584adde08731cb362d260efff5eb  ./2-lean/ConantGasket/COVERAGE.md
 7ba9293066b95771febcacb2afcda1d290533c87519450fd039242c9abe80243  ./2-lean/ConantGasket/ConantGasket.lean
 35f5923260204199b10846cc8a4af197e08c376a6130cebf6873c1e17a62d633  ./2-lean/ConantGasket/ConantGasket/Classification.lean
 419c7847cac177f3721eca5a4a03d32449540a14bc528dd67e95078794a5fbb3  ./2-lean/ConantGasket/ConantGasket/Dichotomy.lean
@@ -929,7 +929,7 @@ f9825073f9ccf64fd4fe427a81cff0cd52ab488c76b72dbafb7b12550bf9932b  ./3-checks/ver
 08a57790d0640d09648aa4f35cbdabe2ddc9d471d042cd62d0fd849bb3fc5d55  ./3-checks/verify_corner.py
 7d38205da219e05cfd65235b894112e3e481f0606d4eaf4efed6ca3d657f14da  ./3-checks/verify_cubes_proof.py
 25a938bbe83f40f90db79fe445133ce504777624768bbb955d0d4a33336769d8  ./3-checks/verify_exist_short.py
-f6ac1c514459e7b3a31a40e8e547e4f9da99a87797555a884de68553ff610441  ./3-checks/verify_facets.py
+18420297c38591448d22b7386a801db88876164c7fe08f2c12f682344f6643c9  ./3-checks/verify_facets.py
 2a2db1ea0105c7e384dd45de147bf56e080fc66ac9d2a29e7833adadd7c7962a  ./3-checks/verify_fate.py
 99b6eba7a9d4fefc990837af5fc7a92a8a8ddc073a58c2fa96de2877c99916a0  ./3-checks/verify_fixed_space.py
 9720c8da1977f66ba0f636db28e5da626452f874d94cbc86588f7195468a25b7  ./3-checks/verify_fragile.py
@@ -942,6 +942,7 @@ f6ac1c514459e7b3a31a40e8e547e4f9da99a87797555a884de68553ff610441  ./3-checks/ver
 063446892f36a4a2b2ebc93b7bc0f8dab634201d5b6dd2ffb70fe812b09859e8  ./3-checks/verify_odd.py
 5961d8a3d8bb62faec229f03e0eb98aa81a12f3c818c6efdc751f51b107c883b  ./3-checks/verify_orders.py
 432f63dfcb24ab7cfb50e5ffcedaef66f3cf93683b6b01da5b7708ab263f9048  ./3-checks/verify_periodic_orders.py
+9143d17e738d166c36c20cf33d03ff60bab84d6d74c98cf281aa1c4fb8b79dee  ./3-checks/verify_power_law.py
 dda806ba16cf6270ba0c9e8d3f3b54477ebc29b194c04dccf618b8d96074cb95  ./3-checks/verify_reach.py
 de58beef7dd73fa6acf8071efa927aece5acbc7d9632445902d5d741ba6ce638  ./3-checks/verify_reach_core.py
 599fc53df8183d816f6ddf68dc7fb1199a52db8b251e57442ef98e9467e32220  ./3-checks/verify_reach_flow.py
@@ -1066,7 +1067,7 @@ eea75004fbf278c3eb40ee925343f620b97d757255208fe01848b685727ba0eb  ./4-sources/sl
 491a0d60dc9c7ebc808cd2cdc4a2ea0825bec12e83407a732093b178c08be8af  ./4-sources/sloane/notes-on-the-conant-gasket.txt
 74be670b51e9a281c6f4498259f334bf59e2b9e80af4ea4aedf33f44cb31a5c0  ./4-sources/sloane/odd-conant-lattice.pdf
 d3d8b6fa764ee3c69e4273dea989e6c3b16634a33abc8da32cc9ad4198a6b4f5  ./5-red-team/brief.md
-19a6cd8cbe43d52c44a3a78739263c902fc62ebc87baec40f8e7aab751ae8b62  ./5-red-team/review-rounds.md
+e7bfb2912195da093ecb23e5cad2b51af9069b0f474f91dfea9d9296a069ff6d  ./5-red-team/review-rounds.md
 fea46d11966ae2e65a74fdbe7ccfd4b061eeb32eee737c50b668acbffb364c16  ./5-red-team/second-round-briefs.md
 1cd293a94d85f8ca6a758e8e7f366b7a827b3c9dabf7b9cc5d7edf73e48333a4  ./5-red-team/wave3-review.md
 b3eccd90fd3e0b69a26c8528fbb8b6b9655471f72d12d092479b56c5e51c1e59  ./6-history/01-first-guess-WRONG-RULE.csv
@@ -1327,7 +1328,7 @@ b8d95e0e82b74a029cc6a95320a268e690e8d355a48c2da0586ee3ccb9784fe1  ./9-co-scienti
 c40fcd440e125f453091cd54ea35aa42d48e475961486f26fa9a5f6e6effd7fd  ./9-co-scientist-review/sources/replay_cosci.txt
 43eeea3f683d6beb80e1ae0ad774d101a889721e26684a0b56aa18ec3d9edba5  ./9-co-scientist-review/sources/verify_all_k_theorems.py
 c92b3571873fbad7572f9bda4415c0926046983caff12e1208121ef47bc19765  ./CLAUDE-HANDOFF.md
-fa7ca58fba2fc3a65a8f4a4b1563c345b6fcc69a0bc4f57b16a8924c1342c462  ./README.md
+6346cb7ea5bf99028ea8f13d14cda3a196d934cd0ce0e8a9e33bfff3e22026e9  ./README.md
 5d5527db7a70f2b8d7f3e226f7cedb382336fcb09498a8fa78daa382c620fe34  ./index.html
 c6ef1c3509d5bff1042a15041d37f2cedd35da77a869e841673ce5cb2fbcc904  ./landing/clay.webp
 6312298b4ba18e0345dfe4502b0c09049d860c75823699f531d9482cd76c87d1  ./landing/corners.webp

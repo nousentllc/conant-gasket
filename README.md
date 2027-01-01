@@ -46,6 +46,7 @@ b = parts each gap is cut into. m = number of pen colours. Conant's gasket is b 
 | Once a cell is ready, one conserved parity Phi_K tells whether it fills when the number of colours doubles to 2^K | paper, Thm 8.5 | Invariance: Co-Scientist's, **proved in Lean** from the one-level rule. That it decides the fate: Claude's, by hand; computed for K up to 16 |
 | b=2, m=8: bubbles cover exactly 17/40 of the page | classification, Thm 8 | **Lean**, by a new proof that gives the share in any cell of any picture. Exact computation on a 54-state walk; two other computations agree, one of them by Co-Scientist |
 | b=2: the share covered by bubbles with 2^k colours tends to 0 as k grows | paper, Thm 8.10 | **Lean**, by Uriel's route without compactness (`Cutoff.theorem810` in `30-area-review`, `Share.vanish` in `29-page-area`). Proposition 8.13 and Lemma 8.16 are in Lean for every state (`31-escape`), and so is Lemma 8.17 (`32-unrestricted`). Also a proof by hand plus one finite check, with Lemmas 8.16 and 8.17 repaired by Uriel. `3-checks/verify_corner.py`, `verify_vanishing.py` and `verify_fixed_space.py` check the finite steps |
+| b=2: that share is at most C k^-δ, with a tiny δ | paper, Thm 8.18 | **Proof by hand** (Uriel's argument, shortened by Claude, refereed by Gemini); one ingredient is in Lean (`FloorBound.floorAt` in `32-unrestricted`). `3-checks/verify_power_law.py` checks the finite steps |
 | For b = 2 mod 4, residues of z with the same power of 2 are equally likely, modulo every power of 2 | classification, Prop 9 | **Co-Scientist's proof.** We checked the argument and reran its finite part |
 | For b=2, a block left blank with 2^j colours already fixes what happens there with 2^(j+1) and 2^(j+2) colours. So each white block of Conant's own gasket is, with 8 colours, all blank (17/40 of the page) or never blank (23/40), and the gasket is the common boundary of the two | fate, Thm 1 and Cor 2 | By hand plus finite exact checks. Co-Scientist found and proved j = 1 on the blank page, and found no error in the rest when asked to break it |
 | A random point waits 1097/38 = 28.87 levels on average before it is in a white block; nine classes of cell suffice | fate, Thm 3 | Co-Scientist's; recomputed exactly |
@@ -60,7 +61,7 @@ b = parts each gap is cut into. m = number of pen colours. Conant's gasket is b 
 | In dimension D white boxes first fail to fill the cube at 2^(D+1) colours; 294619023251/569055820288 = 51.7733% for D=3, 49.2503% for D=4 | paper, Thm 11.3; `10-open-problems/cubes`, `11-cyclic-lean`, `12-grid-threshold` | **Lean** (Uriel; rebuilt by Claude) for the threshold 2^(D+1), as counts of boxes; the paper now gives the proof by hand too. Passage to volumes by hand. The two fractions: exact computations, not in Lean |
 | In dimension D >= 3 any fixed order of the cuts other than the natural one leaves no white box, for every even number of colours. In space the orders 123 and 132 in turn fill the cube for every power of two. In the plane, taking turns is the rule with b = 4 | paper, Thm 11.5; `22-cut-order` | Found by Co-Scientist. **Lean**, all three parts, five checkers; proof by hand by Claude; all orders for D = 3, 4 and three for D = 5 enumerated. Passage from counts of boxes to volumes by hand |
 | Odd weights on the sheets do not change the threshold or, at 2^(D+1) colours, the white points | paper, Thm 11.4; `13-memory-and-weights` | **Lean** (Uriel; rebuilt by Claude), as counts of boxes |
-| b=2, m=8: on average 5903/240 = 24.6 binary digits of a point reverse its fate when flipped alone | paper, Prop 8.18 | Co-Scientist's exact computation; Claude agrees numerically from the rule |
+| b=2, m=8: on average 5903/240 = 24.6 binary digits of a point reverse its fate when flipped alone | paper, Prop 8.21 | Co-Scientist's exact computation; Claude agrees numerically from the rule |
 | Order of the gaps along the bottom and right edges, all levels | paper, Section 4; `8-independent-review` | Uriel: proof by induction. Claude checked it to level 18 |
 | The triangular formula for the depth in the fate law holds up to j=36 and **fails at j=37** | paper, Section 9; `8-independent-review/Depth.md` | Uriel; Claude confirmed D(37)=7 with a separate program |
 
@@ -87,13 +88,14 @@ No person has reviewed any of this.
     python3 verify_exist_short.py        # needs numpy; under two minutes. The short proof of Theorem 8.4, and Corollary 8.6
     python3 verify_limit_share.py        # the same; two seconds
     python3 verify_referee.py            # needs numpy; about fifteen seconds. The last read-through
+    python3 verify_power_law.py          # standard library only; a few seconds. Theorem 8.18
     python3 verify_vanishing.py          # standard library only; about fifteen seconds. Theorem 8.10
     python3 verify_reach.py              # standard library only; under a minute. Lemma 8.17, Steps 1 to 3
     python3 verify_reach_flow.py         # the same; a few seconds. Many large lines at once
     python3 verify_corner.py             # needs numpy; a few seconds. The finite check behind the corner lemma, Section 8
     python3 verify_review.py             # needs numpy; the headline claims of Uriel
     python3 verify_groups_independent.py # needs numpy; the quaternion and dihedral gaskets, from drawings only
-    python3 verify_fragile.py            # needs numpy; a few seconds. Proposition 8.18
+    python3 verify_fragile.py            # needs numpy; a few seconds. Proposition 8.21
     python3 verify_orders.py             # standard library only; a second or so. Theorem 11.5
     python3 make_order_plates.py .       # needs matplotlib; about five minutes. The figures for both
     python3 make_extra_plates.py .       # needs matplotlib; about five minutes, seconds once plate_twins_map.csv is there. The twins and the name
@@ -170,7 +172,7 @@ They are listed because the same traps are easy to fall into again.
 
 ## Open questions
 
-1. For b=2 the share tends to 0 (paper, Thm 8.10, new). How fast? It roughly halves each time m doubles: 2^(k-2) times the share is 0.8500, 0.8555, 0.8553. The rate proved in Lean is far weaker than any power of k (`32-unrestricted`), and b = 6, 10, ... is open.
+1. For b=2 the share tends to 0 (paper, Thm 8.10, new). How fast? It roughly halves each time m doubles: 2^(k-2) times the share is 0.8500, 0.8555, 0.8553. The rate proved in Lean is far weaker than any power of k (`32-unrestricted`); a power of k is proved by hand. The case b = 6, 10, ... is open.
 2. What is the depth in the fate law for every j? Known up to 70; it grows like the square root of j.
 3. Which aspect ratios can maximal symmetric patches have? With smaller concentric parts allowed, every positive rational ratio occurs.
 4. Unequal cuts for a prime power of colours: the thresholds are known (Theorem 6.7). In the exceptional cases, are there bubbles for every power, and does the share tend to 0?

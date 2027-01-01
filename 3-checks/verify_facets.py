@@ -108,6 +108,7 @@ MIN = keep
 odd = Counter()
 for k in big:
     A = rep[k]; w, h = len(A), len(A[0]); s = [B for B in split(A) if len(B) >= 2 * w - 2 and len(B[0]) >= 2 * h - 2]; assert len(s) == 1
+    assert all(min(len(B), len(B[0])) == 1 for B in split(A) if B is not s[0] and B != s[0])   # all other new facets are thin
     nm, i = where[w, h]; t = (len(s[0]), len(s[0][0]))
     if where[t] != (nm, i + 1): odd[(w, h), t] += 1
 print("3  each of the", len(big), "types with both sides >= 3 has exactly one successor, in the same class with k+1; exceptions:", dict(odd)); assert set(odd) == {((3, 3), (4, 5))}

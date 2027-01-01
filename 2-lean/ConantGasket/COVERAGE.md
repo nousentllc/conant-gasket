@@ -66,8 +66,9 @@ Two guards on the definition of the region: its area is positive for every `k` (
 The estimate for `M > m` has two Lean versions, one by Uriel (`28-jet-estimate`) and one by Claude (`29-page-area`). Both follow the same proof
 by hand, so they are not two independent arguments. Each uses the namespace `Jet`, so they cannot be imported together.
 
-All of it uses Lean 4.37.0 and the same Mathlib commit. Each folder's theorems passed the five checkers with everything they use. Not in Lean: any
-rate that comes near the observed one.
+All of it uses Lean 4.37.0 and the same Mathlib commit. Each folder's theorems passed the five checkers with everything they use. Not in Lean: the
+power of k in the same section, which is proved by hand, and any rate that comes
+near the observed one.
 
 ## Not in Lean
 
@@ -76,7 +77,7 @@ rate that comes near the observed one.
 - Section 5 (facets, 260 types), apart from Proposition 5.4(a) (old files) and the count of regions, Theorem 5.1,
   which others proved in Lean (Open Math Agents).
 - 6.3-6.6 and 6.10; Theorem 6.7 apart from its binary recurrences (`21-unequal`).
-- Theorem 8.5 apart from the invariance, 8.6, 8.8 (the other exact shares), 8.9 and 8.18.
+- Theorem 8.5 apart from the invariance, 8.6, 8.8 (the other exact shares), 8.9, 8.18 to 8.21.
 - Section 9 apart from the two statements in the old files, and Section 10.
 - Theorem 11.1 apart from six white cells (`10-open-problems/lean`), Theorem 11.2, and the two fractions of Theorem 11.3.
 
