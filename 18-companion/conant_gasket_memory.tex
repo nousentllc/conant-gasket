@@ -127,7 +127,7 @@ This is the standard construction of a synchronizing word \cite{volkov}. What ha
 \subsection*{When silence is impossible}
 Say that axis $j$ \emph{hears itself} if $g_{jj}$ is odd, or if there are $a_1,\dots,a_r$ with $g_{ja_1},g_{a_1a_2},\dots,g_{a_rj}$ all odd such that the axes $a_1,\dots,a_r$ are cut in this order after one cut across $j$ and before the next.
 
-\begin{theorem}\label{lock}
+\begin{theorem}[Lean]\label{lock}
 Let every level cut the axes in the same order, let $m$ be even, and start from the blank cube. If no axis hears itself, no cell is ever silent.
 \end{theorem}
 
@@ -489,7 +489,7 @@ Result & Basis & Checked by Claude with \\
 \endlastfoot
 Counts, \ref{counts} & Finite enumeration & \texttt{verify\_lineage.py}, \texttt{verify\_five.py} \\
 Criterion, \ref{criterion} & \textbf{Lean}: \texttt{Network.classification}, folder 14 & Rebuilt the project \\
-Lock, \ref{lock} & Proof by hand; refereed by Gemini & \texttt{verify\_graphs.py}: all $512$ wirings \\
+Lock, \ref{lock} & \textbf{Lean}: \texttt{WiringLock.wiring\_lock}, folder 34-by-hand-to-lean; also by hand, refereed by Gemini & \texttt{verify\_graphs.py}: all $512$ wirings \\
 Census, \ref{census} & Finite enumeration & \texttt{verify\_graphs.py}; the $64$ without loops agree with folder 14 \\
 Reading the wiring, \ref{wiring} & Finite enumeration; (a) by hand & \texttt{verify\_wirings.py}: all $512$ wirings \\
 Memory, \ref{memory}, \ref{bits} & \textbf{Lean}: \texttt{Query.table}, \texttt{Query.lower}, \texttt{Query.exponential}, folder 14; real rank and (c) by hand & Rebuilt the project \\

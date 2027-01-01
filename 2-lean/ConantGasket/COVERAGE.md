@@ -44,6 +44,30 @@ Proposition 5.4(a), the invariance in Theorem 8.5(a), and two statements about `
 | Theorem 11.4 | odd weights (`Gasket.Odd`) | `13-memory-and-weights` |
 | Theorem 11.5 | the order of the cuts (`Gasket.CutOrder`) | `22-cut-order` |
 
+## Statements first proved by hand, in Lean since 1 January 2027
+
+Folder `34-by-hand-to-lean` (written by Claude, following a plan by Gemini). Everything starts from `Rule.lean`, except the two rows
+that say otherwise.
+
+| Paper | Statement | Lean |
+|---|---|---|
+| Proposition 5.4(b) | the interiors of two cells are mirror images (or half turns) for ever if and only if the tallies correspond; also 5.4(a) for tallies of pictures, without uniqueness | `Conant.Mirror.same_iff`, `sig_kid` |
+| Corollary 5.5 | the five colour-symmetric trains, in the drawing itself and for every scale | `Conant.Trains.trains` |
+| Corollary 6.3 | a line within `q + 1` levels; sharp for every `q`, every `b` and every ring of colours | `Conant.Waiting.line_within`, `sharp` |
+| Corollary 6.4 | the colour is the numerator of the continued fraction | `Conant.Waiting.continued_fraction` |
+| Corollary 7.2 | blanking a pattern, with the frame untouched; the two strokes | `Conant.Blanking.blanking`, `blanking_frame`, `two_strokes` |
+| Corollary 8.6 | a cell that is a bubble for `2^k` colours and contains none for `2^(k+1)`, `k >= 2`; both shares have limits and the second is smaller | `Conant.Doubling.exists_strict`, `area_strict` |
+| Theorem 10.3, without the count `k^2+k+2` | `v`, `h` and all running sums are independent on the infinite page; the `b`-kernel is infinite | `Blank.independent`, `Blank.not_automatic` |
+| Theorem 11.2, and the "same points" half of Theorem 11.1 | the white points agree up to Lebesgue measure 0. The rule for labels in a group is defined in the file: ordered products along a ray | `Conant.Twins.twins`, `twins_central`, `quaternion_dihedral` |
+| Companion, Theorem 3.2 | if no axis hears itself, no cell is ever silent. The wired rule is defined in the file; `WiringBridge.same_cut` says that for the ring it is the cut used for Theorem 11.5 | `WiringLock.wiring_lock` |
+
+Folder `33-power-law` (Uriel and Claude):
+
+| Paper | Statement | Lean |
+|---|---|---|
+| Theorem 8.18 | the area for `2^n` colours is at most `3 n^-d` with `d = 7.5e-42`, for every `n >= 1` | `Printed.power818` |
+| Lemma 8.19, second half | the denominators of the coefficients of `tau` | `Local.rawTau` |
+
 ## Theorem 8.10: in Lean since 1 January 2027
 
 `Cutoff.theorem810` in `30-area-review` is the theorem as printed: for the blank page with `b = 2`, the region covered by bubbles for
@@ -66,20 +90,20 @@ Two guards on the definition of the region: its area is positive for every `k` (
 The estimate for `M > m` has two Lean versions, one by Uriel (`28-jet-estimate`) and one by Claude (`29-page-area`). Both follow the same proof
 by hand, so they are not two independent arguments. Each uses the namespace `Jet`, so they cannot be imported together.
 
-All of it uses Lean 4.37.0 and the same Mathlib commit. Each folder's theorems passed the five checkers with everything they use. Not in Lean: the
-power of k in the same section, which is proved by hand, and any rate that comes
-near the observed one.
+All of it uses Lean 4.37.0 and the same Mathlib commit. Each folder's theorems passed the five checkers with everything they use. Not in Lean: any
+rate that comes near the observed one.
 
 ## Not in Lean
 
-- Proposition 2.5, Theorem 3.3 and the corollary to Theorem 7.1.
+- Proposition 2.5 and Theorem 3.3.
 - Section 4 apart from the area.
-- Section 5 (facets, 260 types), apart from Proposition 5.4(a) (old files) and the count of regions, Theorem 5.1,
+- Section 5 (facets, 260 types), apart from Proposition 5.4, Corollary 5.5 and the count of regions, Theorem 5.1,
   which others proved in Lean (Open Math Agents).
-- 6.3-6.6 and 6.10; Theorem 6.7 apart from its binary recurrences (`21-unequal`).
-- Theorem 8.5 apart from the invariance, 8.6, 8.8 (the other exact shares), 8.9, 8.18 to 8.21.
-- Section 9 apart from the two statements in the old files, and Section 10.
-- Theorem 11.1 apart from six white cells (`10-open-problems/lean`), Theorem 11.2, and the two fractions of Theorem 11.3.
+- 6.5, 6.6 and 6.10; Theorem 6.7 apart from its binary recurrences (`21-unequal`).
+- Theorem 8.5 apart from the invariance, 8.8 (the other exact shares), 8.9, the first half of 8.19, 8.20 and 8.21.
+- Section 9 apart from the two statements in the old files.
+- Theorem 10.1, Lemma 10.2 and the count in Theorem 10.3.
+- The value of the area in Theorem 11.1 (six white cells are in `10-open-problems/lean`), and the two fractions of Theorem 11.3.
 
 The companion paper lists its own support in its Table 2.
 
@@ -91,5 +115,8 @@ The companion paper lists its own support in its Table 2.
 4. Theorem 8.7 has a second proof, by a maximum principle, and holds for every cell of every doodle.
 5. Theorem 8.4 has a shorter proof: one address, `(0,1)` and then the settling word twice, works for every `b = 2 mod 4`, and the check
    modulo 4 involves only 18 sums and two cases.
+
+6. Corollary 6.3, sharpness: the step from one level to the next needs the sums `X^a Y^i P` and `X^a Y^i R` with all `a`, not only
+   `Y^i P` and `Y^i T_e`. The paper had used the latter; its proof is corrected.
 
 No statement in the paper turned out to be wrong.

@@ -281,3 +281,12 @@ Gemini, in Google's AI Co-Scientist, refereed the written proofs of Theorems 5.2
 The power law (Theorem 8.18) went through three sessions. Uriel had written the argument under conditions. Claude shortened it. Gemini found that Claude's definition of a locked path was wrong without the condition S = 0, and repaired the count of trials. A fourth session gave another proof, which Claude has not checked. The printed proof has a new short proof of the bound on the denominators of tau.
 
 Gemini has not seen the mended texts.
+
+## Round 20 (1 January 2027): from proofs by hand to Lean
+
+Gemini wrote a plan for the statements that were closest to the existing Lean files. Claude followed it and wrote the files in `34-by-hand-to-lean`: Proposition 5.4(b), Corollaries 5.5, 6.3, 6.4, 7.2 and 8.6, Theorem 11.2, Theorem 10.3 without the count, and Theorem 3.2 of the companion. Uriel proved in Lean that the power law (Theorem 8.18) follows from six local facts, and Claude proved those (`33-power-law`).
+
+- No statement was wrong.
+- Corollary 6.3, sharpness: the step from one level to the next was justified with too few sums, in the paper and in the plan. The text is corrected.
+- Theorem 8.18 now has the constants of the Lean version, C = 3 and delta = 7.5e-42.
+- Half of Theorem 11.1, that the quaternion and the dihedral gasket end white at the same points, follows from Theorem 11.2 and is in Lean. The value of the area is not.
