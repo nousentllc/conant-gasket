@@ -35,14 +35,42 @@ derived from the pen rule in `Rule.lean`. "Old files" are `../Conant.lean` and `
 
 Proposition 5.4(a), the invariance in Theorem 8.5(a), and two statements about `b = 2` and `b = 6` in Section 9.
 
+## Lean in other folders
+
+| Paper | Statement | Folder |
+|---|---|---|
+| Lemma 8.14 | the one-dimensional count (`oneDimension`) | `23-decay` |
+| Theorem 11.3 | the threshold `2^(D+1)`, as counts of boxes (`Gasket.Grid.critical`, `coexistence`); not the two fractions | `11-cyclic-lean`, `12-grid-threshold` (no Mathlib) |
+| Theorem 11.4 | odd weights (`Gasket.Odd`) | `13-memory-and-weights` |
+| Theorem 11.5 | the order of the cuts (`Gasket.CutOrder`) | `22-cut-order` |
+
+## Theorem 8.10: in Lean only under hypotheses
+
+`23-decay` proves `Page.dyadicDecay`, a statement about its own transfer operators: under four hypotheses, the measure of a
+family of events tends to 0. It also contains the corner lemma and the case `M <= m`, both given the finite check (F). It is **not** a Lean proof of
+Theorem 8.10. Five things are open:
+
+1. `HeavyHits`: the heavy case of Lemma 8.17.
+2. `Calibration`: 36 comparisons modulo 8 of the actual signal with the finite table.
+3. The substitution identities behind Lemma 8.11: that the operators are the cell rule.
+4. `PenWitness`: every orbit from the blank page is given by the two integer pen arrays, with a nonzero count at the origin.
+5. Event inclusion: the bubbles lie in the "ready" events, and the law on addresses is area.
+
+`23-decay` does not import `ConantGasket`, so the final statement still has to be joined to `Bubble` in `Rule.lean`.
+Both use Lean 4.37.0 and the same Mathlib commit.
+
 ## Not in Lean
 
-- **Theorem 8.10** (the share tends to 0 as the colours double) with Lemmas 8.11-8.17. This is the longest and least checked proof in the paper.
-  It needs a Banach space of power series over the 2-adic numbers, compact operators and the zero-one law. Mathlib has the
-  Fredholm alternative and the zero-one law; the rest would have to be built.
-- Theorem 8.5 apart from the invariance, 8.6, 8.8 (the other exact shares), 8.9.
-- Section 4 apart from the area; Section 5 (facets, 260 types); 6.3-6.6, 6.9; Section 9; Section 10.
-- Barker's count of regions, Theorem 5.1, was proved in Lean by others (Open Math Agents).
+- Proposition 2.5, Theorem 3.3 and the corollary to Theorem 7.1.
+- Section 4 apart from the area.
+- Section 5 (facets, 260 types), apart from Proposition 5.4(a) (old files) and the count of regions, Theorem 5.1,
+  which others proved in Lean (Open Math Agents).
+- 6.3-6.6 and 6.10; Theorem 6.7 apart from its binary recurrences (`21-unequal`).
+- Theorem 8.5 apart from the invariance, 8.6, 8.8 (the other exact shares), 8.9 and 8.18.
+- Section 9 apart from the two statements in the old files, and Section 10.
+- Theorem 11.1 apart from six white cells (`10-open-problems/lean`), Theorem 11.2, and the two fractions of Theorem 11.3.
+
+The companion paper lists its own support in its Table 2.
 
 ## Where Lean changed the paper
 

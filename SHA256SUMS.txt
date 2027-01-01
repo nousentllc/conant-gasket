@@ -1,6 +1,6 @@
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./.nojekyll
-0f5698cdb091ee29f75fd405834ba629fa09af6716215cb9cda3b335011cc247  ./0-paper/conant_gasket_complete.pdf
-f109cacf765473872bab969d09d10d7162da16b1a8a5e2f0ddebea2a9af22d13  ./0-paper/conant_gasket_complete.tex
+9858bdf8b6075b04b1b4629924d3c4a5319c7c499d2a18c14eca20e4f26947aa  ./0-paper/conant_gasket_complete.pdf
+f1c1a90227da8c47cfb3f62985aa77032b846d983e3317578ee3f2e37e859f8a  ./0-paper/conant_gasket_complete.tex
 d24ffbcb7b393f06f5cf9a87ca865522c334a9b097e040482cefbddca5c32735  ./0-paper/figures/bubbles.png
 c4dc3366ecf47cba9a6f23b6e83da7a6e919d54f68ef4e26a5af9ce2bf19142e  ./0-paper/figures/classification.png
 ae14c7f7d0f07a688003a3810b622de2b1104c768a265f10c9c1af78e8c51a82  ./0-paper/figures/colour_family.png
@@ -468,7 +468,7 @@ ed36ef0cb36fc57a3f7e3ae91cbb91424903285b4b9632b966a9970cdcb3ac12  ./19-reach-bud
 39bdf98a9262f529262eab50bc4c6433c7921198c250360a95ff95bc2b271b6a  ./2-lean/Conant.lean
 8bd58a21b76d79f5dc5e5f62703d439b090810523a9189f54b9cf34a4562634e  ./2-lean/ConantExtensions.lean
 9122bd91f3cdb88343e7dcda18c2807c9ae7e636905ca42cc3f4b60d5512a354  ./2-lean/ConantGasket/Audit.lean
-beb481f668bbb4bf0488016c3881736eb739229dc3d29199daa6fc6ef8e78a22  ./2-lean/ConantGasket/COVERAGE.md
+9d9546dcf1c3c1b83eeff9e4248d3721adc30e515e39de378ed4848d49e8da8a  ./2-lean/ConantGasket/COVERAGE.md
 7ba9293066b95771febcacb2afcda1d290533c87519450fd039242c9abe80243  ./2-lean/ConantGasket/ConantGasket.lean
 35f5923260204199b10846cc8a4af197e08c376a6130cebf6873c1e17a62d633  ./2-lean/ConantGasket/ConantGasket/Classification.lean
 419c7847cac177f3721eca5a4a03d32449540a14bc528dd67e95078794a5fbb3  ./2-lean/ConantGasket/ConantGasket/Dichotomy.lean
@@ -1042,8 +1042,8 @@ b8d95e0e82b74a029cc6a95320a268e690e8d355a48c2da0586ee3ccb9784fe1  ./9-co-scienti
 c40fcd440e125f453091cd54ea35aa42d48e475961486f26fa9a5f6e6effd7fd  ./9-co-scientist-review/sources/replay_cosci.txt
 43eeea3f683d6beb80e1ae0ad774d101a889721e26684a0b56aa18ec3d9edba5  ./9-co-scientist-review/sources/verify_all_k_theorems.py
 de820865969c9398f50e477b4b7e62848d8187a125edbf14c8d820b00eb6bbe0  ./CLAUDE-HANDOFF.md
-4e1cfe42b32478e48ede59800c4e0775fb89a8bdfd5fd23af55b9b8a7c12b1b2  ./README.md
-1cade93663003af1a78ee46374dc2266e518536ba6a2b404a7a63c7ddeed8b0e  ./index.html
+66a096f8ed28bc8b7f6912e7f8c3154db400299f8049d7c54f4db4f896048a2b  ./README.md
+b004815ad775d3970130b4e85ae3a063e7661ed36335140afbda542fbfaf2742  ./index.html
 c6ef1c3509d5bff1042a15041d37f2cedd35da77a869e841673ce5cb2fbcc904  ./landing/clay.webp
 6312298b4ba18e0345dfe4502b0c09049d860c75823699f531d9482cd76c87d1  ./landing/corners.webp
 46458117f0a68d8330cc99e7b7604fafaffae173503c56fabeb171c45f3d40ab  ./landing/nine.webp
