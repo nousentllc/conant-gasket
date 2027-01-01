@@ -1,0 +1,1027 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,array,microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\plate}[3]{\begin{figure}[p]\centering\includegraphics[width=#1\textwidth]{figures/#2}\caption{#3}\end{figure}}
+
+\title[White blocks in the Conant gasket]{White blocks in the Conant gasket:\\ persistence, colours, and a visual appendix}
+\author{Justin Candler}
+\address{Nous Enterprises LLC}
+\date{31 December 2026. Draft, not reviewed by a person}
+\thanks{This work was directed by the author and carried out with two AI systems. Claude (Anthropic) wrote most of the proofs, the programs and the text. Google's AI Co-Scientist acted as a hostile referee and found several of the results. Section \ref{sec:how} says who did what.}
+
+\begin{document}
+\begin{abstract}
+Jim Conant's gasket is drawn by shooting rays across a square and toggling the pen at every line they cross. Large blocks seem to stay white for ever, and in 2026 Conant asked for a convincing proof. We give one that can be checked by hand and has been verified in Lean, and then follow the question outwards. For the gasket itself we find the area, the dimension, the shapes and the contacts of the white blocks, and we complete McIlroy's list of facet shapes. For the wider family in which gaps are cut into $b$ parts and the pen has $m$ colours, we determine when white blocks occur, when they fill the page, and the one family in which they fill only part of it. For $b=2$, $m=8$ that part is exactly $\frac{17}{40}$. We show that each white block of the original gasket already decides what happens there with eight colours, and that the gasket is the common boundary of the two outcomes. When a prime $\ell$ does not divide $b(b-1)$, the colours seen after $k$ subdivisions span exactly $k^2+k+2$ independent functions modulo $\ell$; the proof uses a continued fraction of power series. A visual appendix collects the pictures.
+\end{abstract}
+\maketitle
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\section{Introduction}
+
+Start with a square and its frame. Shoot vertical rays down from the top edge, one midway between each pair of neighbouring verticals, then horizontal rays in from the left edge in the same way, and repeat. A ray starts with the pen down and toggles the pen each time it meets a segment already drawn. The result, after nine rounds, is Figure \ref{fig:gasket}. Jim Conant found the construction while drawing by hand, posted it in 2019, and showed it at the G4G16 meeting in February 2026 \cite{talk}. Neil Sloane named it and entered it in the OEIS \cite{oeis}. The large white blocks look permanent. Conant asked for a convincing proof that they are.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/plate_gasket.png}
+\caption{Conant's gasket after 18 stages.}
+\label{fig:gasket}
+\end{figure}
+
+The proof is short (Section \ref{sec:persist}). Attach six parities to each cell of the dyadic grid. They determine those of the four cells inside it by linear formulas. If all six vanish they vanish for ever, and nothing is drawn in the cell again. The rest of the paper is what one finds by not stopping there.
+
+\subsection*{Main results}
+Here $b$ is the number of parts into which each gap is cut and $m$ the number of pen colours; the colour of a ray is the sum of the colours it has crossed, modulo $m$. Conant's gasket is $b=m=2$.
+\begin{enumerate}
+\item[(A)] \emph{Persistence.} Two squares of side $\frac18$, and many smaller ones, are never entered (Theorems \ref{main}, \ref{blocks}).
+\item[(B)] \emph{Geometry.} The white blocks have total area $1$, the gasket has dimension $1.9446\ldots$, every white block is a square or an upright $1\times2$ rectangle, two of them never share a piece of an edge but some meet at corners, and a random point waits $\frac{1097}{38}$ levels on average to land in one (Section \ref{sec:geom}).
+\item[(C)] \emph{Facets.} McIlroy's list of the shapes of the regions is incomplete. We give the complete list and show that every facet with both sides at least $3$ starts an infinite family (Section \ref{sec:facets}).
+\item[(D)] \emph{Classification.} From a blank page, white blocks never occur if some prime of $m$ does not divide $b$. Otherwise they fill the page, except when $8\mid m$ and $b\equiv2\pmod4$ (Section \ref{sec:class}).
+\item[(E)] \emph{The exceptional family.} There a single number attached to each small cell decides. For $b=2$, $m=8$ the white part is $\frac{17}{40}$, and for four other rules we give the exact fraction as well (Section \ref{sec:exc}).
+\item[(F)] \emph{Fate.} For $b=2$, small cells inside a block left white with $2^j$ colours already decide what happens there with $2^{j+1}$ and $2^{j+2}$ colours (Section \ref{sec:fate}).
+\item[(G)] \emph{Independent colours.} If a prime $\ell$ does not divide $b(b-1)$, the colours seen after $k$ subdivisions span exactly $k^2+k+2$ functions modulo $\ell$ (Section \ref{sec:indep}).
+\item[(H)] \emph{Cut and paste.} In the gasket, any pattern of cells can be made permanently white by changing lines only within one cell of it (Section \ref{sec:graft}).
+\end{enumerate}
+
+Some results rest on finite computations. The text says which, and Table \ref{ledger} lists the support for each result. ``The AI referee'' always means Google's AI Co-Scientist, and ``the script'' means the program named in Appendix \ref{app:prog}. The number of regions and the machine with $81$ states were settled first by others (Section \ref{sec:facets}). The idea of replacing the on/off pen by labels from other groups is due to Art Terlep, according to a post by Conant that we know only in excerpt \cite{terlep}; we do not know what they have proved.
+
+\section{The rule and the running sums}\label{sec:rule}
+
+\subsection{The rule}
+Fix integers $b,m\ge2$. A \emph{doodle} is any starting picture on a grid of cells: arbitrary colours in $\Z/m$ on their sides. Colour $0$ is blank. The \emph{blank page} has one cell and a frame of colour $1$. One \emph{level} adds $b-1$ evenly spaced vertical rays in every gap, coming down from the top, and then $b-1$ horizontal rays in every gap, coming in from the left. The colour of a ray at any moment is the sum of the colours of the lines it has crossed, frame included. Old lines keep their colours.
+
+Cells are named by their column $p$, counted from the left, and their row $q$, counted from the top. Let $v(p,q)$ and $h(p,q)$ be the colours of the left and top sides. It is often useful to let colours be integers; the picture with $m$ colours is then the reduction modulo $m$. A cell is a \emph{bubble} for $m$ colours if every line drawn inside it at every later level has colour $0$.
+
+\subsection{Running sums}
+Put
+\[
+P(p,q)=\sum_{k\le q}h(p,k),\qquad R(p,q)=\sum_{k\le p}v(k,q),
+\]
+and let $X$, $Y$ be the \emph{strict} running sums, $(XF)(p,q)=\sum_{l<p}F(l,q)$ and $(YF)(p,q)=\sum_{k<q}F(p,k)$. Put $\beta=b-1$ and $T_e=R+\beta XP+eP$ for $0\le e<b$.
+
+\begin{lemma}\label{step}
+Let $0\le e,f<b$. At the child $(bp+e,bq+f)$ of the cell $(p,q)$,
+\begin{equation}\label{one}
+R'=T_e,\qquad P'=P+\beta\,YT_e+f\,T_e .
+\end{equation}
+The new verticals in the cell have colour $P$ and the new horizontals have colour $T_e$. So a cell is a bubble exactly when $P=0$ and $T_e=0$ for all $e$, in it and in all its descendants.
+\end{lemma}
+
+\begin{proof}
+A new vertical in column $p$ has crossed the horizontals of that column down to row $q$, so its colour is $P$, in every row of the block. Along a row, each full block over column $l<p$ adds $v+\beta P$ and the last block adds $v+eP$. This gives $R'$, which is also the colour of a new horizontal. Down a column, each full block of rows adds $h+\beta T_e$ and the last adds $h+fT_e$.
+\end{proof}
+
+For $P,R$ and their running sums we need the effect of one level on sums of sums.
+
+\begin{lemma}\label{transfer}
+Let $F$ be a function of the row, let $s\in\{0,1\}$, and let $G(bk+f)=\binom fsF(k)$ one level later. For $j\ge1$,
+\[
+(Y^jG)(bq+f_0)=\sum_{i=0}^{j}c_i\,(Y^iF)(q)
+\]
+with integers $c_i=c_i(j,s,f_0)$; for $j=0$ this holds with $c_0=\binom{f_0}s$. Moreover
+\begin{enumerate}
+\item[(a)] $c_j=b^j$ when $s=0$;
+\item[(b)] if a prime power $r=\ell^t$ divides $b$, $t\ge1$, then for $i\ge1$ the coefficient $c_i$ is $0$ modulo $\ell^k$ unless $ri\le j+s+(r-1)(k-1)$.
+\end{enumerate}
+The same holds for $X$ and columns.
+\end{lemma}
+
+\begin{proof}
+$(Y^jG)(y)=\sum_{x<y}\binom{y-x-1}{j-1}G(x)$. The part from the block of $q$ itself is a multiple of $F(q)$. A block $k<q$ at distance $d=q-k$ contributes $g(d)F(k)$ with $g(d)=\sum_{f<b}\binom fs\binom{bd+f_0-f-1}{j-1}$, a polynomial in $d\ge1$ of degree at most $j-1$, because $bd+f_0-f-1\ge0$ there. By Newton's formula $g(d)=\sum_i c_i\binom{d-1}{i-1}$, where $c_i$ is the $(i-1)$st difference of $g$ at $d=1$, an integer. For $s=0$ the leading coefficient of $g$ is $b\cdot b^{j-1}/(j-1)!$, which gives (a).
+
+For (b), let $E$ be the shift of the fine row and $\Delta=E-1$. A step in $d$ is $E^b$, so $c_i$ is a value of $(E^b-1)^{i-1}\Sigma_s\binom{y}{j-1}$ with $\Sigma_s=\sum_{f<b}\binom fsE^{-f}$. Modulo $\ell$, $E^b-1$ is divisible by $\Delta^r$ and $\Sigma_s$ by $\Delta^{r-1-s}$. Both hold over $\Z$ up to terms divisible by $\ell$, and $E^b-1$ is always divisible by $\Delta$. A product that is not $0$ modulo $\ell^k$ uses at most $k-1$ of these error terms, each costing at most $r-1$ powers of $\Delta$. So it contains at least $\Delta^{r(i-1)+(r-1-s)-(r-1)(k-1)}$, which kills $\binom y{j-1}$ unless the exponent is at most $j-1$.
+\end{proof}
+
+\subsection{A finite machine}
+The \emph{order} of $X^iY^jP$ and $X^iY^jR$ is $\max(i,j)$.
+
+\begin{lemma}\label{finite}
+Let every prime of $m$ divide $b$, and let $\ell^k$ be the power of $\ell$ in $m$. Modulo $\ell^k$, the sums of order at most $k+1$ at a cell determine the same sums at its children, linearly. The sums of a larger order at the children depend only on sums of smaller order at the cell.
+\end{lemma}
+
+\begin{proof}
+Let $r$ be the power of $\ell$ in $b$. In \eqref{one}, $P'$ contains one extra $Y$ only in the term $YT_e$, which is constant in $f$, and $T_e$ contains one extra $X$ only in $XP$, which is constant in $e$. By Lemma \ref{transfer}(b), an order $j$ at a child therefore needs orders at most $1+\lfloor(j+(r-1)(k-1))/r\rfloor$ at the parent. This is at most $k+1$ for $j\le k+1$, and less than $j$ for $j>k+1$.
+\end{proof}
+
+When $m\mid b$, the simplest case, fewer sums suffice. Call $(P,R,XP,YP,YR,XYP)$ the \emph{tally} of a cell.
+
+\begin{lemma}\label{tally}
+If $m\mid b$, the tally of a cell modulo $m$ determines the tallies of its children, linearly. If it vanishes, the cell is a bubble.
+\end{lemma}
+
+\begin{proof}
+Let $c=b(b-1)/2$. For $j=1$ Lemma \ref{transfer} reads $X(F)\to bXF+eF$ and $X(eF)\to cXF+\binom e2F$, and the same for $Y$ and $f$. Since $b\equiv0$, the only terms of \eqref{one} that gain a further $X$ or $Y$ are those that carry a factor $e$ or $f$, namely $eP$, $\beta eYP$ and $fT_e$. So no sum outside the tally appears. If the tally vanishes, so do $P$ and all $T_e$, here and in all descendants.
+\end{proof}
+
+For $b=m=2$, with $T=R+XP+eP$ and $S=YR+XYP+eYP$, the formulas are
+\begin{equation}\label{two}
+\begin{aligned}
+P'&=P+S+fT, & R'&=T,\\
+(XP)'&=XYP+fXP+e\bigl(P+YR+XYP+f(R+XP)\bigr), & (YR)'&=fT,\\
+(YP)'&=S+f(P+S), & v'&=(1-e)v+eP,\\
+(XYP)'&=(1+f)XYP+e\bigl(YR+XYP+f(P+YR+XYP)\bigr), & h'&=(1-f)h+fT .
+\end{aligned}
+\end{equation}
+The blank page starts with $v=h=P=R=1$ and the other sums $0$. So the bits of any cell follow from the binary digits of $p$ and $q$, read together from the top, by linear updates modulo $2$: the picture is computed by a finite automaton. It has $81$ states $(v,h,\text{tally})$, of which $77$ have a nonzero tally. This also makes the set of drawn segments $2$-recognizable, so every question about it in first-order logic with addition and the function ``largest power of $2$ dividing $n$'' can be decided by an algorithm \cite{bhmv}.
+
+\begin{remark}[Half steps]
+One level is the same half step applied twice, with rows and columns exchanged in between. If $C_t$ is the colour function of the lines added at stage $t$, then $C_{t+1}=C_{t-1}+A_tC_t$, where $A_t$ adds up, along the direction of the stage, the new lines passed so far. This is the recurrence of a continued fraction. We meet it in Corollary \ref{cf} as an actual continued fraction and in Section \ref{sec:indep} as one of power series.
+\end{remark}
+
+\section{Conant's question}\label{sec:persist}
+
+In this section $b=m=2$.
+
+\begin{theorem}\label{main}
+If a cell has tally zero at some level, then no segment is ever drawn in its interior. Conversely, if its tally is not zero, a segment is drawn in its interior within the next two levels.
+\end{theorem}
+
+\begin{proof}
+The first part is Lemma \ref{tally}. The converse is a check of the $77$ states with nonzero tally.
+\end{proof}
+
+\begin{theorem}\label{blocks}
+The squares
+\[
+B_1=[\tfrac58,\tfrac34]\times[\tfrac38,\tfrac12]\qquad\text{and}\qquad B_2=[\tfrac34,\tfrac78]\times[\tfrac78,1]
+\]
+($y$ measured downward) are never entered by any segment.
+\end{theorem}
+
+\begin{proof}
+They are the cells $(5,3)$ and $(6,7)$ at level 3. In binary $5=101$, $3=011$, $6=110$, $7=111$. Apply \eqref{two} three times to each:
+\begin{center}
+\small
+\begin{tabular}{lcccccc@{\qquad}lcccccc}
+\toprule
+\multicolumn{7}{l}{$B_1$: cell $(5,3)$} & \multicolumn{7}{l}{$B_2$: cell $(6,7)$}\\
+$(e,f)$&$P$&$R$&$XP$&$YP$&$YR$&$XYP$&$(e,f)$&$P$&$R$&$XP$&$YP$&$YR$&$XYP$\\
+\midrule
+start&1&1&0&0&0&0&start&1&1&0&0&0&0\\
+$(1,0)$&1&0&1&0&0&0&$(1,1)$&1&0&0&1&0&1\\
+$(0,1)$&0&1&1&1&1&0&$(1,1)$&0&1&1&1&1&1\\
+$(1,1)$&0&0&0&0&0&0&$(0,1)$&0&0&0&0&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both tallies are zero, so Theorem \ref{main} applies.
+\end{proof}
+
+This answers the question by hand. The first half of Theorem \ref{main} and Theorem \ref{blocks} have also been checked in Lean~4, with the pen rule defined by toggling at each drawn segment (Appendix \ref{app:lean}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/bubbles.png}
+\caption{(a) The gasket after 14 stages, with permanent bubbles shaded (those narrower than $4/1024$ are omitted). (b) The empty block that contains $B_1$ after 6, 8, 10 and 12 stages.}
+\label{fig:bubbles}
+\end{figure}
+
+Conant described the blocks as being shaved: their margins shrink but do not vanish. This is exact.
+
+\begin{theorem}[The shaving]\label{shave}
+Let $n\ge3$ and $u=2^{n-3}$. At level $n$, in units of $2^{-n}$, the empty block containing $B_1$ is $[5u-1,6u]\times[3u-1,4u+1]$ and the one containing $B_2$ is $[6u,7u+1]\times[7u-1,8u]$.
+\end{theorem}
+
+\begin{proof}
+The cells along a side of $B_i$ at level $n$ are the descendants of its level-3 neighbours reached by digits that keep hugging that side. Their states form a finite set, and in every one of them the wall named in the theorem is drawn. The same holds for the corner cells. The script checks every member of these sets.
+\end{proof}
+
+So the block around $B_1$ measures $(\frac18+2^{-n})\times(\frac18+2\cdot2^{-n})$, and each open side loses half its remaining margin per level (Figure \ref{fig:bubbles}b). $B_1$ and $B_2$ are the two largest white blocks, because at level 6 every other empty block already has area at most $54/4096<1/64$.
+
+\section{The shape of the gasket}\label{sec:geom}
+
+Again $b=m=2$. Let $K$ be the closure of the set of all drawn segments. A \emph{white block} is a connected component of the complement of $K$ in the open square.
+
+\begin{theorem}\label{size}
+The white blocks have total area $1$, so $K$ has area $0$. Its Hausdorff and box dimensions both equal $\log_2\lambda=1.94462\ldots$, where $\lambda=3.84937\ldots$ is the largest real root of
+\[
+q(y)=y^7-5y^6+20y^4-8y^3-16y^2+16y-16 .
+\]
+\end{theorem}
+
+\begin{proof}
+Each of the 81 states has a zero-tally descendant within three levels. So every three levels at least $1/64$ of the area not yet in bubbles joins them, and the remainder is at most $(63/64)^{\lfloor n/3\rfloor}\to0$.
+
+By Theorem \ref{main}, a cell has a drawn segment in its interior at some stage exactly when its tally is nonzero. The points all of whose cells have nonzero tally therefore form a graph-directed self-similar set with ratio $\frac12$, whose graph is the 77 nonzero-tally states. This set lies in $K$, and what it omits of $K$ lies in countably many segments. The graph is strongly connected and the open set condition holds with open squares, so the dimension is $\log_2$ of the spectral radius \cite{mw}. The polynomial $q$ divides the characteristic polynomial of the $77\times77$ transition matrix, exactly in integer arithmetic, and the spectral radius is its largest real root. The number of level-$n$ cells that meet $K$ is of order $\lambda^n$, which gives the box dimension.
+\end{proof}
+
+With $p(x)=x^7-x^6-2x^5+2x^4-4x^3+4x-4$ one has $q(x^2)=-p(x)p(-x)$. The reciprocal of $p$ is the factor of degree $7$ in Barker's formula for the number of regions (Theorem \ref{count}). So the number of regions and the dimension are governed by the same number (Figure \ref{pl:spectrum}).
+
+\begin{theorem}[Exact computation]\label{wait}
+Zoom in on a random point of the gasket, one level at a time. The mean number of levels until its cell is in a white block is $\frac{1097}{38}=28.87$. For the purpose of this waiting time the $77$ kinds of crossed cell fall into $9$ classes, with mean waits
+\[
+\tfrac{555}{38},\ \tfrac{819}{38},\ \tfrac{490}{19},\ \tfrac{517}{19},\ \tfrac{55}{2},\ \tfrac{528}{19},\ \tfrac{530}{19},\ \tfrac{536}{19},\ \tfrac{1097}{38}.
+\]
+The $9\times9$ matrix that counts children between classes has characteristic polynomial $y^2q(y)$.
+\end{theorem}
+
+So nine classes carry the dimension, and the other distinctions between the $77$ kinds only say where lines are. Figures \ref{pl:nine} and \ref{pl:tree} show the classes.
+
+\begin{theorem}[Computer-assisted]\label{shape}
+Every white block is an open rectangle, either a square of side $2^{-k}$ or a rectangle of width $2^{-k}$ and height $2^{-k+1}$. Two different white blocks never share a piece of an edge. Some pairs meet at a corner, for instance $B_2$ and $[\frac{23}{32},\frac34]\times[\frac{13}{16},\frac78]$ at $(\frac34,\frac78)$.
+\end{theorem}
+
+\begin{proof}
+A white block contains bubble cells; take the first level at which it has one, and join neighbouring bubble cells across undrawn sides. What this gives depends only on the states in a $5\times5$ neighbourhood, and hence on the parent $3\times3$ neighbourhood. Exactly 1824 of the latter occur at any level (closure under subdivision, frame included). In all of them the joined cells form a $1\times1$, $1\times2$ or $2\times2$ rectangle. Along each side of it, every neighbouring cell is either behind a drawn wall or in a state none of whose descendants on that side is ever a bubble. So every point of the sides lies in $K$, and the component is exactly this rectangle.
+
+For the contacts, exactly $552$ kinds of $2\times2$ blocks of cells occur at levels $1,2,3,\dots$, and none contains two neighbouring bubble cells separated by a line. The example is visible at level 5.
+\end{proof}
+
+\begin{corollary}
+$K$ is not homeomorphic to the Sierpi\'nski carpet.
+\end{corollary}
+
+\begin{proof}
+In any embedding of the carpet in the plane the complementary regions have disjoint boundaries \cite{whyburn}. Here some touch each other, and $B_2$ touches the frame.
+\end{proof}
+
+In the enumeration of $2\times2$ blocks only $52$ of the $256$ conceivable patterns of their eight left and top sides occur, all of them by level $5$. Along the bottom edge the gaps between lines longer than $1$ have lengths $2^k+1$, once or twice each in alternation (OEIS A330569); this was proved for all $n>0$ by McIlroy \cite[Section 5]{M} and formalized in Lean in Open Math Agents \cite{oma}.
+
+\section{Facets}\label{sec:facets}
+
+McIlroy's report \cite{M} studies the regions into which the lines divide the square. He calls them facets and ends with open questions about them. His pictures are ours upside down, with rays starting at the lower left. Following him, let $G_n$ be the drawing at level $n$ on the grid $[0,2^n]^2$, give shapes as width $\times$ height, and put $R_0,R_1,R_2,\dots=1,2,3,5,9,\dots$, so $R_k=2^{k-1}+1$ for $k\ge1$. Coordinates of facets below are his.
+
+\subsection{Counting}
+
+\begin{theorem}[bufoproover; JamesSlash \cite{oma}]\label{count}
+Let $a(N)$ be the number of facets after $N$ stages (OEIS A328078). For all $N>12$,
+\begin{multline*}
+a(N)=2a(N{-}1)+2a(N{-}2)-6a(N{-}3)+7a(N{-}4)-4a(N{-}5)-12a(N{-}6)\\
++20a(N{-}7)-12a(N{-}8)+12a(N{-}10)-16a(N{-}11)+8a(N{-}12),
+\end{multline*}
+as conjectured by Colin Barker in 2019.
+\end{theorem}
+
+\begin{proof}
+Each facet contains exactly one cell whose left and top sides are both drawn, namely its corner cell, and conversely. So $a(2n)$ is the number of cells of $G_n$ with $v=h=1$. After the verticals of the next stage the halves of a cell have left sides $v$ and $P$ and top side $h$, so $a(2n+1)$ is the sum of $v+P$ over the cells with $h=1$. Both are read off the $81$ states. Hence $a(2n)$ and $a(2n+1)$ are linear functions of $M^nx_0$ for an $81\times81$ matrix $M$. The defect in the recurrence, for $N$ of a fixed parity, is then a sequence satisfying the linear recurrence of order $81$ given by the characteristic polynomial of $M$. So it vanishes identically if it vanishes $81$ times in a row. The script checks $391$ consecutive values of $N$. The numbers also agree with Sigrist's table for $N\le42$.
+\end{proof}
+
+This theorem is not ours. It was proved in Lean in the project Open Math Agents: first for the differences of $a(N)$ (A328079, merged on 9 December 2026, proof by \texttt{bufoproover}), then directly (A328078, submitted on 12 December, credited to \texttt{JamesSlash}). The second proof uses the corner cells and an $81$-state machine, which is the one above, state for state. The corner lemma also appears in notes of July 2026 by \texttt{Eppie} \cite{eppie}. We knew that a proof had been announced, but read these sources only after writing ours. The machine is also a formula for $v$ and $h$ in terms of binary digits, which McIlroy asked for.
+
+\subsection{The inventory of shapes}
+
+\begin{theorem}[Computer-assisted]\label{shapes}
+Every facet of every $G_n$ with both sides at least $3$ has one of the shapes
+\[
+R_k\times R_k,\quad R_k\times R_{k+1},\quad R_k\times2R_k,\quad R_{k+1}\times2R_k,\quad 2R_k\times R_{k+2},\quad 2R_k\times R_{k+1}.
+\]
+The other facets are $1\times R_k$, $1\times2R_k$, $2\times R_k$, $R_k\times1$, $2R_k\times1$, $R_k\times2$, $2\times4$ and $4\times2$.
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.66\textwidth]{figures/plate_facets.png}
+\caption{The facets after 14 stages, coloured by class. The red class is missing from McIlroy's list.}
+\label{fig:facets}
+\end{figure}
+
+McIlroy's list, found by a survey up to $G_{15}$, has the first five classes. The sixth is missing, as are $1\times2R_k$, $2R_k\times1$ and $4\times2$. This is not a matter of conventions: his own Program~1 produces them, and they are common (Figure \ref{fig:facets}). A direct survey of all $213\,148\,903$ facets of $G_{15}$, with a separate program that uses only his recurrences, finds exactly the shapes of the theorem, and $2\,115\,744$ facets in the sixth class. So the omission is probably an oversight in writing the list. In $G_5$, his Figure~2, there is a $4\times3$ facet with corner $(2,25)$, and $G_6$ has a $6\times5$ facet at $(5,51)$.
+
+\begin{proof}
+Lines are never erased, so each facet of $G_{n+1}$ lies in the double of one facet $F$ of $G_n$. What is drawn there, and the parities of all its cells, depend only on the array of tallies of the cells of $F$. So we may follow single facets.
+
+\emph{New lines in a facet.} No line is drawn inside $F$, so in $F$ the value $P$ depends only on the column and $R$ only on the row. Hence a new vertical runs through the whole height of $F$ or is not drawn at all. Between two neighbouring verticals $R+XP+eP$ is constant along each row, so a new horizontal crosses the whole slab or is not drawn in it. In particular the new facets are rectangles.
+
+\emph{Strips.} Let $L\ge3$ consecutive columns of the array have period at most $2$. Comparing $XP$ in columns $p$ and $p+2$ gives $P(p)=P(p+1)$, so $P$ is constant on the strip. If $P=0$ there, no new vertical is drawn in the strip, and every new facet that meets the strip crosses it. If $P=1$, a new vertical is drawn in the middle of every column, and the strip is cut into slabs of width $2$ whose contents repeat with period two slabs. In both cases a strip longer by two columns gives only copies of facets that were there before, except that the facets crossing the strip become $4$ wider. The same holds for rows: comparing $YR$ and $XYP$ in rows $q$ and $q+2$ shows that $R$ and $XP$ are constant along the strip, so in each half column either all new horizontals of the strip are drawn or none.
+
+\emph{Types.} We shorten every strip of more than $9$ lines to $8$ or $9$, two lines at a time. The \emph{type} of a facet consists of the shortened array; for each side its exact length, or if it was shortened the form $2^i+1$ or $2^i+2$ of its true length; the difference of the two exponents if both sides were shortened; and the exponent itself if only one was and the other side is at least $3$. (If only one side was shortened and the other is $1$ or $2$, the new facets have length at most $4$ in that direction, so no exponent is needed.) Shortening columns does not change which rows are equal, so the order of the two shortenings does not matter.
+
+The types of the new facets depend only on the type of $F$, provided one more thing holds. In a new facet that crosses a strip, the lines of the strip repeat with period $4$, and we can shorten it only if they repeat with period at most $2$. (Period $4$ is possible for artificial arrays: take $P=0$ and $YP=1$ on the strip.) But such a facet has at least $16$ fine lines in the strip and at most $4$ outside. If its shortened side is at most $10$, a run of period $2$ was shortened, and it overlaps the strip in at least $6$ lines, which forces period $2$ on the whole strip. The bound $10$ is part of what the computer checks. Finally, a true side $2^i+a$ of $F$ becomes $2^{i+1}+2a-\delta$ in the crossing facet, with $\delta$ depending only on the type; the computer checks that $2a-\delta$ is again $1$ or $2$.
+
+\emph{Computation.} Starting with $G_0$ the computer finds $260$ types. The last new ones appear at level $10$, all children of the $260$ types are again among them, and no shortened side is longer than $10$. The sides are as stated for all $260$ types.
+\end{proof}
+
+\begin{theorem}[Computer-assisted]\label{families}
+Let $F$ be a facet of $G_n$ of size $w\times h$ with $w,h\ge3$. Then exactly one facet of $G_{n+1}$ inside its double has size at least $(2w-2)\times(2h-2)$. It is in the same class as $F$ with $k$ increased by one, except that some $3\times3$ facets are followed by a $4\times5$ facet. So $F$ starts an infinite family.
+\end{theorem}
+
+\begin{proof}
+Inspection of the $68$ types with both sides at least $3$.
+\end{proof}
+
+A facet with a side of length $1$ or $2$ need not be followed by one that is larger in both directions. For example, no facet of width at least $3$ and height $2$ is. This answers McIlroy's question whether all facet families are infinite: yes, from the first member with both sides at least $3$ on. In the limit each family fills a white block with sides in ratio $1:1$ or $1:2$, the longer side being vertical, in agreement with Theorem \ref{shape}.
+
+\subsection{Symmetric patches and colour-symmetric trains}\label{sec:trains}
+McIlroy \cite[Sections 6--7]{M} asked for an explanation of the exact symmetric patches, periodic trains, and colour-symmetric (inverted-colour) reflections observed in $G_n$. In the $6$-bit tally system \eqref{two}, all of them are governed by a unique Klein four-group $D_2$ of linear intertwiners and three edge-invariant defect orbits.
+
+\begin{proposition}\label{d2_sym}
+Let $M_{e,f}\in\F_2^{6\times 6}$ ($e,f\in\{0,1\}$) be the tally update matrices \eqref{two} for $b=m=2$ on $s=(P,R,XP,YP,YR,XYP)$.
+\begin{enumerate}
+\item[(i)] For each $(\delta_e,\delta_f)\in\F_2^2$, the space of matrices $L\in\F_2^{6\times 6}$ intertwining $M_{e+\delta_e,f+\delta_f}L=LM_{e,f}$ for all $e,f$ is one-dimensional, spanned by the commuting involutions
+\[
+\sigma_X(s)=(P,R,XP+P,YP,YR,XYP+YP),\qquad \sigma_Y(s)=(P,R,XP,YP+P,YR+R,XYP+XP),
+\]
+and $\sigma_{XY}=\sigma_X\sigma_Y$, corresponding to $(e,f)\mapsto(e+1,f)$, $(e,f+1)$, and $(e+1,f+1)$. Moreover $\bigcap_{e,f}\ker(M_{e,f}-I)=\{0\}$, so no nonzero constant shift commutes with subdivision.
+\item[(ii)] Consequently, any two dyadic cells whose tallies satisfy $s_2=\sigma(s_1)$ ($\sigma\in D_2=\{\mathrm{id},\sigma_X,\sigma_Y,\sigma_{XY}\}$) have identical interior segment patterns at every later level up to the corresponding reflection or half-turn. Colour-symmetric (parity-inverted) symmetries across an axis are governed by nonzero defect vectors $d=s_2+\sigma(s_1)$ lying in three edge-invariant orbits:
+\begin{itemize}
+\item $\mathcal{O}_V=\{(1,0,1,0,0,0),(1,0,1,1,0,1)\}$ (invariant under $M_{1,0},M_{1,1}$; $P=1$, $R+XP=0$), which produces McIlroy's Section 7.1 half-turn colour-symmetry ($i_0=6\cdot2^m$, $H=8\cdot2^m$) as well as two purely reflectional vertical trains: Train~A ($i_0=8\cdot2^m$, $j\in[16\cdot2^m,32\cdot2^m)$) and Train~A2 ($i_0=12\cdot2^m$, $j\in[32\cdot2^m,48\cdot2^m)$), where horizontals mirror and dyadic verticals $i_0\pm2^k$ ($0\le k\le m$) anti-mirror;
+\item $c_H=(0,1,0,0,1,0)$ (fixed by $M_{0,1},M_{1,1}$; $P=0$, $R+XP=1$), yielding the horizontal colour-symmetric Train~B ($j_0=16\cdot2^m$, $i\in[16\cdot2^m,32\cdot2^m)$), where interior verticals mirror and dyadic horizontals $j_0\pm2^k$ ($0\le k\le m$) anti-mirror;
+\item $\mathcal{O}_{H,1}=\{(1,0,0,1,0,0),(1,1,1,1,1,1)\}$ (invariant under $M_{0,1},M_{1,1}$; $P=1$, $R+XP=0$), yielding Train~C ($j_0=8\cdot2^m$, $i\in[0,8\cdot2^m)$), where every interior vertical $1\le i<8\cdot2^m$ anti-mirrors ($v(i,j_0-1)+v(i,j_0)=1$) and flanking horizontals satisfy $h(i,j_0-1)+h(i,j_0+1)\equiv i\pmod2$.
+\end{itemize}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part (i) is a direct $\F_2$-linear check on the four $6\times 6$ matrices \eqref{two} (verified in \texttt{verify\_extensions.py} and formalized in \texttt{ConantExtensions.lean}). Because the new interior lines in a cell are drawn at the vertical midline iff $P=1$, the left horizontal iff $R+XP=1$, and the right horizontal iff $R+XP+P=1$, the intertwiners $\sigma_X,\sigma_Y,\sigma_{XY}$ preserve $P$ and permute $\{R+XP,R+XP+P\}$ compatibly with $(e,f)\mapsto(e+\delta_e,f+\delta_f)$, establishing exact geometric symmetry when $d=0$. When $d\ne0$, the defect evolves along a vertical reflection/half-turn axis ($e=1$ vs.\ $e=0$ under $\sigma_X$ or $\sigma_{XY}$) by $M_{1,f}$ and along a horizontal reflection axis ($f=1$ vs.\ $f=0$ under $\sigma_Y$) by $M_{e,1}$; direct computation confirms closure of $\mathcal{O}_V$ under $M_{1,f}$ and of $\{c_H\}$ and $\mathcal{O}_{H,1}$ under $M_{e,1}$, and reading the line bits $(P,R+XP,R+XP+P)$ of each defect vector yields the stated mirror/anti-mirror laws on all descendants. The base cells on $G_n$ (checked directly on the raw recurrences through $G_7$ in \texttt{verify\_extensions.py}) enter $\mathcal{O}_V$, $c_H$, and $\mathcal{O}_{H,1}$ at the listed coordinates, propagating the trains to all $m\ge0$.
+\end{proof}
+
+\section{Which rules leave white blocks?}\label{sec:class}
+
+We return to general $b$ and $m$. From a blank page there are three cases (Figures \ref{fig:class} and \ref{pl:family}).
+
+\begin{theorem}[Classification]\label{classification}
+Start from a blank page.
+\begin{enumerate}
+\item[(i)] If some prime of $m$ does not divide $b$, there are no bubbles.
+\item[(ii)] If every prime of $m$ divides $b$, bubbles fill the whole page, unless $8\mid m$ and $b\equiv2\pmod4$.
+\item[(iii)] In the remaining case bubbles always exist, and never fill the page.
+\end{enumerate}
+\end{theorem}
+
+Parts (i) and (ii) are Theorems \ref{none} and \ref{fill} below, and (iii) is proved in Section \ref{sec:exc} (Theorems \ref{exception} and \ref{exceptional_exist}). So keep Conant's pen and cut gaps into thirds instead of halves, and the white blocks vanish.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/classification.png}
+\caption{(a) The classification for $2\le b,m\le12$. The box marks Conant's gasket. ``Exceptional'' means $8\mid m$ and $b\equiv2\pmod4$. (b) $b=2$, $m=8$ from a blank page, at level 10. Orange regions stay crossed at every scale. They include $B_1$ and $B_2$.}
+\label{fig:class}
+\end{figure}
+
+\subsection{A prime of $m$ that does not divide $b$}
+
+\begin{theorem}\label{none}
+Suppose a prime $\ell$ divides $m$ but not $b$. Then a blank page never produces a bubble. If moreover $\ell\nmid b-1$, then in any doodle a cell is never a bubble if the piece of the top edge directly above it has colour nonzero modulo $\ell$.
+\end{theorem}
+
+\begin{proof}
+Reduce modulo $\ell$. If $\ell\mid b-1$, then \eqref{one} reads $R'=R+eP$, $P'=P+fR'$, which is invertible, and $(P,R)=(1,1)$ at the start. So $(P,R)$ is never $(0,0)$. If $P\ne0$ the new verticals are drawn; if $P=0$ the new horizontals have colour $R\ne0$. Every cell is crossed at the next level.
+
+Let $\ell\nmid b(b-1)$ and suppose a cell $C$ of level $n_0$ is a bubble. We show by induction on $j$ that
+\[
+Y^iP=0\quad\text{and}\quad Y^iT_e=0\qquad(0\le i\le j,\ \text{all }e)
+\]
+on $C$ at every level $n\ge n_0$. For $j=0$ this is the definition of a bubble. Assume it for $j$. At level $n+1$ it gives $Y^jP'=0$ on $C$. Expand $P'$ by \eqref{one} and Lemma \ref{transfer}. (For $j=0$ read \eqref{one} directly.) Every resulting term is a $Y^iP$ or $Y^iT_e$ with $i\le j$ at level $n$, which vanishes by the assumption at level $n$, except the leading term $\beta b^j\,Y^{j+1}T_e$. Since $\beta b^j$ is invertible, $Y^{j+1}T_e=0$ for all $e$. Subtracting the cases $e=0,1$ gives $Y^{j+1}P=0$.
+
+Now stay at level $n_0$, at the cell $(p,q)=C$. We have $0=(Y^jP)(p,q)=\sum_{k<q}\binom{q-k-1}{j-1}P(p,k)$ for $j=1,\dots,q$. This is a triangular system with $1$ on the diagonal, so $P(p,k)=0$ for all $k<q$; also $P(p,q)=0$. In particular $P(p,0)=h(p,0)=0$ (for $q=0$ this is the definition of a bubble), but the top edge has a nonzero colour there.
+\end{proof}
+
+\begin{corollary}\label{late}
+Let $\ell\mid m$, $\ell\nmid b(b-1)$, and let the top edge above a cell in row $q$ (counted from $0$) be nonzero modulo $\ell$. Then a line is drawn inside the cell within the next $q+1$ levels. For every $q$ this is best possible.
+\end{corollary}
+
+\begin{proof}
+Suppose no line is drawn inside $C$ in the next $N$ levels, so $P=T_e=0$ modulo $\ell$ on $C$ at levels $n_0,\dots,n_0+N-1$. Each induction step above uses one more level, so at level $n_0$ it gives $Y^jP=0$ for $j\le N-1$. If $N\ge q+1$ this includes $j=q$, and $(Y^qP)(p,q)=P(p,0)\ne0$, a contradiction.
+
+For sharpness take a doodle with one column, $v=0$, $P(k)=(-1)^k\binom{q-1}k$, and the cell in row $q\ge1$ (for $q=0$ there is nothing to show). Then $P(q)=0$ and $(Y^jP)(q)=\sum_k(-1)^k\binom{q-1}k\binom{q-1-k}{j-1}=0$ for $1\le j\le q-1$, being a $(q-1)$st difference of a polynomial of degree $j-1$. Here $R=XP=0$, so $T_e=eP$. By \eqref{one} and Lemma \ref{transfer}, if the sums $Y^iP$, $Y^iT_e$ with $i\le j$ vanish on the cell at one level, those with $i\le j-1$ vanish at the next. So $P=T_e=0$ at the first $q$ levels, and nothing is drawn for $q$ steps.
+\end{proof}
+
+So there is no bound on the age of an uncrossed cell that works for all doodles. When $\ell\mid b-1$ a doodle can create a bubble: for $b=4$, $m=3$ it is enough to arrange $P=R=0$ in one cell.
+
+\begin{corollary}[Continued fractions]\label{cf}
+Let $m\mid b-1$, and let a cell of a blank-page drawing have digits $(e_1,f_1),\dots,(e_n,f_n)$. The new vertical lines in it have colour $N\bmod m$, where $N$ is the numerator of
+\[
+f_n+\cfrac1{e_n+\cfrac1{f_{n-1}+\cdots+\cfrac1{f_1+\cfrac1{e_1+1}}}}
+\]
+in lowest terms.
+\end{corollary}
+
+\begin{proof}
+Run $R'=R+eP$, $P'=P+fR'$ over the integers from $(1,1)$. Then $R'/P=e+R/P$ and $P'/R'=f+P/R'$, and determinant $1$ keeps $P,R$ coprime.
+\end{proof}
+
+For the on/off pen with thirds, a stretch of new line is therefore blank exactly when a numerator is even. The pair $(P,R)$ modulo $2$ performs a random walk on the three nonzero vectors, so in the limit two thirds of the new line at each level is drawn.
+
+\subsubsection*{Unequal cuts}
+Suppose the vertical rays cut each gap into $b_1$ parts and the horizontal rays into $b_2$. Then \eqref{one} becomes $T_e=R+(b_1-1)XP+eP$ and $P'=P+(b_2-1)YT_e+fT_e$ with $0\le e<b_1$, $0\le f<b_2$.
+
+\begin{proposition}\label{unequal}
+Let a prime $\ell$ divide $m$, and let a cell of any doodle be a bubble.
+\begin{enumerate}
+\item[(a)] If $\ell\nmid b_2(b_2-1)$, the piece of the top edge above the cell has colour $0$ modulo $\ell$.
+\item[(b)] If $\ell\nmid b_1(b_1-1)$, the piece of the left edge beside the cell has colour $0$ modulo $\ell$.
+\end{enumerate}
+So a blank page has no bubbles in either case.
+\end{proposition}
+
+\begin{proof}
+Part (a) is the second half of the proof of Theorem \ref{none}, where only the cutting of rows matters. Part (b) is due to the AI referee. Consider the levels after that of the cell, modulo $\ell$. Inside the cell $P=0$, and $R=0$ because $R$ is a value of $T_e$ one level earlier. Suppose that $X^iP=X^iR=0$ there for all $i\le j$ at all these levels. By Lemma \ref{transfer}, $X^jR'=X^jT_e$ is a combination of such sums and of $(b_1-1)b_1^j\,X^{j+1}P$, so $X^{j+1}P=0$. In every column of the page the values of $P'$ for $f=1$ and $f=0$ differ by $T_e=R'$, so $X^{j+1}R'=0$ as well. Hence all $X^jR$ vanish in the cell. This is a triangular system for the values of $R$ in the same row further to the left, so $R=0$ in the first column, where $R$ is the colour of the left edge.
+\end{proof}
+
+So with halves across, thirds down and three colours the blank page has no white blocks, although $3\mid b_2$. The condition in (a) is needed: for this rule, a column whose top sides have colours $1,0,0,2$ has a bubble in its fourth cell.
+
+\subsection{Every prime of $m$ divides $b$}
+
+Here bubbles are not only possible but unavoidable.
+
+\begin{theorem}\label{forced}
+Let $m\mid b$ and $b\ge3$, with $c=b(b-1)/2\equiv0\pmod m$; for instance, $m$ odd. Then in every cell of every doodle, the descendant with digits $(e,f)=(0,1),(2,1),(0,0)$ is a bubble.
+\end{theorem}
+
+\begin{proof}
+Start from an arbitrary tally. Put $t=R-XP$ and $x=P+t-YR+XYP$. With $b\equiv c\equiv0$, Lemma \ref{transfer} and \eqref{one} give in turn
+\begin{center}
+\begin{tabular}{lcccccc}
+\toprule
+digit & $P$ & $R$ & $XP$ & $YP$ & $YR$ & $XYP$\\
+\midrule
+$(0,1)$ & $x$ & $t$ & $0$ & $x-t$ & $t$ & $0$\\
+$(2,1)$ & $x+2t$ & $2x+t$ & $2x+t$ & $t-x$ & $2x+t$ & $x-t$\\
+$(0,0)$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last step $T_0=R-XP=0$ and $YT_0=YR-XYP=x+2t=P$, so $P'=P-YT_0=0$.
+\end{proof}
+
+The starting tally drops out completely. With three colours and thirds, the square with corner $(\frac{6}{27},\frac{12}{27})$ and side $\frac1{27}$ of any cell is blank for ever, whatever one scribbles first (Figure \ref{fig:grafts}b).
+
+\begin{theorem}\label{fill}
+Let every prime of $m$ divide $b$, and exclude the case $8\mid m$, $b\equiv2\pmod4$. Then some fixed address is a bubble in every cell of every doodle. Hence bubbles fill the whole page.
+\end{theorem}
+
+\begin{proof}
+If an address of length $L$ is always a bubble, then in every $L$ levels each surviving cell loses at least the fraction $b^{-2L}$ of its area, which gives the last claim. By Lemma \ref{finite} it is enough to find, for each prime power $\ell^k$ exactly dividing $m$, an address that kills all sums of order at most $k+1$ modulo $\ell^k$, or at least all later colours, and to concatenate these addresses. Let $c=b(b-1)/2$.
+
+\emph{Case 1: $\ell$ odd, or $\ell=2$ and $4\mid b$.} Then $c\equiv0\pmod\ell$, and the digits $w=(0,1),(2,1),(0,0)$ kill the tally of a cell modulo $\ell$; the same computation kills all sums of order at most $1$. By Lemma \ref{transfer}, with $r\ge3$, an order $j\ge2$ at a child needs modulo $\ell$ only orders at most $1+\lfloor j/3\rfloor<j$ at the parent. After enough further digits $(0,0)$ every sum of order at most $k+1$ is $0$ modulo $\ell$. The matrix of this address is $0$ modulo $\ell$, so its $k$th power is $0$ modulo $\ell^k$.
+
+\emph{Case 2: $b\equiv2\pmod4$ and $m$ exactly divisible by $2$.} Only the tally matters. The seven digits read from $e=0001001$, $f=0101111$ kill it (a computer check for $b=2$; for digits $0,1$ the matrices modulo $2$ depend only on $c$ modulo $2$).
+
+\emph{Case 3: $b\equiv2\pmod4$ and $m$ exactly divisible by $4$.} Let $u$ be the seven digits of Case 2 followed by $(0,0),(0,0)$. A finite check shows that $u$ kills modulo $2$ all sums of order at most $2$ except $X^2Y^2P$, and that modulo $4$ the sums of order at most $1$ receive the others only with even coefficients, and $X^2Y^2P$ not at all. (The matrices for digits $0,1$ depend only on $b$ modulo $8$; the script checks $b=2,6,\dots,66$.) So after $u$ the sums of order at most $1$ are $2\sigma$, where $\sigma$ evolves as a tally modulo $2$, and the seven digits kill it.
+\end{proof}
+
+For Conant's own rule exactly $16$ dyadic squares of side $\frac1{128}$ are bubbles whatever was drawn first, and no larger dyadic cell is. One has corner $(\frac{9}{128},\frac{47}{128})$. The dimension $1.9446$ is also independent of the doodle, unless the doodle leaves every tally zero: any nonzero tally leads into the same 77 states.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.74\textwidth]{figures/colour_family.png}
+\caption{Four members of the family. Shaded cells have zero tally. Panels (a)--(c) have $m=b$. Panel (d) uses Conant's on/off pen with thirds instead of halves.}
+\label{fig:family}
+\end{figure}
+
+\begin{corollary}\label{dims}
+For $m=b\le7$, the closure of the drawing from a blank page has dimension $\log_b\lambda$, where $\lambda$ is the largest of the growth rates $\lambda(b,p)$ over primes $p\mid m$:
+\begin{center}
+\begin{tabular}{lcccccc}
+\toprule
+$m=b$ & 2 & 3 & 4 & 5 & 6 & 7\\
+\midrule
+$\lambda$ & 3.84938 & 8.34004 & 14.15136 & 24.36950 & 34.77743 & 48.54253\\
+dimension & 1.9446 & 1.9307 & 1.9114 & 1.9841 & 1.9807 & 1.9952\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{corollary}
+
+\begin{proof}[Reason]
+Modulo a product of coprime factors, a cell survives if it survives modulo one of them. Modulo $p^k$, a tally divisible by $p$ is $p$ times a tally modulo $p^{k-1}$ that obeys the same recurrence. So survivors number at most $n^{k-1}\lambda^n$ up to a constant, where $\lambda$ is computed over all tallies modulo $p$. For each prime used here that rate equals the rate from the blank page. This is a numerical check, not a proof. For $m=4$ the computed counts do grow like $n\lambda^n$.
+\end{proof}
+
+\section{Cut and paste}\label{sec:graft}
+
+\begin{theorem}\label{graft}
+Let $m\mid b$, let $D_1$ and $D_2$ be any two drawings on the same grid, and $S$ any set of cells. There is a drawing $D$ with the tally of $D_2$ on $S$ and the tally of $D_1$ on every cell that is not in $S$ or next to it (diagonals included). Under the pen rule the interior of each cell of $S$ then develops for ever as in $D_2$, and the interior of each cell away from $S$ as in $D_1$.
+\end{theorem}
+
+\begin{proof}
+Let $\hat P(p,q)=\sum_{l\le p,\,k\le q}P(l,k)$ and $\hat R(p,q)=\sum_{k\le q}R(p,k)$, both $0$ off the page. Differences recover $P$ and $R$, and further differences recover $h$ and $v$. So a drawing is the same thing as two \emph{arbitrary} arrays $\hat P$ and $\hat R$. The tally of a cell is a combination of $\hat P$ at that cell and its left, upper and upper-left neighbours and of $\hat R$ at that cell and its upper neighbour; for example $XYP(p,q)=\hat P(p-1,q-1)$ and $YR(p,q)=\hat R(p,q-1)$. Take $\hat P$ from $D_2$ on $S$ and on those three neighbours of its cells, and from $D_1$ elsewhere. Take $\hat R$ from $D_2$ on $S$ and the upper neighbours of its cells, and from $D_1$ elsewhere. The claim about tallies follows. Lines added inside a cell depend only on its tally, by Lemma \ref{tally}.
+\end{proof}
+
+\begin{corollary}
+Any pattern of cells can be made permanently white inside the Conant gasket by altering lines only within one cell of the pattern (take $D_2$ with zero tally). The frame is untouched if the pattern stays two cells away from the top and left edges.
+\end{corollary}
+
+There is also a lazy version. On an $N\times N$ grid of blank cells, add to the frame one vertical at $x=1/N$ and one horizontal at $y=2/N$. Every tally with $p\ge1$, $q\ge2$ is then zero, so these two strokes keep the rest of the page blank for ever.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/grafts.png}
+\caption{(a) Conant's gasket altered at stage 12 near the letters only, then continued to stage 16. (b) Three colours from a random $3\times3$ doodle. The circled squares are the forced bubbles of Theorem \ref{forced}.}
+\label{fig:grafts}
+\end{figure}
+
+\section{The exceptional family}\label{sec:exc}
+
+Let $8\mid m$ and $b\equiv2\pmod4$, and let every prime of $m$ divide $b$. Throughout, $z=X^2Y^2P$. We first show that inside a bubble $z$ must be highly divisible. This needs no computer.
+
+\begin{lemma}\label{z}
+Let $b-1$ be invertible modulo $M$. If a cell of any doodle is a bubble modulo $M$, then $b^2z\equiv0\pmod M$ at all cells at least two levels inside it.
+\end{lemma}
+
+\begin{proof}
+Work modulo $M$ and call a sum \emph{null} if it vanishes on all cells deep enough inside the bubble. If $F$ is null then so is the right-hand side obtained by writing $F$ at a child $(e,f)$ in terms of the parent, for every $e,f$. Recall from Lemma \ref{transfer} that, with $c=b(b-1)/2$, $c'=\binom e2$ and integers $c_0,c_1$,
+\[
+X(F)\to bXF+eF,\quad X(eF)\to cXF+c'F,\quad Y^2(F)\to b^2Y^2F+c_1YF+c_0F,
+\]
+and similarly for $Y$ and $f$. The rule \eqref{one} holds on the whole page, so it does no harm that $X$ and $Y$ also sum over cells outside the bubble. $X$ and $Y$ commute. Since $T_1-T_0=P$, if $aY^iT_e$ is null for all $e$, so is $aY^iP$. Below, ``$\equiv$'' means equality up to integer multiples of sums already known to be null; for instance, in step 3,
+\[
+XP'=(bXP+eP)+\beta\bigl(bXYT_0+eYT_0+cXYP+c'YP\bigr)+f\bigl(bXT_0+eT_0+cXP+c'P\bigr).
+\]
+\begin{enumerate}
+\item $P$ and $T_e$ are null by definition. $R'=T_e$, so $R$ is null, and then $XP$ is null because $T_0=R+\beta XP$.
+\item $P'\equiv\beta YT_e$, so $YT_e$ and $YP$ are null. $YR'=bYT_e+fT_e$, so $YR$ is null, and then so is $XYP$, because $YT_0=YR+\beta XYP$.
+\item $XP'\equiv\beta b\,XYT_0+f\,b\,XT_0$ for all $f$, so $bXT_0$ and $bXYT_0$ are null. Then $XR'\equiv bXT_0$ and $XYR'\equiv b^2XYT_0+f\,bXT_0$ show that $XR$ and $XYR$ are null.
+\item $YP'\equiv\beta b\,Y^2T_e$, so $bY^2T_e$ and $bY^2P$ are null. Then $Y^2R'\equiv b^2Y^2T_e$ shows that $Y^2R$ is null, and $bY^2T_0=bY^2R+\beta bXY^2P$ shows that $bXY^2P$ is null.
+\item $XYP'\equiv\beta b^2\,XY^2T_0$, since the other terms are multiples of $XYP$, $YP$, $XP$, $P$, $YT_0$, $T_0$, $bXYT_0$, $bXT_0$, $bXY^2P$, $bY^2T_0$ and $bY^2P$. So $b^2XY^2T_0$ is null.
+\item $XY^2R'\equiv b^3XY^2T_0$ plus multiples of the same kind, so $XY^2R$ is null. Finally $b^2XY^2T_0=b^2XY^2R+\beta b^2X^2Y^2P$, so $b^2z$ is null.
+\end{enumerate}
+Counting levels: $P$, $T_e$, $YT_e$, $YP$, $bY^2T_e$, $bY^2P$ vanish in the bubble itself; $R$, $XP$, $YR$, $XYP$, $bXT_0$, $bXYT_0$, $Y^2R$, $bXY^2P$, $b^2XY^2T_0$ one level inside; $XY^2R$, and hence $b^2z$, two levels inside.
+\end{proof}
+
+Now let $b\equiv2\pmod4$. Modulo $2$ the sum $z$ is special: no other sum of order at most $2$ depends on it, and $z'=z+(\text{other sums of order}\le2)$. (The matrices modulo $2$ depend only on $b$ modulo $8$ and on the digits modulo $4$; the script checks them.) Call a cell \emph{settled} if all the other sums of order at most $2$ are even. Descendants of a settled cell are settled, with $z$ of the same parity. By the address $u$ in the proof of Theorem \ref{fill}, almost every point of the page ends up in a settled cell. (Shorter addresses, found by the AI referee: $(1,0),(1,1),(1,0),(0,1),(0,0),(1,0),(0,0),(0,0)$ for $b=2$, and $(0,0),(0,1),(0,3),(1,2),(0,0),(0,0)$ for $b\ge6$.)
+
+\begin{theorem}\label{exception}
+Let $b\equiv2\pmod4$, let every prime of $m$ divide $b$, and let $2^k$ with $k\ge3$ be the power of $2$ in $m$. For any doodle and almost every point $x$ of the page, exactly one of the following holds.
+\begin{enumerate}
+\item[(i)] $x$ lies in a bubble. Then $z\equiv0\pmod{2^{k-2}}$ at all small enough cells around $x$.
+\item[(ii)] $x$ lies in a cell that contains no bubble at any scale. Then for some $i<k-2$, $z\equiv2^i\pmod{2^{i+1}}$ at all small enough cells around $x$.
+\end{enumerate}
+From a blank page, (ii) has positive area for every such $b$ and $m$. So bubbles do not fill the page.
+\end{theorem}
+
+\begin{proof}
+By Theorem \ref{fill} bubbles modulo the odd part of $m$ fill the page, so we may take $m=2^k$. By Lemma \ref{finite} the sums of order at most $k+1$ form a closed linear system modulo $2^k$. We follow arbitrary vectors in this system, whether or not they come from a picture; the addresses of Theorem \ref{fill} work from every such vector. The digits of a random point are independent, so almost surely any given address still occurs after any level that depends only on earlier digits. This is used in each of the $k-2$ rounds below.
+
+Almost every $x$ reaches a settled cell. Suppose $z$ is even there. All sums of order at most $2$ are then even, and stay even. By Lemma \ref{finite} (with $k=1$) the highest order of an odd sum drops at every level, so after at most $k-1$ more levels all sums of order at most $k+1$ are even, say equal to $2\sigma$. The $\sigma$ evolve by the same rule modulo $2^{k-1}$, and $z=2z(\sigma)$. Repeat with $\sigma$, and so on, for at most $k-2$ rounds.
+
+Suppose that in round $i$, counted from $0$, a settled cell with odd $z$ is reached. That $z$ stays odd, so the original $z$ is $2^i$ times an odd number at all later cells. Then $b^2z\equiv2^{i+2}\pmod{2^{i+3}}$, which is not $0$ modulo $2^k$ because $i<k-2$, and Lemma \ref{z}, applied to the original picture, excludes bubbles. This is (ii). If this never happens, then after $k-2$ rounds the sums are $2^{k-2}\tau$, where $\tau$ evolves modulo $4$. By Case 3 of Theorem \ref{fill} almost every $x$ then reaches a cell inside which all later colours computed from $\tau$ are $0$ modulo $4$. That cell is a bubble, and (i) follows from Lemma \ref{z}.
+
+For the last claim, whether a settled cell with $z$ odd occurs depends only on the matrices modulo $2$, hence only on $b$ modulo $8$ once $b\ge6$. It does occur for $b=2,6,10$, and so does one with $z$ even.
+\end{proof}
+
+The wait for higher sums to become even is needed. For $b=2$, $m=16$, one column with $R=0$ and $P=(1,14,1,0)$, all sums of order at most $2$ vanish at the last cell, but $Y^3P=1$ there and lines of colour $8$ appear inside later. Two levels down all sums are even. (This example is also due to the AI referee.)
+
+The rule makes sense with integer colours, and the pictures for $m=8,16,32,\dots$ are its reductions. So Theorem \ref{exception} describes one nested family: the bubbles for $m=2^k$ are the places where the integer $z$ is eventually divisible by $2^{k-2}$.
+
+\subsection{The share $\frac{17}{40}$}
+
+\begin{theorem}[Exact computation]\label{share}
+For $b=2$, $m=8$ and a blank page, bubbles cover exactly $\frac{17}{40}$ of the page.
+\end{theorem}
+
+\begin{proof}
+At the cell with digits $d_1,\dots,d_n$ we have $z=\zeta M_{d_n}\cdots M_{d_1}s_0$, where $s_0$ is the state of the blank page, $M_d$ is the matrix of digit $d$ modulo $2$ and $\zeta$ is the coordinate $z$. For a random point the digits are independent and uniform, so reversing their order does not change the distribution. Hence $z$ is distributed as $\zeta_ns_0$, where $\zeta_{n+1}=\zeta_nM_d$ with random $d$, $\zeta_0=\zeta$. This walk has only $54$ states, of which $48$ are recurrent and form a single class. Its stationary law, found in rational arithmetic, has all weights in $\frac1{480}\Z$ and gives $z$ even with probability $\frac{17}{40}$. By Theorem \ref{exception} the parity of $z$ is eventually constant at almost every point, so this is the area of the bubbles.
+\end{proof}
+
+\begin{remark}[Where the $40$ comes from]
+This explanation is due to the AI referee; the script checks it in rational arithmetic. For a cell let $a$ be the mean of $(-1)^z$ deep inside it if its own $z$ is replaced by $0$. Bubbles then cover the share $\frac12(1+(-1)^za)$ of the cell. Over the $363$ states that occur, $|a|$ takes only the values $0,\frac1{10},\frac3{20},\frac15,\frac14,\frac12,1$. The factor $5$ enters through one loop between two kinds of states, with $4a_2=3a_3$ and $4a_3=2a_2+\frac12$. So $a_3=\frac15$ and $a_2=\frac3{20}$. The blank page has $a=-\frac3{20}$, which gives $\frac12(1-\frac3{20})=\frac{17}{40}$.
+\end{remark}
+
+The same walk modulo $2^{k-2}$ gives the other shares (Figure \ref{pl:growth} shows how slowly they are approached):
+\begin{center}
+\begin{tabular}{lcccccc}
+\toprule
+$(b,m)$&$(2,8)$&$(2,16)$&$(2,32)$&$(6,8)$&$(10,8)$&$(14,8)$\\
+\midrule
+share&$0.425$&$0.213879$&$0.106913$&$0.516445$&$0.519686$&$0.520610$\\
+digits of the denominator&$2$&$206$&--&$51$&$56$&$73$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All of them are rational, because they are stationary probabilities of finite walks. The AI referee listed the exact fractions for $(6,8)$ and $(2,16)$ as open: it had both only as decimals, and for the first its exact elimination ran out of time. They are within reach if one uses the reversed walk, merges states that behave alike, and solves the remaining integer system by refinement with exact residuals.
+
+\begin{proposition}[Exact computation]\label{fractions}
+For $b=6$, $m=8$ and a blank page, bubbles cover exactly
+\[
+\frac{100936261452299168946960060038893568118389369654091}{195444221083966041040241582359012239866947789431178}
+\]
+of the page. For $(10,8)$, $(14,8)$ and $(2,16)$ the shares are fractions whose reduced denominators have $56$, $73$ and $206$ digits.
+\end{proposition}
+
+The script writes out all of them. It confirms each fraction modulo a prime that was not used to find it. So the short answer $\frac{17}{40}$ is special to $b=2$, $m=8$.
+
+\subsection{Odd residues are equally likely}
+For $b=2$ the odd residues of $z$ came out exactly equally likely in these computations ($\frac{23}{80}$ each modulo $4$, $\frac{23}{160}$ each modulo $8$). This holds in general, and for every $b\equiv2\pmod4$.
+
+\begin{proposition}\label{odd}
+Let $b\equiv2\pmod4$ and $r\ge1$, and start from any doodle. As $n\to\infty$ the distribution of $z$ modulo $2^r$ at a random cell $n$ levels inside a given cell converges, and the limit does not change when $z$ is multiplied by an odd number. So residues divisible by exactly the same power of $2$, less than $2^r$, are equally likely.
+\end{proposition}
+
+\begin{proof}
+The proof is due to the AI referee; we have checked the argument, and the script \texttt{verify\_attacks.py} repeats its finite part. We may assume $r\ge3$. As in Theorem \ref{share}, $z$ is distributed as $\zeta_ns_0$, where $\zeta_{n+1}=\zeta_nM_d$, now modulo $2^r$ and with sums of order at most $r+1$. Multiplication by an odd number commutes with the walk. So it is enough that the walk has only one recurrent class, that this class is closed under odd multiples, and that it is aperiodic.
+
+Let $W$ be the matrix of the settling address for $b$ given above. Modulo $2$ it kills every sum of order at most $2$ except $z$, sends $z$ to $z+(\text{others})$, and lowers all higher orders. So its characteristic polynomial modulo $2$ is $t^{D-1}(t-1)$. By Hensel's lemma $W$ splits modulo $2^r$ into an odd eigenvalue and a part that is nilpotent modulo $2$. Hence $W^N=vu$ for a column $v$ and a row $u$ with $uv=1$, whenever $N$ is a large enough multiple of $2^{r-1}$.
+
+Since $z$ enters no other sum of order at most $2$ modulo $2$, every $\zeta$ reached by the walk is modulo $2$ a combination of sums of order at most $2$ in which $z$ has coefficient $1$. Among these sums $v$ is odd only at $z$. So $\zeta v$ is odd, and $\zeta W^N=(\zeta v)u$ is an odd multiple of $u$: every recurrent class contains one.
+
+For an address with matrix $M$ we have $uMW^N=\mu u$ with $\mu=uMv$. Modulo $8$ the sums of order at most $3$ are closed, so $\mu$ modulo $8$ can be computed there. For $b=2$ the addresses $(0,0)$; $(0,1)$; $(0,1),(0,1)$; $(1,0)$ give $\mu\equiv1,3,5,7$. For $b\ge6$ the addresses $(0,0)$, $(0,1)$ and then $(0,2)$, $(0,3)$ if $b\equiv6\pmod8$, or $(1,0)$, $(1,1)$ if $b\equiv2\pmod8$, give $\mu\equiv5,7,3,1$. (For fixed digits the entries modulo $8$ have period $32$ in $b$, because $\binom bk$ modulo $8$ has for $k\le7$. So $b=6,10,\dots,34$ suffice.) A subgroup of the odd residues modulo $2^r$ that meets every odd class modulo $8$ is the whole group, because the squares are exactly the residues $1$ modulo $8$. So all odd multiples of $u$ lead to each other, and there is only one recurrent class.
+
+It remains to find loops at $u$ whose lengths have no common factor. For $b\ge6$ the word $W$ has six digits and $uWv\equiv5\pmod8$, so the powers of this eigenvalue are exactly the residues $1$ modulo $4$. Hence $W^N$ is a loop for large $N$ divisible by $2^{r-2}$, and $N$ may be replaced by $N+2^{r-2}$: the period divides $6\cdot2^{r-2}$. An address of one digit with $\mu\equiv1\pmod8$ followed by a suitable $W^{N'}$ is a loop of length $6N'+1$. So the period is $1$. Now let $b=2$. The loop $W^N$ at $u$ has length $8N$ and $N$ may be replaced by $N+2^{r-1}$, so the period is a power of $2$. The address $(0,0)$ followed by $W^N$ has odd length and leads from $u$ to $\mu u$ with $\mu\equiv1\pmod8$. Here $\mu^{-1}=\nu^2$ for an odd $\nu$, and going twice along an address with factor $\nu$ returns to $u$ in an even number of steps. So there is a loop of odd length, and the period is $1$.
+\end{proof}
+
+The numbers $2^{k-2}\cdot(\text{share for }m=2^k)$ are $0.850000$, $0.855515$, $0.855302$ for $k=3,4,5$ and $b=2$. So the share seems to behave like $0.8553\cdot2^{-(k-2)}$, but we cannot prove that it tends to $0$. Simulations by the AI referee up to $m=1024$ agree, with constants near $1.035$ for $b=6$ and $1.040$ for $b=10$.
+
+\subsection{Universal bubble existence and the conserved parity $\Phi_K$}
+Define the \emph{deficit} of a generator $g$ by
+\[
+d(X^aY^cP)=\binom{a}{2}+\binom{c}{2},\qquad d(X^aY^cR)=\binom{a+1}{2}+\binom{c}{2},
+\]
+so the six tally sums have deficit $0$ and $d(z)=d(X^2Y^2P)=2$.
+
+\begin{lemma}\label{deficit_val}
+Let $b\equiv2\pmod4$, and let $M_{e,f}[g',g]$ be the integer coefficient of parent sum $g$ in child sum $g'$ at digit $(e,f)$ under \eqref{one}. Then for all $g,g'$ and all $0\le e,f<b$,
+\[
+v_2\bigl(M_{e,f}[g',g]\bigr)\ge\max\bigl(0,\,d(g)-d(g')\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Each term in the expansion of $g'$ via \eqref{one} and Lemma \ref{transfer} carries a product $c_u(a',s_x,e)\,c_v(c',s_y,f)$ with $0\le u\le a'$, $0\le v\le c'$, and $s_x,s_y\in\{0,1\}$. In the $X$-direction, let $\Delta d_x$ be the $X$-deficit change $d_x(g)-d_x(g')$. Since $a\le u+1$ (for $P\to P$ and $R\to P$, with $s_x=0$ whenever $a=u+1$) and $a=u$ (for $P\to R$ and $R\to R$, with $s_x=0$), one checks directly that $\Delta d_x\le0$ whenever $u\le a'-1$ or $g'$ is of type $R$. The sole case with $\Delta d_x>0$ is $g'$ of type $P$, $u=a'\ge1$, and $s_x=0$, where $\Delta d_x=a'$ and Lemma \ref{transfer}(a) gives $c_{a'}(a',0,e)=b^{a'}$ with $v_2(b^{a'})=a'$. The identical check in $Y$ gives $v_2(c_v(c',s_y,f))\ge\max(0,\Delta d_y)$. Hence every term has $2$-adic valuation at least $\max(0,\Delta d_x)+\max(0,\Delta d_y)\ge\Delta d_x+\Delta d_y=d(g)-d(g')$.
+\end{proof}
+
+\begin{theorem}\label{exceptional_exist}
+Let $b\equiv2\pmod4$, and let every prime of $m$ divide $b$ (in particular $m=2^k$ for any $k\ge3$). Then from a blank page, bubbles modulo $m$ always exist (the white share is strictly positive).
+\end{theorem}
+
+\begin{proof}
+Write $m=2^k m_{\text{odd}}$ with $k\ge3$ and $m_{\text{odd}}$ odd. Let $r=k-2\ge1$, and work in the closed linear system of sums of order at most $r+3$ modulo $2^r$ (Lemma \ref{finite}). Let $W$ be the settling word for $b$ ($8$ digits for $b=2$, $6$ digits for $b\ge6$). As in Proposition \ref{odd}, for a large enough multiple $N$ of $2^{r-1}$, $W^N\equiv v u\pmod{2^r}$ has rank $1$ with $u v\equiv1\pmod{2^r}$, $v_z\equiv1\pmod2$, and $u_z$ odd; rescaling $(v,u)$ we take $u_z\equiv1\pmod{2^r}$. Choose the single step $(e_*,f_*)=(0,1)$ for $b=2$ and $(e_*,f_*)=(1,2)$ for $b\ge6$, and set $v_{\text{row}}=uM_{e_*,f_*}\bmod 2^r$. By sub-multiplicativity of Lemma \ref{deficit_val}, every product of step matrices satisfies the same valuation bound; evaluating row $z$ of $W^N M_{e_*,f_*}\equiv v\cdot v_{\text{row}}\pmod{2^r}$ and using $v_z$ odd gives $v_2(v_{\text{row}}[g])\ge d(g)-2$ modulo $2^r$.
+
+Consider the top row $q=0$ of the blank page at any level $n$ with $b^n>p$. Since $h(p,0)=v(p,0)=1$ for all $p\ge0$, its state $s(p,0)$ has $X^aP(p,0)=\binom{p}{a}$, $X^aR(p,0)=\binom{p+1}{a+1}=\binom{p}{a}+\binom{p}{a+1}$, and all sums with $c\ge1$ equal to $0$. Therefore
+\[
+f(p):=v_{\text{row}}\cdot s(p,0)\equiv\sum_{a\ge0}\alpha_a\binom{p}{a}\pmod{2^r},
+\]
+where $\alpha_a=v_{\text{row}}[X^aP]+v_{\text{row}}[X^aR]+v_{\text{row}}[X^{a-1}R]$ for $a\ge1$. All three summands have deficit at least $\binom{a}{2}$, so $v_2(\alpha_a)\ge\binom{a}{2}-2$. For all $a\ge4$ this satisfies $\binom{a}{2}-2\ge\lfloor\log_2 a\rfloor+1$. For $a=1,2,3$, reducing modulo $4$ requires only sums of order at most $4$ (since $d(X^3R)=6$ already forces $4\mid v_{\text{row}}[X^3R]$), on which the transfer matrices modulo $4$ for fixed digits have exact period $16$ in $b$ (because $\binom{b}{j}\bmod 4$ has period $16$ for $j\le6$). Direct verification (\texttt{verify\_extensions.py}) for $b=2$ and $b=6,10,14,18$ gives $(\alpha_0,\alpha_1,\alpha_2,\alpha_3)\bmod 8=(3,3,4,0)$ for $b=2$ and $(5,7,4,0),(3,7,4,0),(1,7,4,0),(7,7,4,0)$ for $b=6,10,14,18$. In every case $v_2(\alpha_1)=0$, $v_2(\alpha_2)\ge2$, and $v_2(\alpha_3)\ge2$, so $v_2(\alpha_a)\ge\lfloor\log_2 a\rfloor+1$ for all $a\ge2$.
+
+By Vandermonde's identity and $v_2\bigl(\binom{2^t}{j}\bigr)\ge t-\lfloor\log_2 j\rfloor$ ($1\le j\le a$), every term with $a\ge2$ satisfies $v_2\bigl(\alpha_a\bigl(\binom{p+2^t}{a}-\binom{p}{a}\bigr)\bigr)\ge t+1$, whereas the $a=1$ term contributes $\alpha_1 2^t\equiv2^t\pmod{2^{t+1}}$. Hence $f(p+2^t)\equiv f(p)+2^t\pmod{2^{t+1}}$ for all $0\le t<r$, so $f$ is a bijection on $\Z/2^r\Z$. Choose $p_r\in[0,2^r)$ with $f(p_r)\equiv0\pmod{2^r}$, pick $n$ with $b^n>p_r$, and descend from cell $(p_r,0)$ at level $n$ along $(e_*,f_*)$ followed by $W^N$. The resulting cell has state $W^N M_{e_*,f_*}s(p_r,0)\equiv f(p_r)\,v\equiv0\pmod{2^r}$ on all sums of order at most $r+3$, i.e. $s=2^r\tau$. Applying Case 3 of Theorem \ref{fill} to $\tau\bmod4$ reaches a cell that is a bubble modulo $2^{r+2}=2^k$, and applying Case 1 of Theorem \ref{fill} modulo $m_{\text{odd}}$ inside it yields a bubble modulo $m$.
+\end{proof}
+
+\begin{theorem}\label{phi_k_unique}
+Let $b\equiv2\pmod4$ and $K\ge3$. Let $\mathcal{G}_K$ be the finite set of generators $g$ with $d(g)<K$, and let $K_K$ be the subgroup of states modulo $2^K$ satisfying $2^{K-1-d(g)}\mid s_g$ for all $g\in\mathcal{G}_K$. Then $K_K$ is preserved by every $M_{e,f}$, and on the induced $\F_2$-vector space $\tilde{s}_g=(s_g/2^{K-1-d(g)})\bmod 2$ ($g\in\mathcal{G}_K$) the subspace of common left $1$-eigenvectors $\alpha M_{e,f}^{(K)}=\alpha$ (for all $0\le e,f<b$) is exactly one-dimensional, spanned by
+\[
+\Phi_K(\tilde{s})=\sum_{\substack{a,c\ge2\\ d(X^aY^cP)<K}}\bigl(\tilde{s}_{X^aY^cP}+\tilde{s}_{X^{a-1}Y^cR}\bigr)\pmod2 .
+\]
+\end{theorem}
+
+\begin{proof}
+By Lemma \ref{deficit_val}, for $g'\in\mathcal{G}_K$ every $g$ with $d(g)\ge K$ contributes a multiple of $2^{K-d(g')}$ to $s'_{g'}$ (vanishing modulo $2$ after dividing by $2^{K-1-d(g')}$), and every $g\in\mathcal{G}_K$ contributes $M_{e,f}^{(K)}[g',g]\,\tilde{s}_g$ modulo $2$, where $M_{e,f}^{(K)}[g',g]=0$ if $d(g')>d(g)$ and $(M_{e,f}[g',g]/2^{d(g)-d(g')})\bmod2$ if $d(g')\le d(g)$. Thus $M_{e,f}^{(K)}$ is block-upper-triangular by deficit.
+
+To identify the nonzero entries of $M_{e,f}^{(K)}$ for $d(g')\ge1$, equality $v_2(c_u)+v_2(c_v)=\Delta d_x+\Delta d_y$ in the proof of Lemma \ref{deficit_val} forces $\Delta d_x\ge0$, $\Delta d_y\ge0$, $v_2(c_u)=\Delta d_x$, and $v_2(c_v)=\Delta d_y$. If $g'=(R,a',c')$ with $d(g')\ge1$, then $\Delta d_x,\Delta d_y\le0$ and every term with $\Delta d_x=\Delta d_y=0$ carries a positive power of $b$, so the entire row vanishes in $M_{e,f}^{(K)}$. If $g'=(P,a',c')$ with $d(g')\ge2$, Lemma \ref{transfer}(b) ($v_2(c_u(j,s,e))\ge 2u-j-s$) shows that same-deficit terms ($\Delta d_x=\Delta d_y=0$) are even unless $a'=c'=2$ (i.e. $g'=z$) with $u=v=1$, $s_x=s_y=0$, where $c_1(2,0,e)=\binom{b}{2}+eb\equiv1\pmod2$, yielding the unique same-deficit entries $M_{e,f}^{(K)}[z,z]=M_{e,f}^{(K)}[z,XY^2R]=1$ for all $e,f$.
+
+For $\Phi_K$, every row $(P,a',c')$ with $a',c'\ge2$ hits $(P,a,c)$ and $(R,a-1,c)$ identically (both arise from $\Delta d_x,\Delta d_y$ with $s_x=s_y=0$, coefficients $(b/2)^{a'}$ or $c_1(2,0,e)\equiv1\pmod2$ in $X$ and $(b/2)^{c'}$ or $c_1(2,0,f)\equiv1\pmod2$ in $Y$). Each target pair $(P,a,c),(R,a-1,c)$ with $a,c\ge2$ and $d(P,a,c)<K$ has a unique preimage row $(P,a',c')$ with $a',c'\ge2$ and $d(P,a',c')\le d(P,a,c)<K$, namely $(2,2)$ for $(2,2)$, $(a-1,2)$ for $a\ge3,c=2$, $(2,c-1)$ for $a=2,c\ge3$, and $(a-1,c-1)$ for $a,c\ge3$; and no target with $a\le1$ or $c\le1$ is hit. Hence $\Phi_K M_{e,f}^{(K)}=\Phi_K$ for all $e,f$.
+
+For uniqueness, let $\alpha M_{e,f}^{(K)}=\alpha$ for all $e,f$. On the $13$-dimensional block $\{g:d(g)\le1\}$, the matrices $M_{e,f}^{(K)}$ for $(e,f)\in\{0,1\}^2$ depend only on $b\bmod2=0$ and $(b/2)\bmod2=1$, so they are identical for all $b\equiv2\pmod4$, and direct elimination (\texttt{verify\_extensions.py}) gives zero common left $1$-eigenvector; hence $\alpha|_{d\le1}=0$. Because $M_{e,f}^{(K)}$ has no same-deficit entries for $d\ge2$ other than row $z$ on $\{z,XY^2R\}$, induction on $d=2,3,\dots,K-1$ shows that $\alpha$ is uniquely determined by the single bit $\alpha[z]\in\F_2$. Thus $\dim=1$.
+\end{proof}
+
+\section{What a white block decides}\label{sec:fate}
+
+In this section $b=2$, and we compare the pictures with $2,4,8,16,\dots$ colours. A bubble for $2^{j+1}$ colours is one for $2^j$. The converse fails: $B_1$ and $B_2$ are bubbles for two colours but are crossed for ever with eight (Figures \ref{fig:class}b and \ref{pl:tapestry}).
+
+By Theorem \ref{exception} with $k=j+2$, the power of $2$ in $z$, counted up to $2^j$, is eventually constant along the cells around almost every point. The point is in a bubble for $2^{j+2}$ colours exactly when that power is $2^j$.
+
+\begin{theorem}\label{fate}
+Let $b=2$ and $j\ge1$, start from any doodle, and let $C$ be a bubble for $2^j$ colours. There is a number $D$, depending only on $j$, such that every cell $C'$ at least $D$ levels inside $C$ is of one of three kinds:
+\begin{enumerate}
+\item[(a)] $C'$ contains no bubble for $2^{j+1}$ colours;
+\item[(b)] almost every point of $C'$ is in a bubble for $2^{j+1}$ colours, but $C'$ contains no bubble for $2^{j+2}$ colours;
+\item[(c)] almost every point of $C'$ is in a bubble for $2^{j+2}$ colours.
+\end{enumerate}
+For $j=1$ kind \textup{(a)} does not occur. On the blank page one may take $D=0$ for $j=1$ and $j=2$.
+\end{theorem}
+
+\begin{proof}
+It is enough that the eventual power of $2$ in $z$, counted up to $2^j$, is the same for almost all points of $C'$. For $j\ge2$ it is at least $2^{j-2}$, by Lemma \ref{z}; the values $2^{j-2}$, $2^{j-1}$ and $2^j$ give (a), (b) and (c). For $j=1$ bubbles for four colours always fill the page, and odd and even $z$ give (b) and (c).
+
+\emph{The cases $j=1,2$.} The vectors of sums of order at most $j+1$ modulo $2^j$ whose later colours $P,T_e$ all vanish form a group $G$, and those of cells one level inside a bubble lie in the subgroup $G'$ generated by the children of $G$. Follow $z$ backwards: the value of $z$ at the descendant with digits $d_1,\dots,d_n$ is $zM_{d_n}\cdots M_{d_1}$ applied to the state of $C'$. As linear functions on $G'$ these form a finite set. A computer search shows that for random digits they end in a single recurrent class, all of whose members are odd multiples of one function $c$. So the eventual power of $2$ in $z$ is that of $c$ at the state of $C'$, and $D=1$ works. On the blank page $726$ states occur modulo $2$, of which $30$ are bubbles, and $113\,760$ modulo $4$, of which $156$ are bubbles. In all of these the eventual power is already determined.
+
+\emph{The case $j\ge3$.} First we claim that three levels inside $C$ every sum $S$ of order at most $2$ is divisible by $2^{j-2}$. Write $4S$ at such a cell as an integer combination of sums at $C$. The computer checks, in exact arithmetic, that this combination is a combination of the functions ``$P$ or $T_0$ at a descendant of $C$ at most five levels down'', with coefficients whose denominators are odd. These functions vanish modulo $2^j$ on $C$. So $4S\equiv0\pmod{2^j}$. This one check serves all $j$.
+
+Now all sums of order at most $j+1$ become divisible by $2^{j-2}$ after boundedly many further levels. Suppose they are $2^i\sigma$ with $i<j-2$. The $\sigma$ evolve by the same rule modulo $2^{j-i}$, those of order at most $2$ are even in all cells considered, and modulo $2$ the highest order of an odd sum above order $2$ drops at every level. So after at most $j-1$ levels all $\sigma$ are even, and we continue with $i+1$. In the end the sums are $2^{j-2}\tau$, where $\tau$ evolves modulo $4$ and its later colours vanish modulo $4$. That is the case $j=2$ for the vector $\tau$, which settles the power of $2$ in $z(\tau)$ one level further in.
+\end{proof}
+
+The smallest $D$ that works for every doodle is $1,1,1,2,2,2,3,3$ for $j=1,\dots,8$. For arbitrary doodles $D=0$ fails already for $j=1$: if $Y^2R$ is the only odd sum, the two children on the left and the two on the right have different fates. The law is special to halving. For $b=6$ and $b=10$ on the blank page, $138$ of the $152$ kinds of bubble for two colours contain both kinds of point. The exact algebraic reason is the vanishing of $\binom{e}{2}$ and $\binom{f}{2}$ when $b=2$.
+
+\begin{proposition}\label{fate_split}
+Let $b\equiv2\pmod4$ and $j=1$ (two-colour bubbles under eight-colour refinement). On the child-generated bubble subspace $G'\subset\F_2^{18}$ of order-$\le2$ sums modulo $2$:
+\begin{enumerate}
+\item[(i)] For $b=2$, every digit satisfies $e,f\in\{0,1\}$, so $\binom{e}{2}=\binom{f}{2}=0$. Consequently $X^2P$, $Y^2P$, and $Y^2R$ decouple on $G'$, $\dim_{\F_2} G'=7$, and the backward walk of $z$ on $(G')^*$ visits only $4$ functionals and collapses to a single invariant sink functional $\psi_3=z+XY^2P+X^2YP$ (sink SCC size $1$). Hence every cell one level inside a two-colour bubble has a deterministic eight-colour fate.
+\item[(ii)] For every $b\equiv2\pmod4$ with $b\ge6$, the digits $(e,f)$ attain $\binom{e}{2}\equiv1\pmod2$ and $\binom{f}{2}\equiv1\pmod2$ (already at $e=2$ or $f=2$). The resulting quadratic transfer terms in Lemma \ref{transfer} break the invariance of $\psi_3$, enlarge $G'$ to dimension $\dim_{\F_2} G'=8$, and turn the backward walk of $z$ on $(G')^*$ into a single recurrent strongly connected component of $9$ distinct linear functionals (depending only on $b\bmod 8$, verified for $b=6,10$). Thus no nonzero universal fate functional exists, and any two-colour bubble in $G'$ whose state separates these $9$ functionals contains both eight-colour fates with positive area.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Modulo $2$, a two-colour bubble has all six tally bits $P,R,XP,YP,YR,XYP$ equal to $0$, leaving the $12$ higher order-$\le2$ sums. By Lemma \ref{transfer} with $b\equiv2\pmod4$, the transfer of $X^2$ and $Y^2$ on terms linear in $e$ or $f$ carries the coefficients $\binom{e}{2}$ and $\binom{f}{2}$ modulo $2$, which depend only on $(e\bmod 4,f\bmod 4)$ and vanish identically if and only if $b=2$. Direct exact linear algebra over $\F_2$ (checked in \texttt{verify\_extensions.py}) computes $G'=\operatorname{span}\{M_{e,f}(G)\}$ and the backward functional graph $\{f\mapsto fM_{e,f}|_{G'}\}$ from $z$: for $b=2$ it gives $\dim G'=7$, $4$ reachable functionals, and a unique absorbing sink $\{\psi_3\}$; for $b\equiv6,2\pmod8$ ($b\ge6$) the set of matrices $\{M_{e,f}\bmod 2 : 0\le e,f<b\}$ depends only on $b\bmod 8$ (already realized by $0\le e,f<4$), giving $\dim G'=8$ and a single recurrent sink SCC of size $9$.
+\end{proof}
+
+\begin{corollary}\label{twokinds}
+Take the blank page. With eight colours, each white block of Conant's gasket is either in bubbles at almost every point or contains no bubble. The first kind covers $\frac{17}{40}$ of the page and the second $\frac{23}{40}$. The kind is given by the parity of
+\[
+X^2Y^2P+XY^2P+X^2YP
+\]
+in any cell of the block; even means white. $B_1$ and $B_2$ are of the second kind. A cell that is not in a white block contains points of both kinds, each in proportion at least $\frac14$.
+\end{corollary}
+
+\begin{proof}
+The fate of a single cell is part of the search over the $726$ states. A block can consist of several cells. Exactly $3182$ kinds of neighbouring pairs of cells occur, $34$ of them inside one white block, and in all $34$ the two cells have the same fate. The areas are from Theorem \ref{share}.
+\end{proof}
+
+So the points all of whose cells are crossed in the original gasket are exactly the points near which, at every scale, both eight-colour fates occur. \emph{Conant's gasket is the common boundary of the two.}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/conant_fate.png}
+\caption{(a) The white blocks of Conant's gasket at level 10, coloured by what happens there with eight colours. The fractions are the limits as the level grows, not the areas visible here. (b) How the blocks fill in with eight colours, for the $12$ largest blocks of each kind that are aligned with the grid of their own size: $20\,000$ random points per block, tested exactly at each level. Thin lines are single blocks, thick lines means. The blue kind is half white only $39$ to $46$ levels below the block.}
+\label{fig:fate}
+\end{figure}
+
+\section{How many independent colours}\label{sec:indep}
+
+Let $\ell$ be a prime. Subdivide a picture $k$ times and take one left or top side of a small cell, at a fixed position inside the original cells. By Lemmas \ref{step} and \ref{transfer} its colour modulo $\ell$, as a function of the original cell, is a fixed combination of $v$ and $h$ or of the sums $X^aY^cP$ and $X^aY^cR$. Let $U_k$ be the space of all these combinations for sides at depth at most $k$, with $v$, $h$ and the sums $X^aY^cP$, $X^aY^cR$ ($a,c\ge0$) treated as independent symbols. If $\dim U_k$ stays bounded, a finite machine computes the picture.
+
+\begin{theorem}\label{indep}
+If $\ell\nmid b(b-1)$, then $\dim U_k=k^2+k+2$ for every $k\ge0$.
+\end{theorem}
+
+So no finite machine of this kind exists when a prime of $m$ divides neither $b$ nor $b-1$. The numbers $2,4,8,14,22,32,\dots$ were found by Claude for $b=2$ and by Co-Scientist, in one of its pictures, as a law for all $b$; it also found that there is one function with leading term $X^aY^cP$ for each $a\le k$, $c<k$. The proof below explains this rectangle.
+
+Besides $v$ and $h$, the space $U_1$ contains $P$ and the $T_e$. The space $U_{k+1}$ is spanned by $U_k$ and the functions of $U_k$ (without $v$, $h$) at the children, written in the sums at the parent.
+
+\subsection*{Generating series}
+Write $s=1+x$, $t=1+y$ and
+\[
+\hat P(s,t)=\sum_{a,c\ge0}(X^aY^cP)\,x^ay^c,\qquad \hat R(s,t)=\sum_{a,c\ge0}(X^aY^cR)\,x^ay^c,\qquad
+\kappa(s)=\frac1{s-1}-\frac1{s^b-1}.
+\]
+For a function $F$ of the column alone let $\hat F(s)=\sum_a(X^aF)x^a$, so that $\hat F(s)=F(p)+x\sum_{l\ge1}F(p-l)s^{l-1}$ and $\widehat{XF}=(\hat F-F)/x$. If $G(bp+e)=F(p)$ one level later, then $\hat G(s)=s^e\hat F(s^b)$. If $G(bp+e)=\beta\,XF(p)+eF(p)$, then $G$ is the running sum of the refined $F$ minus the refined running sum of $F$, so
+\begin{equation}\label{refine}
+\hat G(s)=s^e\kappa(s)\hat F(s^b)-F(p)\Bigl(\frac1{s-1}-\frac{s^e}{s^b-1}\Bigr).
+\end{equation}
+
+\subsection*{A continued fraction}
+We work with power series in $x,y$ over $\F_\ell$. Since $\ell\nmid b$, the binomial coefficients $\binom{1/b}{i}$ lie in $\Z_\ell$ and reduce modulo $\ell$ to define the unique series $s^{1/b}=\sum_i\binom{1/b}ix^i\in\F_\ell[[x]]$ with constant term $1$ and $(s^{1/b})^b=s$. Since $\ell\nmid b-1$, the pole of $\kappa$ at $x=0$ has the invertible coefficient $1-\frac1b$. So for any power series $g$, $1/(-\kappa(s^{1/b})+g)$ is a power series divisible by $x$, and changing $g$ in a term of order $x^iy^j$ changes it only from order $x^{i+2}y^j$ on. Hence the equations
+\begin{equation}\label{cfeq}
+\lambda(s,t)=\frac1{-\kappa(s^{1/b})+\mu(s^{1/b},t)},\qquad \mu(s,t)=\frac1{-\kappa(t^{1/b})+\lambda(s,t^{1/b})}
+\end{equation}
+have exactly one solution, namely the continued fraction
+\[
+\lambda(s,t)=\cfrac1{-\kappa(s^{1/b})+\cfrac1{-\kappa(t^{1/b})+\cfrac1{-\kappa(s^{1/b^2})+\cfrac1{-\kappa(t^{1/b^2})+\cdots}}}}
+\]
+and $\lambda$ is divisible by $x$, $\mu$ by $y$. Putting $s^b$ for $s$ in the first equation and $t^b$ for $t$ in the second gives
+\begin{equation}\label{func}
+1+\kappa(s)\lambda(s^b,t)=\lambda(s^b,t)\,\mu(s,t),\qquad 1+\kappa(t)\mu(s,t^b)=\mu(s,t^b)\,\lambda(s,t).
+\end{equation}
+
+\begin{lemma}\label{invisible}
+Let $\hat R$ be any power series and $\hat P=\lambda\hat R$. Then $P=0$ and $T_e=0$ for all $e$, and the relation $\hat P'=\lambda\hat R'$ holds again at every child. So every function in $U_k$ other than $v$ and $h$ vanishes on these pairs.
+\end{lemma}
+
+\begin{proof}
+$\lambda(1,t)=0$, so $\hat P(1,t)=0$ and in particular $P=\hat P(1,1)=0$. In \eqref{refine}, applied to columns with $F=P$, the last term therefore drops out, and by \eqref{func}
+\[
+\hat T_e(s,t)=s^e\bigl(\hat R+\kappa(s)\hat P\bigr)(s^b,t)=s^e\mu(s,t)\,\hat P(s^b,t).
+\]
+Since $\mu(s,1)=0$, also $\hat T_e(s,1)=0$ and in particular $T_e=0$. Now apply \eqref{refine} to rows with $F=T_e$; again the last term drops out. With $\hat R'=t^f\hat T_e(s,t^b)$,
+\[
+\hat P'=s^et^f\hat P(s^b,t^b)+t^f\kappa(t)\hat T_e(s,t^b)=t^f\hat T_e(s,t^b)\Bigl(\frac1{\mu(s,t^b)}+\kappa(t)\Bigr)=\lambda(s,t)\hat R' .\qedhere
+\]
+\end{proof}
+
+These are formal pictures that stay invisible for ever. By Theorem \ref{none} no real picture with a coloured top edge is of this kind.
+
+\subsection*{Proof of Theorem \ref{indep}}
+Let $U_k^0$ be $U_k$ without $v$ and $h$. We show $\dim U_k^0=k(k+1)$ for $k\ge1$; for $k=0$ there is nothing to show. Call the terms $X^aY^cP$ in a function its $P$-part.
+
+\emph{Upper bound.} By \eqref{one} each step raises the order in $a$ and in $c$ by at most one, and $U_1^0$ contains only $P$, $XP$ and $R$. So only the $k(k+1)$ sums $X^aY^cP$ with $a\le k$, $c\le k-1$ occur in $P$-parts. If a function in $U_k^0$ has $P$-part $0$, it is a combination of sums $X^aY^cR$. By Lemma \ref{invisible} it vanishes for every $\hat R$, so it is $0$. Hence a function is determined by its $P$-part. By the same lemma, with $\lambda=\sum\lambda_{ij}x^iy^j$, the function with $P$-part $X^aY^cP$, if it is there, must be
+\begin{equation}\label{uac}
+u_{a,c}=X^aY^cP-\sum_{i\le a,\,j\le c}\lambda_{a-i,c-j}\,X^iY^jR .
+\end{equation}
+
+\emph{Lower bound.} We show by induction on $k$ that all $u_{a,c}$ with $a\le k$, $c\le k-1$ are in $U_k$. For $k=1$ these are $P$ and $T_0/\beta$. Suppose it holds for $k$. ``Lower'' terms below are sums $X^iY^jP$ with $i\le a$, $j\le c$ other than the one displayed.
+\begin{itemize}
+\item $u_{0,k-1}=Y^{k-1}P$, because $x$ divides $\lambda$. Its values at the children with $e=1$ and $e=0$ differ by the fine $Y^{k-1}$ applied to $P'(e=1)-P'(e=0)=\beta YP+fP$, which by Lemma \ref{transfer}(a) is $\beta b^{k-1}Y^kP$ plus lower terms. This gives $u_{0,k}$.
+\item $u_{k,0}$ is $X^kP$ plus sums $X^iR$. Its values at the children with $f=1$ and $f=0$ differ by the fine $X^k$ applied to $T_e$, with $P$-part $\beta b^kX^{k+1}P$ plus lower terms. This gives $u_{k+1,0}$.
+\item At any child, $u_{a,c}$ has $P$-part $\beta^2b^{a+c}X^{a+1}Y^{c+1}P$ plus lower terms. Taking $(k,0),\dots,(k,k-2)$, then $(0,k-1),\dots,(k,k-1)$ in this order gives the remaining $u_{k+1,1},\dots,u_{k+1,k-1}$ and $u_{1,k},\dots,u_{k+1,k}$, since at each step the lower terms are already available.
+\end{itemize}
+All the coefficients used are invertible because $\ell\nmid b(b-1)$.\qed
+
+\medskip
+The count is attained by actual pictures: on a large enough grid with $v=0$, $P=1$ in the first cell and $P=0$ elsewhere, all $X^aY^cP$ are independent, and $h,v$ separate cleanly. In fact, the full count is already attained on the blank page itself, and the blank-page picture modulo $\ell$ is not $b$-automatic.
+
+\begin{theorem}\label{blank_indep}
+Let $b\ge2$ and let $\ell$ be a prime with $\ell\nmid b(b-1)$. On the blank page (viewed as an infinite quadrant by prefix stability), the entire family $\{v,h\}\cup\{X^aY^cP,\,X^aY^cR : a,c\ge0\}$ is linearly independent over $\F_\ell$. Consequently:
+\begin{enumerate}
+\item[(i)] For every $k\ge0$, the restriction of $U_k$ to the blank page has full dimension $k^2+k+2$.
+\item[(ii)] The two-dimensional $b$-kernel of $(v,h)\bmod\ell$ on the blank page spans an infinite-dimensional $\F_\ell$-vector space; in particular, the blank-page picture modulo $\ell$ is not $b$-automatic.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+At level $1$ the top-left cell $(0,0)$ keeps the frame $(v,h)=(1,1)$ of level $0$. Because the pen rule is causal left-to-right and top-to-bottom, level $n$ coincides with the top-left $[0,b^n)^2$ prefix of level $n+1$, defining a single quadrant $(v(p,q),h(p,q))_{p,q\ge0}$ invariant under one subdivision. Form the bivariate generating series $\mathcal{P}(x,y)=\sum_{p,q\ge0}P(p,q)x^py^q$ and $\mathcal{R}(x,y)=\sum_{p,q\ge0}R(p,q)x^py^q$ in $\F_\ell[[x,y]]$, both with constant term $1$.
+
+Set $U=x/(1-x)$ and $V=y/(1-y)$. By definition of $P$, $R$, $X$, and $Y$, the generating series of $h$, $v$, $X^aY^cP$, and $X^aY^cR$ are $(1-y)\mathcal{P}$, $(1-x)\mathcal{R}$, $U^aV^c\mathcal{P}$, and $U^aV^c\mathcal{R}$. Any linear relation $\alpha v+\beta h+\sum c_{a,c}X^aY^cP+\sum d_{a,c}X^aY^cR=0$ on the blank page therefore reads
+\[
+\bigl(\beta(1-y)+A(U,V)\bigr)\mathcal{P}(x,y)+\bigl(\alpha(1-x)+B(U,V)\bigr)\mathcal{R}(x,y)=0
+\]
+for polynomials $A,B\in\F_\ell[U,V]$. Since $1-y=(1+V)^{-1}$ and $U,V$ are algebraically independent over $\F_\ell$, $\beta(1-y)+A(U,V)=0$ forces $\beta+(1+V)A(U,V)=0$ in $\F_\ell[U,V]$, hence $\beta=0$ (at $V=-1$) and $A=0$; similarly $\alpha(1-x)+B(U,V)=0$ forces $\alpha=0$ and $B=0$. Because $\mathcal{P},\mathcal{R}\ne0$ in the domain $\F_\ell[[x,y]]$, any nontrivial relation makes $F(x,y):=\mathcal{P}(x,y)/\mathcal{R}(x,y)$ rational in $\F_\ell(x,y)$.
+
+We show $F(x,y)\notin\F_\ell(x,y)$. Let $\sigma_0(z)=(1-z^b)/(1-z)$ and $r(z)=(1-z)^{-1}-(1-z^b)^{-1}=Q(z)/(1-z^b)$, where $Q(z)=z+z^2+\dots+z^{b-1}$. Summing the one-step rule \eqref{one} for $R(bp+e,bq+f)=T_e(p,q)=R(p,q)+(b-1)XP(p,q)+eP(p,q)$ over $p,q\ge0$ and $0\le e,f<b$, and using $(b-1)\sigma_0(x)\frac{x^b}{1-x^b}+\sum_{e=0}^{b-1}ex^e=\sigma_0(x)r(x)$, gives
+\[
+\mathcal{R}(x,y)=\sigma_0(x)\sigma_0(y)\bigl(\mathcal{R}(x^b,y^b)+r(x)\mathcal{P}(x^b,y^b)\bigr).
+\]
+Likewise, since $T_e(p,q)=R(bp+e,bq+f)$ is independent of $f$, summing $P(bp+e,bq+f)=P(p,q)+(b-1)YT_e(p,q)+fT_e(p,q)$ gives $\mathcal{P}(x,y)=\sigma_0(x)\sigma_0(y)\mathcal{P}(x^b,y^b)+r(y)\mathcal{R}(x,y)$. Dividing by $\mathcal{R}(x,y)$ and eliminating $\sigma_0(x)\sigma_0(y)$ yields the Mahler continued-fraction equation
+\begin{equation}\label{mahler_cf}
+\frac{1}{F(x^b,y^b)}=\frac{1}{F(x,y)-r(y)}-r(x).
+\end{equation}
+
+Suppose for contradiction that $F(x,y)\in K(y)$, where $K=\F_\ell(x)$. Write $F(x,y)=B(y)/A(y)$ with $A,B\in K[y]$ coprime, and let $D_y=\max(\deg_y A,\deg_y B)$. Expand in the uniformizer $t=1-y$ over $K$: $F(x,1-t)=c(x)t^m+O(t^{m+1})$ with $c(x)\in K^\times$ and $m\in\Z$. Because $\ell\nmid b(b-1)$, we have $1-y^b=bt+O(t^2)$ with $b\ne0$ in $\F_\ell$, and $r(1-t)=\frac{b-1}{b}t^{-1}+O(1)$ with $\frac{b-1}{b}\in\F_\ell^\times$. Substituting $(x,y)\mapsto(x^b,y^b)$ into the rational form of $F$ gives $F(x^b,y^b)=c(x^b)b^mt^m+O(t^{m+1})$, so the left-hand side of \eqref{mahler_cf} has $t$-order $-m$ and leading coefficient $c(x^b)^{-1}b^{-m}$. Meanwhile $r(x)\in K^\times$ has $t$-order $0$ and $x$-order $1$:
+\begin{itemize}
+\item If $m\ge0$, then $F-r(y)$ has $t$-order $-1$, so the right-hand side of \eqref{mahler_cf} is $-r(x)+O(t)$ of $t$-order $0$. Thus $m=0$ and $c(x^b)^{-1}=-r(x)$, impossible since $\operatorname{ord}_{x=0}(c(x^b)^{-1})\in b\Z$ whereas $\operatorname{ord}_{x=0}(-r(x))=1\notin b\Z$.
+\item If $m\le-2$, then $F-r(y)$ has $t$-order $m$, so the right-hand side is $-r(x)+O(t^2)$ of $t$-order $0\ne-m$, impossible.
+\end{itemize}
+Hence $m=-1$, so the left-hand side of \eqref{mahler_cf} has $t$-order $+1$. Unless $c(x)=\frac{b-1}{b}$, $F-r(y)$ would still have $t$-order $-1$ and the right-hand side would have $t$-order $0\ne1$. Thus $m=-1$ and $c(x)=\frac{b-1}{b}$.
+
+Now compare $y$-degrees in $K(y)$, where $\deg_y(N/D)=\max(\deg_y N,\deg_y D)$ for coprime $N,D\in K[y]$. By B\'ezout's identity in $K[y]$ applied to $U(x,y)A(x,y)+V(x,y)B(x,y)=1$, applying the injective endomorphism $(x,y)\mapsto(x^b,y^b)$ preserves coprimality of $A(x^b,y^b)$ and $B(x^b,y^b)$, so $\deg_y(1/F(x^b,y^b))=bD_y$. On the right-hand side of \eqref{mahler_cf}, $H\mapsto H^{-1}-r(x)$ preserves $\deg_y$, so $bD_y=\deg_y(F(x,y)-r(y))$. Since $m=-1$, write $A(y)=(1-y)\tilde A(y)$ with $\tilde A(1)\ne0$, and $1-y^b=(1-y)\sigma_0(y)$ with $\sigma_0(1)=b\ne0$. Then
+\[
+F(x,y)-r(y)=\frac{B(y)\sigma_0(y)-\tilde A(y)Q(y)}{(1-y)\tilde A(y)\sigma_0(y)}.
+\]
+Because $B(1)/\tilde A(1)=c(x)=\frac{b-1}{b}=Q(1)/\sigma_0(1)$, the factor $1-y$ divides the numerator in $K[y]$. After cancelling $1-y$, the numerator has $y$-degree at most $\max(\deg_y B+b-1,\,\deg_y A-1+b-1)-1\le D_y+b-2$, and the denominator $\tilde A(y)\sigma_0(y)$ has $y$-degree $\deg_y A+b-2\le D_y+b-2$. Therefore $bD_y\le D_y+b-2$, i.e. $(b-1)D_y\le b-2<b-1$, forcing $D_y=0$, which contradicts $m=-1$.
+
+This proves linear independence of $\{v,h\}\cup\{X^aY^cP,X^aY^cR\}$. Part (i) follows immediately from Theorem \ref{indep}. For (ii), by prefix stability the depth-$k$ side functions $(p,q)\mapsto v(b^kp+r,b^kq+s)$ and $h(b^kp+r,b^kq+s)$ ($0\le r,s<b^k$) are precisely the generators of $U_k$ restricted to the blank page, so the $\F_\ell$-span of the $b$-kernel contains $U_k|_{\text{blank page}}$ of dimension $k^2+k+2\to\infty$; hence the $b$-kernel is infinite.
+\end{proof}
+
+There is an independent check of \eqref{uac}. For the plate in Figure \ref{cs:13} Co-Scientist worked out the functions $u_{a,c}$ from drawings of the blank page, independently of the series. For $(b,\ell)=(2,3)$, $(2,5)$, $(3,5)$ and $k\le4$ these are $60$ functions, and every coefficient agrees with $\lambda$.
+
+For $b=2$ the edge of the series is $\lambda(s,1)=-x/\sqrt{1+x}$. Modulo small primes the coefficients of $\lambda$ look random (Figure \ref{pl:lambda}). When $\ell\mid b(b-1)$ the dimension stops growing. In all cases tried it stops at $4$ if $\ell\mid b-1$, at $6$ if $\ell\mid b$ and $\ell$ is odd or $4\mid b$, and at $8$ if $\ell=2$ and $b\equiv2\pmod4$.
+
+\section{Open questions}\label{sec:open}
+
+Several questions originally raised here---existence of bubbles for all $m=2^k$ in the exceptional family (Theorem \ref{exceptional_exist}), the binomial mechanism separating $b=2$ from $b\equiv2\pmod4$, $b\ge6$ in the fate law (Proposition \ref{fate_split}), full blank-page linear independence and non-$b$-automaticity for $\ell\nmid b(b-1)$ (Theorem \ref{blank_indep}), existence and uniqueness of the universal conserved parity $\Phi_K$ (Theorem \ref{phi_k_unique}), and McIlroy's symmetric patches and colour-symmetric trains (Proposition \ref{d2_sym})---have now been proved in the sections above. The genuinely open questions that remain are:
+
+\begin{enumerate}
+\item \emph{Decay of bubble area in the exceptional family.} For $b=2$, does the share $\mu(2,2^k)$ of bubbles with $2^k$ colours tend to $0$ as $k\to\infty$? Equivalently, is the $2$-adic valuation of the integer $z$ bounded almost everywhere? The exact values suggest $\mu(2,2^k)\approx0.8553\cdot2^{-(k-2)}$. Although bubbles are now proved to exist for every $k\ge3$ (Theorem \ref{exceptional_exist}) and every nonzero $6$-bit tally state in the $48$-state recurrent class modulo $2$ escapes with probability in $[\frac14,\frac34]$, a single sum of arbitrarily high order can remain even with probability arbitrarily close to $1$, blocking a naive Lebesgue-density contradiction.
+\item \emph{Full machine-checked formalization.} Lean~4 proofs of Theorems \ref{shapes}, \ref{none}, \ref{fill}, \ref{exception}, \ref{fate}, \ref{indep}, \ref{exceptional_exist}, \ref{phi_k_unique}, and \ref{blank_indep}, together with local compilation of \texttt{ConantExtensions.lean} (Appendix \ref{app:lean}).
+\item \emph{Priority and other label groups.} What have Terlep and Conant proved about other label groups? Nothing from their collaboration has been publicly released yet, and any claim of novelty for the results on colours should wait for that comparison.
+\end{enumerate}
+
+\section{How this was done, and how far to trust it}\label{sec:how}
+
+\subsection*{Who did what}
+Justin Candler took up Conant's question, chose the directions, ran the Co-Scientist sessions and asked for the pictures that led to Section \ref{sec:fate} and Theorem \ref{indep}. Claude wrote the proofs unless stated otherwise, the programs, most figures and this text. Google's AI Co-Scientist refereed Theorems \ref{shapes}, \ref{families}, \ref{none}, \ref{exception}, Lemma \ref{z} and Corollary \ref{late}. It also found
+\begin{itemize}
+\item the origin of the factor $5$ in $\frac{17}{40}$, Proposition \ref{odd} with its proof, and part (b) of Proposition \ref{unequal};
+\item the case $j=1$ of Theorem \ref{fate} on the blank page, with the formula in Corollary \ref{twokinds} and a proof by three conserved quantities, and that it fails for some doodles;
+\item the nine classes and waits of Theorem \ref{wait}, the corner contacts, the comparison with the carpet, the counts $552$ and $52$, and the gaps along the edge;
+\item the pattern of Theorem \ref{indep} for general $b$, with its rectangle of leading terms;
+\item the proofs and exact checks of Proposition \ref{d2_sym} (symmetric patches and colour-symmetric trains), Lemma \ref{deficit_val}, Theorem \ref{exceptional_exist} (universal bubble existence in the exceptional family), Theorem \ref{phi_k_unique} (existence and uniqueness of $\Phi_K$), Proposition \ref{fate_split} (fate-law split), and Theorem \ref{blank_indep} (full blank-page independence and non-$b$-automaticity), together with \texttt{verify\_extensions.py} and the uncompiled draft \texttt{ConantExtensions.lean}.
+\end{itemize}
+Claude checked each of the earlier items with separate programs.
+
+\subsection*{Support for each result}
+Table \ref{ledger} lists it. No person has checked any of the mathematics.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{What each result rests on. ``AI referee'' means that Co-Scientist examined it as a hostile referee.}
+\label{ledger}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}@{}}
+\toprule
+Result & Basis & Checked by \\
+\midrule
+Persistence, \ref{main}, \ref{blocks} & Proof by hand & Lean (forward half) \\
+Shaving, size, shapes, waits, \ref{shave}--\ref{shape} & Finite exact computations & Claude; partly AI referee \\
+Counting facets, \ref{count} & Proof plus finite check & Proved in Lean by others \\
+Inventory and families of facets, \ref{shapes}, \ref{families} & Proof plus 260 types; survey of $G_{15}$ & AI referee (statements); repaired proof: Claude only \\
+Symmetric patches and trains, \ref{d2_sym} & Algebraic proof plus exact $G_7$ check & AI referee (\texttt{verify\_extensions.py}); Lean draft uncompiled \\
+No bubbles, \ref{none}--\ref{unequal} & Proof by hand & Both AI systems; Lean for $b=3$, $m=2$ \\
+Bubbles fill the page, \ref{forced}, \ref{fill} & Proof plus finite checks & Claude only \\
+Dimensions for $m=b\le7$, \ref{dims} & Partly numerical & Claude only \\
+Cut and paste, \ref{graft} & Proof by hand & 600 random tests \\
+Exceptional family, \ref{z}, \ref{exception} & Proof plus finite checks & AI referee, on an outline \\
+Universal bubble existence, \ref{deficit_val}, \ref{exceptional_exist} & Proof by hand plus period-16 mod 4 check & AI referee (\texttt{verify\_extensions.py}) \\
+Conserved parity $\Phi_K$, \ref{phi_k_unique} & Proof by hand plus $13\times13$ check ($K\le16$ checked) & AI referee (\texttt{verify\_extensions.py}); Lean draft uncompiled \\
+$\frac{17}{40}$, \ref{share} & Exact computation & Both AI systems, by different methods \\
+Other exact shares, \ref{fractions} & Exact computation & New prime; AI referee's decimals agree for $(6,8)$, $(2,16)$ \\
+Odd residues, \ref{odd} & AI referee's proof & Claude only \\
+Fate law and split, \ref{fate}, \ref{fate_split}, \ref{twokinds} & Proof plus exact computations & $j=1$: both AI systems; $j\ge2$: Claude; split: AI referee \\
+Independent colours and blank page, \ref{indep}, \ref{blank_indep} & Proof by hand (Mahler CF irrationality) & \ref{indep}: Claude; \ref{blank_indep}: AI referee (\texttt{verify\_extensions.py}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{What went wrong on the way}
+The list is here because the same traps are easy to fall into again.
+\begin{itemize}
+\item The first model of the rule stopped each ray at the first line it met. Conant's rays go on.
+\item An early table said that all white blocks shrink to nothing. Its code had rows and columns swapped.
+\item We expected bubbles to fill the page whenever every prime of $m$ divides $b$. The case $b=2$, $m=8$ refuted that.
+\item A one-sentence version of Theorem \ref{exception} left out sums of order $3$ and up, and was false for $m\ge16$. The AI referee found the counterexample.
+\item The first proof of Theorem \ref{shapes} had a real gap: the type of a facet did not record the exponent when only one side was shortened. Eight types are affected. The AI referee and Claude found it independently. The repaired search gives the same $260$ types.
+\item The count of regions was first claimed as ours. Others had proved it weeks earlier.
+\item A test of Theorem \ref{fate} seemed to refute it. The test was wrong: white blocks need not line up with the grid of their own size, and four runs had started outside their block.
+\end{itemize}
+
+\subsection*{What would overturn the conclusions}
+Theorems \ref{main} and \ref{blocks} would fall only with the model of the rule. A program of Conant's own, from the OEIS entry, was ported and agrees with it segment by segment for stages 2 to 20, and Sigrist's published counts agree through stage 42. The results most exposed to error are the repaired proof of Theorem \ref{shapes}, the reduction to $j=2$ in Theorem \ref{fate} and the proof of Theorem \ref{indep}. A single facet of another shape, a white block with both eight-colour fates, or a wrong dimension $k^2+k+2$ would refute them.
+
+\subsection*{Earlier work}
+McIlroy \cite{M} found recurrences for the drawn segments in 2020 and wrote the 2023 report on which Section \ref{sec:facets} builds. The search for prior work covered the OEIS entries, Open Math Agents, and web and literature searches by both AI systems on 30 and 31 December 2026. It found nothing on the inventory of shapes beyond McIlroy's report, and nothing on the results about colours except the mention of Terlep's work. That search was not exhaustive.
+
+\begin{thebibliography}{99}
+\bibitem{bhmv} V. Bruy\`ere, G. Hansel, C. Michaux and R. Villemaire, \emph{Logic and $p$-recognizable sets of integers}, Bull. Belg. Math. Soc. \textbf{1} (1994), 191--238.
+\bibitem{talk} J. Conant, \emph{A fractal gasket construction}, talk at G4G16, February 2026 (video, G4G Celebration).
+\bibitem{terlep} J. Conant, post on LinkedIn about work with Art Terlep, 2026 (after G4G16). Seen only in excerpt.
+\bibitem{eppie} \emph{oeis-proofs}, \url{https://github.com/Eppie/oeis-proofs}, file \texttt{proofs/A328078-notes.md}.
+\bibitem{mw} R. D. Mauldin and S. C. Williams, \emph{Hausdorff dimension in graph directed constructions}, Trans. Amer. Math. Soc. \textbf{309} (1988), 811--829.
+\bibitem{M} M. D. McIlroy, \emph{Reasoning about the Conant Gasket}, Dartmouth Computer Science Technical Report TR2023-1003, 2023.
+\bibitem{oeis} OEIS Foundation, \emph{Sequence A328078}, \url{https://oeis.org/A328078}, with programs and tables by J. Conant, N. J. A. Sloane and R. Sigrist.
+\bibitem{oma} \emph{Open Math Agents}, \url{https://github.com/lefttosolve2/open-math-agents}, files \texttt{proofs/oeis-a328078.lean} and \texttt{proofs/oeis-a328079.lean}; discussion in issue 293822.
+\bibitem{whyburn} G. T. Whyburn, \emph{Topological characterization of the Sierpi\'nski curve}, Fund. Math. \textbf{45} (1958), 320--324.
+\end{thebibliography}
+
+\appendix
+
+\section{The machine-checked core}\label{app:lean}
+
+The file \texttt{Conant.lean} (Lean 4.15, core library only) defines the pen rule by toggling at each drawn segment, and proves:
+\begin{itemize}
+\item \texttt{never\_crossed}: if the six parities of a cell are even, no piece of any line is ever drawn strictly inside it, at any later level;
+\item \texttt{B1\_persists}, \texttt{B2\_persists}: this holds for $B_1$ and $B_2$;
+\item \texttt{Thirds.every\_cell\_crossed}: with thirds in place of halves, every cell is crossed at the next level.
+\end{itemize}
+Lean reports only the standard axioms \texttt{propext} and \texttt{Quot.sound}. The file uses the running sums that include the last row and column in place of the strict ones here. The two tallies vanish together: if $Q$ and $A$ are $XP$ and $YP$ with the last term included, then $Q=XP+P$, $A=YP+P$, and similarly for the others.
+
+A companion file \texttt{ConantExtensions.lean} (also written for Lean 4.15, core library only, zero \texttt{sorry}) formalizes the finite-algebraic and combinatorial cores of the extension results: the $D_2$ intertwiners $\sigma_X, \sigma_Y, \sigma_{XY}$ on the $6$-bit tally system, uniqueness of zero shift, closure of the edge-invariant defect orbits $\mathcal{O}_V$, $c_H$, and $\mathcal{O}_{H,1}$ (Proposition \ref{d2_sym}), invariance of $\psi_3$ for $b=2$ versus its failure when $\binom{e}{2}$ or $\binom{f}{2}$ is odd (Proposition \ref{fate_split}), and the preimage bijection underlying $\Phi_K$ (Theorem \ref{phi_k_unique}). Because no \texttt{lean} binary is installed in the current sandbox environment, \texttt{ConantExtensions.lean} has not yet been compiled or machine-checked by Lean and remains awaiting local verification under \texttt{leanprover/lean4:v4.15.0}. Nothing else in this paper has been formalized.
+
+\section{Programs}\label{app:prog}
+
+All programs are in the branch \texttt{conant-gasket} of the repository \texttt{nousentllc/Nous-Math}, folder \texttt{conant-gasket/3-checks}, with their expected output.
+\begin{center}
+\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.62\textwidth}@{}}
+\toprule
+Program & What it checks \\
+\midrule
+\texttt{check\_against\_conant.py} & our model against Conant's program and Sigrist's counts \\
+\texttt{verify\_bubbles.py} & Sections \ref{sec:persist} and \ref{sec:geom}: \ref{main}--\ref{size}, \ref{shape} \\
+\texttt{verify\_facets.py}, \texttt{survey\_g15.c} & Section \ref{sec:facets} \\
+\texttt{verify\_odd.py} & \ref{tally}, \ref{cf}, \ref{forced}, \ref{fill}, \ref{dims}, \ref{graft} \\
+\texttt{verify\_classification.py} & \ref{transfer}, \ref{finite}, \ref{none}, \ref{late}, \ref{fill}, \ref{share} \\
+\texttt{verify\_shares.py} & \ref{z}, \ref{exception}, \ref{share} and the table of shares \\
+\texttt{verify\_attacks.py} & the strip step of \ref{shapes}, the remark after \ref{share}, \ref{exception} for $b\ge6$, \ref{odd} \\
+\texttt{verify\_fate.py} & \ref{wait}, the contacts in \ref{shape}, \ref{fate}, \ref{twokinds} \\
+\texttt{verify\_independent.py} & Section \ref{sec:indep} \\
+\texttt{verify\_extensions.py} & \ref{d2_sym}, \ref{exceptional_exist}, \ref{phi_k_unique}, \ref{fate_split}, \ref{blank_indep} (exact modular/integer checks) \\
+\texttt{compare\_rectangle.py} & \eqref{uac} against the functions measured by Co-Scientist \\
+\texttt{verify\_unequal.py} & \ref{unequal}, drawn directly from the pen rule \\
+\texttt{exact\_shares.py} & \ref{fractions} \\
+\texttt{make\_plates.py} & draws Figures \ref{fig:gasket}, \ref{fig:facets} and \ref{pl:family}--\ref{pl:lambda} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Visual appendix}\label{app:visual}
+
+The first seven plates were made for this paper. The rest were made by Google's AI Co-Scientist on 31 December 2026, at the author's request. Pictures by Conant, Sloane, Sigrist and Fathauer are not reproduced; they can be seen at \cite{oeis}.
+
+\plate{0.93}{plate_family.png}{The family. Rows: the number of parts into which each gap is cut. Columns: the number of pen colours. The titles state the classification of Theorem \ref{classification}, not what is visible at this depth.\label{pl:family}}
+\plate{0.93}{plate_nine.png}{The nine kinds of crossed cell of Theorem \ref{wait}, at level 9. Light cells are close to a white block in time: the lightest have two white children.\label{pl:nine}}
+\plate{0.93}{plate_tree.png}{The same nine classes as a family tree. The whole page is the centre, ring $n$ holds the cells of level $n$, and the four children of a cell sit next to each other outside it. Pale wedges are white blocks with all their descendants. The two widest are $B_1$ and $B_2$.\label{pl:tree}}
+\begin{figure}[p]\centering
+\includegraphics[width=0.93\textwidth]{figures/plate_tapestry.png}
+\caption{Inside $B_1$ and $B_2$ with eight colours, six levels in. Only even colours occur, no part ever becomes permanently white, and the two patterns differ.}\label{pl:tapestry}
+\vspace{1.2em}
+\includegraphics[width=0.93\textwidth]{figures/plate_growth.png}
+\caption{The part of the page that is white for ever, by level, for $b=2$: $40\,000$ random points, tested exactly at each level. Thin lines are the limits.}\label{pl:growth}
+\end{figure}
+\begin{figure}[p]\centering
+\includegraphics[width=0.9\textwidth]{figures/plate_spectrum.png}
+\caption{Why the number of regions and the dimension share a constant. Left: the roots of $p(x)$, the factor of degree $7$ in Barker's formula, and of $p(-x)$. Right: squaring folds them onto the seven roots of $q(y)$, which are eigenvalues of the $77\times77$ matrix. The largest is $\lambda=3.8494$, and $\log_2\lambda$ is the dimension.}\label{pl:spectrum}
+\vspace{1.2em}
+\includegraphics[width=0.62\textwidth]{figures/plate_lambda.png}
+\caption{Coefficients of the series $\lambda$ of Section \ref{sec:indep} modulo small primes, to order $162$. White is $0$. Apart from the first few rows and columns no pattern is visible.}\label{pl:lambda}
+\end{figure}
+
+\plate{0.98}{cosci_flow.png}{Co-Scientist: ``Quantized fluid-tensor fields''. A: mean wait until a cell is in a white block. B: chance that a point ends in a bubble with eight colours. C: the nine waits as vertical stripes, which led to Theorem \ref{wait}. D: the numbers $k^2+k+2$ of Theorem \ref{indep}. The values in A and B are exact; the streamlines follow smoothed versions and have no meaning for the gasket itself. Comparing A with B led to Section \ref{sec:fate}.\label{cs:flow}}
+\plate{0.98}{cosci_tree.png}{Co-Scientist: the tree of cells in the Poincar\'e disk, levels 0 to 5. A: the nine classes of Theorem \ref{wait}, with branches cut off at white blocks. B: the chance of ending in a bubble with eight colours. $B_1$ and $B_2$ are cut off in A and have chance $0$ in B.\label{cs:tree}}
+\plate{0.98}{cosci_entropy.png}{Co-Scientist: A: the nine classes at level 8. B: how much the full kind of a cell still tells once its class is known, in bits, for tiles of $4\times4$ cells. Over the $52\,700$ crossed cells the $77$ kinds carry $5.86$ bits, of which the class accounts for $2.83$. We recomputed these three numbers.\label{cs:entropy}}
+\plate{0.98}{cosci_horizon.png}{Co-Scientist: how many independent functions are visible on the blank page through a window of $w\times w$ cells. The white line marks the smallest window that shows them all. In A and C it is $w=k+1$ for $k\ge1$, the least conceivable, because $w^2\ge k^2+k+2$ is needed. In B one window falls short ($k=3$, $w=4$).\label{cs:horizon}}
+\plate{0.80}{cosci_00.png}{Co-Scientist: overview terminal with the picture for eight colours, the rule as matrices, the shares and part of the Lean file. Theorem numbers in this and the following plates refer to earlier notes, not to this paper.\label{cs:00}}
+\plate{0.98}{cosci_01.png}{Co-Scientist, page 1: cut and paste (Theorem \ref{graft}) and forced bubbles (Theorem \ref{forced}).\label{cs:01}}
+\plate{0.98}{cosci_02.png}{Co-Scientist, page 2: where $\frac{17}{40}$ comes from. The map shows the chance of ending in a bubble with eight colours; it takes $13$ values.\label{cs:02}}
+\plate{0.98}{cosci_03.png}{Co-Scientist, page 3: the induction in Theorem \ref{none} as a triangular system, and a doodle with a bubble for $b=4$, $m=3$.\label{cs:03}}
+\plate{0.98}{cosci_04.png}{Co-Scientist, page 4: the shaving of $B_1$ (Theorem \ref{shave}) and the shapes of new white blocks (Theorem \ref{shape}).\label{cs:04}}
+\plate{0.98}{cosci_05.png}{Co-Scientist, page 5: eigenvalues and growth rates. The page calls Barker's formula a conjecture; it has been proved (Theorem \ref{count}).\label{cs:05}}
+\plate{0.98}{cosci_06.png}{Co-Scientist, page 6: thirds with an on/off pen, and colours as numerators of continued fractions (Corollary \ref{cf}).\label{cs:06}}
+\plate{0.98}{cosci_07.png}{Co-Scientist, page 7: $B_1$ and $B_2$ with eight colours, compared line by line.\label{cs:07}}
+\plate{0.98}{cosci_08.png}{Co-Scientist, page 8: which white blocks survive as the number of colours doubles. The lower curves are for a fixed small level, not limits.\label{cs:08}}
+\plate{0.98}{cosci_09.png}{Co-Scientist, page 9: white blocks that touch at corners (Theorem \ref{shape}).\label{cs:09}}
+\plate{0.98}{cosci_10.png}{Co-Scientist, page 10: the $52$ patterns of a $2\times2$ block that occur, with the machine as matrices.\label{cs:10}}
+\plate{0.98}{cosci_11.png}{Co-Scientist, page 11: Sloane's nested lattices, the corner cells that count regions (Theorem \ref{count}), and the gaps along the bottom edge.\label{cs:11}}
+\plate{0.98}{cosci_12.png}{Co-Scientist, page 12: what happens when one part of the rule is changed.\label{cs:12}}
+
+\plate{0.98}{cosci_13.png}{Co-Scientist, page 13: the $k(k+1)$ functions of Theorem \ref{indep} as a rectangle. The arrows lead to the sums $X^iY^jR$ that belong to $X^2YP$ for $b=2$, $\ell=5$. Their coefficients $4,2,1$ are those of the series $-\lambda$ in \eqref{uac}.\label{cs:13}}
+\plate{0.98}{cosci_14.png}{Co-Scientist, page 14: the $77$ kinds of cell gathered into nine classes (Theorem \ref{wait}), and Barker's roots being squared (compare Figure \ref{pl:spectrum}).\label{cs:14}}
+\plate{0.98}{cosci_15.png}{Co-Scientist, page 15: the $726$ states for eight colours come in mirror pairs that differ only in the parity of $z$; their chances of ending in a bubble add up to $1$. On the left, a state of an arbitrary doodle in which $Y^2R$ is the only odd sum: it splits into halves with opposite fates (Section \ref{sec:fate}).\label{cs:15}}
+
+\end{document}

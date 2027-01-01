@@ -1,0 +1,34 @@
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+3c5656a96b03845c72760e0b3cfbe2ff82af24b01456b4bf9a8d93b1fa0b5b15  Permanent.lean
+6ecd4d01db88333b2dc2096d18ab37036326f013d142c875f46016927d76b9fd  Corner.lean
+24592e1bc9602e24866fc147d6fbb1fdeff4eaad4a626f8c795c31e3a3229e73  Audit.lean
+9380c67ea09619a8d7084dca8c7169cbb32f37c001d3d74a9a6b72cc6b89888d  Crosscheck.lean
+32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e  lean-toolchain
+replaying Permanent
+replaying Corner
+ConantLift.closed : trap.all test = true
+'ConantLift.closed' depends on axioms: [propext, Classical.choice]
+ConantLift.inv (s : State) (hs : inside s = true) : permanent s
+'ConantLift.inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConantLift.quaternion : permanent (cell true true 211 143)
+'ConantLift.quaternion' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConantLift.reflectionTop : permanent (cell false true 211 143) ∧ permanent (cell false true 70 216)
+'ConantLift.reflectionTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConantLift.rotationTop :
+  permanent (cell true false 213 135) ∧ permanent (cell true false 216 140) ∧ permanent (cell true false 216 141)
+'ConantLift.rotationTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+CyclicCorner.readout (d : Nat) (t : CyclicCorner.Tensor) :
+  CyclicCorner.sweep (List.replicate d true) (CyclicCorner.sweep (List.replicate d false) t)
+      (List.replicate d CyclicCorner.Index.lo) =
+    t (List.replicate d CyclicCorner.Index.hi)
+'CyclicCorner.readout' depends on axioms: [propext, Quot.sound]
+CyclicCorner.exposed (d : Nat) (a b c : CyclicCorner.Tensor)
+  (zeroStep : CyclicCorner.SameLow d b (CyclicCorner.sweep (List.replicate d false) a))
+  (oneStep : CyclicCorner.SameLow d c (CyclicCorner.sweep (List.replicate d true) b)) :
+  c (List.replicate d CyclicCorner.Index.lo) = a (List.replicate d CyclicCorner.Index.hi)
+'CyclicCorner.exposed' depends on axioms: [propext, Quot.sound]
+Matched 300 central basis images and 128 quotient images.
+87b02b09b864f605f1cb1d8f8a3dd09b3190bb4c5d662aabff2cc5f3081a0d55  proofs.jsonl
+Lean default kernel accepts the solution
+[anonymous]:thmDecl ConantLift.closed._proof_1_1: lean4lean took 6108
+checked 1271 declarations

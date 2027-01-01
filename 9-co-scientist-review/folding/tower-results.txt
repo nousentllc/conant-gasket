@@ -1,0 +1,3 @@
+Digit count 2 minimum ratio 8683/9132
+Digit count 4 minimum ratio 8683/9132
+Full binary span, higher-layer transitions and line survival passed.

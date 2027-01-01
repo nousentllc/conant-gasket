@@ -1,0 +1,13 @@
+Both diagonal carrier spaces reset on 00010011010111000000010011010111
+Q8 h=i v=j closed nonzero orbit of size 256 at 110000010010
+Depth 8 finite 1 permanent 1 [(211, 143)]
+Depth 9 finite 10 permanent 10 
+Depth 10 finite 1564 permanent 89 
+D4 h=s v=r closed nonzero orbit of size 256 at 01111011
+Depth 8 finite 2 permanent 2 [(211, 143), (70, 216)]
+Depth 9 finite 18 permanent 18 
+Depth 10 finite 1628 permanent 157 
+D4 h=r v=s closed nonzero orbit of size 256 at 11110110
+Depth 8 finite 3 permanent 3 [(213, 135), (216, 140), (216, 141)]
+Depth 9 finite 34 permanent 34 
+Depth 10 finite 1583 permanent 241 

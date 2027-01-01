@@ -1,0 +1,9 @@
+variant_id,label,b,m,drawn_edge_frac,blank_cells_l6,blank_share_l6,forced_128_surviving,l6_regions
+conant_blank,"Conant Toggle (b=2,m=2) - Blank",2,2,0.50632,540,0.13184,16,1201
+conant_doodle_l1,"Conant Toggle (b=2,m=2) - Level-1 Doodle",2,2,0.46482,540,0.13184,16,1201
+horiz_first_blank,"Horizontal-First (b=2,m=2) - Blank",2,2,0.50632,540,0.13184,2,1201
+simul_blank,"Simultaneous V+H (b=2,m=2) - Blank",2,2,0.31628,2333,0.56958,8,969
+mod3_blank,"Conant Mod-3 (b=2,m=3) - Blank",2,3,0.68491,4,0.00098,1,2007
+mod3_doodle_l1,"Conant Mod-3 (b=2,m=3) - Level-1 Doodle",2,3,0.6763,4,0.00098,1,2007
+thirds_blank,"Thirds (b=3,m=2) - Blank (L4=81x81)",3,2,0.68252,0,0.0,0,2395
+wrong_rule_l6,"Archive 01-WRONG-RULE (Stop-on-Edge, L6)",2,2,,,,0,127

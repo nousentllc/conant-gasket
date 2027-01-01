@@ -1,0 +1,37 @@
+Export SHA256 4c4467e8c8e9976dcba1e51773fda830a57c6b56dcb5b24cd733ee43557e1c3e
+24 theorems with proofs, 1 safe definitions with bodies. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Conant.B1_bubble
+Conant.B2_bubble
+Conant.P_step
+Conant.Pic.map
+Conant.R_step
+Conant.bubble_iff_quiet
+Conant.bubble_iff_tally
+Conant.bubble_z
+Conant.classification
+Conant.conant_white_area
+Conant.cut_and_paste
+Conant.exists_universal_all
+Conant.fill_page
+Conant.forced_bubble
+Conant.line_within_two
+Conant.never_white
+Conant.no_bubble_int
+Conant.no_bubble_of_prime
+Conant.not_bubble_of_top
+Conant.persistence
+Conant.pow_dvd_kap
+Conant.same_inside
+Conant.share_le
+Conant.st_step
+Conant.tally_step
+Checking con-ron
+con-ron: accepted 27440 declarations (--verified)
+con-ron exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.5s (index 0.0s), check 15.2s
+con-leche: stats: check pool: 15.279s wall, 2 workers, 27440 records, busy 24.972s (81.7%); tail 5.570s after the last start, 2 busy then, 5.568s worker-time in it (49.9%)
+con-leche: accepted 27440 declarations (--verified)
+con-leche exit 0
+Checking nanoda_bin
+nanoda_bin exit 0

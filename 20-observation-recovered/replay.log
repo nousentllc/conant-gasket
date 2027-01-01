@@ -1,0 +1,100 @@
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+cfdd1def3d73ee87c1accb2a044c11e34dbd0df94144dbef702c479cfff39175  Reach.lean
+87d37081d790d06ea8cdcf17fd8a537ee8213a6b9d694aef6c2a58a1471d6904  Transfer.lean
+9ee1afe55c43b485cd7eff76d05a0a9a2ef16f6e3c79009844593de5e6c00710  Memory.lean
+d22e0d00948fccca6cd31ec7f9ee8da3dea77f051af27a8e6b1643ed06cda4a0  kernels.py
+32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e  lean-toolchain
+ce84569561ed6f629ac5365c74a87badfa1c532114efc87261f2faec17e199fa  roots
+replaying Reach
+replaying Transfer
+replaying Memory
+Fold.decoded (x : Fold.Bits) (o : Bool) (z : Fold.Bits) (a : Bool) :
+  Fold.out (Fold.undo x o z a) = o ∧
+    Fold.turn (Fold.undo x o z a) = (x ++ [o], z ++ [a]) ∧
+      Fold.reset (Fold.undo x o z a) = (x ++ [o], Fold.anchor (o ^^ Fold.parity (z ++ [a])) (List.length z))
+'Fold.decoded' depends on axioms: [propext, Classical.choice]
+Fold.undoLeft (a b : Bool) (x y : Fold.Bits) : Fold.undo x (Fold.out (a :: x, b :: y)) y a = (a :: x, b :: y)
+'Fold.undoLeft' depends on axioms: [propext]
+Fold.kernelOff (n : Nat) (f : Fold.Bits → Int) :
+  Fold.zeroLift n false f ↔ ∀ (y : Fold.Bits), List.length y = n + 1 → f y = 0
+'Fold.kernelOff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fold.kernelOn (n : Nat) (f : Fold.Bits → Int) :
+  Fold.zeroLift n true f ↔
+    ∀ (y : Fold.Bits),
+      List.length y = n + 1 → f y = if Fold.parity y = true then -f (Fold.anchor false n) else f (Fold.anchor false n)
+'Fold.kernelOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fold.shiftTrace (p z w : Fold.Bits) (t : Fold.State) (y : Fold.Bits) (le : List.length w ≤ List.length p) (hy : y ≠ [])
+  (h : Fold.Trace (p ++ z, y) w t) : t.fst = List.drop (List.length w) p ++ z ++ w ∧ t.snd ≠ []
+'Fold.shiftTrace' depends on axioms: [propext, Classical.choice]
+Fold.remember (x y w : Fold.Bits) (t : Fold.State) (hw : List.length w = List.length x) (hy : y ≠ [])
+  (h : Fold.Trace (x, y) w t) : t.fst = w
+'Fold.remember' depends on axioms: [propext, Classical.choice, Quot.sound]
+Memory.subLaw {X Y : Type} (xs : List X) (K : X → Y → Int) (p q : X → Int) (y : Y) :
+  Memory.applyLaw xs K (fun x => p x - q x) y = Memory.applyLaw xs K p y - Memory.applyLaw xs K q y
+'Memory.subLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Memory.blind {X Y : Type} (xs : List X) (K : X → Y → Int) (p q : X → Int) :
+  (∀ (y : Y), Memory.applyLaw xs K p y = Memory.applyLaw xs K q y) ↔ Memory.Hidden xs K fun x => p x - q x
+'Memory.blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+Memory.split {X : Type} (v : X → Int) (x : X) :
+  0 ≤ Memory.pos v x ∧
+    0 ≤ Memory.neg v x ∧ (Memory.pos v x = 0 ∨ Memory.neg v x = 0) ∧ Memory.pos v x - Memory.neg v x = v x
+'Memory.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Memory.equalSize {X : Type} (xs : List X) (v : X → Int) :
+  Memory.total xs (Memory.pos v) - Memory.total xs (Memory.neg v) = Memory.total xs v
+'Memory.equalSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Memory.massLaw {X Y : Type} (xs : List X) (K : X → Y → Int) (v : X → Int) (b : Y) (m : Int)
+  (constant : ∀ (x : X), K x b = m) : Memory.applyLaw xs K v b = m * Memory.total xs v
+'Memory.massLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Memory.hiddenBit {X Y : Type} (xs : List X) (K : X → Y → Int) (v : X → Int) (b : Y) (one : ∀ (x : X), K x b = 1)
+  (h : Memory.Hidden xs K v) (nz : ∃ i, i ∈ xs ∧ v i ≠ 0) :
+  Memory.total xs (Memory.pos v) = Memory.total xs (Memory.neg v) ∧
+    0 < Memory.total xs (Memory.pos v) ∧
+      (∀ (x : X), Memory.pos v x = 0 ∨ Memory.neg v x = 0) ∧
+        ∀ (y : Y), Memory.applyLaw xs K (Memory.pos v) y = Memory.applyLaw xs K (Memory.neg v) y
+'Memory.hiddenBit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Memory.postprocess {X Y : Type} (xs : List X) (ys : List Y) (K : X → Y → Int) (v : X → Int) (h : Memory.Hidden xs K v)
+  (f : Y → Int) : (Memory.total ys fun y => Memory.applyLaw xs K v y * f y) = 0
+'Memory.postprocess' depends on axioms: [propext]
+Memory.mixLaw {X Y : Type} (xs : List X) (H O : X → Y → Int) (p q : Int) (v : X → Int) (y : Y) :
+  Memory.applyLaw xs (Memory.mix p q H O) v y = p * Memory.applyLaw xs H v y + q * Memory.applyLaw xs O v y
+'Memory.mixLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Memory.twoLabels {X Y : Type} (xs : List X) (H O : X → Y → Int) (p q r s : Int) (det : p * s - q * r ≠ 0)
+  (v : X → Int) :
+  Memory.Hidden xs (Memory.mix p q H O) v ∧ Memory.Hidden xs (Memory.mix r s H O) v ↔
+    Memory.Hidden xs H v ∧ Memory.Hidden xs O v
+'Memory.twoLabels' depends on axioms: [propext, Classical.choice, Quot.sound]
+Export SHA256 441121b3a241031539f68bd136c26c2c94673fae497e29add6227e394eefcace
+15 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Fold.decoded
+Fold.kernelOff
+Fold.kernelOn
+Fold.remember
+Fold.shiftTrace
+Fold.undoLeft
+Memory.blind
+Memory.equalSize
+Memory.hiddenBit
+Memory.massLaw
+Memory.mixLaw
+Memory.postprocess
+Memory.split
+Memory.subLaw
+Memory.twoLabels
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+checked 3252 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: stats: phases: parse 0.0s (index 0.0s), check 0.9s
+con-leche: stats: check (one worker): 0.944s wall, 1 worker, 3256 records, busy 0.943s (99.9%)
+con-leche: accepted 3255 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: accepted 3255 declarations (--verified)
+con-ron exit 0

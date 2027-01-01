@@ -1,0 +1,16 @@
+1. model against drawn rays: 7671 pieces, no mismatch
+   V HH VV HH VV is the rule with b = 4 after the first ray: same page for 2, 3 and 8 colours
+2. plane, directions take turns, 11 cuts: True
+   space, 123 and 132 in turn, 27 cuts: True
+3. order of the axes: cells that differ, white for good
+   123 961 21
+   132 232 0
+   1234 10913 145
+   1243 1616 0
+   1324 1584 0
+   1342 1584 0
+   1423 1616 0
+   1432 1424 0
+   13245 10848 0
+   15432 8608 0
+   13524 9568 0

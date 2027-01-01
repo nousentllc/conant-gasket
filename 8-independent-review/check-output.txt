@@ -1,0 +1,50 @@
+node depth.js
+{"j":1,"d":1,"coordinates":15,"bubbleRows":6,"witnessTerms":2}
+{"j":3,"d":1,"coordinates":26,"bubbleRows":12}
+{"j":4,"d":2,"coordinates":26,"bubbleRows":19,"witnessTerms":4}
+{"j":6,"d":2,"coordinates":39,"bubbleRows":22}
+{"j":7,"d":3,"coordinates":39,"bubbleRows":29,"witnessTerms":4}
+{"j":10,"d":3,"coordinates":54,"bubbleRows":35}
+{"j":11,"d":4,"coordinates":56,"bubbleRows":41,"witnessTerms":12}
+{"j":15,"d":4,"coordinates":75,"bubbleRows":50}
+{"j":16,"d":5,"coordinates":75,"bubbleRows":55,"witnessTerms":20}
+{"j":21,"d":5,"coordinates":96,"bubbleRows":66}
+{"j":22,"d":6,"coordinates":96,"bubbleRows":73,"witnessTerms":48}
+{"j":28,"d":6,"coordinates":119,"bubbleRows":88}
+{"j":29,"d":7,"coordinates":121,"bubbleRows":93,"witnessTerms":71}
+{"j":37,"d":7,"coordinates":152,"bubbleRows":117,"witnessTerms":2}
+{"j":38,"d":8,"coordinates":156,"bubbleRows":119,"witnessTerms":92}
+{"j":47,"d":8,"coordinates":185,"bubbleRows":145}
+{"j":48,"d":9,"coordinates":189,"bubbleRows":146,"witnessTerms":114}
+{"j":58,"d":9,"coordinates":222,"bubbleRows":173}
+{"j":59,"d":10,"coordinates":226,"bubbleRows":178,"witnessTerms":138}
+{"j":70,"d":10,"coordinates":261,"bubbleRows":206}
+
+node reset.js
+Reset checked on 16 basis vectors.
+
+node vanishing.js
+[[3824,9220,16224,8188],[7120,15248,632,4956],[5216,15808,6724,9572],[9116,2392,2848,14224]]
+v2(det) = 8. All 16 images verified. Reference parity = 1.
+C, H and V checked on 225 scaled unit inputs, each with both digits.
+
+node suffix.js
+Minimum good paths of length 32: 4611530216676786188 of 18446744073709551616
+
+node geometry.js
+Four symmetry seeds and both edge lists through level 15 checked.
+
+node cuts.js
+Binary forcing words and mixed witnesses passed. Odd-prime checks are examples only.
+
+node ranks.js
+Determinants [-1,-1,1,-1]
+
+node walls.js
+151 forward states, 37 distinct weights. Pair numerators over 18633 [4353,4760,4760,4760]
+48 binary states. Joint numerators over 40 [11,5,5,19]
+7816 reverse states mod 4, all five intervals verified.
+
+node fourier.js
+The 348 by 47 map has rank 33. The 19-dimensional image of B^3(B^2-I) embeds. Characteristic polynomial verified.
+Modulo four, 3908 states per odd character. Two of four transitions change the character at every recurrent state.

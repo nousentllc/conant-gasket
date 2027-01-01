@@ -1,0 +1,23 @@
+residual 4 16 14 1 nullity 1
+invariant [1] 0
+positive-axis nonvanishing minor -4*(t + 2)
+interior diameter 3p/8, dual support domain 6 polynomial vectors 1
+nullity opposite/interior/same 4 1 8 endpoint diameters 0 and 1/2
+residual 5 48 40 5 nullity 3
+invariant [5, 2, 1] 1
+positive-axis nonvanishing minor -t - 2
+positive-axis nonvanishing minor 13718*t**4
+interior diameter 3p/8, dual support domain 15 polynomial vectors 5
+nullity opposite/interior/same 8 3 18 endpoint diameters 0 and 1/2
+residual 6 128 106 15 nullity 7
+invariant [15, 8, 5, 4] 4
+positive-axis nonvanishing minor -810000*(t + 2)**2*(3*t + 4)*(5*t + 8)
+positive-axis nonvanishing minor 5229811886592*t**11
+interior diameter 3p/8, dual support domain 34 polynomial vectors 17
+nullity opposite/interior/same 16 7 38 endpoint diameters 0 and 1/2
+residual 7 320 268 37 nullity 15
+invariant [37, 22, 15, 12, 11] 11
+positive-axis nonvanishing minor -42624824955402977280000000000*(t + 2)**4*(3*t + 4)**2*(5*t + 8)**2*(7*t + 8)*(8*t**2 + 23*t + 16)
+positive-axis nonvanishing minor -90194313216*t**21*(t + 2)**2*(3*t + 4)*(7*t + 8)*(15*t + 16)
+interior diameter 3p/8, dual support domain 73 polynomial vectors 49
+nullity opposite/interior/same 32 15 78 endpoint diameters 0 and 1/2

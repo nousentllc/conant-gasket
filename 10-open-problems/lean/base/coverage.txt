@@ -1,0 +1,80 @@
+Conant.Pic.map.{u_1, u_2} {A : Type u_1} [CommRing A] {B : Type u_2} [CommRing B] (φ : A →+* B) (s : Pic A) : Pic B
+'Conant.Pic.map' does not depend on any axioms
+Conant.R_step.{u_1} {A : Type u_1} [CommRing A] {b e f : ℕ} (he : e < b) (hf : f < b) (s : Pic A) (p q : ℕ) :
+  (step b s).R (b * p + e) (b * q + f) = T b s e p q
+'Conant.R_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Conant.P_step.{u_1} {A : Type u_1} [CommRing A] {b e f : ℕ} (he : e < b) (hf : f < b) (s : Pic A) (p q : ℕ) :
+  (step b s).P (b * p + e) (b * q + f) = s.P p q + (↑b - 1) * Y (T b s e) p q + ↑f * T b s e p q
+'Conant.P_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Conant.bubble_iff_quiet.{u_1} {A : Type u_1} [CommRing A] {b : ℕ} (hb : 2 ≤ b) (s : Pic A) (p q : ℕ) :
+  Bubble b s p q ↔ Quiet b s p q
+'Conant.bubble_iff_quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Conant.tally_step.{u_1} {A : Type u_1} [CommRing A] {b e f : ℕ} (h0 : ↑b = 0) (he : e < b) (hf : f < b) (s : Pic A)
+  (p q : ℕ) :
+  tally (step b s) (b * p + e) (b * q + f) = Tally.child (tri A b) (↑e) (↑f) (tri A e) (tri A f) (tally s p q)
+'Conant.tally_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Conant.st_step.{u_1} {A : Type u_1} [CommRing A] {b e f : ℕ} (he : e < b) (hf : f < b) (s : Pic A) (p q : ℕ) :
+  st (step b s) (b * p + e) (b * q + f) = St.child b e f (st s p q)
+'Conant.st_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Conant.pow_dvd_kap {n b : ℕ} (h : n ∣ b) (e i j : ℕ) : ↑n ^ (2 * i - j) ∣ kap b e i j
+'Conant.pow_dvd_kap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Conant.persistence.{u_1} {A : Type u_1} [CommRing A] {b : ℕ} (hb : 2 ≤ b) (h0 : ↑b = 0) {s : Pic A} {p q : ℕ}
+  (h : tally s p q = Tally.zero A) : Bubble b s p q
+'Conant.persistence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Conant.bubble_iff_tally (s : Pic (ZMod 2)) (p q : ℕ) : Bubble 2 s p q ↔ tally s p q = Tally.zero (ZMod 2)
+'Conant.bubble_iff_tally' depends on axioms: [propext, Classical.choice, Quot.sound]
+Conant.line_within_two (s : Pic (ZMod 2)) (p q : ℕ) (h : tally s p q ≠ Tally.zero (ZMod 2)) :
+  ∃ n ≤ 1, ∃ x y, Inside 2 n p q x y ∧ ((levels 2 s n).P x y ≠ 0 ∨ ∃ e < 2, T 2 (levels 2 s n) e x y ≠ 0)
+'Conant.line_within_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Conant.B1_bubble : Bubble 2 (levels 2 (blank (ZMod 2)) 3) 5 3
+'Conant.B1_bubble' depends on axioms: [propext, Classical.choice, Quot.sound]
+Conant.B2_bubble : Bubble 2 (levels 2 (blank (ZMod 2)) 3) 6 7
+'Conant.B2_bubble' depends on axioms: [propext, Classical.choice, Quot.sound]
+Conant.conant_white_area : Filter.Tendsto (whiteShare 2 (blank (ZMod 2)) 0 0) Filter.atTop (nhds 1)
+'Conant.conant_white_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+Conant.no_bubble_of_prime {b m ℓ : ℕ} (hb : 2 ≤ b) (hℓ : Nat.Prime ℓ) (hm : ℓ ∣ m) (hn : ¬ℓ ∣ b) (n p q : ℕ) :
+  ¬Bubble b (levels b (blank (ZMod m)) n) p q
+'Conant.no_bubble_of_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+Conant.no_bubble_int {b : ℕ} (hb : 2 ≤ b) (n p q : ℕ) : ¬Bubble b (levels b (blank ℤ) n) p q
+'Conant.no_bubble_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+Conant.not_bubble_of_top.{u_2} {K : Type u_2} [Field K] {b : ℕ} (hb : 2 ≤ b) (h0 : ↑b ≠ 0) (h1 : ↑b - 1 ≠ 0) (s : Pic K)
+  (p q : ℕ) (htop : s.h p 0 ≠ 0) : ¬Bubble b s p q
+'Conant.not_bubble_of_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+Conant.forced_bubble.{u_1} {A : Type u_1} [CommRing A] {b : ℕ} (hb : 3 ≤ b) (h0 : ↑b = 0) (hc : tri A b = 0) (s : Pic A)
+  (p q : ℕ) : Bubble b (levels b s 3) (goX b p [(0, 1), (2, 1), (0, 0)]) (goY b q [(0, 1), (2, 1), (0, 0)])
+'Conant.forced_bubble' depends on axioms: [propext, Classical.choice, Quot.sound]
+Conant.exists_universal_all {b m : ℕ} (hb : 2 ≤ b) (hm : m ≠ 0) (hd : ∀ (ℓ : ℕ), Nat.Prime ℓ → ℓ ∣ m → ℓ ∣ b)
+  (hex : ¬(8 ∣ m ∧ b % 4 = 2)) : ∃ ds, Universal b (ZMod m) ds
+'Conant.exists_universal_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Conant.fill_page {b m : ℕ} (hb : 2 ≤ b) (hm : m ≠ 0) (hd : ∀ (ℓ : ℕ), Nat.Prime ℓ → ℓ ∣ m → ℓ ∣ b)
+  (hex : ¬(8 ∣ m ∧ b % 4 = 2)) (s : Pic (ZMod m)) (p q : ℕ) : Filter.Tendsto (whiteShare b s p q) Filter.atTop (nhds 1)
+'Conant.fill_page' depends on axioms: [propext, Classical.choice, Quot.sound]
+Conant.cut_and_paste.{u_1} {A : Type u_1} [CommRing A] (D₁ D₂ : Pic A) (S : Set (ℕ × ℕ)) :
+  ∃ D,
+    (∀ (p q : ℕ), (p, q) ∈ S → tally D p q = tally D₂ p q) ∧
+      ∀ (p q : ℕ), (∀ (p' q' : ℕ), (p', q') ∈ S → ¬Touch p q p' q') → tally D p q = tally D₁ p q
+'Conant.cut_and_paste' depends on axioms: [propext, Classical.choice, Quot.sound]
+Conant.same_inside.{u_1} {A : Type u_1} [CommRing A] {b : ℕ} (hb : 2 ≤ b) (h0 : ↑b = 0) {s s' : Pic A} {p q p' q' : ℕ}
+  (h : tally s p q = tally s' p' q') (n i : ℕ) :
+  i < b ^ n →
+    ∀ j < b ^ n,
+      tally (levels b s n) (b ^ n * p + i) (b ^ n * q + j) = tally (levels b s' n) (b ^ n * p' + i) (b ^ n * q' + j) ∧
+        (i ≠ 0 →
+            (levels b s n).v (b ^ n * p + i) (b ^ n * q + j) = (levels b s' n).v (b ^ n * p' + i) (b ^ n * q' + j)) ∧
+          (j ≠ 0 →
+            (levels b s n).h (b ^ n * p + i) (b ^ n * q + j) = (levels b s' n).h (b ^ n * p' + i) (b ^ n * q' + j))
+'Conant.same_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+Conant.bubble_z.{u_1} {A : Type u_1} [CommRing A] {b : ℕ} (hb : 2 ≤ b) (hu : IsUnit (↑b - 1)) {s : Pic A} {p q : ℕ}
+  (h : Bubble b s p q) : Deep b s p q fun v => ↑b ^ 2 * v.p 2 2 = 0
+'Conant.bubble_z' depends on axioms: [propext, Classical.choice, Quot.sound]
+Conant.never_white {b m : ℕ} (hb : b % 4 = 2) (hm : 8 ∣ m) (n x y : ℕ)
+  (hin : Inside b n (goX b 0 dark) (goY b 0 dark) x y) : ¬Bubble b (levels b (blank (ZMod m)) (4 + n)) x y
+'Conant.never_white' depends on axioms: [propext, Classical.choice, Quot.sound]
+Conant.share_le {b m : ℕ} (hb : b % 4 = 2) (hm : 8 ∣ m) (n : ℕ) :
+  whiteShare b (blank (ZMod m)) 0 0 (4 + n) ≤ 1 - 1 / (↑b ^ 4) ^ 2
+'Conant.share_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Conant.classification {b m : ℕ} (hb : 2 ≤ b) (hm : m ≠ 0) :
+  ((∃ ℓ, Nat.Prime ℓ ∧ ℓ ∣ m ∧ ¬ℓ ∣ b) → ∀ (n x y : ℕ), ¬Bubble b (levels b (blank (ZMod m)) n) x y) ∧
+    ((∀ (ℓ : ℕ), Nat.Prime ℓ → ℓ ∣ m → ℓ ∣ b) →
+      (Filter.Tendsto (whiteShare b (blank (ZMod m)) 0 0) Filter.atTop (nhds 1) ↔ ¬(8 ∣ m ∧ b % 4 = 2)))
+'Conant.classification' depends on axioms: [propext, Classical.choice, Quot.sound]

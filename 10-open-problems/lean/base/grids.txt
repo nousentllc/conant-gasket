@@ -1,0 +1,8 @@
+b=2 m=2 level 4: 512 segment colours compared, 0 cells differ
+b=2 m=8 level 4: 512 segment colours compared, 0 cells differ
+b=3 m=2 level 2: 162 segment colours compared, 0 cells differ
+b=3 m=3 level 2: 162 segment colours compared, 0 cells differ
+b=4 m=3 level 2: 512 segment colours compared, 0 cells differ
+b=5 m=4 level 1: 50 segment colours compared, 0 cells differ
+b=6 m=8 level 1: 72 segment colours compared, 0 cells differ
+Lean definition and ray-by-ray drawing agree

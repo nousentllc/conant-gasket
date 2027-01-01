@@ -1,0 +1,24 @@
+b = 2 p = 3 depth 8 : 2 + 72 = k^2+k+2 = 74 functions, all given by the series: True
+b = 2 p = 5 depth 8 : 2 + 72 = k^2+k+2 = 74 functions, all given by the series: True
+b = 2 p = 7 depth 7 : 2 + 56 = k^2+k+2 = 58 functions, all given by the series: True
+b = 2 p = 11 depth 7 : 2 + 56 = k^2+k+2 = 58 functions, all given by the series: True
+b = 3 p = 5 depth 6 : 2 + 42 = k^2+k+2 = 44 functions, all given by the series: True
+b = 3 p = 7 depth 6 : 2 + 42 = k^2+k+2 = 44 functions, all given by the series: True
+b = 4 p = 5 depth 5 : 2 + 30 = k^2+k+2 = 32 functions, all given by the series: True
+b = 4 p = 7 depth 5 : 2 + 30 = k^2+k+2 = 32 functions, all given by the series: True
+b = 5 p = 3 depth 5 : 2 + 30 = k^2+k+2 = 32 functions, all given by the series: True
+b = 6 p = 7 depth 4 : 2 + 20 = k^2+k+2 = 22 functions, all given by the series: True
+b = 7 p = 5 depth 4 : 2 + 20 = k^2+k+2 = 22 functions, all given by the series: True
+b = 8 p = 3 depth 3 : 2 + 12 = k^2+k+2 = 14 functions, all given by the series: True
+both functional equations hold for (b,p) = (2,3), (2,5), (3,5), (5,3), (4,7), to order 12: True
+b = 2, edge t = 1: lambda = -x/sqrt(1+x): True
+b = 3 p = 2 : stops at 4
+b = 4 p = 3 : stops at 4
+b = 6 p = 5 : stops at 4
+b = 3 p = 3 : stops at 6
+b = 4 p = 2 : stops at 6
+b = 5 p = 5 : stops at 6
+b = 2 p = 2 : stops at 8
+b = 6 p = 2 : stops at 8
+b = 10 p = 2 : stops at 8
+ALL CHECKS PASSED

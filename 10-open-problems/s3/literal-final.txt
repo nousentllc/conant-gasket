@@ -1,0 +1,6 @@
+h,v (images) (1, 2, 0) (1, 0, 2) L9..11 counts [0, 0, 372] first L11 cells [(167, 33), (743, 33), (29, 37), (605, 37), (113, 39)]
+h,v (images) (1, 0, 2) (1, 2, 0) L9..11 counts [0, 0, 451] first L11 cells [(45, 8), (141, 8), (237, 8), (333, 8), (429, 8)]
+h,v (images) (1, 0, 2) (0, 2, 1) L9..11 counts [0, 0, 375] first L11 cells [(503, 19), (559, 27), (539, 29), (969, 32), (330, 34)]
+Sign obstruction: (1, 2, 0) (1, 0, 2) depth 5 cell (19, 4) actual T0 (2, 0, 1)
+Sign obstruction: (1, 0, 2) (1, 2, 0) depth 5 cell (18, 14) actual T0 (2, 0, 1)
+Sign obstruction: (1, 0, 2) (0, 2, 1) depth 5 cell (26, 8) actual T0 (2, 0, 1)

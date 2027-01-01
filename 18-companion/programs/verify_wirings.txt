@@ -1,0 +1,7 @@
+A (ours):   Counter({'never': 361, 'fills': 124, 'both': 27})
+B (Gemini): Counter({'never': 261, 'fills': 224, 'both': 27})
+criterion against B: errors 0 of 512
+criterion against A, edges as in A: errors 100
+our criterion against A: errors 0 of 512
+same wiring in both models (A, B): {('never', 'fills'): 116, ('never', 'never'): 218, ('fills', 'fills'): 108, ('both', 'never'): 27, ('never', 'both'): 27, ('fills', 'never'): 16}
+A against B with the arrows reversed: {('never', 'fills'): 100, ('never', 'never'): 261, ('fills', 'fills'): 124, ('both', 'both'): 27}

@@ -1,0 +1,16 @@
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+regenerated-identical
+256 entries agree with polynomial expansion
+TailBudget exit 0 1s
+Six exit 0 2s
+Recovery exit 0 115s
+Space exit 0 2s
+Operators exit 0 2s
+Decay exit 0 1s
+Shell exit 0 2s
+Projection exit 0 1s
+Moving exit 0 1s
+Infinite exit 0 2s
+Words exit 0 1s
+Sharp exit 0 4s
+DONE

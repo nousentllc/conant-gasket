@@ -1,0 +1,31 @@
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e  lean-toolchain
+944089bbe85be5b76da6f844450a39aa1715c50e5bbc1db0e4088c18610c153f  finite/CyclicFinite.lean
+e9658f2736781c3c6ae15dd8ca8afaa0fa4aea9c015a5c725bf32415c4c3f369  finite/CyclicSix.lean
+8d355c8df628a8438c31a4597257c791a5f4149cb8997d060e73b06d9fe5ae9b  six.roots
+replaying CyclicFinite
+replaying CyclicSix
+CyclicFinite.settles6 :
+  (∀ (x : Nat → Nat → Bool) (j : Nat), j < CyclicFinite.count 6 - 1 → CyclicFinite.output6 x j = false) ∧
+    CyclicFinite.output6 CyclicFinite.corner6 (CyclicFinite.count 6 - 1) = true ∧
+      CyclicFinite.Paths 6 CyclicFinite.word6 [0, 0, 1, 1, 0, 0] [0, 0, 0, 0, 0, 0]
+'CyclicFinite.settles6' depends on axioms: [propext, Classical.choice, Quot.sound]
+Export SHA256 12efcd84d48a52ac6055ae146bcdc6810f22b2f056771b69559855954602b1b0
+1 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+CyclicFinite.settles6
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+checked 1807 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.0s (index 0.0s), check 6.6s
+con-leche: stats: check (one worker): 6.696s wall, 1 worker, 1811 records, busy 6.695s (99.9%)
+con-leche: accepted 1810 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 1810 declarations (--verified)
+con-ron exit 0

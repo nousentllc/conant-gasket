@@ -1,0 +1,15 @@
+1. P + tau R follows T: 3072 coefficients, 0 mismatches
+2. tau: smallest scaled valuation 0; coefficient of (x-1)^1 is sqrt x - 1/sqrt x only: True
+3. |T| <= 1; T minus the product of two one-dimensional steps is small away from the corner; the parity is conserved
+4. one-dimensional identities hold; scaled valuations of (1-1/x)log x: [1, 2, 5, 8, 13, 19, 26, 33]
+   smallest valuation in that column at top degree 3, 4, ...: [0, 2, 3, 7, 10, 16]
+5. cut-off 8: D1 has 4 unit eigenvalues; on them it is [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [2, 0, 0, 1]] ; determinant of the certificate has valuation 8
+   smallest valuation in that column at top degree 3, 4, ...: [0, 2, 3, 7, 10, 16, 20]
+5. cut-off 9: D1 has 4 unit eigenvalues; on them it is [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [2, 0, 0, 1]] ; determinant of the certificate has valuation 8
+   smallest valuation in that column at top degree 3, 4, ...: [0, 2, 3, 7, 10, 16, 20, 28, 32]
+5. cut-off 11: D1 has 4 unit eigenvalues; on them it is [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [2, 0, 0, 1]] ; determinant of the certificate has valuation 8
+   the 4 x 4 certificate modulo 2^14 is the same for all three cut-offs
+6. W^16 has rank one modulo 2^15; odd entries of its column with both degrees >= 2: [(2, 2)]
+7. lines: loss under the best killing word at most 2^1 (columns), 2^1 (rows)
+8. identities behind the algebraic lemma, the two solution families, p(D phi) = p(phi) and the reflection hold
+all checks passed

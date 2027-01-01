@@ -1,0 +1,611 @@
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+2c452bccdef5eec8849d4848bbf4e0f994a50653968e03b8f8ae006be6c586ba  all.roots
+32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e  lean-toolchain
+f58a66685574ef4340bf299bd70196ca3b1a09960ee47a745518bcb84356d682  kernels.py
+b8dbbe324688afb7aa15963398646cb87af3ec4fbc2b6768045bff3887ebeba9  lake-manifest.json
+Atlas.B : Atlas.Verified Atlas.D2.spec
+'Atlas.B' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.D1.closed : Atlas.valid 1 Atlas.D1.g = true
+'Atlas.D1.closed' depends on axioms: [propext, Classical.choice]
+Atlas.D1.fit : Atlas.witness Atlas.D1.spec = true
+'Atlas.D1.fit' depends on axioms: [propext, Classical.choice]
+Atlas.D1.freeOK : Atlas.good Atlas.D1.g true Atlas.D1.free = true
+'Atlas.D1.freeOK' depends on axioms: [propext, Classical.choice]
+Atlas.D1.orderedOK : Atlas.good Atlas.D1.g false Atlas.D1.ordered = true
+'Atlas.D1.orderedOK' depends on axioms: [propext, Classical.choice]
+Atlas.D2.closed : Atlas.valid 2 Atlas.D2.g = true
+'Atlas.D2.closed' depends on axioms: [propext, Classical.choice]
+Atlas.D2.fit : Atlas.witness Atlas.D2.spec = true
+'Atlas.D2.fit' depends on axioms: [propext, Classical.choice]
+Atlas.D2.freeOK : Atlas.good Atlas.D2.g true Atlas.D2.free = true
+'Atlas.D2.freeOK' depends on axioms: [propext, Classical.choice]
+Atlas.D2.orderedOK : Atlas.good Atlas.D2.g false Atlas.D2.ordered = true
+'Atlas.D2.orderedOK' depends on axioms: [propext, Classical.choice]
+Atlas.F : Atlas.Verified Atlas.D1.spec
+'Atlas.F' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.Mpos {c : Atlas.Sample} (p : Atlas.Ready c) (n : ℕ) : 0 < Atlas.M c n
+'Atlas.Mpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.actExpand (f : ℕ → ℝ) (i : ℕ) (hi : i < 20) :
+  Atlas.act Atlas.D2.spec f i = ∑ j ∈ Finset.range 20, ↑(List.map (Atlas.one j) (Atlas.rows i)).sum * f j
+'Atlas.actExpand' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.address {c : Atlas.Sample} {d : ℕ} (p : Atlas.Coupled d c) (w : List ℕ) :
+  ∃ i < c.graph.n,
+    Atlas.tag c.graph i = 0 ∧
+      Atlas.label c.types i = Atlas.walk c w 0 ∧
+        (Atlas.repr c.graph i).2 =
+          Gasket.Lineage.low (Gasket.Network.grid (Atlas.net d) (List.map Atlas.digits w) (Gasket.Grid.blank 3))
+'Atlas.address' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.allLive (n : ℕ) : Atlas.fraction Atlas.D2.spec n = 1
+'Atlas.allLive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.amplitude {c : Atlas.Sample} (p : Atlas.Ready c) :
+  ∃ C, 0 < C ∧ Filter.Tendsto (fun n => Atlas.U c n 0 / Atlas.rate c ^ n) Filter.atTop (nhds C)
+'Atlas.amplitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.avgMono {f g : ℕ → ℝ} (h : ∀ i < 20, f i ≤ g i) : Atlas.avg f ≤ Atlas.avg g
+'Atlas.avgMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.balance {c : Atlas.Sample} (p : Atlas.Ready c) :
+  Filter.Tendsto (fun n => -Real.log (Atlas.fraction c n) / ↑n) Filter.atTop (nhds (Real.log (8 / Atlas.rate c)))
+'Atlas.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.baseBox {c : Atlas.Sample} (p : Atlas.Ready c) :
+  Atlas.box c (Atlas.act c (Atlas.test c)) 0 (Atlas.L c) (Atlas.R c)
+'Atlas.baseBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.baseMean : Atlas.avg (Atlas.test Atlas.D2.spec) = 28
+'Atlas.baseMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.bitsEq {g : Atlas.Graph} {i k : ℕ} (a : Atlas.unpack (Atlas.values g i) = Atlas.unpack (Atlas.values g k)) :
+  Atlas.word g i = Atlas.word g k
+'Atlas.bitsEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.bounds {c : Atlas.Sample} (p : Atlas.Ready c) : Atlas.L c ≤ Atlas.rate c ∧ Atlas.rate c ≤ Atlas.R c
+'Atlas.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.bpos : 0 < Atlas.beta
+'Atlas.bpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.bsmall : Atlas.beta < 1
+'Atlas.bsmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.capture {c : Atlas.Sample} {f : ℕ → ℝ} {a b : ℝ} {t : ℕ} (p : Atlas.Ready c) (h : Atlas.box c f t a b) :
+  a ≤ Atlas.coeff c f ∧ Atlas.coeff c f ≤ b
+'Atlas.capture' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.cellBox {c : Atlas.Sample} (p : Atlas.Ready c) (s : Bool) (j : ℕ) : Atlas.box c (Atlas.cell c s j) 0 0 1
+'Atlas.cellBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.cellGood (c : Atlas.Sample) (s : Bool) (j : ℕ) : Atlas.Good c (Atlas.cell c s j)
+'Atlas.cellGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.census {c : Atlas.Sample} {d : ℕ} (p : Atlas.Coupled d c) (n : ℕ) :
+  Atlas.M c n = ↑(List.filter (fun w => decide (Atlas.active d w)) (Atlas.sample n)).length
+'Atlas.census' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.chain {c : Atlas.Sample} (v : Atlas.Verified c) (s : Bool) (n : ℕ) :
+  Atlas.entropy c s n =
+    ((1 - Atlas.fraction c n).negMulLog + (Atlas.fraction c n).negMulLog) / Real.log 2 +
+      Atlas.fraction c n * Atlas.conditional c s n
+'Atlas.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.classMass {c : Atlas.Sample} {d : ℕ} (p : Atlas.Coupled d c) (n : ℕ) (s : Bool) (z : List ℕ) :
+  Atlas.qty c s n (Atlas.readout c s (Atlas.walk c z 0)) =
+    ↑(List.filter (fun w => decide (Atlas.active d w ∧ (Atlas.machine d).equivTree s (Atlas.tree d w) (Atlas.tree d z)))
+          (Atlas.sample n)).length
+'Atlas.classMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.classified {g : Atlas.Graph} {d : ℕ} {s : Bool} {q : Atlas.Types} (v : Atlas.valid d g = true)
+  (p : Atlas.good g s q = true) {i k : ℕ} (hi : i < g.n) (hk : k < g.n) :
+  (Atlas.machine d).equivTree s (Atlas.repr g i) (Atlas.repr g k) ↔ Atlas.label q i = Atlas.label q k
+'Atlas.classified' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.coeffPos {c : Atlas.Sample} (p : Atlas.Ready c) : 0 < Atlas.coeff c (Atlas.live c)
+'Atlas.coeffPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.collapse (s : Bool) :
+  Filter.Tendsto (Atlas.entropy Atlas.D1.spec s) Filter.atTop (nhds 0) ∧
+    Filter.Tendsto (fun n => Atlas.entropy Atlas.D1.spec s n / (Atlas.fraction Atlas.D1.spec n * ↑n)) Filter.atTop
+        (nhds (Real.log (8 / Atlas.rate Atlas.D1.spec) / Real.log 2)) ∧
+      0 < Real.log (8 / Atlas.rate Atlas.D1.spec) / Real.log 2
+'Atlas.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.combined :
+  (∃ C,
+      0 < C ∧ Filter.Tendsto (fun n => Atlas.M Atlas.D1.spec n / Atlas.rate Atlas.D1.spec ^ n) Filter.atTop (nhds C)) ∧
+    (∀ (s : Bool),
+        Filter.Tendsto (Atlas.entropy Atlas.D1.spec s) Filter.atTop (nhds 0) ∧
+          ∃ D, 0 < D ∧ Filter.Tendsto (Atlas.conditional Atlas.D1.spec s) Filter.atTop (nhds D)) ∧
+      Filter.Tendsto (fun n => Atlas.entropy Atlas.D2.spec false n - Atlas.entropy Atlas.D2.spec true n) Filter.atTop
+        (nhds 2)
+'Atlas.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.common {c : Atlas.Sample} (p : Atlas.Ready c) (t : ℕ) {i : ℕ} (hi : Atlas.admissible c i) :
+  Atlas.U c (t + 4) i ≤ 8589934592 * Atlas.U c t 0
+'Atlas.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.conditionalLimit {c : Atlas.Sample} (p : Atlas.Ready c) (s : Bool) :
+  Filter.Tendsto (Atlas.conditional c s) Filter.atTop (nhds (Atlas.shannon c s (Atlas.limitLaw c s)))
+'Atlas.conditionalLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.covers {g : Atlas.Graph} {d : ℕ} (p : Atlas.valid d g = true) (w : List Bool) :
+  ∃ i < g.n, Atlas.run d w = Atlas.repr g i
+'Atlas.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.decoder (d : ℕ) (j : Fin 3) (e : Bool) (r : Atlas.Row) :
+  Atlas.unpack (Atlas.change d j e r) = Gasket.Lineage.update (Atlas.net d) j e (Atlas.unpack r)
+'Atlas.decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.depth {g : Atlas.Graph} {d : ℕ} {s : Bool} {q : Atlas.Types} (v : Atlas.valid d g = true)
+  (p : Atlas.good g s q = true) (l : List ℕ) (a : Atlas.historyOK s q l = true) {i k : ℕ} (hi : i < g.n) (hk : k < g.n)
+  (e : (Atlas.machine d).view s l.length (Atlas.repr g i) (Atlas.repr g k)) :
+  Atlas.column (l.headD 0) (Atlas.label q i) = Atlas.column (l.headD 0) (Atlas.label q k)
+'Atlas.depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.digitOnto (v : Gasket.Vec 3) : ∃ j < 8, Atlas.digits j = v
+'Atlas.digitOnto' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.dimensions {g : Atlas.Graph} {d : ℕ} (p : Atlas.valid d g = true) : 0 < g.width ∧ g.width ≤ g.n
+'Atlas.dimensions' depends on axioms: [propext, Classical.choice]
+Atlas.distinct {g : Atlas.Graph} {d : ℕ} (p : Atlas.valid d g = true) {i k : ℕ} (hi : i < g.n) (hk : k < g.n)
+  (e : Atlas.repr g i = Atlas.repr g k) : i = k
+'Atlas.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.each {f : ℕ → Bool} {n : ℕ} (p : Atlas.every f n = true) (i : ℕ) (h : i < n) : f i = true
+'Atlas.each' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.entropyZero {c : Atlas.Sample} (v : Atlas.Verified c) (small : Atlas.R c < 8) (s : Bool) :
+  Filter.Tendsto (Atlas.entropy c s) Filter.atTop (nhds 0)
+'Atlas.entropyZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.enumeration {g : Atlas.Graph} {d : ℕ} (p : Atlas.valid d g = true) :
+  (∀ i < g.n, ∃ w, Atlas.run d w = Atlas.repr g i) ∧
+    (∀ (w : List Bool), ∃ i < g.n, Atlas.run d w = Atlas.repr g i ∧ ∀ k < g.n, Atlas.run d w = Atlas.repr g k → k = i) ∧
+      ∀ i < g.n, Atlas.tag g (Atlas.col g.sort.back i) = 0 ↔ i < g.width
+'Atlas.enumeration' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.envelope {c : Atlas.Sample} {f : ℕ → ℝ} {a b : ℝ} (p : Atlas.Ready c) (h : Atlas.box c f 0 a b)
+  (g : Atlas.Good c f) (n : ℕ) : ∃ x y, Atlas.box c f n x y ∧ y - x ≤ 2 * (b - a) * Atlas.beta ^ n
+'Atlas.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.errorBound {c : Atlas.Sample} {f : ℕ → ℝ} {a b : ℝ} (p : Atlas.Ready c) (h : Atlas.box c f 0 a b)
+  (g : Atlas.Good c f) (n : ℕ) : |Atlas.ratio c f n - Atlas.coeff c f| ≤ 2 * (b - a) * Atlas.beta ^ n
+'Atlas.errorBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.exactTypes {g : Atlas.Graph} {d : ℕ} {s : Bool} {q : Atlas.Types} (p : Atlas.valid d g = true)
+  (t : Atlas.good g s q = true) : Atlas.Exact d g s q g.n g.width q.width
+'Atlas.exactTypes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.fixed (f : ℕ → ℝ) : Atlas.avg (Atlas.act Atlas.D2.spec f) = 8 * Atlas.avg f
+'Atlas.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.follows {c : Atlas.Sample} {d i : ℕ} (p : Atlas.Coupled d c) (hi : i < c.graph.n) (e : Bool) :
+  Atlas.label c.types (Atlas.edge c.graph i e) = Atlas.child c.types (Atlas.label c.types i) e
+'Atlas.follows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.forward :
+  Atlas.Exact 1 Atlas.D1.g false Atlas.D1.ordered 2883 961 367 ∧ Atlas.Exact 1 Atlas.D1.g true Atlas.D1.free 2883 961 45
+'Atlas.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.forwardGrid : Atlas.Coupled 1 Atlas.D1.spec
+'Atlas.forwardGrid' depends on axioms: [propext, Classical.choice]
+Atlas.forwardReady : Atlas.Ready Atlas.D1.spec
+'Atlas.forwardReady' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.fracRange {c : Atlas.Sample} (p : Atlas.Ready c) (n : ℕ) : 0 < Atlas.fraction c n ∧ Atlas.fraction c n ≤ 1
+'Atlas.fracRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.fractionLimit {c : Atlas.Sample} (p : Atlas.Ready c) (small : Atlas.R c < 8) :
+  Filter.Tendsto (Atlas.fraction c) Filter.atTop (nhds 0)
+'Atlas.fractionLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.growRatio (c : Atlas.Sample) (n : ℕ) :
+  Atlas.ratio c (Atlas.act c (Atlas.test c)) n = Atlas.U c (n + 1) 0 / Atlas.U c n 0
+'Atlas.growRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.growth {c : Atlas.Sample} (p : Atlas.Ready c) :
+  ∃ C, 0 < C ∧ Filter.Tendsto (fun n => Atlas.M c n / Atlas.rate c ^ n) Filter.atTop (nhds C)
+'Atlas.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.higherBits (x y : List ℕ) (h : Lineage.Entropy.higher x y) (p : 0 < x.sum) :
+  Atlas.hist y ↑y.sum < Atlas.hist x ↑x.sum
+'Atlas.higherBits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.inBox {c : Atlas.Sample} {f : ℕ → ℝ} {a b : ℝ} {t : ℕ} (p : Atlas.Ready c) (h : Atlas.box c f t a b) :
+  a ≤ Atlas.ratio c f t ∧ Atlas.ratio c f t ≤ b
+'Atlas.inBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.indexes (j : Fin 3) (y : Gasket.Vec 3) :
+  have m := Atlas.ix y;
+  have t := 2 ^ ↑j;
+  (Atlas.mask j).testBit m = !y j ∧
+    (¬y j = true →
+        Atlas.ix (Gasket.Lineage.replace y j false) = m ∧ Atlas.ix (Gasket.Lineage.replace y j true) = t + m) ∧
+      (y j = true →
+          m ≥ t ∧
+            (Atlas.mask j).testBit (m - t) = true ∧
+              Atlas.ix (Gasket.Lineage.replace y j false) = m - t ∧ Atlas.ix (Gasket.Lineage.replace y j true) = m) ∧
+        (m ≥ t ∧ (Atlas.mask j).testBit (m - t) = true → y j = true)
+'Atlas.indexes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.information (w : List ℕ) (N : ℝ) (p : 0 < N) :
+  Atlas.hist w N = (↑w.sum * Real.log N - Real.log ↑(Lineage.Entropy.prod w)) / N / Real.log 2
+'Atlas.information' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.inside {c : Atlas.Sample} (p : Atlas.witness c = true) {i : ℕ} (hi : i < c.types.width) (a n : ℕ) :
+  Atlas.flight c.types a n i < c.types.width
+'Atlas.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.invariantData :
+  (∀ (j : Fin 20), Atlas.pushOne ↑j = 8 * Atlas.weight ↑j) ∧
+    (∀ (s : Bool) (j : Fin (if s = true then 5 else 20)), Atlas.projOne s ↑j = Atlas.target s ↑j) ∧
+      (∀ (i : Fin 20), Atlas.H Atlas.D2.spec ↑i = 1) ∧ (List.map Atlas.weight (List.range 20)).sum = 28
+'Atlas.invariantData' depends on axioms: [propext, Classical.choice]
+Atlas.ladder {c : Atlas.Sample} (p : Atlas.Ready c) (t : ℕ) {i : ℕ} (hi : i < c.types.width) :
+  Atlas.L c * Atlas.U c t i ≤ Atlas.U c (t + 1) i ∧ Atlas.U c (t + 1) i ≤ Atlas.R c * Atlas.U c t i
+'Atlas.ladder' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.later {c : Atlas.Sample} {f : ℕ → ℝ} (p : Atlas.Ready c) {a b : ℝ} {t : ℕ} (h : Atlas.box c f t a b) (k : ℕ) :
+  Atlas.box c f (t + k) a b
+'Atlas.later' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.lawSum {c : Atlas.Sample} (v : Atlas.Verified c) (s : Bool) (n : ℕ) :
+  ∑ j ∈ Finset.range (Atlas.bins c s), Atlas.law c s n j = 1
+'Atlas.lawSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.leading (s : Bool) :
+  have c := Atlas.D1.spec;
+  ∃ A, 0 < A ∧ Filter.Tendsto (fun n => Atlas.entropy c s n / ((Atlas.rate c / 8) ^ n * ↑n)) Filter.atTop (nhds A)
+'Atlas.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.leaves (n : ℕ) : (Atlas.sample n).length = 8 ^ n
+'Atlas.leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.limiting {c : Atlas.Sample} (p : Atlas.Ready c) (s : Bool) (j : ℕ) :
+  Filter.Tendsto (fun n => Atlas.law c s n j) Filter.atTop (nhds (Atlas.limitLaw c s j))
+'Atlas.limiting' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.limitingMass {c : Atlas.Sample} (v : Atlas.Verified c) (s : Bool) :
+  ∑ j ∈ Finset.range (Atlas.bins c s), Atlas.limitLaw c s j = 1
+'Atlas.limitingMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.limitingNonneg {c : Atlas.Sample} (v : Atlas.Verified c) (s : Bool) (j : ℕ) : 0 ≤ Atlas.limitLaw c s j
+'Atlas.limitingNonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.line {c : Atlas.Sample} (p : Atlas.witness c = true) {i : ℕ} (h : i < c.types.width) :
+  (∀ j ∈ Atlas.outputs c.types i, j < c.types.width) ∧
+    (i = c.sink → (∀ j ∈ Atlas.outputs c.types i, j = i) ∧ Atlas.awake c.types i = false ∧ Atlas.H c i = 0) ∧
+      (i ≠ c.sink →
+        Atlas.flight c.types (Atlas.get 21 c.fromRoot i) 7 0 = i ∧
+          Atlas.flight c.types (Atlas.get 12 c.toRoot i) 4 i = 0 ∧
+            0 < Atlas.H c i ∧
+              c.low * Atlas.H c i ≤ 100000000000 * (List.map (Atlas.H c) (Atlas.outputs c.types i)).sum ∧
+                100000000000 * (List.map (Atlas.H c) (Atlas.outputs c.types i)).sum ≤ c.high * Atlas.H c i)
+'Atlas.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.linearSum (c : Atlas.Sample) (n i : ℕ) (f : ℕ → ℕ → ℝ) (k : ℕ) :
+  ∑ j ∈ Finset.range k, Atlas.flow c (f j) n i = Atlas.flow c (fun r => ∑ j ∈ Finset.range k, f j r) n i
+'Atlas.linearSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.liveBox {c : Atlas.Sample} (p : Atlas.Ready c) : Atlas.box c (Atlas.live c) 0 (1 / 2 ^ 256) 1
+'Atlas.liveBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.liveGood (c : Atlas.Sample) : Atlas.Good c (Atlas.live c)
+'Atlas.liveGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.liveMean : Atlas.avg (Atlas.live Atlas.D2.spec) = 28
+'Atlas.liveMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.liveRatio {c : Atlas.Sample} (p : Atlas.Ready c) :
+  Filter.Tendsto (fun n => Atlas.M c (n + 1) / Atlas.M c n) Filter.atTop (nhds (Atlas.rate c))
+'Atlas.liveRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.loaded {g : Atlas.Graph} {d : ℕ} (p : Atlas.valid d g = true) (i : ℕ) (hi : i < g.n) :
+  ∃ w, Atlas.run d w = Atlas.repr g i
+'Atlas.loaded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.localRow {g : Atlas.Graph} {d : ℕ} {s : Bool} {q : Atlas.Types} (p : Atlas.good g s q = true) {i : ℕ}
+  (h : i < g.n) :
+  Atlas.label q i < q.size ∧
+    (Atlas.label q i < q.width ↔ Atlas.tag g i = 0) ∧
+      Atlas.tint q (Atlas.label q i) = (Atlas.machine d).emit (Atlas.repr g i) ∧
+        Lineage.Machine.both s (Atlas.label q (Atlas.edge g i false)) (Atlas.label q (Atlas.edge g i true)) =
+          (Atlas.col q.l (Atlas.label q i), Atlas.col q.r (Atlas.label q i))
+'Atlas.localRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.logDiff {x y : ℝ} (u : 1 ≤ x) (v : 1 ≤ y) : |Real.log x - Real.log y| ≤ |x - y|
+'Atlas.logDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.loss {c : Atlas.Sample} (p : Atlas.Ready c) :
+  Filter.Tendsto (fun n => (1 - Atlas.fraction c n).negMulLog / Atlas.fraction c n / ↑n) Filter.atTop (nhds 0)
+'Atlas.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.maps {c : Atlas.Sample} (p : Atlas.witness c = true) {i : ℕ} (h : i < c.types.width)
+  (hs : c.sink < c.types.width) :
+  Atlas.grouping c.graph c.types c.free i = Atlas.grouping c.graph c.types c.free c.sink ↔ i = c.sink
+'Atlas.maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.massSum {c : Atlas.Sample} (v : Atlas.Verified c) (s : Bool) (n : ℕ) :
+  ∑ j ∈ Finset.range (Atlas.bins c s), Atlas.qty c s n j = Atlas.M c n
+'Atlas.massSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.meanBox {f : ℕ → ℝ} {a b : ℝ} {t : ℕ} (h : Atlas.box Atlas.D2.spec f t a b) :
+  a ≤ Atlas.avg f / 28 ∧ Atlas.avg f / 28 ≤ b
+'Atlas.meanBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.meanCoeff {f : ℕ → ℝ} {a b : ℝ} (g : Atlas.Good Atlas.D2.spec f) (h : Atlas.box Atlas.D2.spec f 0 a b) :
+  Atlas.coeff Atlas.D2.spec f = Atlas.avg f / 28
+'Atlas.meanCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.meanStep (f : ℕ → ℝ) (n : ℕ) : Atlas.avg (Atlas.flow Atlas.D2.spec f n) = 8 ^ n * Atlas.avg f
+'Atlas.meanStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.member (q : Atlas.Types) (i j : ℕ) (h : j < 8) : Atlas.daughter q i j ∈ Atlas.outputs q i
+'Atlas.member' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.minor {c : Atlas.Sample} {i : ℕ} {f : ℕ → ℝ} (p : Atlas.witness c = true) (h : Atlas.Good c f)
+  (hi : i < c.types.width) (a k : ℕ) : f (Atlas.flight c.types a k i) ≤ Atlas.flow c f k i
+'Atlas.minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.mixEq (s : Bool) (c : ℕ × Bool) {a b x y : ℕ} (e : Lineage.Machine.both s a b = (x, y)) (f : ℕ → ℕ) :
+  Atlas.mix s c (f a) (f b) = Atlas.mix s c (f x) (f y)
+'Atlas.mixEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.mono {c : Atlas.Sample} {f g : ℕ → ℝ} (p : Atlas.witness c = true) (h : Atlas.Below c f g) (t : ℕ) :
+  Atlas.Below c (Atlas.flow c f t) (Atlas.flow c g t)
+'Atlas.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.narrow {c : Atlas.Sample} {f : ℕ → ℝ} {a b : ℝ} {t : ℕ} (p : Atlas.Ready c) (h : Atlas.box c f t a b)
+  (g : Atlas.Good c f) : ∃ x y, Atlas.box c f (t + 4) x y ∧ y - x ≤ (b - a) * Atlas.beta ^ 4
+'Atlas.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.next {g : Atlas.Graph} {d : ℕ} (p : Atlas.valid d g = true) {i : ℕ} (hi : i < g.n) (e : Bool) :
+  Atlas.edge g i e < g.n ∧ Atlas.repr g (Atlas.edge g i e) = Atlas.step d (Atlas.repr g i) e
+'Atlas.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.node {g : Atlas.Graph} {d : ℕ} (p : Atlas.valid d g = true) {i : ℕ} (hi : i < g.n) :
+  Atlas.tag g i < 3 ∧
+    (if i = 0 then Atlas.tag g i = 0 ∧ Atlas.word g i = 65793
+      else
+        Atlas.col g.prev i < i ∧
+          (Atlas.edge g (Atlas.col g.prev i) false = i ∨ Atlas.edge g (Atlas.col g.prev i) true = i)) ∧
+      (Atlas.tag g (Atlas.col g.sort.back i) = 0 ↔ i < g.width) ∧ ∀ (e : Bool), Atlas.raw d g i e = true
+'Atlas.node' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.observed {c : Atlas.Sample} {d i : ℕ} (p : Atlas.Coupled d c) (hi : i < c.graph.n)
+  (h0 : Atlas.tag c.graph i = 0) :
+  Atlas.awake c.types (Atlas.label c.types i) = false ↔
+    ∀ (v : Gasket.Vec 3) (j : Fin 3),
+      Gasket.Lineage.sub (Atlas.net d) v (Atlas.repr c.graph i).2 (↑j) j Gasket.Settlement.nilv = false
+'Atlas.observed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.origin {g : Atlas.Graph} {d : ℕ} (p : Atlas.valid d g = true) : Atlas.repr g 0 = Atlas.start
+'Atlas.origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.originOK {c : Atlas.Sample} (p : Atlas.witness c = true) :
+  Atlas.admissible c 0 ∧ Atlas.awake c.types 0 = true ∧ Atlas.label c.types 0 = 0
+'Atlas.originOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.pin {c : Atlas.Sample} {f : ℕ → ℝ} {a b : ℝ} {t : ℕ} (p : Atlas.Ready c) (h : Atlas.box c f t a b)
+  (g : Atlas.Good c f) {i : ℕ} (hi : Atlas.admissible c i) :
+  Atlas.flow c f t 0 - a * Atlas.U c t 0 ≤ Atlas.flow c f (t + 4) i - a * Atlas.U c (t + 4) i ∧
+    b * Atlas.U c t 0 - Atlas.flow c f t 0 ≤ b * Atlas.U c (t + 4) i - Atlas.flow c f (t + 4) i
+'Atlas.pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.positiveAct {c : Atlas.Sample} {f : ℕ → ℝ} (p : Atlas.witness c = true) (h : Atlas.Good c f) :
+  Atlas.Good c (Atlas.act c f)
+'Atlas.positiveAct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.positiveBin {c : Atlas.Sample} {i : ℕ} (p : Atlas.Ready c) (hi : Atlas.admissible c i) (s : Bool) :
+  0 < Atlas.limitLaw c s (Atlas.readout c s i)
+'Atlas.positiveBin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.positiveFlow {c : Atlas.Sample} {f : ℕ → ℝ} (p : Atlas.witness c = true) (h : Atlas.Good c f) (k : ℕ) :
+  Atlas.Good c (Atlas.flow c f k)
+'Atlas.positiveFlow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.powerBound {c : Atlas.Sample} (p : Atlas.Ready c) (t k : ℕ) {i : ℕ} (hi : Atlas.admissible c i) :
+  Atlas.U c (t + k) i ≤ 8 ^ k * Atlas.U c t i
+'Atlas.powerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.prodPos (w : List ℕ) : 0 < Lineage.Entropy.prod w
+'Atlas.prodPos' depends on axioms: [propext]
+Atlas.quiet {c : Atlas.Sample} {i : ℕ} (p : Atlas.witness c = true) (hi : i < c.types.width) :
+  Atlas.dark c.types i ↔ i = c.sink
+'Atlas.quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.ratePos {c : Atlas.Sample} (p : Atlas.Ready c) : 0 < Atlas.rate c
+'Atlas.ratePos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.ratios {c : Atlas.Sample} {f : ℕ → ℝ} {a b : ℝ} (p : Atlas.Ready c) (h : Atlas.box c f 0 a b)
+  (g : Atlas.Good c f) : Filter.Tendsto (Atlas.ratio c f) Filter.atTop (nhds (Atlas.coeff c f))
+'Atlas.ratios' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.realized {g : Atlas.Graph} {d : ℕ} {s : Bool} {q : Atlas.Types} (_v : Atlas.valid d g = true)
+  (p : Atlas.good g s q = true) (a : ℕ) : a < q.width ↔ ∃ i < g.n, Atlas.tag g i = 0 ∧ Atlas.label q i = a
+'Atlas.realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.retained (s : Bool) : ∃ D, 0 < D ∧ Filter.Tendsto (Atlas.conditional Atlas.D1.spec s) Filter.atTop (nhds D)
+'Atlas.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.reverse :
+  Atlas.Exact 2 Atlas.D2.g false Atlas.D2.ordered 696 232 20 ∧ Atlas.Exact 2 Atlas.D2.g true Atlas.D2.free 696 232 5
+'Atlas.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.reverseAsymptotic :
+  Filter.Tendsto (fun n => Atlas.entropy Atlas.D2.spec false n - Atlas.entropy Atlas.D2.spec true n) Filter.atTop
+    (nhds 2)
+'Atlas.reverseAsymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.reverseBits (s : Bool) :
+  Atlas.shannon Atlas.D2.spec s (Atlas.limitLaw Atlas.D2.spec s) =
+    Atlas.hist (if s = true then Lineage.Reverse.grouped else Lineage.Reverse.weights) 28
+'Atlas.reverseBits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.reverseData :
+  Atlas.edges Atlas.D2.ordered = Lineage.Reverse.edges ∧
+    Atlas.projection Atlas.D2.g Atlas.D2.ordered Atlas.D2.free = Lineage.Reverse.projection
+'Atlas.reverseData' depends on axioms: [propext, Classical.choice]
+Atlas.reverseGrid : Atlas.Coupled 2 Atlas.D2.spec
+'Atlas.reverseGrid' depends on axioms: [propext, Classical.choice]
+Atlas.reverseLaw (s : Bool) (j : ℕ) (h : j < Atlas.bins Atlas.D2.spec s) :
+  Atlas.limitLaw Atlas.D2.spec s j = ↑(Atlas.target s j) / 28
+'Atlas.reverseLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.reverseReady : Atlas.Ready Atlas.D2.spec
+'Atlas.reverseReady' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.rich {c : Atlas.Sample} (v : Atlas.Verified c) (s : Bool) {i k : ℕ} (hi : Atlas.admissible c i)
+  (hk : Atlas.admissible c k) (e : Atlas.readout c s i ≠ Atlas.readout c s k) :
+  0 < Atlas.shannon c s (Atlas.limitLaw c s)
+'Atlas.rich' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.rowMeaning {c : Atlas.Sample} {d i : ℕ} (p : Atlas.Coupled d c) (h : i < c.graph.width) :
+  have k := Atlas.col c.graph.sort.back i;
+  k < c.graph.n ∧
+    Atlas.tag c.graph k = 0 ∧ (Atlas.dark c.types (Atlas.label c.types k) ↔ Atlas.label c.types k = c.sink)
+'Atlas.rowMeaning' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.scaleAct (a : ℝ) (c : Atlas.Sample) (f : ℕ → ℝ) (i : ℕ) : Atlas.act c (fun k => a * f k) i = a * Atlas.act c f i
+'Atlas.scaleAct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.scaleAvg (a : ℝ) (f : ℕ → ℝ) : (Atlas.avg fun i => a * f i) = a * Atlas.avg f
+'Atlas.scaleAvg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.scaleFlow (a : ℝ) (c : Atlas.Sample) (f : ℕ → ℝ) (t i : ℕ) :
+  Atlas.flow c (fun k => a * f k) t i = a * Atlas.flow c f t i
+'Atlas.scaleFlow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.semigroup (c : Atlas.Sample) (f : ℕ → ℝ) (t k : ℕ) : Atlas.flow c (Atlas.flow c f t) k = Atlas.flow c f (t + k)
+'Atlas.semigroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.sharp {c : Atlas.Sample} (v : Atlas.Verified c) (s : Bool) :
+  Filter.Tendsto (fun n => Atlas.entropy c s n / (Atlas.fraction c n * ↑n)) Filter.atTop
+    (nhds (Real.log (8 / Atlas.rate c) / Real.log 2))
+'Atlas.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.silentCounts : Atlas.silentRows Atlas.D1.spec = 21 ∧ Atlas.silentRows Atlas.D2.spec = 0
+'Atlas.silentCounts' depends on axioms: [propext, Classical.choice]
+Atlas.sink {c : Atlas.Sample} {d : ℕ} (p : Atlas.Coupled d c) (w : List ℕ) :
+  Gasket.Network.silent (Atlas.net d) 1
+      (Gasket.Network.grid (Atlas.net d) (List.map Atlas.digits w) (Gasket.Grid.blank 3)) ↔
+    Atlas.walk c w 0 = c.sink
+'Atlas.sink' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.speed :
+  788607386207 / 100000000000 ≤ Atlas.rate Atlas.D1.spec ∧ Atlas.rate Atlas.D1.spec ≤ 788607386208 / 100000000000
+'Atlas.speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.subAct (c : Atlas.Sample) (f g : ℕ → ℝ) (i : ℕ) :
+  Atlas.act c (fun k => f k - g k) i = Atlas.act c f i - Atlas.act c g i
+'Atlas.subAct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.subFlow (c : Atlas.Sample) (f g : ℕ → ℝ) (t i : ℕ) :
+  Atlas.flow c (fun k => f k - g k) t i = Atlas.flow c f t i - Atlas.flow c g t i
+'Atlas.subFlow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.sumSample (c : Atlas.Sample) (f : ℕ → ℝ) (n i : ℕ) :
+  Atlas.flow c f n i = (List.map (fun w => f (Atlas.walk c w i)) (Atlas.sample n)).sum
+'Atlas.sumSample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.summableLog {c : Atlas.Sample} (p : Atlas.Ready c) :
+  Summable fun n => Atlas.residual c (n + 1) - Atlas.residual c n
+'Atlas.summableLog' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.sweep {c : Atlas.Sample} {d i : ℕ} (p : Atlas.Coupled d c) (hi : i < c.graph.n) (h0 : Atlas.tag c.graph i = 0)
+  (j : ℕ) :
+  Atlas.visit c i j < c.graph.n ∧
+    Atlas.tag c.graph (Atlas.visit c i j) = 0 ∧
+      Atlas.label c.types (Atlas.visit c i j) = Atlas.daughter c.types (Atlas.label c.types i) j ∧
+        (Atlas.repr c.graph (Atlas.visit c i j)).2 =
+          Gasket.Lineage.sub (Atlas.net d) (Atlas.digits j) (Atlas.repr c.graph i).2 3
+'Atlas.sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.tagProjection {c : Atlas.Sample} (p : Atlas.witness c = true) {i : ℕ} (hi : i < c.graph.n)
+  (phase : Atlas.tag c.graph i = 0) :
+  Atlas.label c.free i = Atlas.grouping c.graph c.types c.free (Atlas.label c.types i)
+'Atlas.tagProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.testBounds {c : Atlas.Sample} (p : Atlas.witness c = true) {i : ℕ} (hi : Atlas.admissible c i) :
+  Atlas.L c * Atlas.test c i ≤ Atlas.act c (Atlas.test c) i ∧ Atlas.act c (Atlas.test c) i ≤ Atlas.R c * Atlas.test c i
+'Atlas.testBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.testGood {c : Atlas.Sample} (p : Atlas.witness c = true) : Atlas.Good c (Atlas.test c)
+'Atlas.testGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.testPos {c : Atlas.Sample} {i : ℕ} (p : Atlas.witness c = true) (hi : Atlas.admissible c i) : 0 < Atlas.test c i
+'Atlas.testPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.totalFlow (c : Atlas.Sample) (n i : ℕ) : Atlas.flow c (fun x => 1) n i = 8 ^ n
+'Atlas.totalFlow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.treeRecord {c : Atlas.Sample} {d : ℕ} (p : Atlas.Coupled d c) (w z : List ℕ) (b : Bool) :
+  have cell := fun a =>
+    (0, Gasket.Lineage.low (Gasket.Network.grid (Atlas.net d) (List.map Atlas.digits a) (Gasket.Grid.blank 3)));
+  (Atlas.machine d).equivTree b (cell w) (cell z) ↔
+    (if b = true then Atlas.grouping c.graph c.types c.free (Atlas.walk c w 0) else Atlas.walk c w 0) =
+      if b = true then Atlas.grouping c.graph c.types c.free (Atlas.walk c z 0) else Atlas.walk c z 0
+'Atlas.treeRecord' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.twoBitGap :
+  Atlas.shannon Atlas.D2.spec false (Atlas.limitLaw Atlas.D2.spec false) -
+      Atlas.shannon Atlas.D2.spec true (Atlas.limitLaw Atlas.D2.spec true) =
+    2
+'Atlas.twoBitGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.unique {s : Atlas.Sorter} {f : ℕ → ℕ} {n : ℕ} (p : Atlas.strict s f n = true) {a b : ℕ} (ha : a < n) (hb : b < n)
+  (e : f a = f b) : a = b
+'Atlas.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.upos {c : Atlas.Sample} (p : Atlas.Ready c) (t : ℕ) {i : ℕ} (hi : Atlas.admissible c i) : 0 < Atlas.U c t i
+'Atlas.upos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas.within {c : Atlas.Sample} (v : Atlas.Verified c) (s : Bool) {i : ℕ} (hi : i < c.types.width) :
+  Atlas.readout c s i < Atlas.bins c s
+'Atlas.within' depends on axioms: [propext, Classical.choice, Quot.sound]
+Export SHA256 f1f2b841e0f8ade982fdfa9a4ec2fa8ac8108abb04f7eca7a513e34faadef315
+138 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Atlas.B
+Atlas.D1.closed
+Atlas.D1.fit
+Atlas.D1.freeOK
+Atlas.D1.orderedOK
+Atlas.D2.closed
+Atlas.D2.fit
+Atlas.D2.freeOK
+Atlas.D2.orderedOK
+Atlas.F
+Atlas.Mpos
+Atlas.actExpand
+Atlas.address
+Atlas.allLive
+Atlas.amplitude
+Atlas.avgMono
+Atlas.balance
+Atlas.baseBox
+Atlas.baseMean
+Atlas.bitsEq
+Atlas.bounds
+Atlas.bpos
+Atlas.bsmall
+Atlas.capture
+Atlas.cellBox
+Atlas.cellGood
+Atlas.census
+Atlas.chain
+Atlas.classMass
+Atlas.classified
+Atlas.coeffPos
+Atlas.collapse
+Atlas.combined
+Atlas.common
+Atlas.conditionalLimit
+Atlas.covers
+Atlas.decoder
+Atlas.depth
+Atlas.digitOnto
+Atlas.dimensions
+Atlas.distinct
+Atlas.each
+Atlas.entropyZero
+Atlas.enumeration
+Atlas.envelope
+Atlas.errorBound
+Atlas.exactTypes
+Atlas.fixed
+Atlas.follows
+Atlas.forward
+Atlas.forwardGrid
+Atlas.forwardReady
+Atlas.fracRange
+Atlas.fractionLimit
+Atlas.growRatio
+Atlas.growth
+Atlas.higherBits
+Atlas.inBox
+Atlas.indexes
+Atlas.information
+Atlas.inside
+Atlas.invariantData
+Atlas.ladder
+Atlas.later
+Atlas.lawSum
+Atlas.leading
+Atlas.leaves
+Atlas.limiting
+Atlas.limitingMass
+Atlas.limitingNonneg
+Atlas.line
+Atlas.linearSum
+Atlas.liveBox
+Atlas.liveGood
+Atlas.liveMean
+Atlas.liveRatio
+Atlas.loaded
+Atlas.localRow
+Atlas.logDiff
+Atlas.loss
+Atlas.maps
+Atlas.massSum
+Atlas.meanBox
+Atlas.meanCoeff
+Atlas.meanStep
+Atlas.member
+Atlas.minor
+Atlas.mixEq
+Atlas.mono
+Atlas.narrow
+Atlas.next
+Atlas.node
+Atlas.observed
+Atlas.origin
+Atlas.originOK
+Atlas.pin
+Atlas.positiveAct
+Atlas.positiveBin
+Atlas.positiveFlow
+Atlas.powerBound
+Atlas.prodPos
+Atlas.quiet
+Atlas.ratePos
+Atlas.ratios
+Atlas.realized
+Atlas.retained
+Atlas.reverse
+Atlas.reverseAsymptotic
+Atlas.reverseBits
+Atlas.reverseData
+Atlas.reverseGrid
+Atlas.reverseLaw
+Atlas.reverseReady
+Atlas.rich
+Atlas.rowMeaning
+Atlas.scaleAct
+Atlas.scaleAvg
+Atlas.scaleFlow
+Atlas.semigroup
+Atlas.sharp
+Atlas.silentCounts
+Atlas.sink
+Atlas.speed
+Atlas.subAct
+Atlas.subFlow
+Atlas.sumSample
+Atlas.summableLog
+Atlas.sweep
+Atlas.tagProjection
+Atlas.testBounds
+Atlas.testGood
+Atlas.testPos
+Atlas.totalFlow
+Atlas.treeRecord
+Atlas.twoBitGap
+Atlas.unique
+Atlas.upos
+Atlas.within
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+[anonymous]:thmDecl Atlas.D1.freeOK._proof_1_1: lean4lean took 2485
+[anonymous]:thmDecl Atlas.D1.closed._proof_1_1: lean4lean took 6081
+[anonymous]:thmDecl Atlas.D1.orderedOK._proof_1_1: lean4lean took 3951
+[anonymous]:thmDecl Atlas.D1.fit._proof_1_1: lean4lean took 2882
+[anonymous]:thmDecl Atlas.D2.closed._proof_1_1: lean4lean took 1440
+checked 18816 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: stats: phases: parse 0.6s (index 0.0s), check 23.6s
+con-leche: stats: check (one worker): 23.609s wall, 1 worker, 18820 records, busy 23.601s (99.9%)
+con-leche: accepted 18819 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: accepted 18819 declarations (--verified)
+con-ron exit 0

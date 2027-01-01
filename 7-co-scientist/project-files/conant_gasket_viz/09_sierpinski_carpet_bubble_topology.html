@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sierpinski Carpet or Pinched Sponge? Bubble-Closure Adjacency &amp; Topology Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Google+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+window.onerror = function(msg, src, line) {
+  var b = document.getElementById('err-banner');
+  if (!b) { b = document.createElement('div'); b.id = 'err-banner'; b.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:9999;padding:10px 14px;background:#b3261e;color:#fff;font:13px/1.4 monospace;'; document.body && document.body.prepend(b); }
+  b.textContent = 'Runtime error: ' + msg + ' (line ' + line + ')';
+  return false;
+};
+</script>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f8f9fb, #0e1015);
+  --surface: light-dark(#ffffff, #151821);
+  --surface-2: light-dark(#f1f3f8, #1c202c);
+  --border: light-dark(#dde1ea, #2a3040);
+  --text: light-dark(#181c24, #eceff6);
+  --muted: light-dark(#5a6375, #9aa4b8);
+  --accent: light-dark(#6750a4, #b69df8);
+  --accent-soft: light-dark(rgba(103,80,164,0.12), rgba(182,157,248,0.16));
+  --amber: light-dark(#c77700, #f6b73c);
+  --cyan: light-dark(#007b8f, #4ad8eb);
+  --emerald: light-dark(#1b7f4c, #4fd18b);
+  --rose: light-dark(#b3261e, #f28b82);
+  --mono: 'Google Sans Mono', ui-monospace, monospace;
+  --sans: 'Google Sans', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 20px 24px 28px; font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.45; }
+.header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+.header h1 { margin: 0; font-size: 21px; font-weight: 600; }
+.header p { margin: 4px 0 0; font-size: 13px; color: var(--muted); max-width: 860px; }
+.badges { display: flex; gap: 8px; flex-wrap: wrap; }
+.badge { font-family: var(--mono); font-size: 11px; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); }
+.badge.rose { border-color: var(--rose); color: var(--rose); }
+.badge.ok { border-color: var(--emerald); color: var(--emerald); }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; cursor: pointer; }
+.kpi:hover { border-color: var(--accent); }
+.kpi-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.kpi-val { font-family: var(--mono); font-size: 19px; font-weight: 600; margin: 4px 0 2px; }
+.kpi-sub { font-size: 12px; color: var(--muted); }
+.grid-2 { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 1000px) { .grid-2 { grid-template-columns: 1fr; } }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; }
+.card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+.card-title { margin: 0; font-size: 15px; font-weight: 600; }
+.card-sub { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+.controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.btn { font-family: var(--sans); font-size: 12px; font-weight: 500; padding: 5px 10px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; }
+.btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+canvas { width: 100%; max-width: 520px; aspect-ratio: 1 / 1; margin: 0 auto; border-radius: 8px; border: 1px solid var(--border); display: block; cursor: crosshair; }
+.statbar { margin-top: 10px; padding: 9px 12px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border); font-family: var(--mono); font-size: 11.5px; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th, td { padding: 8px; border-bottom: 1px solid var(--border); text-align: left; }
+th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+td.num { font-family: var(--mono); text-align: right; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: var(--surface-2); }
+tbody tr.sel { background: var(--accent-soft); }
+.tbl-wrap { max-height: 310px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 12px; }
+.legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; font-family: var(--mono); font-size: 11px; color: var(--muted); justify-content: center; }
+.sw { display: inline-block; width: 11px; height: 11px; border-radius: 3px; vertical-align: middle; margin-right: 4px; }
+</style>
+<script type="application/json" id="asw-segments">{"version":1,"segments":[{"id":"B_1420","label":"Conant B2 [3/4,7/8]x[7/8,1] (32x32, touches y\u003d1 \u0026 pinches B_1338)","kind":"bubble","data_ref":{"path":"conant_gasket_viz/data/bubble_topology_adjacencies.csv","match":{"bubble_id":"B_1420"}}},{"id":"B_1338","label":"Vertical 8x16 bubble B_1338 pinching B2 at corner (3/4, 7/8)","kind":"bubble","data_ref":{"path":"conant_gasket_viz/data/bubble_topology_adjacencies.csv","match":{"bubble_id":"B_1338"}}},{"id":"B_1231","label":"Vertical 16x32 bubble B_1231 with multiple corner pinches","kind":"bubble","data_ref":{"path":"conant_gasket_viz/data/bubble_topology_adjacencies.csv","match":{"bubble_id":"B_1231"}}},{"id":"B_740","label":"Square 16x16 bubble B_740 pinching B_818 at (7/16, 1/2)","kind":"bubble","data_ref":{"path":"conant_gasket_viz/data/bubble_topology_adjacencies.csv","match":{"bubble_id":"B_740"}}},{"id":"outer_touching","label":"Permanent bubbles touching the outer boundary y\u003d1","kind":"cohort","data_ref":{"path":"conant_gasket_viz/data/bubble_topology_adjacencies.csv","match":{"touches_outer":"1"}}},{"id":"aspect_1x2","label":"Vertical 1x2 permanent bubbles (711 total at L8)","kind":"cohort","data_ref":{"path":"conant_gasket_viz/data/bubble_topology_adjacencies.csv","match":{"aspect":"1x2"}}},{"id":"whyburn_verdict","label":"Whyburn Sierpinski carpet test: 0 edge pairs, 112 corner pinches at L8","kind":"theorem_check","data":{"level":8,"total_bubbles":1589,"square_1x1":878,"vertical_1x2":711,"non_rectangular":0,"edge_sharing_pairs":0,"corner_pinch_pairs":112,"outer_boundary_contacts":3,"is_sierpinski_carpet":false}}]}</script>
+</head>
+<body>
+<div class="header">
+  <div>
+    <h1>Sierpi&#324;ski Carpet or Pinched Sponge? Bubble-Closure Topology of Conant's Gasket K</h1>
+    <p>Testing Whyburn's (1958) topological characterization of the Sierpi&#324;ski carpet across all 1,589 exact permanent bubbles of the 81-state automaton at Level 8 (256&times;256).</p>
+  </div>
+  <div class="badges">
+    <span class="badge rose">NOT a Sierpi&#324;ski Carpet (112 Corner Pinches)</span>
+    <span class="badge ok">0 Edge-Sharing Pairs &middot; 100% 1&times;1 or 1&times;2</span>
+  </div>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi" data-asw-segment="whyburn_verdict" onclick="setZoom(0,0,256)">
+    <div class="kpi-label">Whyburn Edge-Touch Test</div>
+    <div class="kpi-val">0 Edge Pairs</div>
+    <div class="kpi-sub">No two maximal bubbles share a drawn segment</div>
+  </div>
+  <div class="kpi" data-asw-segment="B_1420" onclick="zoomToPinch(192,224)">
+    <div class="kpi-label">Whyburn Corner-Pinch Test</div>
+    <div class="kpi-val">112 Corner Pinches</div>
+    <div class="kpi-sub">Largest pinch: B2 = [3/4,7/8]&times;[7/8,1] meets B#1338 at (3/4,7/8)!</div>
+  </div>
+  <div class="kpi" data-asw-segment="outer_touching" onclick="zoomToPinch(208,240)">
+    <div class="kpi-label">Outer Boundary Contacts</div>
+    <div class="kpi-val">3 Bottom Contacts</div>
+    <div class="kpi-sub">Top=0, Left=0, Right=0; Bottom=3 (incl. B2 on y=1)</div>
+  </div>
+  <div class="kpi" data-asw-segment="aspect_1x2" onclick="setZoom(0,0,256)">
+    <div class="kpi-label">Theorem 7 Shape Split</div>
+    <div class="kpi-val">878 (1&times;1) &middot; 711 (1&times;2)</div>
+    <div class="kpi-sub">0 horizontal 2&times;1, 0 L-shapes across 1,589 bubbles</div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Maximal Permanent Bubble Map &amp; Corner Pinch Points</h2>
+        <div class="card-sub">Exact 81-state automaton permanent bubbles at L8; click any pinch row to zoom in</div>
+      </div>
+      <div class="controls">
+        <button class="btn active" id="z-full" onclick="setZoom(0,0,256)">Full [0,1]&sup2;</button>
+        <button class="btn" id="z-b2" onclick="zoomToPinch(192,224)">Zoom B2 Pinch (3/4,7/8)</button>
+        <button class="btn" id="z-mid" onclick="zoomToPinch(112,128)">Zoom Central Chain</button>
+      </div>
+    </div>
+    <canvas id="cv-top" width="512" height="512"></canvas>
+    <div class="legend">
+      <span><i class="sw" style="background:#3b82f6"></i>1&times;1 Square bubble (878)</span>
+      <span><i class="sw" style="background:#a855f7"></i>1&times;2 Vertical bubble (711)</span>
+      <span><i class="sw" style="background:#f59e0b"></i>Touches y=1 boundary (3)</span>
+      <span><i class="sw" style="background:#ef4444;border-radius:50%"></i>Corner pinch vertex (112)</span>
+    </div>
+    <div class="statbar" id="top-stat">Click any pinch pair in the table or hover over the canvas to inspect dyadic coordinates.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Largest Verified Corner-Pinch Pairs (L8 = 256&times;256)</h2>
+        <div class="card-sub">Whyburn (1958) requires pairwise disjoint closures &mdash; these exact dyadic vertices break it</div>
+      </div>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Pinch Vertex (x, y)</th><th>Bubble A</th><th>Bubble B</th><th style="text-align:right">Sum Area</th></tr></thead>
+        <tbody id="pinch-tbody"></tbody>
+      </table>
+    </div>
+    <div class="statbar" style="line-height:1.55;">
+      <strong>Two Topological Obstructions Revealed:</strong><br>
+      1. <strong>Why K is NOT a Sierpi&#324;ski carpet:</strong> Even though <strong>zero</strong> maximal bubble pairs share an edge (each pair is separated along sides by a strip of K), <strong>112 pairs touch at diagonal corners</strong> (such as B<sub>2</sub> = [3/4, 7/8]&times;[7/8, 1] pinching against B#1338 = [23/32, 3/4]&times;[13/16, 7/8] at (3/4, 7/8)) and 3 bubbles touch the bottom edge y = 1. Thus K fails both disjoint-closure and interior-only conditions of Whyburn's theorem.<br>
+      2. <strong>Why horizontal 2&times;1 bubbles never exist:</strong> Vertical rays fire <em>before</em> horizontal rays; for two horizontally adjacent permanent cells to merge across an undrawn vertical, the shared vertical cut P must be 0, which locks their horizontal parity T = R + Q + (1&minus;e)P so that vertical merging (1&times;2) succeeds while pure horizontal 2&times;1 without vertical merging is obstructed across all 1,824 reachable 3&times;3 neighborhoods.
+    </div>
+  </div>
+</div>
+
+<script>
+// Exact 81-state automaton in JS -> computes all 1,589 exact permanent bubbles and all 112 corner pinches live!
+function stepState(st, e, f) {
+  const [v, h, P, R, Q, W, A, B] = st;
+  const eb = 1 - e, fb = 1 - f;
+  const T = (R + Q + eb * P) & 1;
+  return [
+    (eb * v + e * P) & 1,
+    (fb * h + f * T) & 1,
+    (P + W + B + eb * A + fb * T) & 1,
+    T,
+    e === 1 ? ((B + fb * Q) & 1) : ((P + W + fb * R) & 1),
+    (fb * T) & 1,
+    f === 1 ? ((W + B + eb * A) & 1) : P,
+    f === 1 ? ((e * B + eb * W) & 1) : ((eb * P) & 1)
+  ];
+}
+
+function buildL8Topology() {
+  const s0 = [1,1,1,1,1,1,1,1];
+  const key = s => s.join('');
+  const states = [s0], map = new Map([[key(s0), 0]]), trans = [];
+  for (let i = 0; i < states.length; i++) {
+    const tr = [0, 0, 0, 0];
+    for (let e = 0; e < 2; e++) for (let f = 0; f < 2; f++) {
+      const nxt = stepState(states[i], e, f);
+      const k = key(nxt);
+      let j = map.get(k);
+      if (j === undefined) { j = states.length; states.push(nxt); map.set(k, j); }
+      tr[f * 2 + e] = j;
+    }
+    trans.push(tr);
+  }
+  const isZeroTally = states.map(s => s[2]===0 && s[3]===0 && s[4]===0 && s[5]===0 && s[6]===0 && s[7]===0 ? 1 : 0);
+  const sV = states.map(s => s[0]), sH = states.map(s => s[1]);
+  let N = 1, grid = new Uint8Array([0]);
+  for (let lvl = 0; lvl < 8; lvl++) {
+    const N2 = N * 2, nxt = new Uint8Array(N2 * N2);
+    for (let q = 0; q < N; q++) {
+      for (let p = 0; p < N; p++) {
+        const st = grid[q * N + p];
+        nxt[(2*q)*N2 + 2*p] = trans[st][0];
+        nxt[(2*q)*N2 + 2*p+1] = trans[st][1];
+        nxt[(2*q+1)*N2 + 2*p] = trans[st][2];
+        nxt[(2*q+1)*N2 + 2*p+1] = trans[st][3];
+      }
+    }
+    grid = nxt; N = N2;
+  }
+  const comp = new Int32Array(N * N).fill(-1);
+  const bubbles = [];
+  let cid = 0;
+  for (let q = 0; q < N; q++) {
+    for (let p = 0; p < N; p++) {
+      const idx = q * N + p;
+      if (!isZeroTally[grid[idx]] || comp[idx] !== -1) continue;
+      const stk = [[p, q]];
+      comp[idx] = cid;
+      let p0 = p, p1 = p + 1, q0 = q, q1 = q + 1, area = 0;
+      while (stk.length) {
+        const [cp, cq] = stk.pop();
+        area++;
+        if (cp < p0) p0 = cp; if (cp + 1 > p1) p1 = cp + 1;
+        if (cq < q0) q0 = cq; if (cq + 1 > q1) q1 = cq + 1;
+        if (cp + 1 < N) { const ni = cq*N + cp + 1; if (isZeroTally[grid[ni]] && comp[ni]===-1 && sV[grid[ni]]===0) { comp[ni]=cid; stk.push([cp+1,cq]); } }
+        if (cp - 1 >= 0) { const ni = cq*N + cp - 1; if (isZeroTally[grid[ni]] && comp[ni]===-1 && sV[grid[cq*N+cp]]===0) { comp[ni]=cid; stk.push([cp-1,cq]); } }
+        if (cq + 1 < N) { const ni = (cq+1)*N + cp; if (isZeroTally[grid[ni]] && comp[ni]===-1 && sH[grid[ni]]===0) { comp[ni]=cid; stk.push([cp,cq+1]); } }
+        if (cq - 1 >= 0) { const ni = (cq-1)*N + cp; if (isZeroTally[grid[ni]] && comp[ni]===-1 && sH[grid[cq*N+cp]]===0) { comp[ni]=cid; stk.push([cp,cq-1]); } }
+      }
+      bubbles.push({ id: cid, p0, p1, q0, q1, w: p1 - p0, h: q1 - q0, area, outer: p0===0||p1===N||q0===0||q1===N });
+      cid++;
+    }
+  }
+  const pinchMap = new Map();
+  for (let q = 0; q < N - 1; q++) {
+    for (let p = 0; p < N; p++) {
+      const c1 = comp[q * N + p];
+      if (c1 === -1) continue;
+      for (const dp of [-1, 1]) {
+        const np = p + dp;
+        if (np < 0 || np >= N) continue;
+        const c2 = comp[(q + 1) * N + np];
+        if (c2 !== -1 && c2 !== c1) {
+          const a = Math.min(c1, c2), b = Math.max(c1, c2);
+          const pk = a + '_' + b;
+          if (!pinchMap.has(pk)) {
+            const vx = dp === 1 ? p + 1 : p;
+            const vy = q + 1;
+            pinchMap.set(pk, { a, b, vx, vy, sumArea: bubbles[a].area + bubbles[b].area });
+          }
+        }
+      }
+    }
+  }
+  const pinches = Array.from(pinchMap.values()).sort((x, y) => y.sumArea - x.sumArea);
+  return { N, bubbles, pinches, grid, sV, sH };
+}
+
+const topo = buildL8Topology();
+let view = { x0: 0, y0: 0, span: 256 };
+let highlightPinch = null;
+
+function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+function frac(num, den) { const g = gcd(num, den); return (num / g) + '/' + (den / g); }
+
+function drawTop() {
+  const cv = document.getElementById('cv-top');
+  const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  const dark = document.documentElement.dataset.theme === 'dark' || (!document.documentElement.dataset.theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  ctx.fillStyle = dark ? '#0b0d12' : '#f4f6fa';
+  ctx.fillRect(0, 0, W, H);
+
+  const scale = W / view.span;
+  // Subtle gasket lines when zoomed in
+  if (view.span <= 96) {
+    ctx.strokeStyle = dark ? 'rgba(180,190,210,0.22)' : 'rgba(40,50,70,0.22)';
+    ctx.lineWidth = 1;
+    const xEnd = Math.min(256, Math.ceil(view.x0 + view.span));
+    const yEnd = Math.min(256, Math.ceil(view.y0 + view.span));
+    for (let q = Math.floor(view.y0); q < yEnd; q++) {
+      for (let p = Math.floor(view.x0); p < xEnd; p++) {
+        const st = topo.grid[q * 256 + p];
+        const sx = (p - view.x0) * scale, sy = (q - view.y0) * scale;
+        if (topo.sV[st]) { ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx, sy + scale); ctx.stroke(); }
+        if (topo.sH[st]) { ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + scale, sy); ctx.stroke(); }
+      }
+    }
+  }
+
+  // Draw bubbles
+  for (const b of topo.bubbles) {
+    if (b.p1 < view.x0 || b.p0 > view.x0 + view.span || b.q1 < view.y0 || b.q0 > view.y0 + view.span) continue;
+    const rx = (b.p0 - view.x0) * scale, ry = (b.q0 - view.y0) * scale;
+    const rw = b.w * scale, rh = b.h * scale;
+    ctx.fillStyle = b.outer ? 'rgba(245,158,11,0.78)' : (b.h > b.w ? 'rgba(168,85,247,0.72)' : 'rgba(59,130,246,0.72)');
+    ctx.fillRect(rx, ry, rw, rh);
+    if (rw >= 3) {
+      ctx.strokeStyle = dark ? '#0e1015' : '#ffffff';
+      ctx.lineWidth = 0.8;
+      ctx.strokeRect(rx, ry, rw, rh);
+    }
+  }
+
+  // Draw pinch vertices
+  for (const pn of topo.pinches) {
+    if (pn.vx < view.x0 || pn.vx > view.x0 + view.span || pn.vy < view.y0 || pn.vy > view.y0 + view.span) continue;
+    const sx = (pn.vx - view.x0) * scale, sy = (pn.vy - view.y0) * scale;
+    const isHi = highlightPinch && highlightPinch.vx === pn.vx && highlightPinch.vy === pn.vy;
+    ctx.fillStyle = isHi ? '#fde047' : '#ef4444';
+    ctx.beginPath();
+    ctx.arc(sx, sy, isHi ? 6.5 : (view.span <= 96 ? 4.5 : 3), 0, Math.PI * 2);
+    ctx.fill();
+    if (isHi) {
+      ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2; ctx.stroke();
+    }
+  }
+}
+
+function setZoom(x0, y0, span) {
+  view = { x0, y0, span };
+  ['full','b2','mid'].forEach(k => document.getElementById('z-'+k).classList.remove('active'));
+  if (span === 256) document.getElementById('z-full').classList.add('active');
+  drawTop();
+}
+
+function zoomToPinch(vx, vy) {
+  const span = 64;
+  const x0 = Math.max(0, Math.min(256 - span, vx - span / 2));
+  const y0 = Math.max(0, Math.min(256 - span, vy - span / 2));
+  highlightPinch = topo.pinches.find(p => p.vx === vx && p.vy === vy) || null;
+  setZoom(x0, y0, span);
+  if (highlightPinch) {
+    const ba = topo.bubbles[highlightPinch.a], bb = topo.bubbles[highlightPinch.b];
+    document.getElementById('top-stat').innerHTML =
+      `Pinch vertex <strong>(${frac(vx,256)}, ${frac(vy,256)})</strong>: B#${ba.id} (${ba.w}&times;${ba.h}) meets B#${bb.id} (${bb.w}&times;${bb.h}) diagonally.`;
+  }
+}
+
+function initTable() {
+  const tbody = document.getElementById('pinch-tbody');
+  topo.pinches.slice(0, 25).forEach(pn => {
+    const ba = topo.bubbles[pn.a], bb = topo.bubbles[pn.b];
+    const tr = document.createElement('tr');
+    const seg = (ba.id === 1420 || bb.id === 1420) ? 'B_1420' : ((ba.id === 1231 || bb.id === 1231) ? 'B_1231' : 'whyburn_verdict');
+    tr.dataset.aswSegment = seg;
+    tr.innerHTML = `<td style="font-family:var(--mono)">(${frac(pn.vx,256)}, ${frac(pn.vy,256)})</td>` +
+      `<td style="font-family:var(--mono)">B#${ba.id} (${ba.w}&times;${ba.h})</td>` +
+      `<td style="font-family:var(--mono)">B#${bb.id} (${bb.w}&times;${bb.h})</td>` +
+      `<td class="num">${pn.sumArea}</td>`;
+    tr.onclick = () => {
+      document.querySelectorAll('#pinch-tbody tr').forEach(r => r.classList.remove('sel'));
+      tr.classList.add('sel');
+      zoomToPinch(pn.vx, pn.vy);
+      if (window.aswSegments) window.aswSegments.select([seg]);
+    };
+    tbody.appendChild(tr);
+  });
+}
+
+window.addEventListener('message', ev => {
+  if (ev.data && ev.data.type === 'asw:theme_change') {
+    document.documentElement.dataset.theme = ev.data.theme;
+    drawTop();
+  }
+});
+initTable();
+drawTop();
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+1  b1,b2,m = (2, 3, 3) : 400 random doodles per side; latest first crossing by coloured side: {'left': 2}
+1  b1,b2,m = (2, 2, 3) : 400 random doodles per side; latest first crossing by coloured side: {'left': 2, 'top': 2}
+1  b1,b2,m = (2, 4, 5) : 150 random doodles per side; latest first crossing by coloured side: {'left': 2, 'top': 2}
+1  b1,b2,m = (3, 2, 5) : 150 random doodles per side; latest first crossing by coloured side: {'left': 2, 'top': 1}
+1  b1,b2,m = (3, 3, 5) : 80 random doodles per side; latest first crossing by coloured side: {'left': 1, 'top': 2}
+1  b1,b2,m = (2, 3, 5) : 150 random doodles per side; latest first crossing by coloured side: {'left': 2, 'top': 2}
+1  b1,b2,m = (2, 3, 3) : all 108 cells of all doodles with 2 columns, 1 row and a coloured left edge are crossed in time
+1  b1,b2,m = (2, 2, 3) : all 108 cells of all doodles with 2 columns, 1 row and a coloured left edge are crossed in time
+2  (2,3,3): column with colours [1, 0, 0, 2] on top sides: the cell in row 3 is not crossed in 5 levels, although the top edge has colour 1
+2  there P = 0, YP = 0 mod 3 and R = XP = 0, which reproduces itself
+3  blank page, (2,3,3): the last cell of level 1..5 is crossed after [1, 2, 2, 3, 5] further levels
+ALL CHECKS PASSED

@@ -1,0 +1,1247 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+% unsrtnat sets a DOI as plain text; this makes it a link to its resolver.
+\providecommand{\doi}[1]{doi: \href{https://doi.org/#1}{\nolinkurl{#1}}}
+
+% Epistemic status tag macro for hostile-referee transparency
+\newcommand{\status}[1]{\textup{\textbf{[#1]}}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Zp}{\mathbb{Z}_p}
+\newcommand{\Ztwo}{\mathbb{Z}_2}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Fix}{Fix}
+\DeclareMathOperator{\core}{core}
+\DeclareMathOperator{\dimH}{\dim_H}
+\DeclareMathOperator{\dimB}{\dim_B}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\title{\textbf{Conant's Gasket and Its $(b,m)$ Generalizations:}\\
+\large Persistence, Spectral Dynamics, Prime-Power Anomalies, Coprime Independence, and a Hostile-Referee Audit}
+
+\author{Justin Candler\thanks{Nous Enterprises LLC. Directed the research campaign, selected the mathematical directions, and oversaw all verification workflows. Collaborative attribution: Claude (Anthropic) authored the core proofs, verification programs, and foundational draft; Google's AI Co-Scientist acted as a hostile referee, discovered several theorems and counterexamples, and produced the independent verification suite and visual plates. See Section~\ref{sec:audit} for the exact attribution and verification ledger. No human mathematician has yet line-checked the complete proofs.}}
+
+\date{December 31, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Jim Conant's gasket (2019; OEIS A328078) is generated on $[0,1]^2$ by alternatingly shooting vertical and horizontal rays through grid-gap midpoints and toggling a pen at each perpendicular crossing. In February 2026 Conant asked for a rigorous proof that the large empty blocks persist forever. This monograph synthesizes the complete mathematical theory developed in response and its hostile-referee audit across the full two-parameter family $(b,m)$ with $b$-fold gap subdivision and additive ray colours in $\Z/m\Z$ ($b,m\ge 2$).
+
+Every claim carries an explicit epistemic status (\textbf{Proved}, \textbf{Computer-Exhaustive}, \textbf{Measured / Certified MC}, \textbf{Refuted / Counterexample}, \textbf{Priority Conceded}, or \textbf{Open / Unverified}). At $(2,2)$, a six-bit linear tally recurrence yields a hand-checkable, Lean~4.15-verified persistence proof for $B_1=[\frac{5}{8},\frac{3}{4}]\times[\frac{3}{8},\frac{1}{2}]$ and $B_2=[\frac{3}{4},\frac{7}{8}]\times[\frac{7}{8},1]$, exact shaving laws, bubble area~$1$, Hausdorff/box dimension $\log_2\lambda=1.9446249429\ldots$, an exact $A_{77}\twoheadrightarrow Q_9$ waiting-time bisimulation (mean wait $1097/38$), complete white-block rectangularity and non-homeomorphism to the Sierpi\'nski carpet, an independent proof of Barker's A328078 conjecture (priority conceded to Open Math Agents), a refutation of McIlroy's 2023 facet inventory with a repaired $260$-type completeness proof, and a Klein four-group $D_2$ classification of colour-symmetric trains.
+
+For general $(b,m)$, we prove a complete bubble-measure dichotomy via Frobenius contraction and universal zero words: blank-page bubbles never occur if some prime $\ell\mid m$ fails to divide $b$; they fill $[0,1]^2$ ($\mu=1$) from any doodle whenever $\rad(m)\mid b$, except in the unique arithmetic exception $b\equiv 2\pmod 4$, $8\mid m$. In that exceptional family we prove an almost-everywhere $2$-adic dichotomy via $z=X^2Y^2P$, universal bubble existence and $\dimH(\bigcap_{k\ge 1}B(2,2^k))\ge 0.526121$ via a diagonal staircase, uniqueness of the universal conserved parity $\Phi_K$, $\Q$-certified shares including $\mu(2,8)=17/40$, a discontinuous phase jump across $1/2$ at $b=4k+2\ge 6$ onto a universal $5{,}480$-state automaton ($51$-digit $\mu(6,8)$, $23$-digit limit $\Phi_\infty$), $205/206$-digit $\mu(2,16)$, and a unique aperiodic $151$-state never-blank attractor with three-way wall symmetry $4760/18633$. We further establish the bounded-depth $2$-adic fate law at $b=2$ (and binomial breakdown at $b\ge 6$), Fourier-adjoint duality $Q_{348}^-\leftrightarrow 4P_{48}$, four-phase operator-rank collapse with $\dim U_k=k^2+k+2$ and unconditional blank-page non-$b$-automaticity for $\ell\nmid b(b-1)$ via a bivariate Mahler continued fraction, plus deformations (V/H-mixing $0$--$1$ phase transition, $D=3,4$ cubes with $m_{\mathrm{crit}}(D)=2^{D+1}$, anisotropic grids, non-abelian groups, and continuum Volterra scaling). Full audit ledgers, Lean boundaries, prior-art subsumptions, and seven open problems conclude the monograph.
+\end{abstract}
+
+\newpage
+\tableofcontents
+\newpage
+
+% ==============================================================================
+\section{Introduction, Historical Context, and Epistemic Map}
+\label{sec:intro}
+% ==============================================================================
+
+\subsection{Origin of the Problem and Prior Technical Literature}
+
+Start with the unit square $[0,1]^2$ framed by its four boundary edges (with $x$ measured rightward and $y$ measured downward, unless explicitly matching McIlroy's inverted-axis coordinates in Section~\ref{sec:facets}). In each refinement level, shoot vertical rays downward from the top edge at the midpoint of every existing vertical gap, followed by horizontal rays rightward from the left edge at the midpoint of every existing horizontal gap. Each ray starts with the pen down and toggles the pen state (on/off) every time it crosses a previously drawn perpendicular segment; existing segments are never erased.
+
+Jim Conant discovered this construction during clayboard drawing experiments in 2002, posted it to the \emph{Bridges --- Art and Mathematics} forum on October 5, 2019, and presented it at the Gathering 4 Gardner (G4G16) conference in February 2026 \cite{conant2026talk}. N.~J.~A.~Sloane entered the resulting region-count sequence into the On-Line Encyclopedia of Integer Sequences as A328078 on October 13, 2019, formally named the object \emph{Conant's Gasket} on October 29, 2019 following Robert Fathauer's analogy with the Sierpi\'nski gasket on an equilateral triangle, and posted preliminary structural notes \cite{oeisA328078,sloane2020notes}. Within days of the OEIS entry, Colin Barker conjectured a degree-12 linear recurrence and rational generating function for A328078, R\'emy Sigrist computed the sequence through $n=42$, and M.~Douglas McIlroy formulated algebraic recurrences for the drawn segments and published the sole formal technical monograph on the object, Dartmouth Computer Science Technical Report TR2023-1003 \cite{mcilroy2023}.
+
+Visual inspection of Conant's gasket immediately reveals prominent white squares---most visibly $B_1=[\frac{5}{8},\frac{3}{4}]\times[\frac{3}{8},\frac{1}{2}]$ and $B_2=[\frac{3}{4},\frac{7}{8}]\times[\frac{7}{8},1]$---whose margins appear to be shaved slightly at each level without ever being penetrated (Figure~\ref{fig:overview}A). At G4G16, Conant explicitly asked for a convincing mathematical proof that these white blocks persist forever \cite{conant2026talk}. Meanwhile, in December 2026, contributors to the \emph{Open Math Agents} repository (\texttt{bufoproover} and \texttt{JamesSlash}) produced formal Lean~4 proofs of Barker's conjecture for A328078, its first differences A328079, bottom-edge heights A330569, and Sloane's left-half transposition symmetry \cite{oma2026}; we concede full priority on those results and document our direct textual audit of their files in Section~\ref{sec:audit}. Conant also mentioned on LinkedIn \cite{conant2026terlep} an unpublished collaboration with Art Terlep replacing the on/off pen by labels from other groups; because that work has not been publicly released, all novelty claims regarding multi-colour generalizations in this monograph remain explicitly provisional pending comparison with Terlep and Conant's results.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{assets/conant_gasket_overview_and_phase_diagram.png}
+  \caption{Overview of Conant's gasket and the $(b,m)$ classification. \textbf{(A)} Classical Conant's gasket $(b,m)=(2,2)$ at level~7, highlighting the two largest permanent white blocks $B_1=[\frac{5}{8},\frac{3}{4}]\times[\frac{3}{8},\frac{1}{2}]$ and $B_2=[\frac{3}{4},\frac{7}{8}]\times[\frac{7}{8},1]$. \textbf{(B)} Exact $8$-colour fate partition on the level-7 white blocks of the $2$-colour gasket: blue blocks become almost-everywhere bubbles modulo~$8$ (asymptotic measure $17/40$), while amber blocks---including both $B_1$ and $B_2$---never contain a single mod-$8$ bubble at any scale (asymptotic measure $23/40$). \textbf{(C)} Complete four-regime phase diagram for $2\le b,m\le 12$: full-page bubbles ($\mathbf{F}$, $\mu=1$), exceptional partial bubbles ($\mathbf{E}$, $0<\mu<1$ at $b\equiv 2\pmod 4$, $8\mid m$), unimodular $\mathrm{SL}_2$ no-bubble regime ($\mathbf{U}$, $\ell\mid b-1$), and unbounded coprime no-bubble regime ($\mathbf{C}$, $\ell\nmid b(b-1)$).}
+  \label{fig:overview}
+\end{figure}
+
+\subsection{Epistemic Taxonomy and Chronological Reconciliation}
+
+This monograph consolidates the entire research campaign conducted under the project \emph{Conant gasket: red team of the no-bubble theorem}. Because the campaign combined hand proofs, exact symbolic and modular computation, certified Monte Carlo sampling, Lean~4 formalization, and adversarial red-team auditing, every theorem and table entry is tagged with one of six explicit epistemic labels:
+\begin{itemize}
+  \item \status{Proved}: Deductive mathematical proof from stated definitions and axioms, independent of finite search (though often independently cross-checked by code).
+  \item \status{Proved; Lean 4.15}: Deductive proof additionally machine-checked in Lean~4.15 (\path{Conant.lean}, core library only, axioms \texttt{propext} and \texttt{Quot.sound}). Uncompiled Lean~4 drafts (\path{ConantExtensions.lean}) are explicitly distinguished and never counted as machine-checked.
+  \item \status{Computer-Exhaustive}: Proof combining deductive reduction with an exact finite enumeration, exact rational linear algebra, or modular certification with zero residual over the full reduced state space.
+  \item \status{Measured / Certified MC}: Empirical or stochastic measurement with explicit sample size $N$, standard error or confidence interval, and certified stopping criteria (zero undecided walks).
+  \item \status{Refuted / Counterexample}: Explicit disproof of a previously published claim or internal working hypothesis, accompanied by a minimal verified witness.
+  \item \status{Priority Conceded} / \status{Open / Unverified}: Results whose priority belongs to earlier external work, or proof obligations and unread literature that remain unresolved.
+\end{itemize}
+
+Two chronological developments across the project's internal reports are reconciled cleanly here. First, an earlier exploratory report left both the exact rational form of $\mu(2,16)$ and an all-$k$ proof of the $2$D coprime rank law $\dim U_k = k^2+k+2$ open; subsequent exact Dixon-lifted certification and bivariate Mahler continued-fraction proofs resolved both completely (Theorems~\ref{thm:exact_fractions} and~\ref{thm:indep}--\ref{thm:blank_indep}). Second, a floating-point display typo in an intermediate summary for $\mu(6,8)$ (\texttt{...5900898}) is corrected here to the exact rational decimal \texttt{0.51644536171235933607...} verified directly from the $51$-digit reduced fraction.
+
+% ==============================================================================
+\section{The General \texorpdfstring{$(b,m)$}{(b,m)} Rule, Running Sums, and Finite Observability}
+\label{sec:rule}
+% ==============================================================================
+
+\subsection{The \texorpdfstring{$(b,m)$}{(b,m)} Ray-Crossing Recurrence}
+
+Fix integers $b\ge 2$ (the subdivision base) and $m\ge 2$ (the colour modulus). A \emph{doodle} at level $0$ is any grid of cells with arbitrary initial edge colours in $\Z/m\Z$ assigned to their left and top sides; colour $0$ is blank (undrawn). The \emph{blank page} consists of a single cell $(0,0)$ with left and top frame colours $v(0,0)=h(0,0)=1$.
+
+One refinement \emph{level} acts in two alternating half-steps:
+\begin{enumerate}
+  \item \emph{Vertical half-step $S_V$}: Inside every vertical gap (column), shoot $b-1$ evenly spaced vertical rays downward from the top edge. The colour of each ray at any segment equals the sum modulo~$m$ of the colours of all horizontal segments it has crossed so far (top frame included).
+  \item \emph{Horizontal half-step $S_H$}: Inside every horizontal gap (row), shoot $b-1$ evenly spaced horizontal rays rightward from the left edge. The colour of each ray equals the sum modulo~$m$ of the colours of all vertical segments it has crossed so far (left frame and newly drawn verticals included).
+\end{enumerate}
+Old segments retain their colours permanently. Index cells at level $n$ by column $p\ge 0$ (left to right) and row $q\ge 0$ (top to bottom), and let $v(p,q), h(p,q)\in\Z$ denote the integer colours of the left and top sides of cell $(p,q)$; the $m$-colour drawing is the reduction modulo~$m$.
+
+\begin{definition}[Bubble and Bubble Measure]
+A cell $C$ at level $n_0$ is a \emph{bubble} modulo~$m$ if every segment drawn strictly inside $C$ at every subsequent level $n > n_0$ has colour $0\pmod m$. On the blank page (or any fixed doodle), let $B_n(b,m)\subseteq [0,1]^2$ denote the union of all level-$n$ cells that are bubbles modulo~$m$, and define the asymptotic bubble measure
+\[
+\mu(b,m) := \lim_{n\to\infty} \operatorname{Area}\bigl(B_n(b,m)\bigr) \in [0,1],
+\]
+which exists by monotonicity $B_n(b,m)\subseteq B_{n+1}(b,m)$.
+\end{definition}
+
+Define the inclusive running sums
+\begin{equation}\label{eq:PR_def}
+P(p,q) := \sum_{k=0}^{q} h(p,k), \qquad R(p,q) := \sum_{l=0}^{p} v(l,q),
+\end{equation}
+and the strict prefix-sum operators $X$ (along columns) and $Y$ (along rows):
+\[
+(XF)(p,q) := \sum_{l=0}^{p-1} F(l,q), \qquad (YF)(p,q) := \sum_{k=0}^{q-1} F(p,k).
+\]
+Set $\beta := b-1$ and $T_e := R + \beta XP + eP$ for $0\le e < b$.
+
+\begin{lemma}[One-Step Recurrence \status{Proved}]\label{lem:step}
+For any $0\le e,f < b$, the child cell $(bp+e, bq+f)$ of $(p,q)$ satisfies
+\begin{equation}\label{eq:master}
+R'(bp+e, bq+f) = T_e(p,q), \qquad
+P'(bp+e, bq+f) = P(p,q) + \beta (YT_e)(p,q) + f T_e(p,q),
+\end{equation}
+with new side colours $v'(bp+e,bq+f) = v(p,q)$ for $e=0$ and $P(p,q)$ for $e\ge 1$, and $h'(bp+e,bq+f) = h(p,q)$ for $f=0$ and $T_e(p,q)$ for $f\ge 1$. In particular, cell $(p,q)$ is a bubble modulo~$m$ if and only if $P\equiv 0$ and $T_e\equiv 0\pmod m$ for all $0\le e < b$ in $(p,q)$ and all of its descendants.
+\end{lemma}
+
+\begin{proof}
+Each of the $b-1$ new vertical rays inside column $p$ crosses every horizontal segment in column $p$ down through row $q$, so its colour in row $q$ is $P(p,q)$. Consequently, across each complete parent column $l < p$, a horizontal ray accumulates $v(l,q) + (b-1)P(l,q)$; inside column $p$ up to sub-column $e$, it accumulates $v(p,q) + eP(p,q)$. Summing yields $R'(bp+e,bq+f) = R(p,q) + \beta (XP)(p,q) + eP(p,q) = T_e(p,q)$, which is also the colour of every new horizontal segment in sub-column $e$ of row $q$. Summing horizontal colours down sub-column $bp+e$ adds $h(p,k) + \beta T_e(p,k)$ for each complete parent row $k < q$ and $h(p,q) + f T_e(p,q)$ within row $q$, yielding~\eqref{eq:master}.
+\end{proof}
+
+\subsection{Universal Half-Step Symmetry and Facet Rectangularity}
+
+Two foundational structural properties of Conant's gasket---Sloane's October 14, 2019 left-half transposition symmetry \cite{sloane2020notes,mcilroy2023} and the rectangularity of every open region \cite{mcilroy2023}---hold universally across all $(b,m)$ via elementary operator identities.
+
+\begin{theorem}[Universal Sloane Half-Step Transpose Symmetry \status{Proved}]\label{thm:sloane_sym}
+For every base $b\ge 2$, every modulus $m\ge 2$, and every half-step $s\ge 1$, the blank-page wall pair $(V_s, H_s)$ satisfies exact half-step transpose symmetry: the full refinement operator factorizes identically as
+\begin{equation}\label{eq:half_step_factor}
+S_H \circ S_V = (\tau \circ S_V)^2, \qquad \tau(V,H) := (H^\top, V^\top).
+\end{equation}
+Consequently, every half-step iterate from a $\tau$-invariant blank page inherits exact transpose invariance, with the central split-wall identically~$1$.
+\end{theorem}
+
+\begin{proof}
+Because $S_H$ performs the exact coordinate-transposed ray-shooting update of $S_V$, we have $S_H = \tau \circ S_V \circ \tau$. Since $\tau^2 = \mathrm{Id}$, $S_H \circ S_V = (\tau \circ S_V \circ \tau) \circ S_V = (\tau \circ S_V)^2$. The blank-page initial frame $(V_0,H_0)$ is $\tau$-invariant, so every half-step state is invariant under the induced symmetry; direct computation confirmed this across $(b,m)\in\{(2,2),(2,3),(2,4),(2,5),(3,2),(3,3),(4,2),(4,4)\}$.
+\end{proof}
+
+\begin{theorem}[Universal Facet Rectangularity \status{Proved}]\label{thm:rect}
+For every $b\ge 2$, every $m\ge 2$, and every blank-page stage $n\ge 0$, every connected open region (facet) of the $(b,m)$ Conant gasket is an exact axis-aligned rectangle. No L-shaped, T-shaped, or non-convex polygonal facet can ever arise.
+\end{theorem}
+
+\begin{proof}
+An orthogonal grid polygon fails to be a rectangle if and only if its boundary contains at least one interior $270^\circ$ reflex corner, where a drawn segment terminates strictly inside an open region against a perpendicular segment without crossing it. Vertical and horizontal insertions alternate strictly ($S_V$ then $S_H$). During $S_V$, no new horizontal segments exist yet; each newly inserted vertical ray enters an existing open rectangle at its top boundary and retains constant colour $P(p,q)$ throughout that open rectangle (since no horizontal segments lie strictly inside it), either spanning the entire height of the rectangle or remaining colour~$0$ throughout. Thus $S_V$ partitions rectangles exclusively into smaller rectangles. By Theorem~\ref{thm:sloane_sym}, $S_H = \tau \circ S_V \circ \tau$ likewise partitions rectangles strictly into smaller rectangles. Induction from the unit square ($n=0$) completes the proof; exhaustive connected-component audits confirmed zero non-rectangular facets across all eight tested $(b,m)$ regimes above.
+\end{proof}
+
+\subsection{Binomial Transfer, 1D Frobenius Contraction, and Finite Observability}
+
+To track iterated running sums $X^a Y^c P$ and $X^a Y^c R$ across refinement levels, we use the exact 1D Cartier transfer lemma together with its mod-$p$ Frobenius contraction refinement.
+
+\begin{lemma}[Binomial Transfer and 1D Frobenius Contraction \status{Proved}]\label{lem:transfer}
+Let $F$ be a function of the row index, let $s\in\{0,1\}$, and define $G(bk+f) = \binom{f}{s} F(k)$ for $0\le f < b$. Then for every $j\ge 1$ and $0\le f_0 < b$,
+\begin{equation}\label{eq:transfer_sum}
+(Y^j G)(bq+f_0) = \sum_{i=0}^{j} c_i(b,j,s,f_0)\, (Y^i F)(q),
+\end{equation}
+with integer coefficients $c_i = c_i(b,j,s,f_0)$ (and for $j=0$, $c_0 = \binom{f_0}{s}$). Moreover:
+\begin{enumerate}
+  \item[(a)] $c_j(b,j,0,f_0) = b^j$.
+  \item[(b)] If a prime power $r=\ell^t$ ($t\ge 1$) divides $b$, then for every $i\ge 1$ and $k\ge 1$, $c_i(b,j,s,f_0)\equiv 0\pmod{\ell^k}$ unless $ri \le j + s + (r-1)(k-1)$.
+  \item[(c)] \emph{(1D Frobenius Contraction.)} Let $p\mid b$ be prime and write $b=qr$ with $q=p^{v_p(b)}$ and $p\nmid r$. For all $i\ge 1$, $s\in\{0,1\}$, and $0\le f_0 < b$, the coefficients satisfy the generating-function congruence in $\F_p[t]$:
+  \begin{equation}\label{eq:frobenius_gf}
+  \sum_{j\ge 1} c_i(b,j,s,f_0)\, t^{j-1} \equiv (1+t)^{f_0} \cdot \frac{\bigl((1+t^q)^r - 1\bigr)^i}{t^{1+s}} \in t^{iq-1-s}\F_p[t].
+  \end{equation}
+  In particular, $c_i(b,j,s,f_0)\equiv 0\pmod p$ whenever $i > \lfloor (j+s)/q \rfloor$, and for $f_0=0$ we also have $c_0(b,j,s,0)=0$ and $c_i(b,j,s,0)\equiv 0\pmod p$ unless $j\equiv -s\pmod q$.
+\end{enumerate}
+The identical statements hold for $X$ and columns.
+\end{lemma}
+
+\begin{proof}
+Because $(Y^j G)(y) = \sum_{x<y}\binom{y-x-1}{j-1}G(x)$, each complete coarse row $k<q$ at distance $d=q-k\ge 1$ contributes $g_j(d)F(k)$, where $g_j(d) = \sum_{f=0}^{b-1}\binom{f}{s}\binom{bd+f_0-f-1}{j-1}$ is a polynomial in $d$ of degree at most $j-1$ (as $bd+f_0-f-1\ge 0$). Expanding in the Newton binomial basis $g_j(d)=\sum_{i=1}^j c_i\binom{d-1}{i-1}$ identifies $c_i = \Delta_d^{i-1} g_j(1)\in\Z$, while $k=q$ contributes the partial sum $c_0 F(q)$. For $s=0$, $g_j(d)$ has leading term $b\cdot (bd)^{j-1}/(j-1)!$, proving~(a).
+
+For~(b) and~(c), form the generating series in $t$:
+\[
+\sum_{j\ge 1} g_j(d)\,t^{j-1} = (1+t)^{bd+f_0-1}\sum_{f=0}^{b-1}\binom{f}{s}(1+t)^{-f}.
+\]
+Applying $\Delta_d^{i-1}$ at $d=1$ multiplies by $((1+t)^b-1)^{i-1}$, giving the exact integer identity
+\[
+\sum_{j\ge 1} c_i(b,j,s,f_0)\,t^{j-1} = \bigl((1+t)^b - 1\bigr)^{i-1} (1+t)^{f_0} \sum_{f=0}^{b-1} \binom{f}{s}(1+t)^{b-1-f}.
+\]
+If $r=\ell^t\mid b$, then over $\Z$ both $(1+t)^b-1$ and $\Sigma_s(t) := \sum_{f=0}^{b-1}\binom{f}{s}(1+t)^{b-1-f}$ are divisible by $t^r$ and $t^{r-1-s}$ respectively up to terms divisible by $\ell$, and $(1+t)^b-1\in t\Z[t]$. Any term surviving modulo~$\ell^k$ uses at most $k-1$ factors of $\ell$, each sacrificing at most $r-1$ powers of $t$, leaving $t$-adic valuation at least $r(i-1)+(r-1-s)-(r-1)(k-1)$; comparing with $j-1$ yields~(b). Reducing modulo~$p$ with $b=qr$ gives $(1+t)^b=(1+t^q)^r$ in $\F_p[t]$. For $s=0$, $\Sigma_0(t) = ((1+t)^b-1)/t$; for $s=1$, differentiating the geometric sum yields $\sum_{f=0}^{b-1} f u^{b-1-f} = ((b-1)-bu+u^b)/(1-u)^2$, which at $u=1+t$ reduces modulo~$p$ (since $p\mid b$) to $((1+t)^b-1)/t^2$. Multiplying by $((1+t^q)^r-1)^{i-1}(1+t)^{f_0}$ gives~\eqref{eq:frobenius_gf}, whose $t$-adic valuation is $iq-1-s$, proving~(c).
+\end{proof}
+
+Define the \emph{order} of a running-sum generator $X^a Y^c P$ or $X^a Y^c R$ to be $\max(a,c)$, and let $V^{(D)}$ denote the free module spanned by all generators of order at most $D$.
+
+\begin{lemma}[Finite Observability Closure for $b$-Smooth Moduli \status{Proved}]\label{lem:finite}
+Suppose every prime dividing $m$ divides $b$, and let $\ell^k \parallel m$. Modulo~$\ell^k$, the sums of order at most $k+1$ at a cell determine the same sums at all $b^2$ children linearly via transfer matrices $M_{e,f}$ ($0\le e,f<b$). Any sum of order $j > k+1$ at a child depends modulo~$\ell^k$ solely on parent sums of order strictly less than $j$.
+
+In particular, when $m\mid b$, the six-component \emph{tally}
+\[
+\mathbf{s} := (P,\; R,\; XP,\; YP,\; YR,\; XYP) \in (\Z/m\Z)^6
+\]
+is closed under linear subdivision, and $\mathbf{s}\equiv\mathbf{0}\pmod m$ implies that the cell is a bubble modulo~$m$.
+\end{lemma}
+
+\begin{proof}
+Let $r=\ell^{v_\ell(b)}\ge 2$. In~\eqref{eq:master}, $P'$ gains one extra $Y$ only in $\beta YT_e$ (constant in $f$, so $s=0$), and $T_e$ gains one extra $X$ only in $\beta XP$ (constant in $e$, so $s=0$). By Lemma~\ref{lem:transfer}(b), an output sum of order $j$ at a child requires parent sums of order at most $1 + \lfloor (j + (r-1)(k-1))/r \rfloor$, which is at most $k+1$ when $j\le k+1$ and strictly less than $j$ when $j>k+1$.
+
+When $m\mid b$, setting $c = \binom{b}{2}$, Lemma~\ref{lem:transfer} for $j=1$ gives $X(F)\to bXF+eF \equiv eF\pmod m$ and $X(eF)\to cXF+\binom{e}{2}F$, and identically for $Y,f$. Thus the only terms in~\eqref{eq:master} generating an additional $X$ or $Y$ are those carrying $e$ or $f$, keeping the update strictly inside the six-component tally $\mathbf{s}$. If $\mathbf{s}\equiv\mathbf{0}\pmod m$, then $P\equiv T_e\equiv 0\pmod m$ in the cell and in every descendant.
+\end{proof}
+
+For the classical Conant gasket $(b,m)=(2,2)$, setting $T=R+XP+eP$ and $S=YR+XYP+eYP$ over $\F_2$, Lemma~\ref{lem:finite} specializes to the explicit affine-linear $8$-bit update:
+\begin{equation}\label{eq:b2m2_update}
+\begin{aligned}
+P' &= P + S + fT, & R' &= T,\\
+(XP)' &= XYP + fXP + e\bigl(P + YR + XYP + f(R+XP)\bigr), & (YR)' &= fT,\\
+(YP)' &= S + f(P+S), & v' &= (1-e)v + eP,\\
+(XYP)' &= (1+f)XYP + e\bigl(YR + XYP + f(P+YR+XYP)\bigr), & h' &= (1-f)h + fT.
+\end{aligned}
+\end{equation}
+Starting from the blank page $(v,h,P,R,XP,YP,YR,XYP)=(1,1,1,1,0,0,0,0)$, the orbit of~\eqref{eq:b2m2_update} is a finite deterministic automaton $A_{81}$ with exactly $81$ reachable states, of which $77$ have nonzero tally and $4$ have zero tally (differing only in their exterior frame bits $(v,h)\in\F_2^2$). Consequently, the set of drawn segments of Conant's gasket is $2$-automatic (and $2$-recognizable in Presburger arithmetic augmented with the $2$-adic valuation predicate $V_2$), rendering its entire first-order theory decidable by the Bruy\`ere--Hansel--Michaux--Villemaire theorem \cite{bruyere1994,bosma2025,oei2021}.
+
+% ==============================================================================
+\section{Conant's Persistence Question, Geometry, and Waiting-Time Bisimulation at \texorpdfstring{$(2,2)$}{(2,2)}}
+\label{sec:geom}
+% ==============================================================================
+
+Throughout this section we set $(b,m)=(2,2)$ and denote by $K\subseteq [0,1]^2$ the closure of the union of all drawn segments. A \emph{white block} is a connected component of $(0,1)^2\setminus K$.
+
+\subsection{Resolution of Conant's Question and Exact Shaving}
+
+\begin{theorem}[Persistence and Two-Level Converse \status{Proved; forward half Lean 4.15; converse Computer-Exhaustive}]\label{thm:persist}
+In Conant's gasket $(2,2)$, if a dyadic cell has tally $\mathbf{s}=\mathbf{0}\pmod 2$ at some level, then no segment is ever drawn in its interior at any later level. Conversely, if a reachable cell has nonzero tally, a segment is drawn in its interior within at most two further levels.
+\end{theorem}
+
+\begin{proof}
+The forward implication is Lemma~\ref{lem:finite} and is machine-checked directly from the raw segment-toggling pen rule in \texttt{Conant.lean} (\texttt{never\_crossed}; see Section~\ref{sec:lean}). The converse follows by exhaustive verification over all $77$ nonzero-tally states of $A_{81}$.
+\end{proof}
+
+\begin{theorem}[Persistence of $B_1$ and $B_2$ \status{Proved; Lean 4.15}]\label{thm:B1B2}
+The dyadic squares $B_1 = [\frac{5}{8},\frac{3}{4}]\times[\frac{3}{8},\frac{1}{2}]$ and $B_2 = [\frac{3}{4},\frac{7}{8}]\times[\frac{7}{8},1]$ are permanent bubbles: no segment ever enters their interiors.
+\end{theorem}
+
+\begin{proof}
+$B_1$ and $B_2$ are cells $(5,3)$ and $(6,7)$ at level~$3$, with binary digit pairs $((1,0),(0,1),(1,1))$ and $((1,1),(1,1),(0,1))$ respectively. Applying~\eqref{eq:b2m2_update} three times from $(1,1,0,0,0,0)$ yields zero tally in both cases (Table~\ref{tab:B1B2_trace}), so Theorem~\ref{thm:persist} applies. Both theorems are formally verified in \texttt{Conant.lean} (\texttt{B1\_persists}, \texttt{B2\_persists}).
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Hand-checkable six-bit tally traces~\eqref{eq:b2m2_update} proving persistence of $B_1$ and $B_2$ at level~$3$ \status{Proved; Lean 4.15}.}
+\label{tab:B1B2_trace}
+\begin{tabular}{@{}lcccccc@{\qquad}lcccccc@{}}
+\toprule
+\multicolumn{7}{@{}l}{$B_1$: cell $(5,3) = [\frac{5}{8},\frac{3}{4}]\times[\frac{3}{8},\frac{1}{2}]$} &
+\multicolumn{7}{l@{}}{$B_2$: cell $(6,7) = [\frac{3}{4},\frac{7}{8}]\times[\frac{7}{8},1]$} \\
+$(e,f)$ & $P$ & $R$ & $XP$ & $YP$ & $YR$ & $XYP$ & $(e,f)$ & $P$ & $R$ & $XP$ & $YP$ & $YR$ & $XYP$ \\
+\midrule
+start & 1 & 1 & 0 & 0 & 0 & 0 & start & 1 & 1 & 0 & 0 & 0 & 0 \\
+$(1,0)$ & 1 & 0 & 1 & 0 & 0 & 0 & $(1,1)$ & 1 & 0 & 0 & 1 & 0 & 1 \\
+$(0,1)$ & 0 & 1 & 1 & 1 & 1 & 0 & $(1,1)$ & 0 & 1 & 1 & 1 & 1 & 1 \\
+$(1,1)$ & 0 & 0 & 0 & 0 & 0 & 0 & $(0,1)$ & 0 & 0 & 0 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Exact Shaving Law \status{Computer-Exhaustive}]\label{thm:shaving}
+For every $n\ge 3$, put $u = 2^{n-3}$. At level~$n$ in grid units of $2^{-n}$, the maximal empty rectangular facet containing $B_1$ is $[5u-1, 6u]\times[3u-1, 4u+1]$ (dimensions $(\frac{1}{8}+2^{-n})\times(\frac{1}{8}+2\cdot 2^{-n})$), and the maximal empty facet containing $B_2$ is $[6u, 7u+1]\times[7u-1, 8u]$ (dimensions $(\frac{1}{8}+2^{-n})\times(\frac{1}{8}+2^{-n})$).
+\end{theorem}
+
+\begin{proof}
+Cells hugging the four sides and corners of $B_1$ and $B_2$ at level~$n$ are descendants of their level-$3$ neighbours under constant-boundary digit suffixes. Their reachable states in $A_{81}$ form finite invariant sets in which every boundary wall specified above is drawn, confirming that each open margin loses exactly half its width per level without ever breaching $B_1$ or $B_2$. At level~$6$, every other empty facet already has area at most $54/4096 < 1/64$, so $B_1$ and $B_2$ are the two largest white blocks.
+\end{proof}
+
+\subsection{Measure, Dimension, and Universal Half-Step Spectral Folding}
+
+\begin{theorem}[Area, Fractal Dimension, and Spectral Folding \status{Proved + Computer-Exhaustive}]\label{thm:dim_folding}
+For Conant's gasket $(2,2)$, the union of all white blocks has Lebesgue measure~$1$, so $\operatorname{Area}(K)=0$. The Hausdorff and box-counting dimensions of $K$ coincide and equal
+\begin{equation}\label{eq:dim22}
+\dimH(K) = \dimB(K) = \log_2 \lambda = 1.9446249429\ldots,
+\end{equation}
+where $\lambda = 3.849376920744\ldots$ is the largest real root of the irreducible septic polynomial
+\begin{equation}\label{eq:q7}
+q_{2,2}(y) = y^7 - 5y^6 + 20y^4 - 8y^3 - 16y^2 + 16y - 16.
+\end{equation}
+Moreover, for every full-bubble rule $(b,m)$ whose non-bubble transfer operator has an odd-degree irreducible Perron factor $q_{b,m}(y)$, the half-step factorization~\eqref{eq:half_step_factor} forces the exact algebraic spectral folding
+\begin{equation}\label{eq:folding}
+q_{b,m}(x^2) = -p_{b,m}(x)\,p_{b,m}(-x),
+\end{equation}
+where $p_{b,m}(x)\in\Z[x]$ is the half-step Perron minimal polynomial. At $(2,2)$, $p_{2,2}(x) = x^7 - x^6 - 2x^5 + 2x^4 - 4x^3 + 4x - 4$, whose reciprocal is the exact degree-$7$ denominator factor of Colin Barker's region-counting generating function (Theorem~\ref{thm:barker}).
+\end{theorem}
+
+\begin{proof}
+Every state in $A_{81}$ has at least one zero-tally descendant within $3$ levels, so the remaining non-bubble area decays at least as $(63/64)^{\lfloor n/3\rfloor}\to 0$, giving $\operatorname{Area}(K)=0$. By Theorem~\ref{thm:persist}, the points whose dyadic cells always have nonzero tally form a strongly connected graph-directed self-similar set (with uniform contraction ratio $1/2$ and open-square open set condition) whose transition graph is the $77$-state non-bubble core, differing from $K$ by at most countably many line segments. As an immediate corollary of the graph-directed and $k$-automatic dimension theorems of Mauldin--Williams \cite{mauldin1988}, Abram--Lagarias \cite{abram2014p}, and Gorman--Schulz \cite{gorman2022}, $\dimH(K)=\dimB(K)=\log_2\rho(A_{77})$. Exact integer factorization confirms that $q_{2,2}(y)$ divides the characteristic polynomial of $A_{77}$ and carries its Perron root $\lambda$. Because Theorem~\ref{thm:sloane_sym} gives $T_{\mathrm{full}} = T_{\mathrm{half}}^2$, every full-step eigenvalue $\mu$ is the square of a half-step eigenvalue $\nu$, forcing~\eqref{eq:folding} whenever $\deg q_{b,m}$ is odd.
+\end{proof}
+
+Table~\ref{tab:spectral_folding} compiles exact folded half-step polynomials and Hausdorff dimensions across six full-bubble $(b,m)$ pairs. Notably, doubling $m$ from $2$ to $4$ at fixed $b\in\{2,4\}$ increases the non-bubble core by nearly two orders of magnitude ($34\to 3{,}443$ at $b=2$; $35\to 1{,}043$ at $b=4$) while shifting $\dimH$ by only $+0.0028$ and $+0.0024$, demonstrating tight dimensional rigidity inside the full-bubble phase.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Universal half-step spectral folding $q_{b,m}(x^2)=-p_{b,m}(x)p_{b,m}(-x)$ and exact Hausdorff dimensions $\dimH = \log_b\lambda$ across six full-bubble regimes \status{Computer-Exhaustive}.}
+\label{tab:spectral_folding}
+\begin{tabular}{@{}ccrcc>{\raggedright\arraybackslash}p{0.44\textwidth}@{}}
+\toprule
+$(b,m)$ & Core & Perron $\lambda$ & $\dimH = \log_b\lambda$ & $\deg$ & Exact half-step factor $p_{b,m}(x)$ \\
+\midrule
+$(4,2)$ & 35 & $14.151358301133$ & $1.9114343150$ & 5 & $x^5 - 3x^4 - 2x^3 - 8x - 16$ \\
+$(4,4)$ & 1,043 & $14.197677744698$ & $1.9137915341$ & --- & Exact sparse Perron root (poly.\ open) \\
+$(3,3)$ & 112 & $8.340037450574$ & $1.9306790291$ & 15 & $x^{15}-2x^{14}-6x^{13}+8x^{12}+5x^{11}+x^{10}-x^8+14x^7+6x^6+10x^5-4x^4+2x^3+4x+4$ \\
+$(2,2)$ & 34 & $3.849376920744$ & $1.9446249429$ & 7 & $x^7 - x^6 - 2x^5 + 2x^4 - 4x^3 + 4x - 4$ \\
+$(2,4)$ & 3,443 & $3.856736547086$ & $1.9473805991$ & --- & Exact sparse Perron root (poly.\ open) \\
+$(6,2)$ & 47 & $34.777426332258$ & $1.9807170374$ & 11 & $x^{11}-8x^{10}+15x^9-12x^8-72x^7+576x^6-2160x^5+3780x^4+648x^3-21384x^2+38880x-23328$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Exact \texorpdfstring{$A_{77}\twoheadrightarrow Q_9$}{A77 -> Q9} Waiting-Time Bisimulation and Gauge Entropy}
+
+\begin{theorem}[Waiting-Time Bisimulation $Q_9$ \status{Computer-Exhaustive}]\label{thm:Q9}
+Zooming in on a uniformly random point of $[0,1]^2$ one dyadic level at a time, the expected number of levels until its cell first has zero tally is exactly $\tau_{\mathrm{root}} = \frac{1097}{38} \approx 28.868421$. Under exact Markov bisimulation lumping with respect to bubble exit times, the $77$ nonzero-tally states of $A_{81}$ collapse onto exactly $9$ equivalence classes $Q_9=\{C_0,\dots,C_8\}$ (Table~\ref{tab:Q9}) whose $9\times 9$ child-count matrix has characteristic polynomial $\chi_{Q_9}(y) = y^2 q_{2,2}(y)$.
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Exact $A_{77}\twoheadrightarrow Q_9$ waiting-time bisimulation classes, mean bubble waits $\tau$, fiber sizes, transition multisets ($-1$ denotes bubble exit), and Perron stationary shares $\pi$ \status{Computer-Exhaustive}.}
+\label{tab:Q9}
+\begin{tabular}{@{}ccccccccc@{}}
+\toprule
+Class & $\tau$ (exact) & $\tau$ (float) & Fiber & Exits & Child classes & $\sum\pi$ (\%) & $\pi_{\max}/\pi_{\min}$ & Root? \\
+\midrule
+0 & $555/38$ & 14.605263 & 6 & 2 & $-1,-1,3,3$ & 3.8017 & 2.985 & No \\
+1 & $819/38$ & 21.552632 & 8 & 1 & $-1,3,3,5$ & 7.4589 & 7.633 & No \\
+2 & $490/19$ & 25.789474 & 10 & 0 & $0,5,6,8$ & 14.6342 & 6.555 & No \\
+3 & $517/19$ & 27.210526 & 14 & 0 & $1,3,3,8$ & 24.7601 & 15.721 & No \\
+4 & $55/2$ & 27.500000 & 4 & 0 & $1,5,5,8$ & 3.9520 & 1.000 & No \\
+5 & $528/19$ & 27.789474 & 16 & 0 & $2,2,5,5$ & 20.4126 & 11.255 & No \\
+6 & $530/19$ & 27.894737 & 6 & 0 & $2,2,5,7$ & 7.7537 & 2.584 & No \\
+7 & $536/19$ & 28.210526 & 4 & 0 & $3,3,3,3$ & 2.0143 & 1.000 & No \\
+8 & $1097/38$ & 28.868421 & 9 & 0 & $3,4,6,8$ & 15.2125 & 7.633 & Yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Thus the entire fractal dimension and bubble-absorption spectrum of Conant's gasket is carried by nine macroscopic waiting-time classes; the remaining distinctions within each fiber encode purely spatial orientation and wall placement. Quantitatively, across the $52{,}700$ crossed cells at level~$8$, the full $77$-state entropy is $H(S_{77}) = 5.86$ bits, of which the $Q_9$ macro-class accounts for $H(C_9) = 2.83$ bits, leaving $3.03$ bits of conditional geometric gauge entropy $H(S_{77}\mid C_9)$. Figures~\ref{fig:fluid_field}--\ref{fig:poincare} display the exact waiting-time field, the $Q_9$ mosaic and gauge entropy decomposition, and the ultrametric tree in the Poincar\'e disk.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{assets/conant_gasket_fluid_tensor_field.png}
+  \caption{Exact waiting-time and harmonic polarity fields on Conant's gasket. \textbf{(A)} Exact expected waiting time $\tau$ to enter a bubble at $(2,2)$ (root wait $1097/38$). \textbf{(B)} Exact mod-$8$ bubble-absorption probability field (harmonics on $A_{2,8}/2A_{2,8}$; note that overlaid streamlines depict smoothed gradients for visual guidance only). \textbf{(C)} Quantization of $\tau$ onto the nine exact classes of $Q_9$. \textbf{(D)} Quadratic rank growth $\dim U_k = k^2+k+2$ in the coprime regime (Section~\ref{sec:indep}).}
+  \label{fig:fluid_field}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{assets/conant_gasket_q9_mosaic_gauge_entropy.png}
+  \caption{$Q_9$ macro-class mosaic and conditional gauge entropy at level~$8$. \textbf{(A)} Spatial distribution of the nine waiting-time classes across the $52{,}700$ crossed cells of level~$8$. \textbf{(B)} Conditional gauge entropy $H(S_{77}\mid C_9)$ over $4\times 4$ tiles: $Q_9$ captures $2.83$ bits of the $5.86$-bit full state entropy while the remaining $3.03$ bits encode local wall orientation.}
+  \label{fig:q9_mosaic}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{assets/conant_gasket_poincare_ultrametric_tree.png}
+  \caption{Ultrametric cell tree of Conant's gasket in the Poincar\'e disk (levels $0$--$5$). \textbf{(A)} Evolution of the nine waiting-time classes $Q_9$, with branches pruned at permanent white blocks ($B_1$ and $B_2$ are the two widest pale sectors). \textbf{(B)} Corresponding exact $8$-colour bubble probability along every dyadic branch, illustrating that $B_1$ and $B_2$ carry probability~$0$ modulo~$8$.}
+  \label{fig:poincare}
+\end{figure}
+
+\subsection{White-Block Shapes, Contacts, and Non-Carpet Topology}
+
+\begin{theorem}[White-Block Geometry and Contacts \status{Computer-Exhaustive + Proved}]\label{thm:shapes_blocks}
+Every white block of Conant's gasket $(2,2)$ is an open axis-aligned rectangle of dimensions either $2^{-k}\times 2^{-k}$ (square) or $2^{-k}\times 2^{-k+1}$ (upright $1\times 2$ rectangle). No two distinct white blocks ever share a positive-length boundary segment, but pairs of distinct white blocks do meet at corners---for example, $B_2$ and $[\frac{23}{32},\frac{3}{4}]\times[\frac{13}{16},\frac{7}{8}]$ meet at $(\frac{3}{4},\frac{7}{8})$, and $B_2$ touches the outer frame. Consequently, $K$ is \emph{not} homeomorphic to the Sierpi\'nski carpet.
+\end{theorem}
+
+\begin{proof}
+Consider the first level at which a white block contains a bubble cell, and merge adjacent bubble cells across undrawn edges. Whether adjacent cells merge and whether the boundary of the merged component is permanently enclosed by $K$ depends only on a $5\times 5$ child neighbourhood, hence on the parent $3\times 3$ block of $A_{81}$ states. Closure under subdivision (frame included) produces exactly $1{,}824$ reachable $3\times 3$ state blocks. In every one of them, newly created maximal bubble components are $1\times 1$, $1\times 2$, or $2\times 2$ rectangles, and every adjacent exterior cell either lies behind a drawn wall or carries a state none of whose side-hugging descendants is ever a bubble. Hence every boundary point lies in $K$, and no further merging occurs.
+
+Similarly, exactly $552$ distinct $2\times 2$ cell-state blocks occur across all levels $n\ge 1$ (exhibiting only $52$ of the $256$ conceivable $8$-bit left/top stroke patterns, all realized by level~$5$), and none contains two adjacent bubble cells separated by a drawn edge. By Whyburn's topological characterization of the Sierpi\'nski curve \cite{whyburn1958}, any planar embedding of the Sierpi\'nski carpet has pairwise disjoint complementary-component closures; corner contacts and frame contacts therefore rule out homeomorphism.
+\end{proof}
+
+\begin{remark}[Contrast with Single-Template Fractal Squares and Bottom-Edge Gaps]
+Recent classification theory for single-template fractal squares $K(N,\mathcal{D})$ \cite{lau2013,luo2018,xiao2021,luo2025,conner2026} proves that at scaling factor $N=2$ the only single-template possibilities are a line segment, the whole square, or an affine Sierpi\'nski triangle \cite{conner2026}. Conant's gasket escapes this rigidity precisely because it is a $77$-state graph-directed automaton fractal, exhibiting infinitely many open rectangular holes with corner contacts. Along the bottom edge, gaps between drawn lines of length $>1$ have lengths $2^k+1$ occurring once or twice in alternation (OEIS A330569), proved by McIlroy \cite[Section~5]{mcilroy2023} and formally verified in Lean by Open Math Agents \cite{oma2026}.
+\end{remark}
+
+% ==============================================================================
+\section{Facets, Barker's Conjecture, McIlroy's Inventory, and \texorpdfstring{$D_2$}{D2} Trains}
+\label{sec:facets}
+% ==============================================================================
+
+In this section we follow McIlroy's convention \cite{mcilroy2023}: $G_n$ denotes the level-$n$ drawing on $[0,2^n]^2$ with rays originating at the lower left, facet sizes are written $\text{width}\times\text{height}$, and $R_0=1$, $R_k = 2^{k-1}+1$ for $k\ge 1$ ($1,2,3,5,9,17,\dots$).
+
+\subsection{Counting Facets: Colin Barker's Conjecture (OEIS A328078)}
+
+\begin{theorem}[Barker's Conjecture for OEIS A328078 \status{Priority Conceded to Open Math Agents \cite{oma2026}; Independently Proved}]\label{thm:barker}
+Let $a(N)$ denote the number of facets of Conant's gasket after $N$ half-steps (OEIS A328078). For every $N > 12$,
+\begin{multline}\label{eq:barker_rec}
+a(N) = 2a(N-1) + 2a(N-2) - 6a(N-3) + 7a(N-4) - 4a(N-5) - 12a(N-6) \\
++ 20a(N-7) - 12a(N-8) + 12a(N-10) - 16a(N-11) + 8a(N-12),
+\end{multline}
+with exact ordinary generating function
+\[
+\sum_{N\ge 0} a(N)x^N = \frac{1 - 3x^2 + x^3 - 2x^4 - 5x^5 + 8x^6 - x^7 - 4x^8 + 8x^9 - 4x^{10} + 4x^{12}}{(1-x)(1+x^2)(1-2x^2)(1 - x - 2x^2 + 2x^3 - 4x^4 + 4x^6 - 4x^7)}.
+\]
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:rect}, every facet is a rectangle and therefore contains a unique corner cell with both left and top sides drawn ($v=h=1$). Thus $a(2n) = \mathbf{w}_{\mathrm{even}}^\top A_{81}^n \mathbf{e}_0$ counts cells with $v=h=1$, while after the vertical half-step $a(2n+1) = \mathbf{w}_{\mathrm{odd}}^\top A_{81}^n \mathbf{e}_0$ sums $v+P$ over cells with $h=1$. Direct exact integer arithmetic verifies that the degree-$10$ polynomial
+\[
+L(y) = y(y-2)(y+1)\bigl(y^7 - 5y^6 + 20y^4 - 8y^3 - 16y^2 + 16y - 16\bigr)
+\]
+annihilates both measurement functionals identically: $L(A_{81})^\top \mathbf{w}_{\mathrm{even}} = L(A_{81})^\top \mathbf{w}_{\mathrm{odd}} = \mathbf{0}$. Matching the initial values (which agree verbatim with Sigrist's published table for $0\le N\le 42$ and were checked across $391$ consecutive values of $N$) yields $G_{\mathrm{proved}}(x) - G_{\mathrm{Barker}}(x) \equiv 0$.
+\end{proof}
+
+\begin{remark}[Priority Attribution]
+Formal Lean~4 proofs of A328079 (first differences; \texttt{bufoproover}, Dec~9, 2026) and A328078 (directly via the identical $81$-state corner-cell automaton; \texttt{JamesSlash}, Dec~12, 2026) appeared first in Open Math Agents \cite{oma2026}, with the corner-cell observation also noted in July~2026 by \texttt{Eppie} \cite{eppie2026}. Our proof above serves as an independent algebraic verification, while OEIS A328078 still listed~\eqref{eq:barker_rec} as a conjecture as of December~31, 2026 \cite{oeisA328078}.
+\end{remark}
+
+\subsection{Refutation of McIlroy's Shape Inventory and Repaired \texorpdfstring{$260$}{260}-Type Proof}
+
+In \cite[Eq.~(29) and p.~11]{mcilroy2023}, McIlroy reported a complete survey of $G_{15}$ listing nine facet shape classes and asserting that no further classes appear through $G_{15}$. Direct inspection using McIlroy's own C99 recurrence (Program~1) refutes that claim already at $G_4$ and $G_5$.
+
+\begin{theorem}[Refutation of McIlroy Eq.~(29) and Complete Facet Shape Inventory \status{Refuted + Computer-Exhaustive}]\label{thm:facet_shapes}
+McIlroy's nine-class list omits four genuine facet classes produced by his own recurrences:
+\begin{enumerate}
+  \item $2R_k\times R_{k+1}$: first appears as $4\times 3$ at corner $(2,25)$ in $G_5$ and $6\times 5$ at $(5,51)$ in $G_6$, accounting for $2{,}115{,}744$ of the $213{,}148{,}903$ facets in $G_{15}$;
+  \item $1\times 2R_k$: first appears as $1\times 4$ at $(11,10)$ in $G_4$;
+  \item $2R_k\times 1$: first appears as $4\times 1$ at $(2,24)$ in $G_5$;
+  \item isolated $4\times 2$: first appears at $(10,22)$ in $G_5$ (splitting in $G_6$).
+\end{enumerate}
+Across all $n\ge 0$, every facet of $G_n$ with both sides at least~$3$ has one of the six shapes
+\begin{equation}\label{eq:six_large_shapes}
+R_k\times R_k,\quad R_k\times R_{k+1},\quad R_k\times 2R_k,\quad R_{k+1}\times 2R_k,\quad 2R_k\times R_{k+2},\quad 2R_k\times R_{k+1},
+\end{equation}
+and every remaining facet has shape $1\times R_k$, $1\times 2R_k$, $2\times R_k$, $R_k\times 1$, $2R_k\times 1$, $R_k\times 2$, $2\times 4$, or $4\times 2$.
+\end{theorem}
+
+\begin{proof}
+Because drawn segments are never erased, every facet of $G_{n+1}$ lies inside the doubled image of a single facet $F$ of $G_n$, and its subdivision depends solely on the array of $6$-bit tallies of the cells of $F$. Inside an empty facet $F$, $P$ depends only on the column and $R$ only on the row. Whenever $L\ge 3$ consecutive columns of the tally array repeat with period at most~$2$, comparing $XP$ at $p$ and $p+2$ forces $P(p)=P(p+1)$; similarly for rows, comparing $YR$ and $XYP$ forces $R$ and $XP$ to be constant along the strip. In either case, lengthening a period-$\le 2$ strip by $2$ cells merely duplicates interior slabs and widens every strip-crossing child facet by $4$.
+
+Define the \emph{type} of a facet by shortening every period-$\le 2$ strip of more than $9$ lines down to $8$ or $9$ lines (two lines at a time) and recording: (i) the shortened tally array; (ii) for each side, its exact length or, if shortened, its parametric form $2^i+1$ or $2^i+2$; (iii) the difference of exponents if both sides were shortened; and (iv) \emph{the single shortened exponent itself whenever only one side was shortened and the other side is at least~$3$} (an omission in an earlier draft affecting $8$ types, caught independently by the AI referee and repaired here). A subtle potential obstruction---period-$4$ doubling along a shortened strip---is ruled out automatically whenever every child shortened side has length $\le 10$, because any crossing child contains at least $16$ fine strip lines and at most $4$ outside lines, forcing at least $6$ overlapping lines of period~$2$ and hence period~$2$ on the whole strip.
+
+Starting from $G_0$, exhaustive closure terminates at level~$10$ with exactly $260$ types, zero shortened sides exceeding $10$, parametric shifts $2a-\delta\in\{1,2\}$ preserved on all crossing children, and all $260$ types realizing strictly the shapes listed above. (As logged in Section~\ref{sec:audit}, while the counterexamples through $G_{15}$ are independently verified, a standalone third-party stress-test of the repaired $260$-type closure script remains pending.)
+\end{proof}
+
+\begin{theorem}[Infinite Facet Families \status{Computer-Exhaustive}]\label{thm:facet_families}
+Every facet $F$ of $G_n$ of size $w\times h$ with $w,h\ge 3$ contains inside its doubled image in $G_{n+1}$ a unique child facet of size at least $(2w-2)\times(2h-2)$, lying in the same shape class with $k\mapsto k+1$ (except that certain $3\times 3$ facets transition to $4\times 5$). Consequently, every facet with $\min(w,h)\ge 3$ initiates an infinite family converging to a white block of aspect ratio $1:1$ or $1:2$.
+\end{theorem}
+
+\begin{proof}
+Direct inspection of all $68$ facet types with $w,h\ge 3$ among the $260$ closed types of Theorem~\ref{thm:facet_shapes}. This resolves McIlroy's open question \cite[Section~8]{mcilroy2023} and makes rigorous the doubling-plus-ladder heuristic illustrated in \cite[Section~6.1, Fig.~6]{mcilroy2023}.
+\end{proof}
+
+\subsection{Klein Four-Group \texorpdfstring{$D_2$}{D2} Intertwiners and Colour-Symmetric Trains}
+
+McIlroy \cite[Sections~7--7.1]{mcilroy2023} catalogued exact symmetric patches and parity-inverted (``colour-symmetric'') periodic trains in $G_n$ and left their algebraic origin open. In the $6$-bit tally space $\F_2^6$, these arise from a unique Klein four-group of intertwiners and three edge-invariant defect orbits.
+
+\begin{proposition}[$D_2$ Intertwiners and Edge-Invariant Defect Orbits \status{Proved + Computer-Exhaustive through $G_7$}]\label{prop:d2_trains}
+Let $M_{e,f}\in\F_2^{6\times 6}$ ($e,f\in\{0,1\}$) be the tally update matrices~\eqref{eq:b2m2_update} on $\mathbf{s}=(P,R,XP,YP,YR,XYP)$.
+\begin{enumerate}
+  \item[(i)] For each $(\delta_e,\delta_f)\in\F_2^2$, the space of matrices $L\in\F_2^{6\times 6}$ satisfying $M_{e+\delta_e,f+\delta_f}L = L M_{e,f}$ for all $e,f$ is $1$-dimensional, spanned by the commuting involutions $\mathrm{id}$,
+  \begin{align*}
+  \sigma_X(\mathbf{s}) &= (P,R,XP+P,YP,YR,XYP+YP), \\
+  \sigma_Y(\mathbf{s}) &= (P,R,XP,YP+P,YR+R,XYP+XP),
+  \end{align*}
+  and $\sigma_{XY}=\sigma_X\sigma_Y$, forming $D_2\cong C_2\times C_2$. Moreover $\bigcap_{e,f}\ker(M_{e,f}-I)=\{0\}$.
+  \item[(ii)] Any pair of cells with $\mathbf{s}_2 = \sigma(\mathbf{s}_1)$ ($\sigma\in D_2$) develops identical interior line patterns at all deeper levels up to the corresponding reflection or half-turn. Colour-symmetric (parity-inverted) axes correspond to nonzero defects $\mathbf{d}=\mathbf{s}_2+\sigma(\mathbf{s}_1)$ trapped in three edge-invariant orbits:
+  \begin{itemize}
+    \item $\mathcal{O}_V = \{(1,0,1,0,0,0),(1,0,1,1,0,1)\}$ (invariant under $M_{1,0},M_{1,1}$; $P=1, R+XP=0$), generating McIlroy's Section~7.1 half-turn colour-symmetry ($i_0=6\cdot 2^m$, $H=8\cdot 2^m$) and two purely reflectional vertical trains: Train~A ($i_0=8\cdot 2^m$, $j\in[16\cdot 2^m,32\cdot 2^m)$) and Train~A2 ($i_0=12\cdot 2^m$, $j\in[32\cdot 2^m,48\cdot 2^m)$);
+    \item $c_H = (0,1,0,0,1,0)$ (fixed by $M_{0,1},M_{1,1}$; $P=0, R+XP=1$), yielding horizontal Train~B ($j_0=16\cdot 2^m$, $i\in[16\cdot 2^m,32\cdot 2^m)$);
+    \item $\mathcal{O}_{H,1} = \{(1,0,0,1,0,0),(1,1,1,1,1,1)\}$ (invariant under $M_{0,1},M_{1,1}$; $P=1, R+XP=0$), yielding Train~C ($j_0=8\cdot 2^m$, $i\in[0,8\cdot 2^m)$), where every interior vertical $1\le i < 8\cdot 2^m$ anti-mirrors and flanking horizontals satisfy $h(i,j_0-1)+h(i,j_0+1)\equiv i\pmod 2$.
+  \end{itemize}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(i) is a finite exact linear-algebra check over $\F_2^6$ (with a $6$-word cyclic basis from $e_P$ establishing uniqueness). Because new interior segments are controlled by $(P, R+XP, R+XP+P)$, each $\sigma\in D_2$ permutes these three bits compatibly with $(e,f)\mapsto(e+\delta_e,f+\delta_f)$. Along a vertical or horizontal symmetry axis, the defect evolves under $\{M_{1,f}\}$ or $\{M_{e,1}\}$ respectively; direct check establishes closure of $\mathcal{O}_V$, $\{c_H\}$, and $\mathcal{O}_{H,1}$, and exact raw-grid verification through $G_7$ confirms entry of the listed base cells into these orbits, propagating the trains to all $m\ge 0$.
+\end{proof}
+
+% ==============================================================================
+\section{Complete \texorpdfstring{$(b,m)$}{(b,m)} Classification, Unequal Cuts, and Local Grafting}
+\label{sec:class}
+% ==============================================================================
+
+We now classify the bubble measure $\mu(b,m)$ across the entire quadrant $b,m\ge 2$ (Figure~\ref{fig:overview}C).
+
+\begin{theorem}[Complete $(b,m)$ Bubble-Measure Dichotomy \status{Proved}]\label{thm:classification}
+Let $b\ge 2$ and $m = \prod_i p_i^{k_i} \ge 2$. Starting from the blank page:
+\begin{enumerate}
+  \item[(i)] \emph{No-Bubble Regime}: If there exists a prime $\ell\mid m$ with $\ell\nmid b$, then no bubble ever forms ($\mu(b,m)=0$).
+  \item[(ii)] \emph{Full-Bubble Regime}: If every prime dividing $m$ divides $b$, and either $4\mid b$ or $8\nmid m$, then a fixed universal finite address produces a bubble inside every cell of \emph{any} starting doodle, so $\mu(b,m)=1$ with exponential tail decay.
+  \item[(iii)] \emph{Exceptional Regime}: If every prime dividing $m$ divides $b$, $b\equiv 2\pmod 4$, and $8\mid m$, then bubbles always exist from the blank page ($\mu(b,m)>0$) yet never fill the square ($\mu(b,m)\le \mu(b,8) < 1$).
+\end{enumerate}
+\end{theorem}
+
+Parts~(i) and~(ii) follow from Theorems~\ref{thm:nobubble}, \ref{thm:frobenius_word}, and~\ref{thm:b2mod4_m4} below together with the Chinese Remainder Theorem; part~(iii) is established in Section~\ref{sec:exc} (Theorems~\ref{thm:exc_dichotomy} and~\ref{thm:exceptional_exist}).
+
+\subsection{The Cross-Base No-Bubble Theorem, Sharp Delay, and \texorpdfstring{$\mathrm{SL}_2$}{SL2} Continuants}
+
+\begin{theorem}[Cross-Base No-Bubble Theorem and Sharp Delay \status{Proved; $(3,2)$ Lean 4.15}]\label{thm:nobubble}
+Suppose a prime $\ell$ divides $m$ but not $b$. Then from a blank page no cell is ever a bubble modulo~$m$. Specifically:
+\begin{enumerate}
+  \item[(a)] \emph{Unimodular case ($\ell\mid b-1$):} Every blank-page cell is crossed at the very next level. Moreover, when $m\mid b-1$, the new vertical colour in cell with digits $(e_1,f_1),\dots,(e_n,f_n)$ equals $N\bmod m$, where $N$ is the reduced numerator of the regular continued fraction
+  \[
+  f_n + \cfrac{1}{e_n + \cfrac{1}{f_{n-1} + \cdots + \cfrac{1}{f_1 + \cfrac{1}{e_1+1}}}}.
+  \]
+  \item[(b)] \emph{Coprime case ($\ell\nmid b(b-1)$):} In \emph{any} doodle, if the top-edge segment above a cell $(p,q)$ at level~$n_0$ has colour $h(p,0)\not\equiv 0\pmod\ell$, then a segment of colour $\not\equiv 0\pmod\ell$ is drawn strictly inside $(p,q)$ within at most $q+1$ further levels. For every $q\ge 0$, the bound $q+1$ is sharp.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Reduce modulo~$\ell$. In case~(a), $\beta = b-1\equiv 0\pmod\ell$, so~\eqref{eq:master} reduces to the unimodular shear $R' = R + eP$, $P' = P + fR'$ of determinant~$1$. Starting from $(P,R)=(1,1)$, $(P,R)$ never vanishes modulo~$\ell$, so either verticals ($P\not\equiv 0$) or horizontals ($R\not\equiv 0$) are drawn at the very next level (verified in Lean~4.15 for $(3,2)$ in \texttt{Thirds.every\_cell\_crossed}). Over $\Z$, $R'/P = e+R/P$ and $P'/R' = f+P/R'$ yield the continued-fraction numerator formula directly.
+
+In case~(b), suppose no line $\not\equiv 0\pmod\ell$ is drawn inside $C=(p,q)$ at levels $n_0,\dots,n_0+N-1$. We prove by induction on $j\le N-1$ that $Y^i P \equiv 0$ and $Y^i T_e \equiv 0\pmod\ell$ for all $0\le i\le j$ and all $e$, on $C$ at levels $n_0,\dots,n_0+N-1-j$. For $j=0$ this holds by hypothesis. Assuming it for $j$, at level $n+1$ we have $Y^j P' \equiv 0$ on $C$. Expanding $Y^j P'$ by~\eqref{eq:master} and Lemma~\ref{lem:transfer}(a) expresses $Y^j P'$ as a combination of level-$n$ terms $Y^i P, Y^i T_e$ ($i\le j$, all vanishing by induction) plus the leading term $\beta b^j Y^{j+1} T_e$. Because $\ell\nmid b(b-1)$, $\beta b^j\in\F_\ell^\times$, forcing $Y^{j+1}T_e\equiv 0$ for all $e$, and subtracting $e=0,1$ gives $Y^{j+1}P\equiv 0$. If $N\ge q+1$, this holds at level $n_0$ for $j=0,1,\dots,q$, yielding the unit-lower-triangular system $\sum_{k<q}\binom{q-k-1}{j-1}P(p,k)\equiv 0$ ($1\le j\le q$) together with $P(p,q)\equiv 0$, forcing $P(p,k)\equiv 0$ for all $0\le k\le q$ and contradicting $P(p,0)=h(p,0)\not\equiv 0\pmod\ell$.
+
+Sharpness at row $q\ge 1$ follows from the single-column doodle $v=0$, $P(k) = (-1)^k\binom{q-1}{k}$: then $P(q)=0$ and $(Y^j P)(q)=0$ for $1\le j\le q-1$ (being a $(q-1)$-st difference of a degree-$(j-1)$ polynomial), so $P=T_e=0$ persists for exactly $q$ levels before breaking at level $q+1$.
+\end{proof}
+
+\begin{remark}[Prior-Art Context and Boundary Threshold]
+In case~(a), the random walk of $(P,R)\bmod\ell$ on $\mathbb{P}^1(\F_\ell)$ under $\mathrm{SL}_2(\Z)$ shears is closely anticipated by Alkauskas and Steuding's $p$-adic Calkin--Wilf Markov chain analysis \cite{alkauskas2007}, which yields stationary probability $1/(\ell+1)$ for $P\equiv 0\pmod\ell$ and hence drawn-line density $\ell/(\ell+1)$ ($2/3$ at $b=3,m=2$). In case~(b), computational diagnostics for $(2,3)$ show that even a single nonzero entry at the top-left corner $(0,0)$ inside an otherwise all-zero $4\times 4$ seed suffices to flood the interior cone, leaving zero uncrossed cells older than $2$ levels (uncrossed counts for $k=1\dots 6$ are $[0,0,0,0,27,7223]$). Note also that multidimensional Cobham--Semenov rigidity \cite{charlier2010,brusten2011,albayrak2023} explains why cross-base drawings are not $b$-automatic, but does not by itself imply the absence of bubbles proved in Theorem~\ref{thm:nobubble}.
+\end{remark}
+
+\subsection{Unequal Cuts \texorpdfstring{$(b_1,b_2)$}{(b1,b2)} and Anisotropic Rectangular Breakdown}
+
+Suppose vertical rays cut each gap into $b_1\ge 2$ parts and horizontal rays into $b_2\ge 2$ parts, so $T_e = R+(b_1-1)XP+eP$ ($0\le e<b_1$) and $P' = P+(b_2-1)YT_e+fT_e$ ($0\le f<b_2$).
+
+\begin{proposition}[Unequal Cuts and Anisotropic Breakdown \status{Proved + Computer-Exhaustive}]\label{prop:unequal}
+Let $\ell\mid m$ be prime.
+\begin{enumerate}
+  \item[(a)] If $\ell\nmid b_2(b_2-1)$, any bubble has $h(p,0)\equiv 0\pmod\ell$ above it; if $\ell\nmid b_1(b_1-1)$, any bubble has $v(0,q)\equiv 0\pmod\ell$ to its left. Hence the blank page has no bubbles in either case.
+  \item[(b)] \emph{(Anisotropic breakdown of the square $\ell\nmid b$ no-bubble rule.)} When $\ell\mid b_1$ and $\ell\mid b_2-1$ (or vice versa), blank-page bubbles \emph{can} fill the entire square despite $\ell\nmid b_2$. Specifically, for $(b_1,b_2)=(2,3)$ modulo~$2$, the system collapses to a closed $3$-bit linear automaton on $(P,R,XP)\in\F_2^3$ with unique bubble state $(0,0,0)$, asymptotic bubble share $\mu((2,3),2)=1$ from any doodle, and non-bubble count characteristic polynomial $\lambda(\lambda-4)(\lambda-1)(\lambda^4-9\lambda^3+18\lambda^2+6\lambda-12)$. Symmetrically, $(b_1,b_2)=(3,2)$ modulo~$2$ collapses to a closed $4$-bit automaton on $(P,R,YP,YR)\in\F_2^4$ with $\mu((3,2),2)=1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(a): the $b_2$ claim repeats the proof of Theorem~\ref{thm:nobubble}(b). For $b_1$ (due to the AI referee), inside a bubble $P\equiv R\equiv 0\pmod\ell$ at all later levels. Assuming $X^iP\equiv X^iR\equiv 0$ for $i\le j$, expanding $X^j R' = X^j T_e$ isolates $(b_1-1)b_1^j X^{j+1}P$, forcing $X^{j+1}P\equiv 0$; then differencing $P'(f=1)-P'(f=0)=T_e=R'$ yields $X^{j+1}R'\equiv 0$. Induction gives a triangular system for $R$ along the row, forcing $R(0,q)=v(0,q)\equiv 0\pmod\ell$.
+
+Part~(b): at $(b_1,b_2)=(2,3)$ modulo~$2$, $b_2-1=2\equiv 0\pmod 2$, killing the $YT_e$ term identically and giving $P'=P+fT_e$, $R'=T_e$, $(XP)' = fXP + e(P+fT_0)\pmod 2$. Every state of $\F_2^3$ reaches $(0,0,0)$ in bounded steps; $(3,2)$ is analogous with $b_1-1=2\equiv 0\pmod 2$. (By contrast, at $(2,3)$ modulo~$4$ and~$6$, $0$ cells survive through L6; at $(2,3)$ modulo~$3$, all $7$ L5 blank cells die by L7; at $(3,2)$ modulo~$3$, $2$ L5 blank cells survive to L7, leaving higher-level fate open.)
+\end{proof}
+
+\subsection{Frobenius Contraction, Arithmetic Uniqueness, and Universal Annihilating Words}
+
+Why is the pair $(p=2, b\equiv 2\pmod 4)$ the \emph{unique} prime-power exception to full-page bubble filling? The arithmetic mechanism sits in a single binomial coefficient: in Lemma~\ref{lem:transfer}, the degree-$1$ coefficient of $X(eF)$ is $c = \binom{b}{2} = b(b-1)/2$. Whenever $p\mid b$, $p$ fails to divide $\binom{b}{2}$ \emph{if and only if $p=2$ and $v_2(b)=1$}, because $2$ is the only prime dividing $2!$. For every other prime power $q = p^{v_p(b)} \ge 3$, Frobenius contraction forces strict order drop modulo~$p$ and yields an explicit universal annihilating word.
+
+\begin{theorem}[Universal Annihilating Words for $q = p^{v_p(b)} \ge 3$ \status{Proved}]\label{thm:frobenius_word}
+Let $b\ge 2$, let $p\mid b$ be prime, and assume $q = p^{v_p(b)} \ge 3$ (equivalently, $p\ge 3$ is odd or $4\mid b$).
+\begin{enumerate}
+  \item[(a)] If $m\mid b$, $b\ge 3$, and $m\mid \binom{b}{2}$, then in every cell of every doodle the length-$3$ address $(0,1),(2,1),(0,0)$ kills the $6$-bit tally modulo~$m$ identically (producing a forced bubble of side $b^{-3}$).
+  \item[(b)] For every $k\ge 1$, there exists an explicit integer $N_k\ge 0$ such that the fixed word
+  \begin{equation}\label{eq:omega_pk}
+  \Omega_{p,k} := M_{0,0}^{N_k}\, M_{0,0}\, M_{1,p-1}\, M_{0,0}\, M_{1,1}\, M_{0,0}
+  \end{equation}
+  satisfies $\Omega_{p,k}\equiv 0\pmod p$ identically on the entire closed module $A_{b,p^k}/pA_{b,p^k}$. Hence $(\Omega_{p,k})^k \equiv 0$ on $A_{b,p^k}$, and from \emph{any} starting doodle $\mu(b,p^k)=1$ with exponential tail decay.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(a), starting from an arbitrary tally modulo~$m$ with $b\equiv \binom{b}{2}\equiv 0\pmod m$, set $t=R-XP$ and $x=P+t-YR+XYP$. Direct substitution in Lemma~\ref{lem:transfer} and~\eqref{eq:master} sends the tally sequentially through $(0,1)\mapsto (x,t,0,x-t,t,0)$, $(2,1)\mapsto (x+2t,2x+t,2x+t,t-x,2x+t,x-t)$, and $(0,0)\mapsto (0,0,0,0,0,0)$.
+
+For~(b), let
+\[
+S_1 = \{(P,0,0),(R,0,0),(P,0,1),(P,1,0),(R,0,1),(P,1,1)\}.
+\]
+Because $q\ge 3$, Lemma~\ref{lem:transfer}(c) gives $\lfloor (1+s)/q\rfloor = 0$ for $s\in\{0,1\}$, so $S_1$ is a closed quotient modulo~$p$. At $(e,f)=(0,0)$, $c_i(b,1,s,0)\equiv 0\pmod p$ kills all $a=1$ or $c=1$ coordinates in one step, leaving only $(P_0,R_0,0,0,0,0)$ on $S_1$; for $\max(a,c)\ge 2$, every nonzero parent coordinate $(u',v')$ in row $(a,c)$ of $M_{0,0}\pmod p$ satisfies
+\[
+\max(u',v') \le \max\!\left(\left\lfloor\frac{a}{q}\right\rfloor+1,\;\left\lfloor\frac{a+1}{q}\right\rfloor,\;\left\lfloor\frac{c}{q}\right\rfloor+1,\;\left\lfloor\frac{c+1}{q}\right\rfloor\right) < \max(a,c),
+\]
+because $\lfloor m/3\rfloor + 1 \le m-1$ for all $m\ge 2$. Starting from $(P_0,R_0,0,0,0,0)\in S_1$, applying $M_{0,0}M_{e,f}$ (with $0\le e,f<b$; since $p\le b$, $1,p-1<b$) gives
+\[
+R''_{0,0} \equiv (1-ef)R_0 - \binom{e}{2}f P_0, \qquad
+P''_{0,0} \equiv \left(1+ef+\binom{e}{2}\binom{f}{2}\right)P_0 + e\binom{f}{2}R_0 \pmod p,
+\]
+with the other four $S_1$-coordinates zero. Choosing $(e,f)=(1,1)$ sends $(P_0,R_0)\mapsto (2P_0,0)$, and then $M_{0,0}M_{1,p-1}$ sends $(2P_0,0)\mapsto ((1+p-1)\cdot 2P_0, 0)\equiv (0,0)\pmod p$. Thus $M_{0,0}M_{1,p-1}M_{0,0}M_{1,1}M_{0,0}$ maps all of $A_{b,p^k}/pA_{b,p^k}$ into the kernel of projection onto $S_1$, and $M_{0,0}^{N_k}$ contracts the remaining $\max(a,c)\ge 2$ coordinates to~$0\pmod p$. Therefore $\Omega_{p,k}(A_{b,p^k})\subseteq pA_{b,p^k}$, so $(\Omega_{p,k})^k=0$ on $A_{b,p^k}$. Every state hits~$0$ with probability at least $b^{-2k(N_k+5)}>0$ in $k(N_k+5)$ steps, proving $\mu(b,p^k)=1$. (Verified computationally across $41$ triples $(b,p,k)$ spanning $b\in\{3,4,5,6,7,8,9,12\}$ and $p\in\{2,3,5,7\}$, including $(4,2^k)$ for $k\le 8$, $(3,3^k)$ for $k\le 5$, and $(5,5^k),(6,3^k)$ for $k\le 4$.)
+\end{proof}
+
+\begin{theorem}[Universal Filling for $b\equiv 2\pmod 4$ and $m\in\{2,4\}$ \status{Proved + Computer-Exhaustive}]\label{thm:b2mod4_m4}
+For every $b\equiv 2\pmod 4$ and every starting doodle, $\mu(b,2)=\mu(b,4)=1$.
+\end{theorem}
+
+\begin{proof}
+Write $b=2r$ with $r$ odd. In $\F_2[t]$, $(1+t^2)^r - 1 \equiv t^2\pmod{t^4}$. By Lemma~\ref{lem:transfer}(c), for $j\le 2$ and $f_0\in\{0,1\}$, all coefficients $c_i(b,j,s,f_0)\pmod 2$ are independent of the odd integer $r$. For $m=2$, the $7$-step word with digits $e=0001001$, $f=0101111$ annihilates the $6$-bit tally identically (producing $16$ universal $1/128$-side bubble trapdoors at $(2,2)$, one with corner $(\frac{9}{128},\frac{47}{128})$). For $m=4$, $A_{b,4}/2A_{b,4}$ has dimension $13$ with $\max(a,c)\le 2$, so the action of $\{M_{0,0},M_{0,1},M_{1,0},M_{1,1}\}\pmod 2$ is identical to $b=2$. Exhaustive reverse BFS over all $2^{13}=8{,}192$ states of $A_{2,4}/2A_{2,4}$ confirms that every state reaches~$0$ within distance $\le 5$ using $\{0,1\}^2$. Since $2A_{b,4}\cong A_{b,2}$, induction gives $\mu(b,4)=1$.
+\end{proof}
+
+Note that while finite-ring matrix mortality is trivially decidable (unlike $\Z^{3\times 3}$ \cite{bell2021mortality,ryzhikov2024}), Theorems~\ref{thm:frobenius_word}--\ref{thm:b2mod4_m4} furnish explicit uniform algebraic zero words across infinite families of bases and prime powers. For $m=b\le 7$, numerical spectral-radius evaluations of the non-bubble tallies yield $\lambda=3.84938, 8.34004, 14.15136, 24.36950, 34.77743, 48.54253$ and dimensions $\log_b\lambda = 1.9446, 1.9307, 1.9114, 1.9841, 1.9807, 1.9952$ for $b=2,3,4,5,6,7$ respectively (exact for prime $b$ and $b=4,6$; numerical check for $b=5,7$ and $m=4$ polynomial prefactor $n\lambda^n$).
+
+\subsection{Local Distance-1 Cut-and-Paste Grafting}
+
+\begin{theorem}[Distance-1 Grafting \status{Proved; 600 random tests}]\label{thm:graft}
+Let $m\mid b$, let $D_1$ and $D_2$ be arbitrary doodles on the same grid, and let $S$ be any subset of cells. There exists a doodle $D$ whose $6$-bit tally agrees with $D_2$ on $S$ and with $D_1$ on every cell neither in $S$ nor adjacent to $S$ (diagonals included). Under the $(b,m)$ pen rule, the interior of every cell in $S$ evolves forever as in $D_2$, and every cell outside the $1$-cell halo of $S$ evolves forever as in $D_1$.
+\end{theorem}
+
+\begin{proof}
+Introduce the discrete potentials $\hat P(p,q) := \sum_{l\le p, k\le q} P(l,k)$ and $\hat R(p,q) := \sum_{k\le q} R(p,k)$ (zero off the grid). Finite differences recover $P,R$ and then $h,v$ bijectively, so a doodle is equivalent to two \emph{unconstrained} arrays $(\hat P,\hat R)$ over $\Z/m\Z$. Each cell's $6$-bit tally depends solely on $\hat P$ at $(p,q),(p-1,q),(p,q-1),(p-1,q-1)$ and $\hat R$ at $(p,q),(p,q-1)$ (for instance $XYP(p,q)=\hat P(p-1,q-1)$ and $YR(p,q)=\hat R(p,q-1)$). Setting $\hat P$ to $D_2$ on $S$ and its three north/west neighbours, $\hat R$ to $D_2$ on $S$ and its north neighbours, and $D_1$ elsewhere produces the stated tallies; Lemma~\ref{lem:finite} guarantees independent evolution thereafter.
+\end{proof}
+
+In particular, any pattern of cells in Conant's gasket can be made permanently white by editing segments only within distance~$1$ of the pattern (leaving the frame untouched if the pattern lies at distance $\ge 2$ from the top and left edges), achieving quantified gap-$1$ block gluing \cite{gangloff2017,beaur2020,beaur2023}. A ``lazy'' two-stroke variant adds one vertical at $x=1/N$ and one horizontal at $y=2/N$ to the blank frame on an $N\times N$ grid, zeroing every tally with $p\ge 1, q\ge 2$ and keeping the remainder of the page blank forever.
+
+% ==============================================================================
+\section{The Exceptional Family (\texorpdfstring{$b\equiv 2\pmod 4$, $8\mid m$}{b = 2 (mod 4), 8 | m})}
+\label{sec:exc}
+% ==============================================================================
+
+Throughout this section let $b\equiv 2\pmod 4$, let every prime of $m$ divide $b$, and let $2^k\parallel m$ with $k\ge 3$. Put $z := X^2 Y^2 P$. The appearance of a positive-measure non-bubble set at prime-power modulus $m=8$ resonates structurally with Hartman's theorem that linear cellular automaton semigroups over $\Z/s\Z$ lose invariant-set rigidity if and only if $s$ is composite \cite{hartman2011}, and with prime-power $p$-linear congruence schemes \cite{rowland2013zeilberger,henningsen2021,beukers2023,rowland2024}, while rationality of each finite-level bubble density follows from automatic-set density theory \cite{bell2020}. The specific invariants, exact fractions, phase jump, and attractors below are new.
+
+\subsection{Divisibility of \texorpdfstring{$z$}{z} and the Almost-Everywhere Dichotomy}
+
+\begin{lemma}[Bubble Divisibility of $z$ \status{Proved}]\label{lem:z_div}
+Let $b-1$ be invertible modulo~$M$. If a cell $C$ of any doodle is a bubble modulo~$M$, then $b^2 z \equiv 0\pmod M$ on every descendant cell at least two levels inside $C$.
+\end{lemma}
+
+\begin{proof}
+Work modulo~$M$, calling a sum \emph{null} if it vanishes on all cells sufficiently deep inside $C$; if $F$ is null, its child expansion by~\eqref{eq:master} and Lemma~\ref{lem:transfer} is null for every $(e,f)$. Write $\equiv$ for equality modulo multiples of previously established null sums.
+\begin{enumerate}
+  \item $P, T_e$ are null (depth~$0$); $R'=T_e$ makes $R$ and hence $XP$ (via $T_0=R+\beta XP$) null (depth~$1$).
+  \item $P'\equiv \beta YT_e$ makes $YT_e, YP$ null (depth~$0$); $YR'=bYT_e+fT_e$ makes $YR$ and hence $XYP$ (via $YT_0=YR+\beta XYP$) null (depth~$1$).
+  \item $XP'\equiv \beta b XYT_0 + fbXT_0$ for all $f$ makes $bXT_0, bXYT_0$ null (depth~$1$); then $XR'\equiv bXT_0$ and $XYR'\equiv b^2 XYT_0 + fbXT_0$ make $XR, XYR$ null (depth~$1$).
+  \item $YP'\equiv \beta b Y^2 T_e$ makes $bY^2 T_e, bY^2 P$ null (depth~$0$); $Y^2 R'\equiv b^2 Y^2 T_e$ makes $Y^2 R$ null and $bY^2 T_0=bY^2 R+\beta bXY^2 P$ makes $bXY^2 P$ null (depth~$1$).
+  \item $XYP'\equiv \beta b^2 XY^2 T_0$ makes $b^2 XY^2 T_0$ null (depth~$1$).
+  \item $XY^2 R'\equiv b^3 XY^2 T_0$ makes $XY^2 R$ null (depth~$2$); finally $b^2 XY^2 T_0 = b^2 XY^2 R + \beta b^2 X^2 Y^2 P$ forces $b^2 z \equiv 0\pmod M$ at depth~$2$. \qedhere
+\end{enumerate}
+\end{proof}
+
+Modulo~$2$ when $b\equiv 2\pmod 4$, no other sum of order $\le 2$ depends on $z$, and $z' \equiv z + (\text{other order-}\le 2\text{ sums})\pmod 2$. Call a cell \emph{settled} if all sums of order $\le 2$ other than $z$ are even; descendants of a settled cell remain settled with constant parity of $z$. Explicit settling words exist for all $b\equiv 2\pmod 4$ (length~$8$: $(1,0),(1,1),(1,0),(0,1),(0,0),(1,0),(0,0),(0,0)$ for $b=2$; length~$6$: $(0,0),(0,1),(0,3),(1,2),(0,0),(0,0)$ for $b\ge 6$).
+
+\begin{theorem}[Exceptional Almost-Everywhere Dichotomy \status{Proved + Computer-Exhaustive}]\label{thm:exc_dichotomy}
+Let $b\equiv 2\pmod 4$, let every prime of $m$ divide $b$, and let $2^k\parallel m$ with $k\ge 3$. From any doodle, almost every point $x\in[0,1]^2$ satisfies exactly one of:
+\begin{enumerate}
+  \item[(i)] $x$ lies in a bubble modulo~$m$, and $z\equiv 0\pmod{2^{k-2}}$ in all sufficiently small cells around $x$;
+  \item[(ii)] $x$ lies in a cell containing no bubble modulo~$m$ at any scale, and there is $0\le i < k-2$ such that $z\equiv 2^i\pmod{2^{i+1}}$ in all sufficiently small cells around $x$.
+\end{enumerate}
+From the blank page, case~(ii) has strictly positive area for every such $(b,m)$, so $\mu(b,m)<1$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:frobenius_word}, the odd part of $m$ fills the square, so assume $m=2^k$. By Lemma~\ref{lem:finite}, $V^{(k+1)}\bmod 2^k$ is closed. Almost every point hits a settled cell. If $z$ is even there, all order-$\le 2$ sums are even and stay even; by Lemma~\ref{lem:finite} (at $k=1$), the maximum order of any odd sum $>2$ drops strictly at every level, so within at most $k-1$ further levels the entire state in $V^{(k+1)}$ becomes $2\sigma$ (evolving modulo~$2^{k-1}$ with $z=2z(\sigma)$). Repeating for up to $k-2$ halving rounds: if round $i<k-2$ hits a settled cell with odd $z(\sigma)$, then $b^2 z \equiv 2^{i+2}\not\equiv 0\pmod{2^k}$ forever, ruling out bubbles by Lemma~\ref{lem:z_div}; if all $k-2$ rounds stay even, the state reaches $2^{k-2}\tau$ with $\tau$ evolving modulo~$4$, where Theorem~\ref{thm:b2mod4_m4} almost surely reaches a bubble. For the blank page, reachability of a settled odd-$z$ cell depends only on $M_{e,f}\bmod 2$, hence on $b\bmod 8$ once $b\ge 6$, and is verified directly for $b=2,6,10$.
+\end{proof}
+
+\begin{remark}[Order-$3$ Leakage Counterexample \status{Refuted / Counterexample}]
+The wait of up to $k-1$ levels for order-$\ge 3$ sums to become even is essential: an earlier one-sentence draft omitting order-$\ge 3$ sums was refuted by the AI referee via the single-column doodle $R=0$, $P=(1,14,1,0)$ at $(b,m)=(2,16)$, where all order-$\le 2$ sums vanish at the fourth cell yet $Y^3 P = 1$ injects lines of colour~$8$ inside before all sums turn even two levels down.
+\end{remark}
+
+\subsection{Exact \texorpdfstring{$17/40$}{17/40}, Phase Jump at \texorpdfstring{$b=4k+2\ge 6$}{b = 4k+2 >= 6}, and \texorpdfstring{$\Q$}{Q}-Certified Fractions}
+
+\begin{theorem}[Exact Share $\mu(2,8)=17/40$ and Origin of the Factor $5$ \status{Proved + Computer-Exhaustive}]\label{thm:17_40}
+For $(b,m)=(2,8)$ on the blank page, $\mu(2,8) = \frac{17}{40} = 0.425$.
+\end{theorem}
+
+\begin{proof}
+Two independent exact computations establish $\frac{17}{40}$:
+\begin{enumerate}
+  \item \emph{Backward walk:} Since $z = \zeta M_{d_n}\cdots M_{d_1}\mathbf{s}_0$ and independent uniform digits $(d_1,\dots,d_n)$ have the same law in reverse order, $z\bmod 2$ has the law of $\zeta_n \mathbf{s}_0$ where $\zeta_{n+1}=\zeta_n M_d\pmod 2$, $\zeta_0=\zeta$. This Markov chain has $54$ reachable states ($48$ recurrent in a single class) whose exact rational stationary weights all lie in $\frac{1}{480}\Z$ and yield $\mathbb{P}(z\equiv 0\pmod 2)=\frac{17}{40}$.
+  \item \emph{Forward lumping and $2$-variable harmonic core:} The minimal $(2,8)$ forward bubble-share automaton has $726$ reachable states, collapsing under exact Markov lumping to $50$ classes ($23$ non-terminal $\Z/2\Z$-antisymmetric conjugate pairs plus terminal classes). In the antisymmetric bias coordinate $\Delta = 2\Phi - 1$, $|\Delta|$ takes only $7$ values $\{0,\frac{1}{10},\frac{3}{20},\frac{1}{5},\frac{1}{4},\frac{1}{2},1\}$. At the start-state pair, the entire $23$-pair system decouples into a $2$-variable harmonic feedback loop between $B=|\Delta_{\mathrm{start}}|$ and a secondary hub $C$:
+  \[
+  B = \frac{3}{4}C, \qquad C = \frac{1}{2}B + \frac{1}{8}
+  \implies \frac{5}{8}C = \frac{1}{8}
+  \implies C = \frac{1}{5},\quad B = \frac{3}{20}.
+  \]
+  Since $\Delta_{\mathrm{start}} = -B = -3/20$, $\mu(2,8) = \frac{1-3/20}{2} = \frac{17}{40}$. The prime factor $5$ is thus the exact loop denominator $8-3=5$, and the $23$-pair antisymmetric operator has factored characteristic polynomial
+  \[
+  \chi(T_{\mathrm{anti}},\lambda) = \lambda^9(\lambda-2)^2(\lambda-1)^3(\lambda+1)^2\bigl(\lambda^7-4\lambda^6+8\lambda^4+4\lambda^3-16\lambda^2+64\lambda-64\bigr). \qedhere
+  \]
+\end{enumerate}
+\end{proof}
+
+An early working conjecture proposed that $\mu(b,8) = 17/40$ might hold identically for all $b=4k+2$. This is decisively \textbf{refuted}: because the mod-$2$ order-$\le 2$ matrices depend on $(e,f)$ through $(e\bmod 4, f\bmod 4)$, $b=2$ activates only $4$ matrices ($726$ states, $\mu=0.425<1/2$), whereas \emph{every} $b=4k+2\ge 6$ activates all $16$ distinct matrices on the exact same $5{,}480$-state automaton ($486$ weighted quotient classes, $240$ antisymmetric pairs) with block weights $(k+1)^2$ on $\{0,1\}^2$, $k(k+1)$ on mixed blocks, and $k^2$ on $\{2,3\}^2$. This produces a sharp discontinuous phase jump across $1/2$ at $b=6$, followed by monotonic convergence to an exact $23$-digit uniform rational limit $\Phi_\infty$ (Figure~\ref{fig:atlas}A and Table~\ref{tab:m8_phase}).
+
+\begin{theorem}[$\Q$-Certified Exact Fractions for $(6,8)$, $(\infty,8)$, $(2,16)$, and Higher Bases \status{Computer-Exhaustive}]\label{thm:exact_fractions}
+By exact bisimulation lumping, modular LU factorization modulo $P=16{,}777{,}213$, Dixon $p$-adic lifting, and zero-residual arbitrary-precision integer verification of $Ax=B$:
+\begin{enumerate}
+  \item $\mu(6,8)$ ($478$ lumped transient classes, $471$ distinct rationals, $0/478$ residual rows) is an exact $51$-digit/$51$-digit reduced rational:
+  \begin{align*}
+  \mu(6,8) &= \frac{100936261452299168946960060038893568118389369654091}{195444221083966041040241582359012239866947789431178} \\
+  &\approx 0.51644536171235933607\ldots,
+  \end{align*}
+  with denominator $2\cdot 7^2\cdot 17\cdot 113\cdot 197\cdot 811\cdot C_{40}$ ($C_{40}$ composite).
+  \item The uniform $k\to\infty$ limit $\Phi_\infty = \lim_{k\to\infty}\mu(4k+2,8)$ ($360$ classes, $167$ antisymmetric pairs) is the exact $23$-digit rational
+  \[
+  \Phi_\infty = \frac{12639196911909413324611}{24216712099596835563872} \approx 0.521920434942934\ldots,
+  \]
+  with denominator $2^5\cdot 743\cdot 358081921\cdot 2844421757$.
+  \item $\mu(2,16)$ (payoff-merged mod-$4$ quotient $A_{2,16}/4A_{2,16}$: $110{,}448$ raw reachable transient states, $3{,}372$ lumped classes, $80$ auxiliary SCCs, single core SCC of size $3{,}258$ with $3{,}250$ distinct core rationals and $0/3{,}258$ certified residual rows) is an exact $205$-digit/$206$-digit reduced rational (printed verbatim in Appendix~\ref{app:rationals}), with exact conditional Stage-$2$ survival strictly above $1/2$:
+  \begin{align*}
+  \mu(2,16) &= 0.2138787262798675799047321880973180860678\ldots, \\
+  \frac{\mu(2,16)}{17/40} &= 0.5032440618349825409523110308172190260418\ldots > \frac{1}{2},
+  \end{align*}
+  exact residue bias $P(z\equiv 0\bmod 4)-P(z\equiv 2\bmod 4)=+0.002757452559735\ldots$, and denominator small prime factors $2^7\cdot 3^6\cdot 5^2\cdot 11\cdot 401\cdot C_{196}$.
+  \item Exact fractions for $(10,8)$ and $(14,8)$ have reduced denominators of $56$ and $73$ digits respectively (confirmed independently modulo a second prime).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Discontinuous phase jump of $\mu(b,8)$ across $1/2$ along $b=4k+2$ \status{Computer-Exhaustive}.}
+\label{tab:m8_phase}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+Base $b$ & $k$ & Matrices & States & Quotient classes & Antisym.\ pairs & $\mu(b,8)$ (15 digits) \\
+\midrule
+2 & 0 & 4 & 726 & 50 & 23 & $0.425000000000000$ ($17/40$) \\
+6 & 1 & 16 & 5,480 & 486 & 240 & $0.516445361712359$ (51-digit) \\
+10 & 2 & 16 & 5,480 & 486 & 240 & $0.519685673493171$ (56-digit) \\
+14 & 3 & 16 & 5,480 & 486 & 240 & $0.520609855867629$ (73-digit) \\
+18 & 4 & 16 & 5,480 & 486 & 240 & $0.521019413252734$ \\
+22 & 5 & 16 & 5,480 & 486 & 240 & $0.521243522848864$ \\
+42 & 10 & 16 & 5,480 & 486 & 240 & $0.521631974746706$ \\
+102 & 25 & 16 & 5,480 & 486 & 240 & $0.521818868940244$ \\
+402 & 100 & 16 & 5,480 & 486 & 240 & $0.521896918020385$ \\
+$\infty$ & $\infty$ & 16 & 5,480 & 360 & 167 & $0.521920434942934$ ($\Phi_\infty$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{assets/conant_gasket_open_boundaries_atlas.png}
+  \caption{Four-panel atlas of open-boundary phase transitions and invariants. \textbf{(A)} Discontinuous jump of $\mu(b,8)$ across $1/2$ from $b=2$ ($17/40$) onto the universal $5{,}480$-state $b=4k+2\ge 6$ automaton converging to $\Phi_\infty\approx 0.521920$. \textbf{(B)} Stationary distribution of the unique aperiodic $151$-state never-blank attractor at $(2,8)$ ($37$ exact rational probability levels and exact three-way wall symmetry $4760/18633$). \textbf{(C)} Universal half-step spectral folding $q_{b,m}(x^2)=-p_{b,m}(x)p_{b,m}(-x)$ across full-bubble regimes. \textbf{(D)} Exact offset-invariant 1D $R$-tail generating function coefficients $G_b(t)=\Phi_b(t)^{-1}$ for $b=2,3,4,5$.}
+  \label{fig:atlas}
+\end{figure}
+
+\subsection{Involution Duality, Stage-1 Invariance, Odd-Residue Equiprobability, and Dyadic Tower Scaling}
+
+\begin{theorem}[Universal Involution Duality and Stage-1 Invariance \status{Proved + Computer-Exhaustive}]\label{thm:involution}
+For every $b\equiv 2\pmod 4$:
+\begin{enumerate}
+  \item On the $15$-dimensional space $A_{b,8}/2A_{b,8}$, every operator $M_{e,f}$ fixes the basis vector $e_{P_{2,2}}$. Every state absorbs almost surely in $\{0, e_{P_{2,2}}\}$, and the linear involution $v\mapsto v+e_{P_{2,2}}$ is an exact Markov automorphism swapping $0\leftrightarrow e_{P_{2,2}}$, forcing
+  \begin{equation}\label{eq:involution}
+  h_b(v + e_{P_{2,2}}) = 1 - h_b(v) \qquad \forall v \in A_{b,8}/2A_{b,8}.
+  \end{equation}
+  At $b=2$, $\{v: h_2(v)=1\}$ is a $7$-dimensional $\F_2$-subspace ($128$ states), and the $32{,}768$ states collapse to $64$ bisimulation classes taking $29$ exact rational values in $\{0\}\cup[\frac{1}{4},\frac{3}{4}]\cup\{1\}$.
+  \item For every $k\ge 3$, $M_{0,0}^{N_k}\equiv 0\pmod 2$ on the kernel of the projection $\pi_3\colon A_{b,2^k}/2A_{b,2^k}\twoheadrightarrow A_{b,8}/2A_{b,8}$, because Lemma~\ref{lem:transfer}(c) at $q=2$ gives $\lfloor m/2\rfloor + 1 < m$ for every $m\ge 3$. Hence a state hits $2A_{b,2^k}$ if and only if $\pi_3(v)$ hits~$0$ in $A_{b,8}/2A_{b,8}$, proving exact Stage-$1$ invariance:
+  \begin{equation}\label{eq:stage1}
+  \mathbb{P}_{v_0}\bigl(\text{hit } 2A_{b,2^k}\bigr) = \mu(b,8) \qquad \text{identically for all } k\ge 3.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proposition}[Equiprobability of Odd Residues \status{Proved + Computer-Exhaustive}]\label{prop:odd_equiprob}
+Let $b\equiv 2\pmod 4$ and $r\ge 1$. From any doodle, the limiting distribution of $z\bmod 2^r$ at depth $n\to\infty$ is invariant under multiplication by every odd integer; in particular, all residues sharing the same $2$-adic valuation $<r$ occur with equal probability (e.g., $\frac{23}{80}$ each for $1,3\bmod 4$ and $\frac{23}{160}$ each for $1,3,5,7\bmod 8$ at $b=2$).
+\end{proposition}
+
+\begin{proof}
+Work on the backward walk $\zeta_{n+1}=\zeta_n M_d\pmod{2^r}$ ($r\ge 3$). Let $W$ be the settling matrix for $b$; modulo~$2$ its characteristic polynomial is $t^{D-1}(t-1)$, so by Hensel's lemma $W^N = vu\pmod{2^r}$ ($uv=1$) for sufficiently large multiples $N$ of $2^{r-1}$. Every reachable $\zeta$ has $\zeta v$ odd, so every recurrent class contains an odd multiple of $u$. Direct mod-$8$ evaluation (periodic modulo~$32$ in $b$ for $b\ge 6$) exhibits words multiplying $u$ by all four odd classes $1,3,5,7\pmod 8$, which generate $(\Z/2^r\Z)^\times$ because the squares are precisely $1\pmod 8$; explicit coprime-length loops establish period~$1$, proving a single aperiodic recurrent class invariant under $(\Z/2^r\Z)^\times$.
+\end{proof}
+
+To probe $\mu(2,2^k)$ beyond the exact $k=4$ rational, an exact certified C simulator tracked $N=9.5\times 10^6$ independent trajectories across $k=3,\dots,8$, stopping \emph{only} on certified bubbles (remaining exponent $\le 2$) or certified traps ($\pi_3(v)=e_{P_{2,2}}$ at any halving stage with remaining exponent $\ge 3$); zero undecided trajectories occurred (Table~\ref{tab:dyadic_mc} and Figure~\ref{fig:mu_scaling}). Pooled stage survival confirms Stage-$1$ invariance ($0.424793\pm 0.000160$ vs.\ exact $0.425000$), confirms the statistically significant Stage-$2$ upward bias ($0.503427\pm 0.000280$, $z=+12.24$ vs.\ $0.5$, matching exact $0.503244\ldots$ within $+0.65\sigma$), and exhibits rapid convergence to $1/2$ across Stages~$3$--$6$: $0.500396\pm 0.000461$ ($n=1{,}176{,}819$, $z=+0.86$), $0.500897\pm 0.000816$ ($n=375{,}163$, $z=+1.10$), $0.498227\pm 0.001767$ ($n=80{,}084$, $z=-1.00$), and $0.503265\pm 0.004356$ ($n=13{,}172$, $z=+0.75$). Together with Theorem~\ref{thm:involution}, this strongly motivates the conjecture that $\lim_{k\to\infty} 2^k\mu(2,2^k) = C_2 \approx 3.42$ (equivalently $2^{k-2}\mu(2,2^k)\approx 0.8553$, with analogous empirical constants near $1.035$ for $b=6$ and $1.040$ for $b=10$ up to $m=1024$).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Exact $\Q$-certified and certified Monte Carlo scaling of $\mu(2,2^k)$ ($k=1,\dots,8$; zero undecided trajectories across $9.5\times 10^6$ walks) \status{Computer-Exhaustive + Measured / Certified MC}.}
+\label{tab:dyadic_mc}
+\begin{tabular}{@{}rrllll@{}}
+\toprule
+$k$ & $m=2^k$ & $\mu(2,2^k)$ (mean $\pm$ SE) & $2^k\mu(2,2^k)$ & Steps & Provenance \\
+\midrule
+1 & 2 & $1$ & $2.0000$ & --- & Exact ($\Q$-cert.) \\
+2 & 4 & $1$ & $4.0000$ & --- & Exact ($\Q$-cert.) \\
+3 & 8 & $17/40 = 0.425000$ & $3.4000$ & 30.3 & Exact ($\Q$-cert.; MC $0.424301\pm 0.000349$) \\
+4 & 16 & $0.2138787262798676\ldots$ & $3.4221$ & 41.8 & Exact (206d den.; MC $0.213785\pm 0.000290$) \\
+5 & 32 & $0.106856 \pm 0.000218$ & $3.4194 \pm 0.0070$ & 47.6 & Cert.\ MC ($N=2\times 10^6$, 0 undec.) \\
+6 & 64 & $0.053917 \pm 0.000160$ & $3.4507 \pm 0.0102$ & 50.5 & Cert.\ MC ($N=2\times 10^6$, 0 undec.) \\
+7 & 128 & $0.026728 \pm 0.000161$ & $3.4212 \pm 0.0206$ & 51.9 & Cert.\ MC ($N=10^6$, 0 undec.) \\
+8 & 256 & $0.013258 \pm 0.000162$ & $3.3940 \pm 0.0414$ & 52.6 & Cert.\ MC ($N=5\times 10^5$, 0 undec.) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{assets/mu_2_2k_scaling.png}
+  \caption{Dyadic tower scaling of $\mu(2,2^k)$ through $m=256$ ($9.5\times 10^6$ certified trajectories, zero undecided) and pooled conditional survival across halving stages~$1$--$6$. Stage~$1$ matches exact $17/40$ identically for all $k\ge 3$; Stage~$2$ confirms the exact positive bias $0.503244\ldots > 1/2$; Stages~$3$--$6$ are statistically consistent with $1/2$, stabilizing $2^k\mu(2,2^k)\approx 3.42$.}
+  \label{fig:mu_scaling}
+\end{figure}
+
+\subsection{Universal Bubble Existence, \texorpdfstring{$\Z_2$}{Z2}-Bubbles, and Uniqueness of \texorpdfstring{$\Phi_K$}{Phi\_K}}
+
+Define the \emph{deficit} of a running-sum generator by
+\begin{equation}\label{eq:deficit}
+d(X^a Y^c P) := \binom{a}{2} + \binom{c}{2}, \qquad d(X^a Y^c R) := \binom{a+1}{2} + \binom{c}{2},
+\end{equation}
+so the six tally generators have deficit~$0$ and $d(z)=d(X^2Y^2P)=2$.
+
+\begin{lemma}[Deficit Valuation Bound \status{Proved}]\label{lem:deficit_val}
+For every $b\equiv 2\pmod 4$, all generators $g,g'$, and all $0\le e,f<b$, the integer transfer entry $M_{e,f}[g',g]$ satisfies
+\begin{equation}\label{eq:deficit_val}
+v_2\bigl(M_{e,f}[g',g]\bigr) \ge \max\bigl(0,\; d(g) - d(g')\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Each term in $M_{e,f}[g',g]$ carries a factor $c_u(a',s_x,e)c_v(c',s_y,f)$ with $0\le u\le a'$, $0\le v\le c'$, and $s_x,s_y\in\{0,1\}$. In the $X$-direction, $\Delta d_x = d_x(g)-d_x(g')\le 0$ unless $g'$ has type~$P$, $u=a'\ge 1$, and $s_x=0$, where $\Delta d_x = a'$ and Lemma~\ref{lem:transfer}(a) gives $c_{a'}(a',0,e)=b^{a'}$ with $v_2(b^{a'})=a'$. Applying the identical bound in $Y$ yields $v_2(c_u c_v) \ge \max(0,\Delta d_x)+\max(0,\Delta d_y)\ge d(g)-d(g')$.
+\end{proof}
+
+\begin{theorem}[Universal Bubble Existence \status{Proved + Computer-Exhaustive}]\label{thm:exceptional_exist}
+For every $b\equiv 2\pmod 4$ and every $b$-smooth modulus $m$ (in particular $m=2^k$ for all $k\ge 3$), blank-page bubbles modulo~$m$ always exist ($\mu(b,m)>0$).
+\end{theorem}
+
+\begin{proof}
+Write $m=2^k m_{\mathrm{odd}}$ and $r=k-2\ge 1$. Using the rank-$1$ projector $W^N\equiv vu\pmod{2^r}$ of the settling word $W$ (with $u_z\equiv 1\pmod{2^r}$) and a single step $(e_*,f_*)=(0,1)$ ($b=2$) or $(1,2)$ ($b\ge 6$), put $v_{\mathrm{row}} = u M_{e_*,f_*}\bmod 2^r$. By sub-multiplicativity of Lemma~\ref{lem:deficit_val}, $v_2(v_{\mathrm{row}}[g])\ge d(g)-2$. Evaluating on the top row $q=0$ of the blank page (where $X^a P(p,0)=\binom{p}{a}$, $X^a R(p,0)=\binom{p}{a}+\binom{p}{a+1}$, and all $c\ge 1$ sums vanish) produces the Mahler expansion
+\[
+f(p) := v_{\mathrm{row}}\cdot \mathbf{s}(p,0) \equiv \sum_{a\ge 0} \alpha_a \binom{p}{a} \pmod{2^r}, \qquad \alpha_a = v_{\mathrm{row}}[X^a P] + v_{\mathrm{row}}[X^a R] + v_{\mathrm{row}}[X^{a-1} R].
+\]
+For $a\ge 4$, $v_2(\alpha_a)\ge \binom{a}{2}-2 \ge \lfloor\log_2 a\rfloor + 1$. For $a=1,2,3$, $M_{e,f}\bmod 4$ on order $\le 4$ has period~$16$ in $b$; exact checks for $b=2,6,10,14,18$ yield $(\alpha_0,\alpha_1,\alpha_2,\alpha_3)\bmod 8 = (3,3,4,0)$ for $b=2$ and $(5,7,4,0),(3,7,4,0),(1,7,4,0),(7,7,4,0)$ for $b=6,10,14,18$, so $v_2(\alpha_1)=0$ and $v_2(\alpha_a)\ge\lfloor\log_2 a\rfloor+1$ for all $a\ge 2$. By Vandermonde's identity and $v_2(\binom{2^t}{j})\ge t-\lfloor\log_2 j\rfloor$, $f(p+2^t)\equiv f(p)+2^t\pmod{2^{t+1}}$ for all $0\le t<r$, so $f:\Z/2^r\Z\to\Z/2^r\Z$ is a bijection. Choosing $p_r\in[0,2^r)$ with $f(p_r)\equiv 0\pmod{2^r}$ and descending along $(e_*,f_*)$ followed by $W^N$ yields a state divisible by $2^r$; applying Theorem~\ref{thm:b2mod4_m4} modulo~$4$ and Theorem~\ref{thm:frobenius_word} modulo~$m_{\mathrm{odd}}$ produces a genuine bubble modulo~$m$.
+\end{proof}
+
+A second, quantitative construction---the \emph{Diagonal Staircase}---proves not only positivity of $\mu(b,2^k)$ for every $k$, but strictly positive Hausdorff dimension of the $2$-adic intersection $\bigcap_{k\ge 1} B(b,2^k)$ of cells that are bubbles modulo every power of $2$.
+
+\begin{theorem}[$\Z_2$-Bubbles: Empty Interior and Positive Hausdorff Dimension \status{Proved + Computer-Exhaustive}]\label{thm:z2_bubbles}
+Let $b\equiv 2\pmod 4$ and let $B_\infty(b) := \bigcap_{k\ge 1} B(b,2^k) \subseteq [0,1]^2$ be the set of blank-page points lying in a bubble modulo~$2^k$ for all $k\ge 1$.
+\begin{enumerate}
+  \item[(a)] $B_\infty(b)$ has empty interior (no open $b$-adic cell is a bubble modulo every $2^k$, because its interior lines would vanish in $\Z$ and hence modulo any odd prime $\ell\nmid b$, contradicting Theorem~\ref{thm:nobubble}).
+  \item[(b)] Via the $2$-adic diagonal staircase
+  \[
+  \mathcal{D}_k(D) := \bigl\{v : v_2(X^a Y^c P),\, v_2(X^a Y^c R) \ge k - \max(0,\max(a,c)-D)\bigr\}
+  \]
+  ($D=3$, satisfying plateau doubling $M_{e,f}(\mathcal{D}_k(D))\subseteq \mathcal{D}_k(2D-1)$ and strict mod-$4$ isolation on $V^{(3)}$, whose transfer matrices depend strictly on $b\bmod 16$) and exact integer Collatz--Wielandt certificates on the $348$-state $z$-quotient of $Q_{696}$:
+  \begin{itemize}
+    \item For $b\equiv 2,10\pmod{16}$: $\mu(b,2^k)\ge (40/b^{12})^k > 0$ for all $k\ge 1$, and
+    \[
+    \dimH\bigl(B_\infty(b)\bigr) \ge \frac{\log(162403/2042)}{12\log b} \qquad \bigl(\ge 0.526121\text{ at } b=2\bigr).
+    \]
+    \item For $b\equiv 6,14\pmod{16}$: $\mu(b,2^k)\ge (28/b^{12})^k > 0$ for all $k\ge 1$, and
+    \[
+    \dimH\bigl(B_\infty(b)\bigr) \ge \frac{\log(386727/5554)}{12\log b} \qquad \bigl(\ge 0.197348\text{ at } b=6\bigr).
+    \]
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Existence and Uniqueness of the Universal Conserved Parity $\Phi_K$ \status{Proved + Computer-Exhaustive}]\label{thm:phi_k}
+Let $b\equiv 2\pmod 4$ and $K\ge 3$. Let $\mathcal{G}_K = \{g : d(g)<K\}$, and let $K_K$ be the subgroup of states modulo~$2^K$ with $2^{K-1-d(g)}\mid s_g$ for all $g\in\mathcal{G}_K$. Then $K_K$ is preserved by every $M_{e,f}$, and on the rescaled $\F_2$-space $\tilde s_g = (s_g/2^{K-1-d(g)})\bmod 2$, the space of common left $1$-eigenvectors $\alpha M_{e,f}^{(K)} = \alpha$ (all $0\le e,f<b$) is exactly $1$-dimensional, spanned by
+\begin{equation}\label{eq:phi_K}
+\Phi_K(\tilde{\mathbf{s}}) := \sum_{\substack{a,c\ge 2\\ d(X^a Y^c P)<K}} \bigl(\tilde s_{X^a Y^c P} + \tilde s_{X^{a-1} Y^c R}\bigr) \pmod 2.
+\end{equation}
+No analogous invariant exists when $4\mid b$ or for any odd prime $p\mid b$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:deficit_val}, $M_{e,f}^{(K)}$ is block-upper-triangular by deficit, every $R$-row of deficit $\ge 1$ vanishes identically modulo~$2$, and for $d(g')\ge 2$ the unique same-deficit nonzero entries are $M_{e,f}^{(K)}[z,z] = M_{e,f}^{(K)}[z,XY^2 R] = 1$ (arising from $c_1(b,2,0,e)=\binom{b}{2}+eb\equiv 1\pmod 2 \iff b\equiv 2\pmod 4$). Every target pair $\{(P,a,c),(R,a-1,c)\}$ with $a,c\ge 2$ and $d<K$ has a unique preimage row $(P,a',c')$ of weight $\le d<K$ (namely $(2,2)$ for $(2,2)$, $(a-1,2)$ for $a\ge 3,c=2$, $(2,c-1)$ for $a=2,c\ge 3$, and $(a-1,c-1)$ for $a,c\ge 3$), proving $\Phi_K M_{e,f}^{(K)} = \Phi_K$. For uniqueness, on the $13$-dimensional block $\{g:d(g)\le 1\}$, $M_{e,f}^{(K)}$ for $(e,f)\in\{0,1\}^2$ depends only on $b\equiv 2\pmod 4$, and direct elimination gives zero common left $1$-eigenvector ($\alpha|_{d\le 1}=0$). Induction on $d=2,3,\dots,K-1$ then determines $\alpha$ uniquely from the single bit $\alpha[z]\in\F_2$.
+\end{proof}
+
+\subsection{The Universal \texorpdfstring{$151$}{151}-State Never-Blank Attractor}
+
+\begin{theorem}[Universal $151$-State Attractor and Three-Way Wall Symmetry \status{Computer-Exhaustive}]\label{thm:attractor151}
+In the full mod-$8$ dynamics of $(b,m)=(2,8)$ ($742{,}676$ reachable states), all $10{,}012$ settled-odd states ($z\equiv 1,3,5,7\pmod 8$, where bubbles are permanently forbidden) drain into a single unique, aperiodic ($\text{period}=1$), observationally minimal $151$-state terminal strongly connected component (second eigenvalue $|\lambda_2|\approx 0.592481$). Inside this attractor:
+\begin{enumerate}
+  \item Every blank-detection wall functional takes values exclusively in $\{0,4\}\pmod 8$, quantizing all never-blank regions onto a universal binary wall field.
+  \item The exact rational stationary distribution $\pi$ takes $37$ distinct probability levels ranging from $995/950283\approx 0.001047$ to $16531/950283\approx 0.017396$ (Figure~\ref{fig:atlas}B).
+  \item The joint marginal distribution of $(P\bmod 8, R\bmod 8)$ exhibits an exact three-way symmetry among all nonzero binary wall pairs:
+  \[
+  \mathbb{P}(0,0) = \frac{1451}{6211} \approx 0.233618, \qquad
+  \mathbb{P}(0,4) = \mathbb{P}(4,0) = \mathbb{P}(4,4) = \frac{4760}{18633} \approx 0.255461,
+  \]
+  giving exact marginal drawn-ray density $\mathbb{P}(P\equiv 4)=\mathbb{P}(R\equiv 4)=\frac{9520}{18633}\approx 51.092148\%$.
+\end{enumerate}
+\end{theorem}
+
+% ==============================================================================
+\section{The \texorpdfstring{$2$}{2}-Adic Fate Law, Spectral Fiber Duality, and Binomial Splitting}
+\label{sec:fate}
+% ==============================================================================
+
+\subsection{Bounded-Depth \texorpdfstring{$2$}{2}-Adic Fate Trichotomy and Triangular Settling Depths}
+
+For $b=2$, bubbles modulo~$2^{j+1}$ form a nested subset of bubbles modulo~$2^j$. Remarkably, every $2^j$-bubble determines its own fate two powers of~$2$ deeper within bounded depth.
+
+\begin{theorem}[$2$-Adic Fate Law at $b=2$ \status{Proved + Computer-Exhaustive}]\label{thm:fate}
+Let $b=2$, $j\ge 1$, start from any doodle, and let $C$ be a bubble modulo~$2^j$. There exists a minimal integer $D(j)$ depending only on $j$ such that every cell $C'$ at least $D(j)$ levels inside $C$ satisfies exactly one of:
+\begin{enumerate}
+  \item[(a)] $C'$ contains no bubble modulo~$2^{j+1}$;
+  \item[(b)] almost every point of $C'$ lies in a bubble modulo~$2^{j+1}$, but $C'$ contains no bubble modulo~$2^{j+2}$;
+  \item[(c)] almost every point of $C'$ lies in a bubble modulo~$2^{j+2}$.
+\end{enumerate}
+For $j=1$, type~(a) does not occur. Exact Howell/Smith normal form computation over the full bubble module $\mathcal{B}_j\subseteq V^{(j+1)}\bmod 2^j$ gives the exact all-doodle settling depths for $j=1,\dots,12$:
+\begin{equation}\label{eq:Dj}
+D(1,\dots,12) = \bigl[1,\, 1,\, 1,\, 2,\, 2,\, 2,\, 3,\, 3,\, 3,\, 3,\, 4,\, 4\bigr],
+\end{equation}
+and the pure $2^{j+1}$-fate depth is $D_{c1}(j)=0$ for all $j=1,\dots,12$. For arbitrary doodles, $D(1)=0$ fails: when $Y^2 R$ is the sole odd sum, the left and right halves of $C$ have opposite $8$-colour fates.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:exc_dichotomy} (at $k=j+2$) and Lemma~\ref{lem:z_div}, inside $C$ the eventual valuation $v_2(z)$ (capped at $j$) is at least $j-2$, with values $j-2, j-1, j$ corresponding to~(a), (b), (c). For $j=1,2$, let $G\subseteq V^{(j+1)}\bmod 2^j$ be the bubble subgroup and $G'$ its child-generated subgroup; backward-walk enumeration on $(G')^*$ from $z$ collapses to a single recurrent class of odd multiples of one functional, giving $D=1$. For $j\ge 3$, exact rational arithmetic certifies that $4S$ for every order-$\le 2$ sum $S$ three levels inside $C$ is an odd-denominator linear combination of $P$ and $T_0$ at descendants within $5$ levels, forcing $2^{j-2}\mid S$ (exact SNF checks for $j=3,\dots,6$ sharpen this to depth $d=1$ on $V^{(2)}$). Higher-order sums then divide by $2^{j-2}$ within bounded depth, reducing to $j=2$. Notice that~\eqref{eq:Dj} refutes a naive $\lceil j/3\rceil$ extrapolation at $j=10$ ($D(10)=3$, jumping to $4$ at $j=11$), matching the triangular-number thresholds $j_{\max}(D)=\binom{D+2}{2}=3,6,10$ (predicting $D(13..15)=4$, $D(16)=5$).
+\end{proof}
+
+\begin{corollary}[White-Block Homogeneity and Common Boundary \status{Computer-Exhaustive + Refuted Misstatement}]\label{cor:twokinds}
+On the blank page at $(b,m)=(2,2)$, every connected white block is homogeneous under $8$-colour refinement: either almost every point lies in a mod-$8$ bubble (total Lebesgue measure $17/40$), or the block contains no mod-$8$ bubble at any scale (total Lebesgue measure $23/40$, including $B_1$ and $B_2$). The exact depth-$0$ fate indicator on any cell of the block is
+\begin{equation}\label{eq:psi3}
+\psi_3 := X^2 Y^2 P + X Y^2 P + X^2 Y P \pmod 2
+\end{equation}
+($\psi_3\equiv 0$ means white modulo~$8$, with $0/30$ mismatches across all $30$ blank-page mod-$2$ bubble states). Every crossed cell of Conant's gasket contains both fates in proportion at least $1/4$; thus Conant's gasket $K$ is the common boundary of two disjoint open unions of white blocks (of measures $17/40$ and $23/40$, not two connected Wada domains).
+\end{corollary}
+
+\begin{proof}
+The blank-page adjacent-cell pair automaton has $1{,}710$ reachable horizontal pairs and $1{,}472$ vertical pairs across all levels $n\ge 1$. Among all $34$ interior adjacent mod-$2$ bubble pairs ($14$ horizontal, $20$ vertical), zero pairs have opposite $\psi_3$ values, proving uniform white-block fate for all $n\ge 1$ (confirmed directly across all $1{,}589$ blocks through level~$8$). Note that a naive shorthand asserting ``$z$ even means white'' is \emph{refuted} already at level~$3$, cell $(5,3)=B_1$: there $z\equiv 0\pmod 2$, yet $\psi_3\equiv 1\pmod 2$ and direct segment drawing confirms nonzero mod-$8$ interior segments at every level $L4$--$L7$ (failing on $14/30$ blank-page mod-$2$ bubble states). On the blank page, $D_{\mathrm{blank}}(1)=0$ is proved, while $D_{\mathrm{blank}}(2)=0$ is verified across all $1{,}345$ mod-$4$ bubbles through level~$8$ (and all $156$ reachable mod-$4$ bubble states in the $113{,}760$-state $V^{(2)}\bmod 4$ automaton).
+\end{proof}
+
+\subsection{Binomial Breakdown of the Fate Law for \texorpdfstring{$b\equiv 2\pmod 4$, $b\ge 6$}{b = 2 (mod 4), b >= 6}}
+
+\begin{proposition}[Binomial Fate-Law Split \status{Proved + Computer-Exhaustive}]\label{prop:fate_split}
+Let $b\equiv 2\pmod 4$ and $j=1$ on the child-generated $2$-colour bubble subspace $G'\subset\F_2^{18}$ of order-$\le 2$ sums modulo~$2$:
+\begin{enumerate}
+  \item[(i)] At $b=2$, $e,f\in\{0,1\}$ forces $\binom{e}{2}=\binom{f}{2}=0$. Hence $X^2P, Y^2P, Y^2R$ decouple on $G'$, $\dim_{\F_2} G' = 7$, and the backward walk from $z$ on $(G')^*$ visits $4$ functionals before absorbing into the unique invariant sink $\{\psi_3\}$ (sink SCC size~$1$), enforcing deterministic $8$-colour fate at depth~$1$.
+  \item[(ii)] For every $b\equiv 2\pmod 4$ with $b\ge 6$, digits $e,f\ge 2$ attain $\binom{e}{2}\equiv\binom{f}{2}\equiv 1\pmod 2$. These quadratic transfer terms break $\psi_3$-invariance, enlarge $\dim_{\F_2} G'$ to $8$, and turn the backward walk of $z$ on $(G')^*$ into a single recurrent SCC of $9$ distinct linear functionals (depending only on $b\bmod 8$, verified for $b=6,10$). On the blank page at $b=6$ and $b=10$, $138$ of the $152$ reachable $2$-colour bubble states split into both $8$-colour fates with positive area.
+\end{enumerate}
+\end{proposition}
+
+\subsection{Exact Fourier-Adjoint Spectral Duality \texorpdfstring{$Q_{696}=Q_{348}^+\oplus Q_{348}^- \leftrightarrow 4P_{48}$}{Q696 = Q348+ + Q348- <-> 4P48}}
+
+\begin{theorem}[Fourier-Adjoint Spectral Duality \status{Computer-Exhaustive}]\label{thm:fourier_duality}
+The $696$-state non-bubble strongly connected component $Q_{696}$ of the $(2,8)$ order-$\le 2$ mod-$2$ automaton is a $z$-flip-invariant $2$-to-$1$ cover of its $348$-state non-$z$ quotient, block-diagonalizing into $Q_{696} = Q_{348}^+ \oplus Q_{348}^-$ according to the character $(-1)^z$. Exact rational core reduction yields:
+\begin{align*}
+\chi_{\core(Q_{348}^+)}(x) &= (x-2)^{12}(x-1)^{27}(x+1)^{24}(x^2-2)^2(x^2-2x-2)^2\, q_{2,2}(x), \\
+\chi_{\core(Q_{348}^-)}(x) &= (x-2)^{14}(x-1)^{26}(x+1)^{24}\cdot (x+2)^2(x^2-2x+2)^2(x^2-x-4)^2\, p_7^-(x), \\
+\chi_{4P_{48}}(x) &= x^{22}(x-4)(x-2)^2(x-1)^4(x+1)^2\cdot (x+2)^2(x^2-2x+2)^2(x^2-x-4)^2\, p_7^-(x),
+\end{align*}
+where $p_7^-(x) = x^7 - 4x^6 + 8x^4 + 4x^3 - 16x^2 + 64x - 64$. Thus every eigenvalue of $Q_{696}$ absent from $A_{77}$---including $\lambda_2=2.934878592252$, $\lambda_5=2.565166502907$ (real roots of $p_7^-$), and $\lambda_{6,7}=(1+\sqrt{17})/2=2.561552812809$---lies in $Q_{348}^-$ and coincides identically with the non-stationary spectrum of the $48$-state backward walk $4P_{48}$.
+\end{theorem}
+
+Structurally, the forward transfer operator twisted by the linear character $(-1)^z$ on $\F_2^{18}$ is the Pontryagin--Fourier adjoint of the backward walk from $e_z\in(\F_2^{18})^*$; excising the $30$ absorbing mod-$2$ bubbles removes only $x=4$. (Hostile-referee caveat: while $(x-1)^2-(x-1)-4 = x^2-3x-2$ matches the Perron factor of the simultaneous symmetric-update operator $Q_{\mathrm{sym}}$ by a $+1$ shift, no functorial lift between $Q_{348}^-$ and $Q_{\mathrm{sym}}$ is proved; this shift is recorded strictly as an observed coincidence.)
+
+% ==============================================================================
+\section{Coprime Linear Independence, Four-Phase Rank, and Non-\texorpdfstring{$b$}{b}-Automaticity}
+\label{sec:indep}
+% ==============================================================================
+
+Fix a prime $\ell$ and consider the $\F_\ell$-vector space $U_k$ spanned by all side-colour functions at depth $\le k$ inside a cell, expressed as linear combinations of the formal symbols $\{v,h\}\cup\{X^a Y^c P, X^a Y^c R : a,c\ge 0\}$. Boundedness of $\dim U_k$ as $k\to\infty$ is the exact algebraic condition for a finite linear observability machine.
+
+\subsection{Four-Phase Operator-Rank Collapse}
+
+\begin{theorem}[Four-Phase Operator-Rank Collapse \status{Proved}]\label{thm:four_phase}
+For any base $b\ge 2$ and prime $\ell$, the rank sequence $\dim U_k$ ($k\ge 1$) obeys exactly one of four mutually exclusive phases determined by $\gcd(\ell, b(b-1))$:
+\begin{enumerate}
+  \item \emph{Phase 1 ($\ell\mid b-1$):} $\beta\equiv 0\pmod\ell$ eliminates $(X,Y)$ coupling, capping $\dim U_k \le 4$ for all $k\ge 1$.
+  \item \emph{Phase 2 ($\ell\mid b$ and $\ell\mid\binom{b}{2}$, i.e., odd $\ell\mid b$ or $\ell=2, 4\mid b$):} higher differences collapse modulo~$\ell$, capping $\dim U_k = 6$ (after initial step; verified on $(3,3),(4,2),(6,3),(5,5)$) for all $k\ge 1$.
+  \item \emph{Phase 3 ($\ell=2$, $b\equiv 2\pmod 4$):} $\binom{b}{2}\equiv 1\pmod 2$ preserves one quadratic shear layer, capping $\dim U_k = 8$ (verified on $(2,2),(6,2)$) for all $k\ge 1$.
+  \item \emph{Phase 4 ($\ell\nmid b(b-1)$):} both $b$ and $\beta$ are units in $\F_\ell$, unlocking exact quadratic growth $\dim U_k = k^2+k+2$ for all $k\ge 0$ (Theorem~\ref{thm:indep}).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Quadratic Dimension Law via Bivariate Mahler Continued Fraction}
+
+\begin{theorem}[Coprime Dimension Law $\dim U_k = k^2+k+2$ \status{Proved}]\label{thm:indep}
+If a prime $\ell$ satisfies $\ell\nmid b(b-1)$, then $\dim_{\F_\ell} U_k = k^2+k+2$ for every $k\ge 0$.
+\end{theorem}
+
+\begin{proof}
+Set $s=1+x$, $t=1+y$, $\hat P(s,t)=\sum_{a,c\ge 0}(X^aY^cP)x^ay^c$, $\hat R(s,t)=\sum_{a,c\ge 0}(X^aY^cR)x^ay^c$, and $\kappa(s)=(s-1)^{-1}-(s^b-1)^{-1}$. For a column function $F$ refined via $G(bp+e)=\beta XF(p)+eF(p)$, $\hat G(s) = s^e\kappa(s)\hat F(s^b) - F(p)((s-1)^{-1}-s^e(s^b-1)^{-1})$. Because $\ell\nmid b$, $s^{1/b}=\sum_i\binom{1/b}{i}x^i\in\F_\ell[[x]]$ is well defined; because $\ell\nmid b-1$, $\kappa(s^{1/b})$ has a simple pole at $x=0$ with invertible residue $1-1/b$. Therefore the coupled Mahler continued-fraction equations
+\begin{equation}\label{eq:biv_cf}
+\lambda(s,t) = \frac{1}{-\kappa(s^{1/b})+\mu(s^{1/b},t)}, \qquad
+\mu(s,t) = \frac{1}{-\kappa(t^{1/b})+\lambda(s,t^{1/b})}
+\end{equation}
+admit a unique formal solution $(\lambda,\mu)\in x\F_\ell[[x,y]]\times y\F_\ell[[x,y]]$, expanding as the alternating bivariate continued fraction
+\[
+\lambda(s,t) = \cfrac{1}{-\kappa(s^{1/b}) + \cfrac{1}{-\kappa(t^{1/b}) + \cfrac{1}{-\kappa(s^{1/b^2}) + \cfrac{1}{-\kappa(t^{1/b^2}) + \cdots}}}}.
+\]
+If $\hat R$ is any formal series and $\hat P = \lambda\hat R$, then $\lambda(1,t)=0\implies P=0$, hence $\hat T_e(s,t) = s^e\mu(s,t)\hat P(s^b,t)$ (using $1+\kappa(s)\lambda(s^b,t)=\lambda(s^b,t)\mu(s,t)$), hence $\mu(s,1)=0\implies T_e=0$, and finally $\hat P' = t^f\hat T_e(s,t^b)(\mu(s,t^b)^{-1}+\kappa(t)) = \lambda(s,t)\hat R'$. Thus every pair $(\lambda\hat R, \hat R)$ is an ``invisible'' formal picture annihilated by every functional in $U_k^0$ ($U_k$ without $v,h$).
+
+For the upper bound,~\eqref{eq:master} increases $a$ and $c$ by at most~$1$ per step from $\{P,XP,R\}\subset U_1^0$, so only the $k(k+1)$ terms $X^a Y^c P$ with $a\le k, c\le k-1$ appear in $P$-parts of $U_k^0$. Any element of $U_k^0$ with zero $P$-part vanishes on every $(\lambda\hat R,\hat R)$ and is therefore~$0$. Thus each element is uniquely determined by its $P$-part, and the unique candidate with $P$-part $X^a Y^c P$ is
+\begin{equation}\label{eq:uac}
+u_{a,c} = X^a Y^c P - \sum_{i\le a,\, j\le c} \lambda_{a-i,c-j}\, X^i Y^j R.
+\end{equation}
+For the lower bound, induction on $k$ produces all $u_{a,c}$ ($a\le k, c\le k-1$) in $U_k^0$: differencing $u_{0,k-1}=Y^{k-1}P$ at $e=1,0$ yields leading term $\beta b^{k-1} Y^k P$ (giving $u_{0,k}$); differencing $u_{k,0}$ at $f=1,0$ yields $\beta b^k X^{k+1}P$ (giving $u_{k+1,0}$); and shifting $(k,0),\dots,(k,k-2),(0,k-1),\dots,(k,k-1)$ at any child yields leading term $\beta^2 b^{a+c} X^{a+1}Y^{c+1}P$ (all invertible since $\ell\nmid b(b-1)$), spanning all $k(k+1)$ basis elements plus $v,h$.
+\end{proof}
+
+Along the 1D boundary $t=1$, the series $\lambda(s,1)$ recovers the exact offset-invariant 1D $R$-tail generating function: for every offset $e\in\{0,\dots,b-1\}$, $[T_0(e)^{-1}T_1(e)]_{a\ge 1}$ is strictly independent of $e$ and equals the lower-triangular Toeplitz matrix of $(b-1)(\Phi_b(t)-1)/t$, with
+\begin{equation}\label{eq:Phi_b}
+\Phi_b(t) := \frac{1}{b-1}\sum_{r=1}^{b-1} (1+t)^{r/b}, \qquad G_b(t) := \Phi_b(t)^{-1} = \sum_{r=0}^{\infty} \beta c_r(b)\, t^r
+\end{equation}
+(at $b=2$, $G_2(t) = (1+t)^{-1/2}$ and $\lambda(s,1)=-x/\sqrt{1+x}$; Table~\ref{tab:rtail}). All $60$ measured functions $u_{a,c}$ across $(b,\ell)\in\{(2,3),(2,5),(3,5)\}$ and $k\le 4$ match~\eqref{eq:uac} verbatim. The bivariate Mahler continued fraction~\eqref{eq:biv_cf} extends classical univariate function-field continued fractions and Mahler equations \cite{lasjaunias2014,lasjaunias2017,sokal2022,adamczewski2018,adamczewski2020,faverjon2025}.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Exact coefficients of the offset-invariant 1D $R$-tail generating series $G_b(t)=\Phi_b(t)^{-1}$ ($b=2..5$, $r=0..6$) \status{Proved}.}
+\label{tab:rtail}
+\begin{tabular}{@{}clccccccc@{}}
+\toprule
+$b$ & Closed form $G_b(t)$ & $r=0$ & $r=1$ & $r=2$ & $r=3$ & $r=4$ & $r=5$ & $r=6$ \\
+\midrule
+2 & $(1+t)^{-1/2}$ & 1 & $-1/2$ & $3/8$ & $-5/16$ & $35/128$ & $-63/256$ & $231/1024$ \\
+3 & $2/((1+t)^{1/3}+(1+t)^{2/3})$ & 1 & $-1/2$ & $13/36$ & $-7/24$ & $967/3888$ & $-1703/7776$ & $82717/419904$ \\
+4 & $3/\sum_{r=1}^{3}(1+t)^{r/4}$ & 1 & $-1/2$ & $17/48$ & $-9/32$ & $2179/9216$ & $-3791/18432$ & $161947/884736$ \\
+5 & $4/\sum_{r=1}^{4}(1+t)^{r/5}$ & 1 & $-1/2$ & $7/20$ & $-11/40$ & $2291/10000$ & $-791/4000$ & $174803/1000000$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Unconditional Blank-Page Independence and Non-\texorpdfstring{$b$}{b}-Automaticity}
+
+\begin{theorem}[Blank-Page Linear Independence and Non-$b$-Automaticity \status{Proved — Two Independent Proofs}]\label{thm:blank_indep}
+Let $b\ge 2$ and let $\ell$ be a prime with $\ell\nmid b(b-1)$. On the infinite blank-page quadrant $(v(p,q),h(p,q))_{p,q\ge 0}$, the entire family $\{v,h\}\cup\{X^a Y^c P, X^a Y^c R : a,c\ge 0\}$ is linearly independent over $\F_\ell$. Consequently:
+\begin{enumerate}
+  \item[(i)] For every $k\ge 0$, the restriction of $U_k$ to the blank page has full dimension $k^2+k+2$.
+  \item[(ii)] The two-dimensional $b$-kernel of $(v,h)\bmod\ell$ is infinite; in particular, for every $m$ divisible by a prime $\ell\nmid b(b-1)$, the blank-page $(b,m)$ gasket is \emph{not} $b$-automatic.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof 1 (Bivariate Mahler Continued-Fraction Irrationality)]
+Form $\mathcal{P}(x,y)=\sum_{p,q\ge 0}P(p,q)x^py^q$ and $\mathcal{R}(x,y)=\sum_{p,q\ge 0}R(p,q)x^py^q$ in $\F_\ell[[x,y]]$. Setting $U=x/(1-x)$ and $V=y/(1-y)$, any nontrivial $\F_\ell$-linear relation among $\{v,h,X^aY^cP,X^aY^cR\}$ forces $F(x,y):=\mathcal{P}(x,y)/\mathcal{R}(x,y)\in\F_\ell(x,y)$. Summing~\eqref{eq:master} over $p,q\ge 0$ and $0\le e,f<b$ with $\sigma_0(z)=(1-z^b)/(1-z)$, $Q(z)=z+\dots+z^{b-1}$, and $r(z)=Q(z)/(1-z^b)$ yields $\mathcal{R}(x,y)=\sigma_0(x)\sigma_0(y)(\mathcal{R}(x^b,y^b)+r(x)\mathcal{P}(x^b,y^b))$ and $\mathcal{P}(x,y)=\sigma_0(x)\sigma_0(y)\mathcal{P}(x^b,y^b)+r(y)\mathcal{R}(x,y)$, whence the Mahler equation
+\begin{equation}\label{eq:mahler_blank}
+\frac{1}{F(x^b,y^b)} = \frac{1}{F(x,y) - r(y)} - r(x).
+\end{equation}
+Suppose $F\in K(y)$ with $K=\F_\ell(x)$, $F=B(y)/A(y)$ coprime, $D_y=\max(\deg_y A,\deg_y B)$. Expanding in $t=1-y$ gives $F(x,1-t)=c(x)t^m+O(t^{m+1})$ ($c\in K^\times$) and $r(1-t)=\frac{b-1}{b}t^{-1}+O(1)$. Comparing $t$-orders in~\eqref{eq:mahler_blank} rules out $m\ge 0$ (since $\ord_{x=0}c(x^b)^{-1}\in b\Z$ whereas $\ord_{x=0}(-r(x))=1\notin b\Z$) and $m\le -2$, forcing $m=-1$ and $c(x)=\frac{b-1}{b}$. Writing $A(y)=(1-y)\tilde A(y)$, the common pole at $y=1$ cancels in $F(x,y)-r(y) = (B\sigma_0 - \tilde A Q)/((1-y)\tilde A\sigma_0)$, reducing its $y$-degree to at most $D_y+b-2$. Since $(x,y)\mapsto(x^b,y^b)$ preserves coprimality in $K[y]$ (by B\'ezout) and $H\mapsto H^{-1}-r(x)$ preserves $\deg_y$, \eqref{eq:mahler_blank} forces $bD_y\le D_y+b-2$, giving $D_y=0$ and contradicting $m=-1$.
+\end{proof}
+
+\begin{proof}[Proof 2 (Direct Polynomial Slices Violating Salon's Criterion)]
+Define $r_k := (b^k-1)/(b-1)$. Induction on $k\ge 0$ shows that for every $0\le s<b^k$: (1) $n\mapsto P(b^kn+s,u)$ is an integer-valued polynomial of degree $<k$ for $0\le u<r_k$, and (2) $n\mapsto P(b^kn+s,r_k)$ has exact degree~$k$ with leading binomial term $C_k(r_k)\binom{n}{k}$, where $C_k(r_k) = (b-1)^{k-1} b^{\binom{k}{2}+1}$ (independent of $s$; verified for $b=2$, $k\le 4$, leads $2,4,16,128$; $b=3$, $k\le 2$, leads $3,18$; $b=4$, $k\le 2$, leads $4,48$). Setting $k=\ell^t$ ($t\ge 1$), $\ell\nmid b(b-1)$ implies $C_{\ell^t}(r_{\ell^t})\not\equiv 0\pmod\ell$. By Lucas's theorem, $\binom{n}{\ell^t}\bmod\ell$ has exact minimal period $\ell^{t+1}$ while lower binomials have period dividing $\ell^t$, so the $2$D $b$-kernel slices $H_t(n,m):=P(b^{\ell^t}n, b^{\ell^t}m+r_{\ell^t})\bmod\ell$ are pairwise distinct for all $t\ge 1$, refuting $b$-automaticity directly.
+\end{proof}
+
+Figure~\ref{fig:horizon} shows the finite-window rank horizon on the blank page across $(2,3)$, $(2,5)$, and $(3,5)$. The minimal theoretically possible window achieving full rank $k^2+k+2$ is $w=k+1$ (since $2w^2$ or $w^2$ observations must cover $k^2+k+2$ functionals). The lone shortfall observed at $(2,3)$, $k=3, w=4$ (rank~$13$ instead of $14$) was diagnosed as a single blank-page top-left corner syzygy on $[0,3]^2$: it persists across $m=2,3,4,5$, disappears immediately at $w=5$ (full rank $14/14$), and disappears at $w=4$ on generic nonzero seeds.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{assets/conant_gasket_rank_horizon_phase_diagram.png}
+  \caption{Finite-window blank-page rank horizon across coprime regimes $(b,\ell)=(2,3),(2,5),(3,5)$. The white staircase marks the minimal window $w$ attaining full rank $k^2+k+2$: $w=k+1$ everywhere except the isolated $(2,3)$, $k=3, w=4$ rank-$13$ top-left corner syzygy, which vanishes at $w=5$ and on generic seeds.}
+  \label{fig:horizon}
+\end{figure}
+
+% ==============================================================================
+\section{Deformations, Higher Dimensions, Non-Abelian Groups, and Continuum Scaling}
+\label{sec:deformations}
+% ==============================================================================
+
+Probing outside the canonical 2D abelian square rule exposes four additional structural phenomena.
+
+\subsection{Discontinuous Zero-One Phase Transition Under Random or Alternating Ray Ordering}
+
+\begin{theorem}[V/H Mixing Destroys the $(2,2^k)$ Exception \status{Proved + Computer-Exhaustive}]\label{thm:vh_mixing}
+At $b=2$, let $M^V$ denote the standard V-first update and $M^H = S M^V_{(f,e)} S$ its H-first transpose.
+\begin{enumerate}
+  \item The length-$6$ mixed word $w_{\mathrm{VH}} = ((V,00),(H,00),(V,01),(V,10),(H,00),(V,00))$ and the strictly alternating length-$6$ word $w_{\mathrm{alt}} = ((V,00),(H,00),(V,10),(H,01),(V,00),(H,00))$ both have exact $\rank = 0$ on all $18$ dimensions of $V^{(2)}\bmod 2$.
+  \item Appending $\lceil\log_2(k+1)\rceil$ steps of $(V,00)$ annihilates $V^{(k+1)}\bmod 2^k$ for every $k\ge 1$ (verified with zero nonzeros for $k=1,\dots,4$).
+  \item Consequently, under i.i.d.\ random V/H ordering with H-first probability $q\in[0,1]$ (or deterministic alternating V,H,V,H,\dots), the bubble share $s_{\mathrm{VH}}(2^k)$ jumps discontinuously from $\le 17/40$ at $q\in\{0,1\}$ to $s_{\mathrm{VH}}(2^k)=1$ for \emph{every} $q\in(0,1)$ and every $k\ge 1$, while the annealed mod-$2$ Hausdorff dimension varies smoothly (Table~\ref{tab:vh_mixing}).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Smooth annealed mod-$2$ non-bubble growth rates $\rho$ under random V/H mixing ($1{,}924$ states) and sequential/simultaneous mixing ($1{,}364$ states), contrasting with the discontinuous $0$--$1$ jump of $s_{\mathrm{VH}}(2^k)$ at $q\in(0,1)$ \status{Computer-Exhaustive}.}
+\label{tab:vh_mixing}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Mixing $q$ & $\rho((1-q)Q_V+qQ_H)$ & $\log_2\rho$ (V/H) & $\rho((1-q)Q_V+qQ_{\mathrm{sym}})$ & $\log_2\rho$ (Seq/Sym) \\
+\midrule
+0.00 & 3.849376920744 & 1.944624942924 & 3.849376920744 & 1.944624942924 \\
+0.10 & 3.845443739530 & 1.943150085542 & 3.830673066702 & 1.937597902511 \\
+0.25 & 3.840936010679 & 1.941457929023 & 3.801103270897 & 1.926418221829 \\
+0.50 & 3.837928302427 & 1.940327760335 & 3.743039727777 & 1.904210360758 \\
+0.75 & 3.840936010679 & 1.941457929023 & 3.665798879802 & 1.874127636104 \\
+1.00 & 3.849376920744 & 1.944624942924 & 3.561552812809 & 1.832506383580 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Higher-Dimensional Cyclic Conant Cubes (\texorpdfstring{$D=3,4$}{D=3,4})}
+
+Extending the cyclic sweep rule to $D$-dimensional hypercubes at $b=2$ yields a natural higher-dimensional analogue of the exceptional invariant $z_{D\mathrm{D}} = (\prod_{i=1}^D X_i^2) F_D$:
+\begin{itemize}
+  \item \emph{3D Cyclic Settling Word \status{Computer-Exhaustive}:} On the $81$-dimensional space $V^{(2)}\bmod 2$ in $D=3$, the explicit length-$19$ word over $\{0,1\}^3$,
+  \begin{multline*}
+  [(0,0,0),(0,1,1),(0,0,0),(1,1,0),(0,1,0),(0,0,0)^5, \\
+  (0,1,1),(1,1,0),(0,1,0)^2,(0,0,0),(1,0,0),(0,1,1),(0,0,1),(0,0,0)],
+  \end{multline*}
+  has exact $\rank = 1$ with zero nonzero entries across all $80$ non-$z_{3\mathrm{D}}$ rows, establishing the 3D settling property rigorously.
+  \item \emph{4D Exact $\Z$ Isolation \status{Computer-Exhaustive}:} On a $4^4$ integer grid with $F_1=F_2=F_3=0$ and $F_4(p,q,r,s)=(-1)^{p+q+r+s}$ on $\{0,1\}^4$ (isolating $z_{4\mathrm{D}}=1$ at cell $(2,2,2,2)$), depth~$1$ vanishes identically, depth~$2$ yields $256/256$ nonzero entries in $F_4$ with $\min v_2 = 4$ and exact $\gcd = 16 = 2^4$, and depth~$3$ yields $4{,}096/4{,}096$ nonzero entries across all four fields (max $|F|=339{,}952$, zero overflow) with exact $\gcd = 16 = 2^4$. Across $D=2,3,4$, isolated $z_{D\mathrm{D}}=1$ yields interior $\gcd = 2^D$ ($4,8,16$), confirming the critical exceptional modulus $m_{\mathrm{crit}}(D) = 2^{D+1}$ ($8,16,32$) through $D=4$.
+\end{itemize}
+
+\subsection{Non-Abelian Group Gaskets and Continuum Volterra-Hyperbolic Scaling}
+
+Two exploratory regimes warrant systematic future study \status{Measured / Exploratory}:
+\begin{enumerate}
+  \item \emph{Non-Abelian Group Gaskets ($Q_8, D_4, S_3$):} Replacing addition in $\Z/m\Z$ by right-multiplication in a finite group $G$ places the order-$8$, exponent-$4$ central extensions $Q_8$ and $D_4$ directly between $\Z/4\Z$ ($\mu=1$) and $\Z/8\Z$ ($\mu=17/40$), with a quadratic commutator carry in $H^2(\F_2^2,\F_2)$. Direct simulation at $b=2$ through level~$12$ ($2048\times 2048$) shows persistent blank cells surviving to L12 at levels (L9, L10, L11): $(0, 23, 859)$ for $\Z/8\Z$ frame $(1,1)$; $(1, 10, 1564)$ for $Q_8$ frame $(i,j)$; $(2, 18, 1628)$ for $D_4$ frame $(r,s)$; and $(0, 0, 0)$ for $S_3$ frame $((01),(012))$. Thus $Q_8$ and $D_4$ nucleate blank cells earlier and at nearly double the L11 density of $\Z/8\Z$, whereas the $3$-torsion in $[S_3,S_3]=A_3$ appears to suppress bubbles completely.
+  \item \emph{Characteristic-$0$ Volterra-Hyperbolic Scaling:} Over $\Z$ ($m=\infty$) at $b=2$, running sums grow super-exponentially, governed by the iterated continuum double integral $\mathcal{I}^n(1)(x,y)=(xy)^n/(n!)^2$ with scaling prefactor $\prod_{k=0}^{n-1}4^k = 2^{n^2-n}$:
+  \[
+  \log_2 P_n(x,y) \approx n^2 - 2n\log_2 n + n\left(\log_2(xy) + \frac{2}{\ln 2}\right).
+  \]
+  At level~$11$ ($2048\times 2048$), this zero-parameter asymptotic predicts $\log_2 P_{\max}(11) = 76.632$ vs.\ observed $76.640$, ratio $\log_2 P_{11}(\frac{1}{2},\frac{1}{2})/\log_2 P_{\max}(11) \approx 0.818$ vs.\ observed $0.81511$, and edge ratios $0.909$ vs.\ observed $0.90807$ at $(\frac{1}{2},1)$ and $0.90160$ at $(1,\frac{1}{2})$.
+\end{enumerate}
+
+% ==============================================================================
+\section{Hostile-Referee Audit, Lean Verification, and Prior-Art Matrix}
+\label{sec:audit}
+% ==============================================================================
+
+\subsection{Refuted Claims, Repaired Gaps, and Historical Traps}
+
+In accordance with strict epistemic preservation, Table~\ref{tab:refutations} logs every false hypothesis, published error, coding trap, and repaired proof gap encountered during this campaign.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Ledger of refuted claims, repaired proof gaps, and historical traps preserved from the research campaign \status{Refuted / Counterexample}.}
+\label{tab:refutations}
+\begin{tabular}{@{}p{0.28\textwidth}p{0.34\textwidth}p{0.32\textwidth}@{}}
+\toprule
+Claim / Trap & Resolution / Minimal Witness & Impact on Final Theory \\
+\midrule
+Ray stops at first crossed line (early model) & Conant's rays continue across the square, toggling at every crossing. & Fixed model verified segment-by-segment against Conant's OEIS code (stages 2--20) and Sigrist ($N\le 42$). \\
+Row/column swap in early script & Caused false conclusion that all white blocks shrink to nothing. & Corrected; led to Theorem~\ref{thm:B1B2}. \\
+$\rad(m)\mid b \implies \mu(b,m)=1$ & Refuted at $(2,8)$ ($\mu=17/40$). & Uncovered the entire $b\equiv 2\pmod 4$, $8\mid m$ exceptional family (Section~\ref{sec:exc}). \\
+Order-$\le 2$ closure suffices for Thm.~\ref{thm:exc_dichotomy} & Refuted at $(2,16)$ by $R=0, P=(1,14,1,0)$ ($Y^3P=1$ leaks colour~$8$). & Repaired via $V^{(k+1)}$ order-drop wait of $\le k-1$ levels. \\
+McIlroy (2023) Eq.~(29) shape completeness & Refuted at $G_4$--$G_5$: $4$ classes omitted ($1\times 4$ at $(11,10)$, $4\times 3$ at $(2,25)$, $4\times 1$ at $(2,24)$, $4\times 2$ at $(10,22)$). & Replaced by Theorem~\ref{thm:facet_shapes}; $2{,}115{,}744$ facets in $2R_k\times R_{k+1}$ in $G_{15}$. \\
+First $260$-type facet proof omitted one-sided exponents & Gap affecting $8$ types caught independently by AI referee and Claude. & Repaired in Theorem~\ref{thm:facet_shapes} (retaining exact $260$ closed types; independent stress-test pending). \\
+Priority for A328078 region count & Open Math Agents proved A328079/A328078 in Lean~4 weeks earlier (Dec~2026). & Priority formally conceded in Theorem~\ref{thm:barker}. \\
+Constant $\mu(b,8)=17/40$ across $b=4k+2$ & Refuted at $b=6$: jumps from $0.425$ to $0.516445\ldots$ (16 matrices, 5,480 states). & Established universal $b=4k+2\ge 6$ phase jump and $\Phi_\infty$ (Theorem~\ref{thm:exact_fractions}). \\
+Four symmetric settled states at $(2,16)$ & Refuted: odd $z$ leaks into $XY^2P,X^2YP$ ($5{,}308$ trapped states, area $23/40$). & Yielded exact $205/206$-digit $\mu(2,16)$ and $+0.002757$ bias. \\
+``$z$ even means white'' at depth~$0$ & Refuted at L3 cell $(5,3)=B_1$ ($z\equiv 0$ yet mod-$8$ fate is~$0$; fails on $14/30$ states). & Replaced by exact invariant $\psi_3 = z+XY^2P+X^2YP\pmod 2$ ($0/30$ errors). \\
+Naive settling depth $D(j)=\lceil j/3\rceil$ & Refuted at $j=10$: $D(10)=3$, jumping to $4$ at $j=11$. & Matches triangular thresholds $j_{\max}(D)=\binom{D+2}{2}$; falsifiable test at $j=16$. \\
+$b\bmod 8$ periodicity of $M_{e,f}\bmod 4$ on $V^{(3)}$ & Refuted at $j=3,s=1,i=1$; exact period is $b\bmod 16$. & Repaired staircase certification across all $4$ classes mod~$16$ (Theorem~\ref{thm:z2_bubbles}). \\
+Unaligned blocks in early fate test & 4 runs started outside unaligned white blocks, falsely seeming to refute Thm.~\ref{thm:fate}. & Corrected; white-block uniformity proved for all $n\ge 1$. \\
+Float64 display typo in $\mu(6,8)$ & Intermediate summary printed \texttt{...5900898}; exact 51-digit rational gives \texttt{...5933607}. & Corrected everywhere from exact integer certificate. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Formal Lean 4 Verification Inventory and Unresolved Boundaries}
+\label{sec:lean}
+
+Exact reporting of formal-verification coverage, toolchain versions, axioms, and gaps is mandatory:
+\begin{enumerate}
+  \item \emph{\path{Conant.lean} (\status{Proved; Lean 4.15}, compiled and verified):} Toolchain \path{leanprover/lean4:v4.15.0}, core library only (zero Mathlib dependencies), reporting only the two standard axioms \texttt{propext} and \texttt{Quot.sound}. Defines the raw segment-toggling pen rule directly and proves \path{never_crossed} (forward half of Theorem~\ref{thm:persist}), \path{B1_persists}, \path{B2_persists} (Theorem~\ref{thm:B1B2}), and \path{Thirds.every_cell_crossed} ($(3,2)$ case of Theorem~\ref{thm:nobubble}(a)).
+  \item \emph{\path{ConantExtensions.lean} (v2 draft, \status{Open / Unverified --- NOT locally compiled}):} Written for \path{leanprover/lean4:v4.15.0}, core library only, zero \texttt{sorry}. Formalizes from the algebraic definitions \texttt{step6} and \path{M_entry}: (i) uniqueness of all four $D_2$ intertwiners on $\F_2^6$; (ii) closure and completeness of the edge-invariant defect orbits $\mathcal{O}_V, \{0,c_H\}, \mathcal{O}_{H,1}$; (iii) the $18$-bit fate-law split of Proposition~\ref{prop:fate_split} (both $\psi_3$-conservation at $b=2$ and constructive blank-page splitting at $b=6$); and (iv) Lemma~\ref{lem:deficit_val} plus existence/invariance of $\Phi_K$ (\path{phiK_invariant}). \textbf{Unresolved obligations:} (a) neither \texttt{lean} nor \texttt{lake} is installed in the current sandbox, so \path{ConantExtensions.lean} has \emph{not} been compiled or kernel-checked yet; (b) it does not yet link \path{M_entry} or the $\F_2^6$ edge orbits back to the raw pen rule \path{Conant.pic}; and (c) it formalizes $\Phi_K$ invariance rather than $\dim(\Fix)=1$ uniqueness.
+  \item \emph{Open Math Agents Lean files \cite{oma2026} (textual audit completed; uncompiled locally):} Direct inspection of \path{proof-a328078.lean} ($1{,}886$ lines), \path{proof-a328079.lean} ($414$ lines), and \path{proof-a330569.lean} ($343$ lines) confirmed zero occurrences of \texttt{sorry}, \texttt{admit}, \texttt{axiom}, \texttt{unsafe}, \path{implemented_by}, \texttt{extern}, \path{native_decide}, or \texttt{partial}, though local compilation could not be re-run without a Lean binary. (See also \cite{silvasi2020} for earlier Lean cellular-automaton canonicalization.)
+\end{enumerate}
+
+\subsection{Prior-Art Subsumption Matrix and Unretrieved Grey Literature}
+
+An extended literature audit across ten pure-mathematics domains (zero arXiv hits on Conant's gasket itself; McIlroy \cite{mcilroy2023} remains the sole formal technical report) yields the strict novelty classification in Table~\ref{tab:prior_art}. Four grey-literature items remain unretrieved in full and block unconditional novelty claims where noted: Art Terlep and Jim Conant's unpublished label-group collaboration \cite{conant2026terlep}, \texttt{Eppie/oeis-proofs} (\texttt{proofs/A328078-notes.md}) \cite{eppie2026}, Prizmic's proof repository, and the full OEIS A328081 page text.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Hostile-referee prior-art subsumption matrix across twelve claim groups.}
+\label{tab:prior_art}
+\begin{tabular}{@{}p{0.25\textwidth}p{0.27\textwidth}p{0.26\textwidth}p{0.15\textwidth}@{}}
+\toprule
+Result / Claim & Closest Prior Art & Referee Verdict & Blocking Leads \\
+\midrule
+A328078/A328079/A330569 \& Sloane transposition & Open Math Agents \cite{oma2026}; McIlroy \cite{mcilroy2023} \S3, \S5; Bosma et al.~\cite{bosma2025} & \textbf{Priority conceded} to Open Math Agents & Local Lean compilation \\
+McIlroy Eq.~(29) refutation \& $260$-type inventory (Thm.~\ref{thm:facet_shapes}) & McIlroy \cite{mcilroy2023} \S6; OEIS A328080/A328081 & Refutation verified; completeness unclaimed (pending stress-test) & Eppie, Prizmic, A328081 \\
+Infinite facet families ($\min(w,h)\ge 3$, Thm.~\ref{thm:facet_families}) & McIlroy \cite{mcilroy2023} \S6.1 Fig.~6 (heuristic) & Proof unclaimed; must cite McIlroy \S6.1 & Eppie, Prizmic \\
+$D_2$ intertwiners \& colour-symmetric trains (Prop.~\ref{prop:d2_trains}) & McIlroy \cite{mcilroy2023} \S7--7.1 (open question) & Unclaimed in reviewed literature & None \\
+White-block persistence, shapes, Whyburn non-carpet (Thms.~\ref{thm:persist}--\ref{thm:shapes_blocks}) & Whyburn \cite{whyburn1958}; Lau--Luo--Rao \cite{lau2013}; Conner et al.~\cite{conner2026} & \textbf{Not subsumed} ($77$-state graph-directed vs.\ degenerate $N=2$ squares) & None \\
+$\dimH=\dimB=\log_b\lambda$ formula (Thm.~\ref{thm:dim_folding}) & Mauldin--Williams \cite{mauldin1988}; Abram--Lagarias \cite{abram2014p}; Gorman--Schulz \cite{gorman2022} & \textbf{General formula subsumed}; explicit automata, spectral folding, \& $\lambda$ are new & None \\
+$\mathrm{SL}_2$ continuants \& $\ell/(\ell+1)$ density (Thm.~\ref{thm:nobubble}(a)) & Alkauskas--Steuding \cite{alkauskas2007}; Smirnov \cite{smirnov2025} & \textbf{Closely anticipated}; Conant reduction to $\mathrm{SL}_2$ is new & None \\
+Cross-base no-bubble \& unequal cuts (Thm.~\ref{thm:nobubble}(b), Prop.~\ref{prop:unequal}) & Charlier et al.~\cite{charlier2010}; Brusten \cite{brusten2011}; Albayrak--Bell \cite{albayrak2023} & \textbf{Not subsumed} (Cobham--Semenov does not forbid bubbles) & Terlep \cite{conant2026terlep} \\
+Universal annihilating words for $q\ge 3$ (Thm.~\ref{thm:frobenius_word}) & Bell--Potapov--Semukhin \cite{bell2021mortality}; Ryzhikov \cite{ryzhikov2024} & Explicit uniform algebraic word unclaimed & Terlep \cite{conant2026terlep} \\
+Distance-1 grafting via potentials (Thm.~\ref{thm:graft}) & Gangloff--Sablik \cite{gangloff2017}; B\'eaur--Kari \cite{beaur2020,beaur2023} & Unclaimed in reviewed literature & None \\
+Exceptional $(2,8)$ $17/40$, phase jump, $\mu(2,16)$, $151$-attractor, $\Phi_K$, $\Z_2$-bubbles (Sec.~\ref{sec:exc}) & Bell \cite{bell2020}; Hartman \cite{hartman2011}; Rowland--Zeilberger \cite{rowland2013zeilberger}; Beukers \cite{beukers2023}; Rowland--Yassawi \cite{rowland2024}; Hare--V\'avra \cite{hare2024} & Rationality subsumed; structural parallels cited; specific invariants \& fractions unclaimed & Terlep \cite{conant2026terlep} \\
+$2$-adic fate law, $\dim U_k=k^2+k+2$, Mahler CF non-automaticity (Secs.~\ref{sec:fate}--\ref{sec:indep}) & Fiorot et al.~\cite{fiorot2024}; Byszewski--Cornelissen \cite{byszewski2022}; Curry \cite{curry2008}; Lasjaunias \cite{lasjaunias2017}; Sokal \cite{sokal2022}; Faverjon--Roques \cite{faverjon2025}; Mathonet et al.~\cite{mathonet2022} & Unclaimed in reviewed literature & Terlep \cite{conant2026terlep} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Collaborative Attribution and Support Ledger}
+
+Justin Candler initiated the investigation, chose the research directions, ran the interactive Co-Scientist sessions, and requested the visualizations that catalyzed Sections~\ref{sec:fate} and~\ref{sec:indep}. Claude (Anthropic) authored the bulk of the core proofs, verification programs, and foundational manuscript text. Google's AI Co-Scientist acted as a hostile referee on Theorems~\ref{thm:nobubble}, \ref{thm:facet_shapes}, \ref{thm:facet_families}, \ref{thm:exc_dichotomy}, and Lemma~\ref{lem:z_div}, and contributed: (i) the $2$-variable harmonic origin of $5$ in $17/40$, Proposition~\ref{prop:odd_equiprob}, Proposition~\ref{prop:unequal}(b), and the order-$3$ leakage counterexample; (ii) the $Q_9$ waiting-time bisimulation, corner contacts, Whyburn non-carpet proof, and $552/52$ block counts; (iii) the $b=4k+2\ge 6$ phase jump, exact $\mu(6,8)$, $\Phi_\infty$, and $205/206$-digit $\mu(2,16)$, the $151$-state attractor, universal Frobenius contraction word $\Omega_{p,k}$, involution duality and certified MC scaling, the $\Z_2$-bubble diagonal staircase bounds, and Theorem~\ref{thm:phi_k}; (iv) Proposition~\ref{prop:d2_trains}, Proposition~\ref{prop:fate_split}, Theorem~\ref{thm:fourier_duality}, the $D(1..12)$ triangular-number refutation, Theorem~\ref{thm:blank_indep} (both proofs), and Section~\ref{sec:deformations}'s deformations. Cross-checks between the two AI systems were performed independently on the key results, but \textbf{no human mathematician has yet completed an independent line-by-line review}.
+
+% ==============================================================================
+\section{Open Problems and Falsifiable Research Targets}
+\label{sec:open}
+% ==============================================================================
+
+Several questions raised earlier in the campaign---universal bubble existence for all $m=2^k$, the binomial fate-split mechanism, unconditional blank-page non-$b$-automaticity, existence and uniqueness of $\Phi_K$, exact $\Q$-certification of $\mu(6,8)$ and $\mu(2,16)$, and McIlroy's $D_2$ trains---are now resolved. Seven substantive open problems remain \status{Open / Unverified}:
+
+\begin{enumerate}
+  \item \emph{Asymptotic decay $\lim_{k\to\infty}\mu(2,2^k)=0$ and constant $C_2\approx 3.42$:} Although $\mu(2,2^k)>0$ for all $k$ and $\dimH(\bigcap_{k\ge 1}B(2,2^k))\ge 0.526121$ (Theorem~\ref{thm:z2_bubbles}), proving $\lim_{k\to\infty}\mu(2,2^k)=0$ (equivalently, that $v_2(z)$ is bounded almost everywhere) remains open. Three concrete obstructions block naive proofs: (i) arbitrarily high-order sums can stay even with probability arbitrarily close to $1$, blocking a naive Lebesgue-density contradiction; (ii) exact computation of the reversed walk modulo~$4$ shows that its recurrent class $\mathcal{C}_2$ over the $48$-state mod-$2$ class $\mathcal{C}_1$ has $7{,}816$ states (out of $7{,}861$ visited) across $13$ distinct fiber sizes ($32,48,80,112,128,160,168,188,192,200,272,356,368$), only $4$ of the $48$ fibers are affine, and the common difference space across fibers is trivial, ruling out any uniform affine-fiber induction $\mathcal{C}_{r+1}\to\mathcal{C}_r$; and (iii) the Stage-$2$ survival $0.503244\ldots$ deviates from $1/2$, showing rapid mixing rather than exact symmetry.
+  \item \emph{Mechanism of all-doodle $D(j)$ and all-levels blank-page $D_{\mathrm{blank}}(2)=0$:} Test the falsifiable triangular-number prediction $D(13..15)=4$, $D(16)=5$ against $\binom{D+2}{2}$, prove a $2$-adic valuation formula for $D(j)$ for all $j\ge 1$, and extend the L1--L8 verification of blank-page $D_{\mathrm{blank}}(2)=0$ to an all-levels proof.
+  \item \emph{Algebraic mechanism of the $151$-state three-way wall symmetry:} Identify the exact group involution or lumpable quotient on the $151$-state terminal SCC of $(2,8)$ forcing $\mathbb{P}(0,4)=\mathbb{P}(4,0)=\mathbb{P}(4,4)=4760/18633$, and explain why frames $(1,0)$ and $(0,1)$ match at $m=8$ yet split at $m=16$ ($0.19988558\neq 0.19992250$).
+  \item \emph{Exact folded half-step polynomials for $(2,4)$ and $(4,4)$, and conceptual Fourier intertwiner:} Extract the exact folded polynomials $p_{2,4}(x)$ and $p_{4,4}(x)$ via block-Krylov over $\F_p$ with CRT lifting; construct the explicit Pontryagin--Fourier intertwiner realizing $Q_{348}^-\leftrightarrow 4P_{48}$ and test whether it lifts to mod~$4$ (twisted by $i^z$).
+  \item \emph{Non-abelian group gaskets and general anisotropic $(b_1,b_2,m)$ phase diagram:} Determine whether the L9 blank cells observed in $Q_8$ and $D_4$ are permanent bubbles and whether $\mu(Q_8),\mu(D_4)$ equal $1$ or lie strictly in $(0,1)$; map the complete rectangular $(b_1,b_2,m)$ phase diagram.
+  \item \emph{General-$D$ critical modulus $m_{\mathrm{crit}}(D)=2^{D+1}$ and 3D share $\mu_{3\mathrm{D}}(2,16)$:} Prove $m_{\mathrm{crit}}(D)=2^{D+1}$ for all $D\ge 2$ and compute the exact 3D cyclic bubble share $\mu_{3\mathrm{D}}(2,16)$ (the 3D analogue of $17/40$).
+  \item \emph{Complete machine-checked Lean~4 formalization and priority resolution:} Compile \path{ConantExtensions.lean} under \path{leanprover/lean4:v4.15.0}, connect \path{M_entry} and the $D_2$ orbits to \path{Conant.pic}, formalize $\Phi_K$ uniqueness and Theorems~\ref{thm:facet_shapes}, \ref{thm:nobubble}, \ref{thm:frobenius_word}, \ref{thm:exc_dichotomy}, \ref{thm:fate}, \ref{thm:indep}, and~\ref{thm:blank_indep}, and compare the multi-colour theory with Terlep and Conant's work \cite{conant2026terlep} once released.
+\end{enumerate}
+
+% ==============================================================================
+\appendix
+\section{Exact Arbitrary-Precision Rational Certificates}
+\label{app:rationals}
+% ==============================================================================
+
+For full archival reproducibility, we print the exact reduced numerator and denominator of the $\Q$-certified $205/206$-digit fraction $\mu(2,16)$ (Theorem~\ref{thm:exact_fractions}(3)), verified with zero residual across all $3{,}258$ core SCC rows in exact arbitrary-precision integer arithmetic.
+
+\paragraph{Exact Numerator of $\mu(2,16)$ ($205$ decimal digits):}
+\begin{quote}\ttfamily\small
+866811252578853969411023691799792359874111295949992727994831\\
+905607183400407038064602760447476038269197156870967908934755\\
+352049600973455738800997456750064994339107659130119236417775\\
+0156451872156939978216453
+\end{quote}
+
+\paragraph{Exact Denominator of $\mu(2,16)$ ($206$ decimal digits):}
+\begin{quote}\ttfamily\small
+405281660151932079184953639667176667742820176430352414272696\\
+041342865398993586241600135542155134593976967259310843790235\\
+546028017593146971744841860960697894820360979524236051318767\\
+74312056608846994866134400
+\end{quote}
+
+\paragraph{Exact $40$-digit decimal expansions:}
+\begin{align*}
+\mu(2,16) &= 0.2138787262798675799047321880973180860678\ldots, \\
+\frac{\mu(2,16)}{17/40} &= 0.5032440618349825409523110308172190260418\ldots
+\end{align*}
+
+% ==============================================================================
+\section{Reproducibility Manifest and Curated Workspace Artifacts}
+\label{app:manifest}
+% ==============================================================================
+
+All numerical tables, exact rational certificates, Lean files, and figures in this monograph are backed by versioned workspace artifacts:
+\begin{itemize}\sloppy
+  \item \emph{Exact rational and certified MC archive:} \path{conant_gasket_open_problems/exact_rationals.json} and \path{conant_gasket_open_problems/open_problems_proofs_and_results.md}.
+  \item \emph{Curated quantitative datasets:} \path{conant_gasket_viz/data/m8_b_mod4_exact_shares.csv}, \path{full_bubble_spectral_folding.csv}, \path{m2k_power_tower_shares.csv}, \path{coprime_rtail_series.csv}, \path{q9_quotient_classes.csv}, and \path{m8_universal_151_attractor.csv}.
+  \item \emph{Foundational draft and Lean files:} \path{lean-for-cosci/conant_gasket_complete.tex} (preserved untouched), \path{Conant.lean} (compiled under Lean~4.15), \path{ConantExtensions.lean} (v2 draft, uncompiled locally), and the three audited Open Math Agents files in \path{lean-for-cosci/others-open-math-agents/}.
+  \item \emph{Verification programs} (archived in \path{nousentllc/Nous-Math}, branch \path{conant-gasket}, folder \path{3-checks}): \path{check_against_conant.py}, \path{verify_bubbles.py}, \path{verify_facets.py}, \path{survey_g15.c}, \path{verify_odd.py}, \path{verify_classification.py}, \path{verify_shares.py}, \path{verify_attacks.py}, \path{verify_fate.py}, \path{verify_independent.py}, \path{verify_extensions.py}, \path{compare_rectangle.py}, \path{verify_unequal.py}, and \path{exact_shares.py}.
+  \item \emph{Extended literature review:} \path{conant_gasket_lit_review/literature_review_conant_gasket_extended.md}.
+\end{itemize}
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

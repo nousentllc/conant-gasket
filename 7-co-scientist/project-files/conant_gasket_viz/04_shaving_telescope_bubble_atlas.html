@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>04 — The Shaving Telescope &amp; Newborn Bubble-Shape Atlas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Mono:wght@400;500&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+  <script>
+    function __renderVizError(err) {
+      var target = document.getElementById('app-root') || document.body;
+      if (target && !target.dataset.hasError) {
+        target.dataset.hasError = 'true';
+        var msg = (err && (err.message || err.reason || err)) || 'Script error';
+        var safeMsg = String(msg).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        var d = document.createElement('div');
+        d.style.cssText = 'color:#dc2626;background:#fee2e2;border:1px solid #f87171;padding:16px;margin:16px;border-radius:10px;font-family:sans-serif;';
+        d.innerHTML = '<strong>Visualization Error</strong>: ' + safeMsg;
+        target.prepend(d);
+      }
+    }
+    window.addEventListener('error', function(e) { __renderVizError(e.error || e.message); });
+    window.addEventListener('unhandledrejection', function(e) { __renderVizError(e.reason); });
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --color-bg: light-dark(#f6f7fb, #0c0d16);
+      --color-surface: light-dark(#ffffff, #141624);
+      --color-surface-subtle: light-dark(#f1f3f9, #1a1d2e);
+      --color-surface-hover: light-dark(#e9ecf5, #23273d);
+      --font-family: "Google Sans", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: "Google Sans Mono", "Roboto Mono", monospace;
+      --color-text-primary: light-dark(#1a1c28, #e8ecf8);
+      --color-text-secondary: light-dark(#424659, #b2b8cf);
+      --color-text-muted: light-dark(#5f657c, #8188a6);
+      --color-primary: light-dark(#4f44e1, #8b82ff);
+      --color-primary-container: light-dark(#e8e5ff, #27225c);
+      --color-outline: light-dark(#c5cadb, #313652);
+      --color-border: light-dark(#dce0ed, #23273f);
+      --color-border-subtle: light-dark(#eceff7, #1c2036);
+      --radius-card: 12px;
+      --radius-chip: 8px;
+    }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; min-height: 100%;
+      font-family: var(--font-family); background: var(--color-bg); color: var(--color-text-primary);
+      overflow-x: hidden; overflow-y: auto;
+    }
+    .shell { max-width: 1480px; margin: 0 auto; padding: 20px 22px 28px; display: flex; flex-direction: column; gap: 16px; }
+    .header h1 { font-size: 22px; font-weight: 500; margin: 0 0 4px 0; }
+    .header p { font-size: 13px; color: var(--color-text-secondary); margin: 0; }
+    .kpi-strip {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      border: 1px solid var(--color-border); border-radius: var(--radius-card);
+      background: var(--color-surface); overflow: hidden;
+    }
+    .kpi-item { padding: 12px 16px; border-right: 1px solid var(--color-border); }
+    .kpi-item:last-child { border-right: none; }
+    .kpi-val { font-family: var(--font-mono); font-size: 19px; font-weight: 500; color: var(--color-primary); }
+    .kpi-lbl { font-size: 11.5px; color: var(--color-text-muted); margin-top: 2px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1.1fr; gap: 16px; }
+    .card {
+      background: var(--color-surface); border: 1px solid var(--color-border);
+      border-radius: var(--radius-card); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0;
+    }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .card-title { font-size: 14px; font-weight: 500; margin: 0; }
+    .card-meta { font-family: var(--font-mono); font-size: 11px; color: var(--color-text-muted); }
+    .chip-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .chip {
+      padding: 5px 10px; border-radius: var(--radius-chip); border: 1px solid var(--color-outline);
+      background: transparent; color: var(--color-text-primary); font-family: var(--font-mono);
+      font-size: 11px; font-weight: 500; cursor: pointer;
+    }
+    .chip.selected { background: var(--color-primary-container); border-color: var(--color-primary); color: var(--color-primary); }
+    .slider-row {
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      padding: 8px 12px; background: var(--color-surface-subtle); border-radius: 9px;
+      font-family: var(--font-mono); font-size: 11.5px;
+    }
+    .slider-row input[type="range"] { accent-color: var(--color-primary); width: 150px; cursor: pointer; }
+
+    .canvas-box {
+      position: relative; width: 100%; aspect-ratio: 1 / 1; max-height: 460px; margin: 0 auto;
+      background: #070914; border: 1px solid #2b3152; border-radius: 10px; overflow: hidden;
+    }
+    .canvas-box canvas { display: block; width: 100%; height: 100%; }
+    .hud-tag {
+      position: absolute; top: 8px; left: 8px; background: rgba(7,9,20,0.86);
+      border: 1px solid rgba(34,211,238,0.45); color: #e8ecf8; padding: 4px 8px;
+      border-radius: 6px; font-family: var(--font-mono); font-size: 10.5px; pointer-events: none;
+    }
+    #margin-chart, #shape-chart { width: 100%; height: 260px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 10px; font-family: var(--font-mono); font-size: 11px; color: var(--color-text-muted); }
+    .sw { display: inline-flex; align-items: center; gap: 5px; }
+    .sw-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+    @media (max-width: 1040px) { .grid-2 { grid-template-columns: 1fr; } .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+<script type="application/json" id="asw-segments">{"version":1,"segments":[{"id":"shaving_b1","label":"B1 Shaving Block [5u-1, 6u] x [3u-1, 4u+1] (u\u003d2^(n-3))","kind":"bubble","data":{"core":"[5/8, 6/8] x [3/8, 4/8]","level6_area_cells":90,"limit_area":0.015625}},{"id":"shaving_b2","label":"B2 Shaving Block [6u, 7u+1] x [7u-1, 8u] (u\u003d2^(n-3))","kind":"bubble","data":{"core":"[6/8, 7/8] x [7/8, 1]","level6_area_cells":81,"limit_area":0.015625}},{"id":"level6_facets","label":"Level-6 Connected Facets (1,201 total, top areas 90, 81, 54)","kind":"summary","data":{"total_facets":1201,"top_areas":[90,81,54,50,45,33]}},{"id":"newborn_shapes","label":"Newborn Permanent Bubble Shapes Across 1,824 3x3 Neighborhoods","kind":"theorem","data":{"upright_1x2":86,"square_1x1":72,"square_2x2":12,"horizontal_2x1":0}}]}</script>
+</head>
+<body>
+  <div id="app-root" class="shell">
+    <div class="header">
+      <h1>The "Shaving" Telescope &amp; Newborn Bubble-Shape Atlas (b = 2, m = 2)</h1>
+      <p>Visualizing Theorems 5 &amp; 7 (<em>The bubbles in the Conant gasket persist</em>): watch open margins around $B_1$ and $B_2$ halve at every level toward exact $1/8 \times 1/8$ dyadic cores, and explore the live connected-component facet decomposition where every permanent complement component is an open square or upright $1 \times 2$ rectangle.</p>
+    </div>
+
+    <div class="kpi-strip">
+      <div class="kpi-item" data-asw-segment="shaving_b1"><div class="kpi-val">(u+1) × (u+2)</div><div class="kpi-lbl">B₁ Empty Block at Level n (u = 2ⁿ⁻³)<br>[5u−1, 6u] × [3u−1, 4u+1]</div></div>
+      <div class="kpi-item" data-asw-segment="shaving_b2"><div class="kpi-val">(u+1) × (u+1)</div><div class="kpi-lbl">B₂ Empty Block at Level n (u = 2ⁿ⁻³)<br>[6u, 7u+1] × [7u−1, 8u]</div></div>
+      <div class="kpi-item" data-asw-segment="level6_facets"><div class="kpi-val">1,201 Facets</div><div class="kpi-lbl">Verified Level-6 Connected Regions<br>Top areas: [90, 81, 54] (1/64 = 64 cells)</div></div>
+      <div class="kpi-item" data-asw-segment="newborn_shapes"><div class="kpi-val">86 | 72 | 12</div><div class="kpi-lbl">Newborn Bubble Shapes (1,824 3×3 nbrs)<br>Upright 1×2 (86), 1×1 (72), 2×2 (12)</div></div>
+    </div>
+
+    <div class="grid-2">
+      <!-- LEFT: SHAVING TELESCOPE -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">1. Multiscale "Shaving" Telescope (Levels n = 3 … 8)</h2>
+          <div class="chip-bar">
+            <button class="chip selected" id="tgt-B1" onclick="setTarget('B1')">Focus B₁ (5,3)</button>
+            <button class="chip" id="tgt-B2" onclick="setTarget('B2')">Focus B₂ (6,7)</button>
+          </div>
+        </div>
+        <div class="slider-row">
+          <span>Level n = <strong id="shave-lv-val">6</strong> (stage <span id="shave-stage">12</span>, u = <span id="shave-u">8</span>)</span>
+          <input type="range" id="shave-slider" min="3" max="8" value="6" oninput="setShaveLevel(this.value)">
+          <button class="chip" id="btn-play" onclick="togglePlay()">Animate Shaving</button>
+        </div>
+        <div class="canvas-box">
+          <canvas id="telescope-canvas"></canvas>
+          <div class="hud-tag" id="tele-hud">B₁ block: 9×10 cells (area 90/4096) | Core 8×8 (64/4096)</div>
+        </div>
+        <div class="legend">
+          <span class="sw"><span class="sw-dot" style="background:#22d3ee"></span>Drawn gasket segments</span>
+          <span class="sw"><span class="sw-dot" style="background:rgba(16,185,129,0.5)"></span>Permanent dyadic core Bᵢ (side 1/8)</span>
+          <span class="sw"><span class="sw-dot" style="background:rgba(245,158,11,0.55)"></span>Shaving margin (halves every level)</span>
+        </div>
+      </section>
+
+      <!-- RIGHT: LIVE LEVEL-6 FACET CLASSIFIER -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">2. Connected-Component Facet Atlas (Level 6, 64×64 = 1,201 Facets)</h2>
+          <div class="chip-bar">
+            <button class="chip selected" id="fc-aspect" onclick="setFacetColor('aspect')">Color by Aspect</button>
+            <button class="chip" id="fc-area" onclick="setFacetColor('area')">Color by Area</button>
+          </div>
+        </div>
+        <div class="canvas-box" style="cursor:crosshair;">
+          <canvas id="atlas-canvas"></canvas>
+          <div class="hud-tag" id="atlas-hud">Hover any facet to inspect exact area &amp; bounding box</div>
+        </div>
+        <div class="legend">
+          <span class="sw"><span class="sw-dot" style="background:#22d3ee"></span>Square facets (w = h)</span>
+          <span class="sw"><span class="sw-dot" style="background:#a855f7"></span>Upright facets (h &gt; w, incl. 1×2)</span>
+          <span class="sw"><span class="sw-dot" style="background:#f59e0b"></span>Wide transient facets (w &gt; h, shaved later)</span>
+        </div>
+      </section>
+    </div>
+
+    <div class="grid-2">
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">3. Exact Shaving Margin Decay (Levels n = 3 … 12)</h2>
+          <span class="card-meta">Theorem 5: Excess area → 0 exponentially</span>
+        </div>
+        <div id="margin-chart"></div>
+      </section>
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">4. Verified Newborn Permanent Bubble Shapes (1,824 3×3 Neighborhoods)</h2>
+          <span class="card-meta">Theorem 7: Zero horizontal 2×1 permanent bubbles exist</span>
+        </div>
+        <div id="shape-chart"></div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    function simulateB2M2(n) {
+      let N = 1, V = new Uint8Array([1]), H = new Uint8Array([1]);
+      for (let s = 0; s < n; s++) {
+        const N2 = N * 2, P = new Uint8Array(N * N);
+        for (let p = 0; p < N; p++) { let a = 0; for (let q = 0; q < N; q++) { a ^= H[p*N+q]; P[p*N+q] = a; } }
+        const V2 = new Uint8Array(N2 * N2);
+        for (let p = 0; p < N; p++) for (let q = 0; q < N; q++) {
+          const v0 = V[p*N+q], p0 = P[p*N+q];
+          V2[(2*p)*N2 + 2*q] = v0; V2[(2*p)*N2 + 2*q+1] = v0;
+          V2[(2*p+1)*N2 + 2*q] = p0; V2[(2*p+1)*N2 + 2*q+1] = p0;
+        }
+        const R2 = new Uint8Array(N2 * N2);
+        for (let y = 0; y < N2; y++) { let a = 0; for (let x = 0; x < N2; x++) { a ^= V2[x*N2+y]; R2[x*N2+y] = a; } }
+        const H2 = new Uint8Array(N2 * N2);
+        for (let p = 0; p < N; p++) for (let q = 0; q < N; q++) {
+          const h0 = H[p*N+q];
+          H2[(2*p)*N2 + 2*q] = h0; H2[(2*p+1)*N2 + 2*q] = h0;
+          H2[(2*p)*N2 + 2*q+1] = R2[(2*p)*N2 + 2*q+1];
+          H2[(2*p+1)*N2 + 2*q+1] = R2[(2*p+1)*N2 + 2*q+1];
+        }
+        N = N2; V = V2; H = H2;
+      }
+      return { N, V, H };
+    }
+
+    const simCache = {};
+    function getSim(n) { if (!simCache[n]) simCache[n] = simulateB2M2(n); return simCache[n]; }
+
+    // Precompute Level-6 facets (64x64 -> 1201 facets)
+    function computeFacets(sim) {
+      const N = sim.N, vis = new Int32Array(N * N).fill(-1), facets = [];
+      for (let p0 = 0; p0 < N; p0++) {
+        for (let q0 = 0; q0 < N; q0++) {
+          if (vis[p0*N+q0] !== -1) continue;
+          const fid = facets.length, stk = [[p0, q0]];
+          vis[p0*N+q0] = fid;
+          let minP = p0, maxP = p0, minQ = q0, maxQ = q0, area = 0;
+          while (stk.length) {
+            const [p, q] = stk.pop();
+            area++;
+            if (p < minP) minP = p; if (p > maxP) maxP = p;
+            if (q < minQ) minQ = q; if (q > maxQ) maxQ = q;
+            if (p > 0 && !sim.V[p*N+q] && vis[(p-1)*N+q] === -1) { vis[(p-1)*N+q] = fid; stk.push([p-1, q]); }
+            if (p + 1 < N && !sim.V[(p+1)*N+q] && vis[(p+1)*N+q] === -1) { vis[(p+1)*N+q] = fid; stk.push([p+1, q]); }
+            if (q > 0 && !sim.H[p*N+q] && vis[p*N+(q-1)] === -1) { vis[p*N+(q-1)] = fid; stk.push([p, q-1]); }
+            if (q + 1 < N && !sim.H[p*N+(q+1)] && vis[p*N+(q+1)] === -1) { vis[p*N+(q+1)] = fid; stk.push([p, q+1]); }
+          }
+          facets.push({ fid, area, minP, w: maxP - minP + 1, minQ, h: maxQ - minQ + 1 });
+        }
+      }
+      return { vis, facets };
+    }
+
+    const sim6 = getSim(6);
+    const atlas6 = computeFacets(sim6);
+
+    const state = { target: 'B1', lv: 6, facetMode: 'aspect', playing: false, timer: null };
+
+    function renderTelescope() {
+      const n = state.lv, sim = getSim(n), N = sim.N, u = 1 << (n - 3);
+      const isB1 = state.target === 'B1';
+      // Window around B1 ([4.5u .. 6.5u] x [2.5u .. 4.5u]) or B2 ([5.5u .. 7.5u] x [6.5u .. 8u])
+      const wp0 = isB1 ? Math.max(0, Math.floor(4.5 * u)) : Math.max(0, Math.floor(5.5 * u));
+      const wq0 = isB1 ? Math.max(0, Math.floor(2.5 * u)) : Math.max(0, Math.floor(6.2 * u));
+      const span = Math.max(4, Math.floor(2.0 * u));
+      const wp1 = Math.min(N, wp0 + span), wq1 = Math.min(N, wq0 + span);
+      const wCols = wp1 - wp0, wRows = wq1 - wq0;
+
+      const cv = document.getElementById('telescope-canvas');
+      const box = cv.parentElement, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const sz = Math.max(260, Math.floor(box.getBoundingClientRect().width));
+      cv.width = sz * dpr; cv.height = sz * dpr;
+      const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = '#070914'; ctx.fillRect(0, 0, sz, sz);
+
+      const pad = 20, D = sz - 2 * pad, cell = D / Math.max(wCols, wRows);
+      // Theorem 5 empty block and permanent dyadic core
+      const blk = isB1 ? { p0: 5*u - 1, p1: 6*u, q0: 3*u - 1, q1: 4*u + 1 }
+                       : { p0: 6*u, p1: 7*u + 1, q0: 7*u - 1, q1: 8*u };
+      const core = isB1 ? { p0: 5*u, p1: 6*u, q0: 3*u, q1: 4*u }
+                        : { p0: 6*u, p1: 7*u, q0: 7*u, q1: 8*u };
+
+      // Fill shaving margin (amber)
+      ctx.fillStyle = 'rgba(245, 158, 11, 0.28)';
+      ctx.fillRect(pad + (blk.p0 - wp0) * cell, pad + (blk.q0 - wq0) * cell, (blk.p1 - blk.p0) * cell, (blk.q1 - blk.q0) * cell);
+      // Fill permanent dyadic core (emerald)
+      ctx.fillStyle = 'rgba(16, 185, 129, 0.34)';
+      ctx.fillRect(pad + (core.p0 - wp0) * cell, pad + (core.q0 - wq0) * cell, (core.p1 - core.p0) * cell, (core.q1 - core.q0) * cell);
+
+      // Faint subgrid
+      if (cell >= 6) {
+        ctx.strokeStyle = 'rgba(99,102,241,0.16)'; ctx.lineWidth = 0.6;
+        for (let i = 0; i <= wCols; i++) { ctx.beginPath(); ctx.moveTo(pad + i*cell, pad); ctx.lineTo(pad + i*cell, pad + wRows*cell); ctx.stroke(); }
+        for (let j = 0; j <= wRows; j++) { ctx.beginPath(); ctx.moveTo(pad, pad + j*cell); ctx.lineTo(pad + wCols*cell, pad + j*cell); ctx.stroke(); }
+      }
+
+      // Draw actual simulated segments inside window
+      ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = Math.max(1.1, Math.min(2.6, cell * 0.12));
+      ctx.beginPath();
+      for (let p = wp0; p < wp1; p++) {
+        const x = pad + (p - wp0) * cell;
+        for (let q = wq0; q < wq1; q++) {
+          const y = pad + (q - wq0) * cell, idx = p * N + q;
+          if (sim.V[idx]) { ctx.moveTo(x, y); ctx.lineTo(x, y + cell); }
+          if (sim.H[idx]) { ctx.moveTo(x, y); ctx.lineTo(x + cell, y); }
+        }
+      }
+      ctx.stroke();
+
+      // Core dashed outline
+      ctx.strokeStyle = '#34d399'; ctx.setLineDash([5, 3]); ctx.lineWidth = 1.6;
+      ctx.strokeRect(pad + (core.p0 - wp0) * cell, pad + (core.q0 - wq0) * cell, (core.p1 - core.p0) * cell, (core.q1 - core.q0) * cell);
+      ctx.setLineDash([]);
+
+      const bw = blk.p1 - blk.p0, bh = blk.q1 - blk.q0;
+      document.getElementById('shave-lv-val').textContent = String(n);
+      document.getElementById('shave-stage').textContent = String(2 * n);
+      document.getElementById('shave-u').textContent = String(u);
+      document.getElementById('tele-hud').textContent =
+        `${state.target} block: ${bw}×${bh} = ${bw*bh} cells | Core ${u}×${u} = ${u*u} | Excess: +${bw*bh - u*u} cells (${((bw*bh - u*u)/(N*N)*100).toFixed(3)}% page)`;
+    }
+
+    function renderAtlas() {
+      const cv = document.getElementById('atlas-canvas');
+      const box = cv.parentElement, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const sz = Math.max(260, Math.floor(box.getBoundingClientRect().width));
+      cv.width = sz * dpr; cv.height = sz * dpr;
+      const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = '#070914'; ctx.fillRect(0, 0, sz, sz);
+
+      const pad = 16, D = sz - 2 * pad, N = 64, cell = D / N;
+      for (let p = 0; p < N; p++) {
+        for (let q = 0; q < N; q++) {
+          const f = atlas6.facets[atlas6.vis[p * N + q]];
+          if (state.facetMode === 'aspect') {
+            if (f.area <= 1) ctx.fillStyle = '#121528';
+            else if (f.w === f.h) ctx.fillStyle = f.area >= 16 ? '#22d3ee' : 'rgba(34,211,238,0.45)';
+            else if (f.h > f.w) ctx.fillStyle = f.area >= 16 ? '#a855f7' : 'rgba(168,85,247,0.45)';
+            else ctx.fillStyle = 'rgba(245,158,11,0.52)';
+          } else {
+            const t = Math.min(1, Math.log2(f.area + 1) / Math.log2(91));
+            ctx.fillStyle = `hsl(${250 - t * 195}, 82%, ${14 + t * 44}%)`;
+          }
+          ctx.fillRect(pad + p * cell, pad + q * cell, cell + 0.3, cell + 0.3);
+        }
+      }
+      ctx.strokeStyle = 'rgba(232,236,248,0.65)'; ctx.lineWidth = 0.75;
+      ctx.beginPath();
+      for (let p = 0; p < N; p++) {
+        const x = pad + p * cell;
+        for (let q = 0; q < N; q++) {
+          const y = pad + q * cell, idx = p * N + q;
+          if (sim6.V[idx]) { ctx.moveTo(x, y); ctx.lineTo(x, y + cell); }
+          if (sim6.H[idx]) { ctx.moveTo(x, y); ctx.lineTo(x + cell, y); }
+        }
+      }
+      ctx.stroke();
+    }
+
+    function getTheme() {
+      const p = document.createElement('span'); p.style.display = 'none'; document.documentElement.appendChild(p);
+      const v = k => { p.style.color = `var(${k})`; return getComputedStyle(p).color; };
+      try { return { text: v('--color-text-primary'), sec: v('--color-text-secondary'), mut: v('--color-text-muted'), border: v('--color-border'), sub: v('--color-border-subtle'), surf: v('--color-surface') }; }
+      finally { p.remove(); }
+    }
+
+    function renderCharts() {
+      const t = getTheme();
+      const base = {
+        font: { family: '"Google Sans", Roboto, sans-serif', color: t.text, size: 11 },
+        paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
+        margin: { t: 24, r: 16, b: 44, l: 54 }, autosize: true,
+        hoverlabel: { bgcolor: t.surf, bordercolor: t.border, font: { color: t.text } }
+      };
+      const cfg = { responsive: true, displayModeBar: 'hover', displaylogo: false, toImageButtonOptions: { format: 'png', scale: 2 } };
+
+      const ns = [3,4,5,6,7,8,9,10,11,12];
+      const b1Area = ns.map(n => { const u = Math.pow(2, n-3); return ((u+1)*(u+2)) / Math.pow(2, 2*n); });
+      const b2Area = ns.map(n => { const u = Math.pow(2, n-3); return ((u+1)*(u+1)) / Math.pow(2, 2*n); });
+      Plotly.newPlot('margin-chart', [
+        { name: 'B₁ Block Area (u+1)(u+2)/4ⁿ', x: ns, y: b1Area, mode: 'lines+markers', line: { color: '#22d3ee', width: 2.3 }, marker: { size: 6 } },
+        { name: 'B₂ Block Area (u+1)²/4ⁿ', x: ns, y: b2Area, mode: 'lines+markers', line: { color: '#f59e0b', width: 2.3 }, marker: { size: 6 } },
+        { name: 'Limit Core 1/64 = 0.015625', x: [3, 12], y: [1/64, 1/64], mode: 'lines', line: { color: '#10b981', width: 1.5, dash: 'dash' } }
+      ], {
+        ...base,
+        legend: { orientation: 'h', y: 1.15, x: 0, font: { size: 10 } },
+        xaxis: { title: { text: 'Subdivision Level n', font: { color: t.sec } }, dtick: 1, tickfont: { family: '"Google Sans Mono", monospace', color: t.mut }, gridcolor: t.sub },
+        yaxis: { title: { text: 'Empty Block Area (unit square)', font: { color: t.sec } }, tickfont: { family: '"Google Sans Mono", monospace', color: t.mut }, gridcolor: t.sub }
+      }, cfg);
+
+      Plotly.newPlot('shape-chart', [{
+        type: 'bar',
+        x: ['Upright 1×2', 'Square 1×1', 'Square 2×2', 'Horizontal 2×1'],
+        y: [86, 72, 12, 0],
+        text: ['86', '72', '12', '0 (Forbidden)'],
+        textposition: 'outside',
+        textfont: { family: '"Google Sans Mono", monospace', size: 11, color: t.text },
+        marker: { color: ['#a855f7', '#22d3ee', '#10b981', '#f43f5e'] }
+      }], {
+        ...base,
+        xaxis: { title: { text: 'Newborn Permanent Bubble Shape (width × height)', font: { color: t.sec } }, tickfont: { family: '"Google Sans Mono", monospace', color: t.mut } },
+        yaxis: { title: { text: 'Count Across 1,824 3×3 Neighborhoods', font: { color: t.sec } }, range: [0, 102], tickfont: { family: '"Google Sans Mono", monospace', color: t.mut }, gridcolor: t.sub }
+      }, cfg);
+    }
+
+    function setTarget(tgt) {
+      state.target = tgt;
+      document.getElementById('tgt-B1').classList.toggle('selected', tgt === 'B1');
+      document.getElementById('tgt-B2').classList.toggle('selected', tgt === 'B2');
+      renderTelescope();
+    }
+    function setShaveLevel(v) { state.lv = Number(v); renderTelescope(); }
+    function setFacetColor(m) {
+      state.facetMode = m;
+      document.getElementById('fc-aspect').classList.toggle('selected', m === 'aspect');
+      document.getElementById('fc-area').classList.toggle('selected', m === 'area');
+      renderAtlas();
+    }
+    function togglePlay() {
+      state.playing = !state.playing;
+      document.getElementById('btn-play').classList.toggle('selected', state.playing);
+      if (state.playing) {
+        state.timer = setInterval(() => {
+          state.lv = state.lv >= 8 ? 3 : state.lv + 1;
+          document.getElementById('shave-slider').value = state.lv;
+          renderTelescope();
+        }, 900);
+      } else { clearInterval(state.timer); }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderTelescope(); renderAtlas(); renderCharts();
+      const cv = document.getElementById('atlas-canvas');
+      cv.addEventListener('mousemove', (e) => {
+        const rect = cv.getBoundingClientRect(), pad = 16, D = rect.width - 2 * pad;
+        const p = Math.floor(((e.clientX - rect.left - pad) / D) * 64);
+        const q = Math.floor(((e.clientY - rect.top - pad) / D) * 64);
+        if (p >= 0 && p < 64 && q >= 0 && q < 64) {
+          const f = atlas6.facets[atlas6.vis[p * 64 + q]];
+          document.getElementById('atlas-hud').textContent = `Facet #${f.fid} | Area = ${f.area} cells | Box ${f.w}×${f.h} at (${f.minP}, ${f.minQ})`;
+        }
+      });
+      window.addEventListener('asw:theme_change', renderCharts);
+      window.addEventListener('resize', () => { renderTelescope(); renderAtlas(); });
+    });
+  </script>
+</body>
+</html>

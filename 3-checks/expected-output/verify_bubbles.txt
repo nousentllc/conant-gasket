@@ -1,0 +1,23 @@
+B  recurrence = simulated pen rule on every cell, levels 1-8
+C  reachable states: 81  bubble: 4  other: 77
+C  a nonzero tally gets a line drawn inside within 2 levels
+D  cell (5, 3)
+     start  {'v': 1, 'h': 1, 'P': 1, 'R': 1, 'Q': 1, 'W': 1, 'A': 1, 'B': 1}
+     (1, 0) {'v': 1, 'h': 1, 'P': 1, 'R': 0, 'Q': 0, 'W': 0, 'A': 1, 'B': 0}
+     (0, 1) {'v': 1, 'h': 1, 'P': 0, 'R': 1, 'Q': 1, 'W': 0, 'A': 1, 'B': 0}
+     (1, 1) {'v': 0, 'h': 0, 'P': 0, 'R': 0, 'Q': 0, 'W': 0, 'A': 0, 'B': 0}
+D  cell (6, 7)
+     start  {'v': 1, 'h': 1, 'P': 1, 'R': 1, 'Q': 1, 'W': 1, 'A': 1, 'B': 1}
+     (1, 1) {'v': 1, 'h': 0, 'P': 1, 'R': 0, 'Q': 1, 'W': 0, 'A': 0, 'B': 1}
+     (1, 1) {'v': 1, 'h': 1, 'P': 0, 'R': 1, 'Q': 1, 'W': 0, 'A': 1, 'B': 1}
+     (0, 1) {'v': 1, 'h': 0, 'P': 0, 'R': 0, 'Q': 0, 'W': 0, 'A': 0, 'B': 0}
+D  simulated facets are (u+1)x(u+2) and (u+1)x(u+1), u=2^(n-3), levels 3-10
+D  walls drawn at every later level (finite closure): True
+D  level 6: 1201 facets, largest areas [90, 81, 54] ; 1/64 of the square is 64
+E  every state has a bubble descendant within 3 levels
+F  the non-bubble states form one strongly connected class of 77
+F  q(y)=y^7-5y^6+20y^4-8y^3-16y^2+16y-16 divides the characteristic polynomial
+F  Perron root 3.849376920743612 is a root of q; log2 = 1.944624942924257
+F  -p(x)p(-x) = q(x^2) for the OEIS factor p
+G  neighbourhoods: 610 of 2x2, 1824 of 3x3; newborn bubble shapes (width, height) in cells: {(1, 2): 86, (1, 1): 72, (2, 2): 12}
+ALL CHECKS PASSED

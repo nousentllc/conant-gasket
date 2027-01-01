@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="asw-viz-live">
+<title>Abstract &amp; Intersectional Structure of the Conant Gasket</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #fff;
+  color: #5e5e5e;
+  font: 14px/20px "Google Sans Text", "Google Sans", Roboto, system-ui, -apple-system,
+    "Segoe UI", Arial, sans-serif;
+}
+main { max-width: 960px; margin: 0 auto; padding: 24px; }
+.head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+h1 { margin: 0; color: #1b1b1b; font-size: 22px; line-height: 28px; font-weight: 500; }
+h1, .card-title, .summary, .card-field, .insights-summary { overflow-wrap: anywhere; }
+.chip {
+  background: #fef7e0; color: #7a5900; border-radius: 8px; padding: 2px 10px;
+  font-size: 12px; line-height: 20px;
+}
+.insights-wrap { margin: 16px 0 24px; }
+.warning-banner {
+  display: flex; align-items: center; gap: 10px; background: #fef7e0; color: #7a5900;
+  border: 1px solid #f5dd9d; border-bottom: 0; border-radius: 12px 12px 0 0;
+  padding: 10px 16px; font-size: 13px; line-height: 18px;
+}
+.warning-icon { flex-shrink: 0; }
+.insights { border: 1px solid #e3e3e3; border-radius: 12px; overflow: hidden; }
+.insights.has-warning { border-top-left-radius: 0; border-top-right-radius: 0; }
+.insights-toggle {
+  appearance: none; background: none; border: 0; width: 100%; padding: 14px 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  font: inherit; color: #1b1b1b; font-weight: 500; cursor: pointer; text-align: left;
+}
+.insights-title { display: flex; align-items: center; gap: 10px; }
+.insights-icon {
+  width: 28px; height: 28px; border-radius: 8px; background: #d3e3fd; color: #0b57d0;
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.insights-chevron { color: #5e5e5e; flex-shrink: 0; transition: transform 0.15s; }
+.insights-toggle[aria-expanded="false"] .insights-chevron { transform: rotate(180deg); }
+.insights-body { padding: 0 16px 16px; }
+.insights-summary { margin: 0 0 12px; color: #1b1b1b; }
+.metrics {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  border: 1px solid #e3e3e3; border-radius: 12px; overflow: hidden;
+}
+.tile { padding: 12px 16px; border-left: 1px solid #e3e3e3; }
+.tile:first-child { border-left: 0; }
+.tile-label { font-size: 12px; line-height: 16px; }
+.tile-value { margin-top: 4px; color: #0b57d0; font-size: 20px; line-height: 28px; }
+.tile-note { margin-top: 4px; font-size: 12px; line-height: 16px; }
+.tabs { display: flex; gap: 24px; border-bottom: 1px solid #e3e3e3; overflow-x: auto; }
+.tab {
+  appearance: none; background: none; border: 0; border-bottom: 3px solid transparent;
+  padding: 10px 2px; font: inherit; color: #8e8e8e; cursor: pointer; white-space: nowrap;
+}
+.tab[aria-selected="true"] { color: #1b1b1b; border-bottom-color: #0b57d0; font-weight: 500; }
+.panel { padding-top: 16px; }
+.card, .skeleton {
+  border: 1px solid #e3e3e3; border-radius: 12px; padding: 16px; margin-bottom: 12px;
+}
+.card { cursor: pointer; transition: border-color 0.15s, background-color 0.15s; }
+.card:hover { border-color: #c7c7c7; }
+.card[aria-pressed="true"] {
+  border-color: #0b57d0; background: #f8faff; box-shadow: 0 0 0 1px #0b57d0;
+}
+.title-link {
+  appearance: none; background: none; border: 0; padding: 0; font: inherit; color: #0b57d0;
+  text-align: left; text-decoration: underline; cursor: pointer;
+}
+.skeleton { border-style: dashed; }
+.card-title {
+  margin: 0; color: #1b1b1b; font-size: 14px; line-height: 20px; font-weight: 500;
+  display: flex; align-items: baseline;
+}
+.rank { color: #8e8e8e; margin-right: 6px; flex-shrink: 0; }
+.group {
+  margin: 24px 0 12px; color: #1b1b1b; font-size: 14px; line-height: 20px; font-weight: 500;
+}
+.summary, .card-field { margin: 8px 0 0; }
+.field-label { color: #1b1b1b; font-weight: 500; }
+.file-tile {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin: 12px 0 0; padding: 8px 12px; border: 1px solid #e3e3e3; border-radius: 8px;
+}
+.file-name {
+  min-width: 0; color: #1b1b1b; overflow: hidden; text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.file-open {
+  appearance: none; background: #fff; color: #0b57d0; border: 1px solid #c7c7c7;
+  border-radius: 16px; padding: 2px 12px; font: inherit; font-size: 12px;
+  line-height: 18px; font-weight: 500; cursor: pointer; flex-shrink: 0;
+}
+.file-open:hover { background: #edf2fc; border-color: #0b57d0; }
+.empty { margin: 8px 0 16px; color: #8e8e8e; }
+.note { margin: 8px 0 16px; }
+.bar { height: 10px; border-radius: 5px; background: #eee; margin: 8px 0; }
+.bar.short { width: 40%; }
+.bar.long { width: 85%; }
+@media (prefers-reduced-motion: no-preference) {
+  .bar { animation: pulse 1.6s ease-in-out infinite; }
+}
+@keyframes pulse { 50% { opacity: 0.5; } }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+<header class="head"><h1>Abstract &amp; Intersectional Structure of the Conant Gasket</h1></header>
+<div class="insights-wrap">
+<section class="insights">
+<button type="button" class="insights-toggle" data-insights-toggle aria-expanded="true" aria-controls="insights-body"><span class="insights-title"><span class="insights-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25L19 15z"/></svg></span>Agent Insights</span><svg class="insights-chevron" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z"/></svg></button>
+<div class="insights-body" id="insights-body">
+<div class="metrics">
+<div class="tile"><div class="tile-label">Sources analyzed</div><div class="tile-value">2295</div></div>
+<div class="tile"><div class="tile-label">Total ideas explored</div><div class="tile-value">7</div></div>
+<div class="tile"><div class="tile-label">High potential ideas</div><div class="tile-value">0</div></div>
+<div class="tile"><div class="tile-label">Non-viable ideas</div><div class="tile-value">0</div></div>
+<div class="tile"><div class="tile-label">Eliminated ideas</div><div class="tile-value">0</div></div>
+<div class="tile"><div class="tile-label">Unscored ideas</div><div class="tile-value">7</div></div>
+</div>
+</div>
+</section>
+</div>
+<div class="tabs" role="tablist">
+<button type="button" class="tab" role="tab" id="tab-high-potential" data-tab="high-potential" aria-controls="panel-high-potential" aria-selected="false" tabindex="-1">High potential ideas</button>
+<button type="button" class="tab" role="tab" id="tab-non-viable" data-tab="non-viable" aria-controls="panel-non-viable" aria-selected="false" tabindex="-1">Non-viable ideas</button>
+<button type="button" class="tab" role="tab" id="tab-eliminated" data-tab="eliminated" aria-controls="panel-eliminated" aria-selected="false" tabindex="-1">Eliminated ideas</button>
+<button type="button" class="tab" role="tab" id="tab-in-ranking" data-tab="in-ranking" aria-controls="panel-in-ranking" aria-selected="true" tabindex="0">Unscored ideas (7)</button>
+</div>
+<section class="panel" role="tabpanel" id="panel-high-potential" data-panel="high-potential" aria-labelledby="tab-high-potential" tabindex="0" hidden>
+<p class="empty">No high potential ideas.</p>
+</section>
+<section class="panel" role="tabpanel" id="panel-non-viable" data-panel="non-viable" aria-labelledby="tab-non-viable" tabindex="0" hidden>
+<p class="empty">No non-viable ideas.</p>
+</section>
+<section class="panel" role="tabpanel" id="panel-eliminated" data-panel="eliminated" aria-labelledby="tab-eliminated" tabindex="0" hidden>
+<p class="empty">No eliminated ideas.</p>
+</section>
+<section class="panel" role="tabpanel" id="panel-in-ranking" data-panel="in-ranking" aria-labelledby="tab-in-ranking" tabindex="0">
+<p class="note">These ideas have no deep review score, so they are in neither the High potential ideas tab nor the Non-viable ideas tab.</p>
+<h2 class="group">Not yet compared</h2>
+<article class="card" data-card="257756311876272129" role="button" tabindex="0" aria-pressed="false"><h2 class="card-title"><button type="button" class="title-link" data-report="unscored/triangular-number-jet-closure-turns-global-prefix-sums-into-bfdf64e9.md">Triangular-number jet closure turns global prefix sums into finite automata</button></h2><p class="summary">The proposed framework lifts the (b, m) Conant gasket ray-crossing recurrence over any associative unital ring A to a factored 2 × 2 bivariate Mahler transfer matrix and Cartier section operators, establishing a Triangular-Number Jet Closure theorem for iterated prefix sums weighted by b^binoma2+binomc2 along with an asymmetric decoupling refinement for R-jets (deriving from first principles why…</p></article>
+<article class="card" data-card="4148866389924380673" role="button" tabindex="0" aria-pressed="false"><h2 class="card-title"><button type="button" class="title-link" data-report="unscored/weighted-jet-modules-and-markov-absorption-explain-conant-ga-edd2ff46.md">Weighted Jet Modules and Markov Absorption Explain Conant Gasket Bubble Shares</button></h2><p class="summary">The proposed framework unifies the (b, m) Conant gasket ray-crossing operator via a universal square-root factorization Φ_b = S_b²—a single-axis b-subdivision followed by a coordinate-and-field transpose—that isolates nonlocal prefix sums into one coordinate at a time across any associative ring. Tracking iterated prefix sums as discrete integrals under a base-b umbral difference operator…</p></article>
+<article class="card" data-card="9120840378541408257" role="button" tabindex="0" aria-pressed="false"><h2 class="card-title"><button type="button" class="title-link" data-report="unscored/use-cartier-operators-and-p-adic-jet-filtrations-to-compute-180f3b87.md">Use Cartier Operators and p-Adic Jet Filtrations to Compute Bubble Shares</button></h2><p class="summary">This idea reformulates the (b, m) ray-crossing recurrence using formal power series and bivariate radix-b Cartier operators, expressing child-level iterated prefix sums Xⁱ Y^j as finite linear combinations of parent jets. An asymmetric p-adic weight filtration on these jets closes the system modulo p^k whenever p mid b(b-1), partitioning prime-power moduli into three regimes: non-closing (p nmid…</p></article>
+<article class="card" data-card="2203311350900326401" role="button" tabindex="0" aria-pressed="false"><h2 class="card-title"><button type="button" class="title-link" data-report="unscored/use-b-adic-weighted-jet-modules-to-prove-rationality-of-bubb-cdc6f2f0.md">Use b-adic weighted jet modules to prove rationality of bubble coverage</button></h2><p class="summary">The proposed framework explains the Conant gasket’s (b, m) ray-crossing operator by scaling all iterated prefix sums X^a Y^c P and X^a Y^c R by b^binoma2 + binomc2, forming a weighted jet that evolves via b² universal integer linear maps independent of the coefficient ring, level, and cell coordinates. Over finite rings, this induces a dichotomy between invertible-b regimes—where information never…</p></article>
+<article class="card" data-card="5662075864720867329" role="button" tabindex="0" aria-pressed="false"><h2 class="card-title"><button type="button" class="title-link" data-report="unscored/sl2-mahler-cocycles-and-cartier-mahler-jet-modules-model-con-af695324.md">SL2 Mahler Cocycles and Cartier-Mahler Jet Modules Model Conant Gasket Bubbles</button></h2><p class="summary">The proposed framework reformulates the (b, m) ray-crossing recurrence for the Conant gasket as a unimodular SL₂ Mahler cocycle over bivariate formal power series, factored into non-commuting horizontal and vertical shears driven by a single univariate rational function α(x). Examining the singularity of α(x) at x = 1 pmod L recovers the baseline no-bubble regimes—corresponding to removable (L mid…</p></article>
+<article class="card" data-card="3932693607810596865" role="button" tabindex="0" aria-pressed="false"><h2 class="card-title"><button type="button" class="title-link" data-report="unscored/unipotent-sl2-mahler-equations-and-cartier-operators-govern-c86348ba.md">Unipotent SL2 Mahler Equations and Cartier Operators Govern Ray-Crossing Bubble Shares</button></h2><p class="summary">The proposal reformulates the (b, m) Conant gasket ray-crossing operator as a 2D Mahler functional equation driven by unipotent SL₂(Z[[x, y]]) shear matrices acting on discrete 2-cochain generating functions, generalizing directly to arbitrary commutative rings and d-dimensional SL_d grids. Dualizing this action via Cartier decimation operators on prefix-sum polynomial modules yields…</p></article>
+<article class="card" data-card="7391458121631137793" role="button" tabindex="0" aria-pressed="false"><h2 class="card-title"><button type="button" class="title-link" data-report="unscored/sl2-mahler-cocycles-and-jet-modules-govern-conant-gasket-bub-a0652ca9.md">SL2-Mahler Cocycles and Jet Modules Govern Conant Gasket Bubble Regimes</button></h2><p class="summary">The proposed framework recasts the (b,m) ray-crossing operator as a gauge-split SL₂-Mahler cocycle on bivariate generating functions, showing that the (P,R) grids truncate a universal array governed by a 2D Mahler functional equation, an exact finite-level convolution Wronskian, and an algebraic Artin–Schreier collapse in characteristic p when b=p^r and m=p. Using Cartier child-decimation…</p></article>
+</section>
+</main>
+<script>
+(function () {
+  var tabs = document.querySelectorAll('[data-tab]');
+  var panels = document.querySelectorAll('[data-panel]');
+  var cards = document.querySelectorAll('[data-card]');
+  var reportBtns = document.querySelectorAll('[data-report]');
+  var insightsToggle = document.querySelector('[data-insights-toggle]');
+  var insightsBody = document.getElementById('insights-body');
+  var picked = null;
+  var selectedCard = null;
+  var insightsExpanded = true;
+  var lastReported = null;
+  function setInsightsExpanded(expanded) {
+    insightsExpanded = expanded;
+    if (insightsToggle) {
+      insightsToggle.setAttribute('aria-expanded', String(expanded));
+    }
+    if (insightsBody) {
+      insightsBody.hidden = !expanded;
+    }
+  }
+  function select(index) {
+    var id = tabs[index].getAttribute('data-tab');
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].setAttribute('aria-selected', String(i === index));
+      tabs[i].tabIndex = i === index ? 0 : -1;
+    }
+    for (var j = 0; j < panels.length; j++) {
+      panels[j].hidden = panels[j].getAttribute('data-panel') !== id;
+    }
+  }
+  function selectCard(cardKey) {
+    for (var i = 0; i < cards.length; i++) {
+      cards[i].setAttribute(
+        'aria-pressed',
+        String(cards[i].getAttribute('data-card') === cardKey)
+      );
+    }
+  }
+  function cardText(card) {
+    var parts = [];
+    var titleEl = card.querySelector('.card-title');
+    if (titleEl) {
+      var rankEl = titleEl.querySelector('.rank');
+      var rankText = rankEl && rankEl.textContent ? rankEl.textContent.trim() : '';
+      var fullTitle = titleEl.textContent ? titleEl.textContent.trim() : '';
+      var restTitle =
+        rankText && fullTitle.indexOf(rankText) === 0
+          ? fullTitle.slice(rankText.length).trim()
+          : fullTitle;
+      var titleLine = rankText && restTitle ? rankText + ' ' + restTitle : fullTitle;
+      if (titleLine) {
+        parts.push(titleLine);
+      }
+    }
+    var bodyEls = card.querySelectorAll('.card-field, .summary');
+    for (var i = 0; i < bodyEls.length; i++) {
+      var line = bodyEls[i].textContent ? bodyEls[i].textContent.trim() : '';
+      if (line) {
+        parts.push(line);
+      }
+    }
+    return parts.join('\n');
+  }
+  function emitSelection(card) {
+    if (window.parent === window) {
+      return;
+    }
+    var text = card ? cardText(card) : '';
+    var selector = card ? '[data-card="' + card.getAttribute('data-card') + '"]' : undefined;
+    window.parent.postMessage(
+      {type: 'asw:selection_change', selectedText: text, anchorSelector: selector},
+      '*'
+    );
+  }
+  function report() {
+    if (window.parent === window) {
+      return;
+    }
+    var state = JSON.stringify({
+      tab: picked,
+      y: Math.round(window.scrollY),
+      card: selectedCard,
+      insights: insightsExpanded
+    });
+    if (state !== lastReported) {
+      lastReported = state;
+      window.parent.postMessage({type: 'asw:view_state', state: state}, '*');
+    }
+  }
+  function pick(index) {
+    picked = tabs[index].getAttribute('data-tab');
+    select(index);
+    report();
+  }
+  function toggleCard(card) {
+    var key = card.getAttribute('data-card');
+    if (selectedCard === key) {
+      selectedCard = null;
+      selectCard(null);
+      emitSelection(null);
+    } else {
+      selectedCard = key;
+      selectCard(key);
+      emitSelection(card);
+    }
+    report();
+  }
+  Array.prototype.forEach.call(tabs, function (tab, index) {
+    tab.addEventListener('click', function () {
+      pick(index);
+    });
+    tab.addEventListener('keydown', function (event) {
+      if (event.altKey || event.ctrlKey || event.metaKey) {
+        return;
+      }
+      var step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+      if (step !== 0) {
+        var next = (index + step + tabs.length) % tabs.length;
+        pick(next);
+        tabs[next].focus();
+        event.preventDefault();
+      }
+    });
+  });
+  Array.prototype.forEach.call(cards, function (card) {
+    card.addEventListener('click', function (event) {
+      if (event.target && event.target.closest && event.target.closest('[data-report]')) {
+        return;
+      }
+      if (window.getSelection && String(window.getSelection()).trim().length > 0) {
+        return;
+      }
+      toggleCard(card);
+    });
+    card.addEventListener('keydown', function (event) {
+      if (event.target === card && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault();
+        toggleCard(card);
+      }
+    });
+  });
+  Array.prototype.forEach.call(reportBtns, function (btn) {
+    btn.addEventListener('click', function (event) {
+      event.stopPropagation();
+      var path = btn.getAttribute('data-report');
+      if (path && window.parent !== window) {
+        window.parent.postMessage({type: 'asw:open_artifact', path: path}, '*');
+      }
+    });
+  });
+  if (insightsToggle) {
+    insightsToggle.addEventListener('click', function () {
+      setInsightsExpanded(!insightsExpanded);
+      report();
+    });
+  }
+  window.addEventListener('scroll', report);
+  window.addEventListener('message', function (event) {
+    var message = event.data;
+    if (!message) {
+      return;
+    }
+    if (message.type === 'asw:selection_clear') {
+      selectedCard = null;
+      selectCard(null);
+      report();
+      return;
+    }
+    if (message.type !== 'asw:view_restore') {
+      return;
+    }
+    if (typeof message.state !== 'string') {
+      return;
+    }
+    var state;
+    try {
+      state = JSON.parse(message.state);
+    } catch (e) {
+      return;
+    }
+    if (!state || typeof state !== 'object') {
+      return;
+    }
+    if (typeof state.insights === 'boolean') {
+      setInsightsExpanded(state.insights);
+    }
+    var matched = false;
+    for (var i = 0; i < tabs.length && !matched; i++) {
+      if (tabs[i].getAttribute('data-tab') === state.tab) {
+        matched = true;
+        picked = state.tab;
+        select(i);
+      }
+    }
+    if (typeof state.card === 'string') {
+      for (var k = 0; k < cards.length; k++) {
+        if (cards[k].getAttribute('data-card') === state.card) {
+          selectedCard = state.card;
+          selectCard(selectedCard);
+          break;
+        }
+      }
+    }
+    // An offset saved on a tab that is gone (the "in ranking" tab once ranking stops) was
+    // measured against a different list.
+    if (state.tab !== null && !matched) {
+      return;
+    }
+    if (typeof state.y === 'number' && isFinite(state.y) && state.y >= 0) {
+      window.scrollTo(0, state.y);
+    }
+  });
+})();
+</script>
+</body>
+</html>

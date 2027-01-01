@@ -1,0 +1,18 @@
+A. D(37)
+   2^16 colours, 75 sums: fate fixed 5 levels inside: True
+   2^28 colours, 119 sums: fate fixed 6 levels inside: True
+   2^37 colours, 152 sums: fate fixed 7 levels inside: True
+   the 10 x 3 doodle: every line drawn in its cell (9,2) during 6 levels is 0 modulo 2^37
+   six levels inside, final power of 2 in z (capped at 37) in two neighbouring children: {(0, 0): {36}, (1, 0): {37}}
+   so six levels are not enough and seven are; the formula predicted 8
+B. share of the cube that stays white at 2^(D+1) colours
+   D=2: 54 functions, 48 recurrent, share 0.425000000000, claimed 0.425000000000, residual 4.2e-16
+   D=3: 488 functions, 440 recurrent, share 0.517733081268, claimed 0.517733081268, residual 7.1e-16
+   D=4: 3742 functions, 3584 recurrent, share 0.492503490260, claimed 0.492503490260, residual 5.2e-14
+C. gaps along the edges
+   both ordered gap laws hold for levels 1 to 18; bottom edge at level 9: [129, 33, 9, 3, 2, 5, 17, 65, 65, 17, 5, 2]
+   the same rule on 16 codes produces both edges, so the recursion in 8-independent-review/Geometry.md covers all levels
+D. the bound v2(coefficient) >= max(i,j) - 3 for the scaled series
+   tau and all four level maps respect it on every input with index below 12, outputs to 13
+   one level moves the scaled unit vector (7,7) to [(6, 6)] modulo 2: a plain shift, so no fixed word has rank one on the whole space
+all checks passed

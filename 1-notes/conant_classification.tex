@@ -1,0 +1,238 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\title{Which Conant gaskets have bubbles?}
+\author[Draft, December 2026]{Draft prepared for Justin Candler, with Claude}
+\date{31 December 2026}
+
+\begin{document}
+\begin{abstract}
+Generalize Conant's gasket by cutting gaps into $b$ parts and letting a ray's colour be the sum modulo $m$ of the colours it has crossed. We determine when permanently blank blocks (bubbles) occur. If some prime factor of $m$ does not divide $b$, a blank page never produces one. If every prime factor of $m$ divides $b$, bubbles fill the whole page from any starting picture, except when $8\mid m$ and $b\equiv2\pmod4$. In that case one number attached to each small cell, the double running sum $z=X^2Y^2P$, decides: the bubbles are the places where $z$ is eventually divisible by a quarter of the power of $2$ in $m$. From a blank page they then never fill the page; for $b=2$, $m=8$ they cover exactly $17/40$ of it. The persistence theorem for Conant's original gasket has also been checked in Lean~4.
+\end{abstract}
+\maketitle
+
+\section{Setting}
+
+We use the notation of the companion notes \cite{one,two}. At level $n$ the page is cut into cells, column $p$ from the left and row $q$ from the top; $v(p,q)$ and $h(p,q)$ in $\mathbb Z/m$ are the colours of the left and top sides of a cell. Colour $0$ is blank. (Labelling the lines by other groups was suggested earlier by Art Terlep, according to Conant; see the remark and reference in \cite{two}.) A \emph{doodle} is any starting picture on a finite grid: arbitrary colours on the sides of its cells. Old lines keep their colours, so a piece of the top edge has the same colour at every level. On a \emph{blank page} there is one cell and the frame has colour 1. Let
+\[
+P(p,q)=\sum_{k\le q}h(p,k),\qquad R(p,q)=\sum_{k\le p}v(k,q),
+\]
+and let $X,Y$ be the \emph{strict} running sums $(XF)(p,q)=\sum_{l<p}F(l,q)$ and $(YF)(p,q)=\sum_{k<q}F(p,k)$. Put $\beta=b-1$ and $T_e=R+\beta XP+eP$. For $0\le e,f<b$, one level of the pen rule gives, at the child $(bp+e,bq+f)$,
+\begin{equation}\label{step}
+R'=T_e,\qquad P'=P+\beta\,YT_e+f\,T_e .
+\end{equation}
+Indeed a new vertical has colour $P$ and a new horizontal has colour $T_e$; add these along a row and down a column. A cell is a \emph{bubble} if every line later drawn inside it has colour $0$. That means $P=0$ and $T_e=0$ for all $e$ in the cell and in all its descendants.
+
+\begin{lemma}\label{transfer}
+Let $F$ be a function of the row at level $n$, let $s\in\{0,1\}$, and let $G(bk+f)=\binom fsF(k)$ at level $n+1$. For $j\ge1$,
+\[
+(Y^jG)(bq+f_0)=\sum_{i=0}^{j}c_i\,(Y^iF)(q)
+\]
+with integers $c_i=c_i(j,s,f_0)$ (for $j=0$ this holds trivially with $c_0=\binom{f_0}s$), and:
+\begin{enumerate}
+\item[(a)] $c_j=b^j$ when $s=0$;
+\item[(b)] if a prime power $r=\ell^t$ divides $b$, $t\ge1$, then for $i\ge1$ the coefficient $c_i$ is $0$ modulo $\ell^k$ unless $ri\le j+s+(r-1)(k-1)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+$(Y^jG)(y)=\sum_{x<y}\binom{y-x-1}{j-1}G(x)$. The part from the block of $q$ itself is a multiple of $F(q)$. A block $k<q$ at distance $d=q-k$ contributes $g(d)F(k)$ with $g(d)=\sum_{f<b}\binom fs\binom{bd+f_0-f-1}{j-1}$, a polynomial in $d\ge1$ of degree at most $j-1$, because $bd+f_0-f-1\ge0$ there. By Newton's formula $g(d)=\sum_i c_i\binom{d-1}{i-1}$, where $c_i$ is the $(i-1)$st difference of $g$ at $d=1$, an integer since $g$ takes integer values. For $s=0$ the leading coefficient of $g$ is $b\cdot b^{j-1}/(j-1)!$, which gives (a).
+
+For (b), let $E$ be the shift of the fine row and $\Delta=E-1$. A step in $d$ is $E^b$, so $c_i$ is a value of $(E^b-1)^{i-1}\Sigma_s\binom{y}{j-1}$ with $\Sigma_s=\sum_{f<b}\binom fsE^{-f}$. Modulo $\ell$, $E^b-1$ is divisible by $\Delta^r$ and $\Sigma_s$ by $\Delta^{r-1-s}$. Both hold over $\mathbb Z$ up to terms divisible by $\ell$, and $E^b-1$ is always divisible by $\Delta$. A product that is not $0$ modulo $\ell^k$ uses at most $k-1$ of these error terms, each costing at most $r-1$ powers of $\Delta$. So it contains at least $\Delta^{r(i-1)+(r-1-s)-(r-1)(k-1)}$, which kills $\binom y{j-1}$ unless the exponent is at most $j-1$.
+\end{proof}
+
+\section{A prime of $m$ that does not divide $b$: no bubbles}
+
+\begin{theorem}\label{none}
+Suppose a prime $\ell$ divides $m$ but not $b$. Then a blank page never produces a bubble. If moreover $\ell\nmid b-1$, then in any doodle a cell is never a bubble if the piece of the top edge directly above it has colour nonzero modulo $\ell$.
+\end{theorem}
+
+\begin{proof}
+Reduce modulo $\ell$. If $\ell\mid b-1$, then \eqref{step} reads $R'=R+eP$, $P'=P+fR'$, which is invertible, and $(P,R)=(1,1)$ at the start. So $(P,R)$ is never $(0,0)$, and every cell is crossed at the next level \cite{two}.
+
+Let $\ell\nmid b(b-1)$ and suppose a cell $C$ of level $n_0$ is a bubble. We show by induction on $j$ that
+\[
+Y^iP=0\quad\text{and}\quad Y^iT_e=0\qquad(0\le i\le j,\ \text{all }e)
+\]
+on $C$ at every level $n\ge n_0$. For $j=0$ this is the definition of a bubble. Assume it for $j$. At level $n+1$ it gives $Y^jP'=0$ on $C$. Expand $P'$ by \eqref{step} and Lemma \ref{transfer}. (For $j=0$ read \eqref{step} directly.) Every resulting term is a $Y^iP$ or $Y^iT_e$ with $i\le j$ at level $n$, which vanishes by the assumption at level $n$, except the leading term $\beta b^j\,Y^{j+1}T_e$. Since $\beta b^j$ is invertible, $Y^{j+1}T_e=0$ for all $e$. Subtracting the cases $e=0,1$ gives $Y^{j+1}P=0$.
+
+Now stay at level $n_0$, at the cell $(p,q)=C$. We have $0=(Y^jP)(p,q)=\sum_{k<q}\binom{q-k-1}{j-1}P(p,k)$ for $j=1,\dots,q$. This is a triangular system with $1$ on the diagonal, so $P(p,k)=0$ for all $k<q$; also $P(p,q)=0$. In particular $P(p,0)=h(p,0)=0$ (for $q=0$ this is the definition of a bubble), but the top edge has a nonzero colour there.
+\end{proof}
+
+\begin{corollary}\label{late}
+Let $\ell\mid m$, $\ell\nmid b(b-1)$, and let the top edge above a cell in row $q$ (counted from $0$) be nonzero modulo $\ell$. Then a line is drawn inside the cell within the next $q+1$ levels. For every $q$ this is best possible.
+\end{corollary}
+
+\begin{proof}
+Suppose no line is drawn inside $C$ in the next $N$ levels, so $P=T_e=0$ modulo $\ell$ on $C$ at levels $n_0,\dots,n_0+N-1$. Each induction step above uses one more level, so at level $n_0$ it gives $Y^jP=0$ for $j\le N-1$. If $N\ge q+1$ this includes $j=q$, and $(Y^qP)(p,q)=P(p,0)\ne0$, a contradiction.
+
+For sharpness take a doodle with one column, $v=0$, $P(k)=(-1)^k\binom{q-1}k$, and the cell in row $q\ge1$ (for $q=0$ there is nothing to show). Then $P(q)=0$ and $(Y^jP)(q)=\sum_k(-1)^k\binom{q-1}k\binom{q-1-k}{j-1}=0$ for $1\le j\le q-1$, being a $(q-1)$st difference of a polynomial of degree $j-1$. Here $R=XP=0$, so $T_e=eP$. By \eqref{step} and Lemma \ref{transfer}, if the sums $Y^iP$, $Y^iT_e$ with $i\le j$ vanish on the cell at one level, those with $i\le j-1$ vanish at the next. So $P=T_e=0$ at the first $q$ levels, and nothing is drawn for $q$ steps.
+\end{proof}
+
+So there is no bound on the age of an uncrossed cell that works for all doodles. (The example $b=2$, $m=3$, $q=3$ was found by the AI referee, see the end of this note.) A bubble would need the entire column above it to be blank, all the way through the frame. When $\ell\mid b-1$ a doodle can create a bubble: for $b=4$, $m=3$ it is enough to arrange $P=R=0$ in one cell.
+
+\section{Every prime of $m$ divides $b$: a finite machine}
+
+The \emph{order} of $X^iY^jP$ or $X^iY^jR$ is $\max(i,j)$.
+
+\begin{lemma}\label{finite}
+Let every prime of $m$ divide $b$, and let $\ell^k$ be the power of $\ell$ in $m$. Modulo $\ell^k$, the values $X^iY^jP$ and $X^iY^jR$ with $i,j\le k+1$ at a cell determine the same values at its children. The values with a larger $i$ or $j$ at the children depend only on values of smaller order at the cell.
+\end{lemma}
+
+\begin{proof}
+Let $r=\ell^t$ be the power of $\ell$ in $b$. In \eqref{step}, $P'$ contains one extra $Y$ only in the term $YT_e$, which is constant in $f$, and $T_e$ contains one extra $X$ only in $XP$, which is constant in $e$. By Lemma \ref{transfer}(b), an order $j$ at a child therefore needs orders at most $1+\lfloor(j+(r-1)(k-1))/r\rfloor$ at the parent. This is at most $k+1$ for $j\le k+1$, and less than $j$ for $j>k+1$.
+\end{proof}
+
+So colours are computed by a finite automaton, now for all such $m$ and not only for $m\mid b$. If all the sums in Lemma \ref{finite} vanish, the cell is a bubble.
+
+\begin{theorem}\label{fill}
+Let every prime of $m$ divide $b$, and exclude the case $8\mid m$, $b\equiv2\pmod4$. Then some fixed address is a bubble in every cell of every doodle. Hence bubbles fill the whole page.
+\end{theorem}
+
+\begin{proof}
+It is enough to find, for each prime power $\ell^k$ exactly dividing $m$, an address that kills all the sums that matter modulo $\ell^k$, and to concatenate these addresses. Let $c=b(b-1)/2$.
+
+\emph{Case 1: $\ell$ odd, or $\ell=2$ and $4\mid b$.} Then $c\equiv0\pmod\ell$, and by \cite{two} the digits $w=(0,1),(2,1),(0,0)$ kill the tally of a cell modulo $\ell$; the same computation kills all sums of order at most $1$. Here $r\ge3$, so modulo $\ell$ an order $j\ge2$ at a child needs only orders at most $1+\lfloor j/3\rfloor<j$ at the parent. After enough further digits $(0,0)$ every sum of order at most $k+1$ is $0$ modulo $\ell$. The matrix of this address is $0$ modulo $\ell$, so its $k$th power is $0$ modulo $\ell^k$.
+
+\emph{Case 2: $b\equiv2\pmod4$ and $m$ exactly divisible by $2$.} Only the tally matters, and seven digits kill it \cite{two}.
+
+\emph{Case 3: $b\equiv2\pmod4$ and $m$ exactly divisible by $4$.} Let $u$ be the seven digits of Case 2 followed by $(0,0),(0,0)$. A finite check shows that $u$ kills modulo $2$ all sums of order at most $2$ except $X^2Y^2P$, and that modulo $4$ the sums of order at most $1$ receive the others only with even coefficients, and $X^2Y^2P$ not at all. (The matrices for digits $0,1$ depend only on $b$ modulo $8$; the script checks $b=2,6,\dots,66$.) So after $u$ the sums of order at most $1$ are $2\sigma$, where $\sigma$ evolves as a tally modulo $2$, and the seven digits kill it.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{classification.png}
+\caption{(a) The classification for $2\le b,m\le12$. The box marks Conant's gasket. ``Exceptional'' means $8\mid m$ and $b\equiv2\pmod4$. (b) $b=2$, $m=8$ from a blank page, at level 10. Orange regions stay crossed at every scale. They include the two largest bubbles of the original gasket.}
+\label{fig}
+\end{figure}
+
+\section{The exceptional case}
+
+Throughout, $z=X^2Y^2P$. We first show that inside a bubble $z$ must be highly divisible. This needs no computer.
+
+\begin{lemma}\label{z}
+Let $b-1$ be invertible modulo $M$. If a cell of any doodle is a bubble modulo $M$, then $b^2z\equiv0\pmod M$ at all cells at least two levels inside it.
+\end{lemma}
+
+\begin{proof}
+Work modulo $M$ and call a sum \emph{null} if it vanishes on all cells deep enough inside the bubble. If $F$ is null then so is the right-hand side obtained by writing $F$ at a child $(e,f)$ in terms of the parent, for every $e,f$. Recall from Lemma \ref{transfer} that, with $c=b(b-1)/2$, $c'=\binom e2$ and integers $c_0,c_1$,
+\[
+X(F)\to bXF+eF,\quad X(eF)\to cXF+c'F,\quad Y^2(F)\to b^2Y^2F+c_1YF+c_0F,
+\]
+and similarly for $Y$ and $f$. The rule \eqref{step} holds on the whole page, so it does no harm that $X$ and $Y$ also sum over cells outside the bubble. $X$ and $Y$ commute. Since $T_1-T_0=P$, if $aY^iT_e$ is null for all $e$, so is $aY^iP$. Below, ``$\equiv$'' means equality up to integer multiples of sums already known to be null; for instance, in step 3,
+\[
+XP'=(bXP+eP)+\beta\bigl(bXYT_0+eYT_0+cXYP+c'YP\bigr)+f\bigl(bXT_0+eT_0+cXP+c'P\bigr).
+\]
+\begin{enumerate}
+\item $P$ and $T_e$ are null by definition. $R'=T_e$, so $R$ is null, and then $XP$ is null because $T_0=R+\beta XP$.
+\item $P'\equiv\beta YT_e$, so $YT_e$ and $YP$ are null. $YR'=bYT_e+fT_e$, so $YR$ is null, and then so is $XYP$, because $YT_0=YR+\beta XYP$.
+\item $XP'\equiv\beta b\,XYT_0+f\,b\,XT_0$ for all $f$, so $bXT_0$ and $bXYT_0$ are null. Then $XR'\equiv bXT_0$ and $XYR'\equiv b^2XYT_0+f\,bXT_0$ show that $XR$ and $XYR$ are null.
+\item $YP'\equiv\beta b\,Y^2T_e$, so $bY^2T_e$ and $bY^2P$ are null. Then $Y^2R'\equiv b^2Y^2T_e$ shows that $Y^2R$ is null, and $bY^2T_0=bY^2R+\beta bXY^2P$ shows that $bXY^2P$ is null.
+\item $XYP'\equiv\beta b^2\,XY^2T_0$, since the other terms are multiples of $XYP$, $YP$, $XP$, $P$, $YT_0$, $T_0$, $bXYT_0$, $bXT_0$, $bXY^2P$, $bY^2T_0$ and $bY^2P$. So $b^2XY^2T_0$ is null.
+\item $XY^2R'\equiv b^3XY^2T_0$ plus multiples of the same kind, so $XY^2R$ is null. Finally $b^2XY^2T_0=b^2XY^2R+\beta b^2X^2Y^2P$, so $b^2z$ is null.
+\end{enumerate}
+Counting levels: $P$, $T_e$, $YT_e$, $YP$, $bY^2T_e$, $bY^2P$ vanish in the bubble itself; $R$, $XP$, $YR$, $XYP$, $bXT_0$, $bXYT_0$, $Y^2R$, $bXY^2P$, $b^2XY^2T_0$ one level inside; $XY^2R$, and hence $b^2z$, two levels inside.
+\end{proof}
+
+Now let $b\equiv2\pmod4$. Modulo $2$ the sum $z$ is special: no other sum of order at most $2$ depends on it, and $z'=z+(\text{other sums of order}\le2)$. (The matrices modulo $2$ depend only on $b$ modulo $8$ and on the digits modulo $4$; the script checks them. For orders at most $2$ they are the same for $b=6,10,14,18,22$.) Call a cell \emph{settled} if all the other sums of order at most $2$ are even. Descendants of a settled cell are settled, with $z$ of the same parity. By the address $u$ in the proof of Theorem \ref{fill}, almost every point of the page ends up in a settled cell. (Shorter addresses, found by the AI referee: $(1,0),(1,1),(1,0),(0,1),(0,0),(1,0),(0,0),(0,0)$ for $b=2$, and $(0,0),(0,1),(0,3),(1,2),(0,0),(0,0)$ for $b\ge6$.)
+
+\begin{theorem}\label{exception}
+Let $b\equiv2\pmod4$, let every prime of $m$ divide $b$, and let $2^k$ with $k\ge3$ be the power of $2$ in $m$. For any doodle and almost every point $x$ of the page, exactly one of the following holds.
+\begin{enumerate}
+\item[(i)] $x$ lies in a bubble. Then $z\equiv0\pmod{2^{k-2}}$ at all small enough cells around $x$.
+\item[(ii)] $x$ lies in a cell that contains no bubble at any scale. Then for some $i<k-2$, $z\equiv2^i\pmod{2^{i+1}}$ at all small enough cells around $x$.
+\end{enumerate}
+From a blank page, (ii) has positive area for every such $b$ and $m$. So bubbles do not fill the page.
+\end{theorem}
+
+\begin{proof}
+By Theorem \ref{fill} bubbles modulo the odd part of $m$ fill the page, so we may take $m=2^k$. By Lemma \ref{finite} the sums of order at most $k+1$ form a closed linear system modulo $2^k$. We follow arbitrary vectors in this system, whether or not they come from a picture; the addresses of Theorem \ref{fill} work from every such vector. The digits of a random point are independent, so almost surely any given address still occurs after any level that depends only on earlier digits. This is used in each of the $k-2$ rounds below.
+
+Almost every $x$ reaches a settled cell. Suppose $z$ is even there. All sums of order at most $2$ are then even, and stay even. By Lemma \ref{finite} (with $k=1$) the highest order of an odd sum drops at every level, so after at most $k-1$ more levels all sums of order at most $k+1$ are even, say equal to $2\sigma$. The $\sigma$ evolve by the same rule modulo $2^{k-1}$, and $z=2z(\sigma)$. Repeat with $\sigma$, and so on, for at most $k-2$ rounds.
+
+Suppose that in round $i$, counted from $0$, a settled cell with odd $z$ is reached. That $z$ stays odd, so the original $z$ is $2^i$ times an odd number at all later cells. Then $b^2z\equiv2^{i+2}\pmod{2^{i+3}}$, which is not $0$ modulo $2^k$ because $i<k-2$, and Lemma \ref{z}, applied to the original picture, excludes bubbles. This is (ii). If this never happens, then after $k-2$ rounds the sums are $2^{k-2}\tau$, where $\tau$ evolves modulo $4$. By Case 3 of Theorem \ref{fill} almost every $x$ then reaches a cell inside which all later colours computed from $\tau$ are $0$ modulo $4$. That cell is a bubble, and (i) follows from Lemma \ref{z}.
+
+For the last claim, whether a settled cell with $z$ odd occurs depends only on the matrices modulo $2$, hence only on $b$ modulo $8$ once $b\ge6$. It does occur for $b=2,6,10$, and so does one with $z$ even.
+\end{proof}
+
+The wait for ``a few more levels'' is needed. For $b=2$, $m=16$, one column with $R=0$ and $P=(1,14,1,0)$, all sums of order at most $2$ vanish at the last cell, but $Y^3P=1$ there and lines of colour $8$ appear inside later. Two levels down all sums are even. (This example is also due to the AI referee.)
+
+The rule makes sense with integer colours, and the pictures for $m=8,16,32,\dots$ are its reductions. So Theorem \ref{exception} describes one nested family: the bubbles for $m=2^k$ are the places where the integer $z$ is eventually divisible by $2^{k-2}$.
+
+\begin{theorem}[Exact computation]\label{share}
+For $b=2$, $m=8$ and a blank page, bubbles cover exactly $\frac{17}{40}$ of the page.
+\end{theorem}
+
+\begin{proof}
+At the cell with digits $d_1,\dots,d_n$ we have $z=\zeta M_{d_n}\cdots M_{d_1}s_0$, where $s_0$ is the state of the blank page, $M_d$ is the matrix of digit $d$ modulo $2$ and $\zeta$ is the coordinate $z$. For a random point the digits are independent and uniform, so reversing their order does not change the distribution. Hence $z$ is distributed as $\zeta_ns_0$, where $\zeta_{n+1}=\zeta_nM_d$ with random $d$, $\zeta_0=\zeta$. This walk has only $54$ states, of which $48$ are recurrent and form a single class. Its stationary law, found in rational arithmetic, has all weights in $\frac1{480}\mathbb Z$ and gives $z$ even with probability $\frac{17}{40}$. By Theorem \ref{exception} the parity of $z$ is eventually constant at almost every point, so this is the area of the bubbles.
+\end{proof}
+
+\begin{remark}[Where the $40$ comes from]
+This explanation is due to the AI referee; the script checks it in rational arithmetic. For a cell let $a$ be the mean of $(-1)^z$ deep inside it if its own $z$ is replaced by $0$. Bubbles then cover the share $\frac12(1+(-1)^za)$ of the cell. Over the $363$ states that occur, $|a|$ takes only the values $0,\frac1{10},\frac3{20},\frac15,\frac14,\frac12,1$. The factor $5$ enters through one loop between two kinds of states, with $4a_2=3a_3$ and $4a_3=2a_2+\frac12$. So $a_3=\frac15$ and $a_2=\frac3{20}$. The blank page has $a=-\frac3{20}$, which gives $\frac12(1-\frac3{20})=\frac{17}{40}$.
+\end{remark}
+
+An earlier version enumerated the 742\,676 states modulo $8$ that occur for $b=2$ and found the same dichotomy and the same number. The same walk modulo $2^{k-2}$ gives the other shares numerically:
+\begin{center}
+\begin{tabular}{lcccccc}
+\toprule
+$(b,m)$&$(2,8)$&$(2,16)$&$(2,32)$&$(6,8)$&$(10,8)$&$(14,8)$\\
+\midrule
+share&$0.425$&$0.213879$&$0.106913$&$0.516445$&$0.519686$&$0.520610$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $b=2$ the odd residues of $z$ came out exactly equally likely in these computations ($\frac{23}{80}$ each modulo $4$, $\frac{23}{160}$ each modulo $8$). This holds in general, and for every $b\equiv2\pmod4$.
+
+\begin{proposition}\label{odd}
+Let $b\equiv2\pmod4$ and $r\ge1$, and start from any doodle. As $n\to\infty$ the distribution of $z$ modulo $2^r$ at a random cell $n$ levels inside a given cell converges, and the limit does not change when $z$ is multiplied by an odd number. So residues divisible by exactly the same power of $2$, less than $2^r$, are equally likely.
+\end{proposition}
+
+\begin{proof}
+The proof is due to the AI referee; we have checked the argument, and the script \texttt{verify\_attacks.py} repeats its finite part. We may assume $r\ge3$. As in Theorem \ref{share}, $z$ is distributed as $\zeta_ns_0$, where $\zeta_{n+1}=\zeta_nM_d$, now modulo $2^r$ and with sums of order at most $r+1$. Multiplication by an odd number commutes with the walk. So it is enough that the walk has only one recurrent class, that this class is closed under odd multiples, and that it is aperiodic.
+
+Let $W$ be the matrix of the settling address for $b$ given above. Modulo $2$ it kills every sum of order at most $2$ except $z$, sends $z$ to $z+(\text{others})$, and lowers all higher orders. So its characteristic polynomial modulo $2$ is $t^{D-1}(t-1)$. By Hensel's lemma $W$ splits modulo $2^r$ into an odd eigenvalue and a part that is nilpotent modulo $2$. Hence $W^N=vu$ for a column $v$ and a row $u$ with $uv=1$, whenever $N$ is a large enough multiple of $2^{r-1}$.
+
+Since $z$ enters no other sum of order at most $2$ modulo $2$, every $\zeta$ reached by the walk is modulo $2$ a combination of sums of order at most $2$ in which $z$ has coefficient $1$. Among these sums $v$ is odd only at $z$. So $\zeta v$ is odd, and $\zeta W^N=(\zeta v)u$ is an odd multiple of $u$: every recurrent class contains one.
+
+For an address with matrix $M$ we have $uMW^N=\mu u$ with $\mu=uMv$. Modulo $8$ the sums of order at most $3$ are closed, so $\mu$ modulo $8$ can be computed there. For $b=2$ the addresses $(0,0)$; $(0,1)$; $(0,1),(0,1)$; $(1,0)$ give $\mu\equiv1,3,5,7$. For $b\ge6$ the addresses $(0,0)$, $(0,1)$ and then $(0,2)$, $(0,3)$ if $b\equiv6\pmod8$, or $(1,0)$, $(1,1)$ if $b\equiv2\pmod8$, give $\mu\equiv5,7,3,1$. (For fixed digits the entries modulo $8$ have period $32$ in $b$, because $\binom bk$ modulo $8$ has for $k\le7$. So $b=6,10,\dots,34$ suffice.) A subgroup of the odd residues modulo $2^r$ that meets every odd class modulo $8$ is the whole group, because the squares are exactly the residues $1$ modulo $8$. So all odd multiples of $u$ lead to each other, and there is only one recurrent class.
+
+It remains to find loops at $u$ whose lengths have no common factor. For $b\ge6$ the word $W$ has six digits and $\lambda=uWv\equiv5\pmod8$, so the powers of $\lambda$ are exactly the residues $1$ modulo $4$. Hence $W^N$ is a loop for large $N$ divisible by $2^{r-2}$, and $N$ may be replaced by $N+2^{r-2}$: the period divides $6\cdot2^{r-2}$. An address of one digit with $\mu\equiv1\pmod8$ followed by a suitable $W^{N'}$ is a loop of length $6N'+1$. So the period is $1$. Now let $b=2$. The loop $W^N$ at $u$ has length $8N$ and $N$ may be replaced by $N+2^{r-1}$, so the period is a power of $2$. The address $(0,0)$ followed by $W^N$ has odd length and leads from $u$ to $\mu u$ with $\mu\equiv1\pmod8$. Here $\mu^{-1}=\nu^2$ for an odd $\nu$, and going twice along an address with factor $\nu$ returns to $u$ in an even number of steps. So there is a loop of odd length, and the period is $1$.
+\end{proof}
+
+The numbers $2^{k-2}\cdot(\text{share for }m=2^k)$ are $0.850000$, $0.855515$, $0.855302$ for $k=3,4,5$. So the share seems to behave like $0.8553\cdot2^{-(k-2)}$, but we cannot prove that it tends to $0$. Simulations by the AI referee up to $m=1024$ agree, with constants near $1.035$ for $b=6$ and $1.040$ for $b=10$.
+
+\section{A machine-checked core}
+
+The file \texttt{Conant.lean} (Lean 4.15, core library only) defines the pen rule by toggling at each drawn segment, and proves:
+\begin{itemize}
+\item \texttt{never\_crossed}: if the six parities of a cell are even, no piece of any line is ever drawn strictly inside it, at any later level;
+\item \texttt{B1\_persists}, \texttt{B2\_persists}: this holds for $[\frac58,\frac34]\times[\frac38,\frac12]$ and $[\frac34,\frac78]\times[\frac78,1]$;
+\item \texttt{Thirds.every\_cell\_crossed}: with thirds in place of halves, every cell is crossed at the next level.
+\end{itemize}
+Lean reports only the standard axioms \texttt{propext} and \texttt{Quot.sound}. The theorems of this note have not been formalized.
+
+\section{What is left}
+
+From a blank page there are now three cases: no bubbles; bubbles filling the page; or, when every prime of $m$ divides $b$, $8\mid m$ and $b\equiv2\pmod4$, bubbles that do not fill it. In the third case their share is positive if $16\nmid m$; for higher powers of $2$ we have only the numbers above. Open questions: whether the share for $b=2$, $m=2^k$ tends to $0$ (equivalently, whether at almost every point the power of $2$ in the integer $z$ stays bounded); and the look of the pattern in the never-blank regions. Where those regions are is answered in \cite{fate}: for $b=2$ they are exactly some of the white blocks of the original gasket. On the first question the referee named the obstacle: the number of sums needed grows with $k$, and a single sum of high order can stay even with probability close to $1$, so the usual zero--one argument does not apply.
+
+\subsection*{Review so far}
+On 31 December 2026 the statement and proof of Theorem \ref{none} were given to Google's AI Co-Scientist as a hostile referee. It found the theorem correct and asked for four justifications, now included: that the binomials in Lemma \ref{transfer} have nonnegative arguments, that the $c_i$ are integers, the case $j=0$, and the constancy of the top edge. It also computed $\frac{17}{40}$ by its own route.
+
+In a second round it was given Lemma \ref{z} and a one-sentence version of Theorem \ref{exception}. It confirmed the lemma, asked for the omitted terms, and supplied the bound of two levels. It refuted the one-sentence version, which spoke only of sums of order at most $2$ and did not mention the wait. The proof above uses all sums of order at most $k+1$, which form a closed system, and waits. The script \texttt{verify\_shares.py} follows random points from arbitrary states and from the referee's counterexamples for $m=8,16,32$; each ends in a bubble exactly when $z$ ends divisible by $2^{k-2}$. 
+
+In two further rounds the referee proved the repaired equivalence for $b=2$ itself, and then attacked Theorem \ref{exception} for all $b\equiv2\pmod4$. It called the statement correct and the outline it was given incomplete in four places: why the wait ends; why arbitrary vectors may be used and why ``almost every'' survives each round; why Lemma \ref{z} applies in later rounds; and why the last round gives a true bubble. The proof above now covers all four. It confirmed the shares for $b=6,10,14$ by its own $672$-state walk, and Corollary \ref{late} with its sharpness. Proposition \ref{odd} and the remark on $\frac{17}{40}$ are its work. All of this is AI review. No person has reviewed this note.
+
+\begin{thebibliography}{9}
+\bibitem{one} \emph{The bubbles in the Conant gasket persist}, companion draft, December 2026.
+\bibitem{two} \emph{Odd extensions of the Conant gasket}, companion draft, December 2026.
+\bibitem{fate} \emph{What the white blocks of the Conant gasket decide}, companion draft, December 2026.
+\end{thebibliography}
+\end{document}

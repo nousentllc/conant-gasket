@@ -1,0 +1,18 @@
+[3, 5, 7, 9, 11, 13, 17, 19, 23, 25] [4057, 4073, 4079, 4091, 4093]
+events 9 anchor plus queries 49
+k 1 joint 9 one interval from #2 2
+k 2 joint 17 one interval from #2 3
+k 3 joint 25 one interval from #2 4
+k 4 joint 33 one interval from #2 5
+k 5 joint 41 one interval from #2 6
+k 6 joint 49 one interval from #2 6
+k 7 joint 49 one interval from #2 6
+direct product check passed
+events 592 anchor plus queries 3547
+k 1 joint 592 one interval from #2 2
+k 2 joint 1183 one interval from #2 3
+k 3 joint 1774 one interval from #2 4
+k 4 joint 2365 one interval from #2 5
+k 5 joint 2956 one interval from #2 6
+k 6 joint 3547 one interval from #2 6
+k 7 joint 3547 one interval from #2 6

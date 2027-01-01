@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>363-Pair Z/2Z Mirror &amp; V9/H11 Conservation-Law Fracture Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Mono:wght@400;500&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+  <script>
+    function __renderVizError(err) {
+      var target = document.getElementById('app-root') || document.body;
+      if (target && !target.dataset.hasError) {
+        target.dataset.hasError = 'true';
+        var msg = (err && (err.message || err.reason || err)) || 'Script error';
+        var safeMsg = String(msg).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        target.innerHTML = '<div style="color:#dc2626;background:#fee2e2;border:1px solid #f87171;padding:16px;margin:16px;border-radius:8px;font-family:sans-serif;">' +
+          '<strong style="display:block;margin-bottom:4px;">Visualization Error</strong>' + safeMsg + '</div>';
+      }
+    }
+    window.addEventListener('error', function(e) { __renderVizError(e.error || e.message); });
+    window.addEventListener('unhandledrejection', function(e) { __renderVizError(e.reason); });
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --color-bg: light-dark(#ffffff, #171721);
+      --color-surface: light-dark(#ffffff, #1e1d27);
+      --color-surface-subtle: light-dark(#f9fafb, #1f1d2a);
+      --color-surface-hover: light-dark(#f3f4f6, #262432);
+      --font-family: "Google Sans", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: "Google Sans Mono", "Roboto Mono", monospace;
+      --color-text-primary: light-dark(#1f1f1f, #e8eaed);
+      --color-text-secondary: light-dark(#444746, #bdc1c6);
+      --color-text-muted: light-dark(#5f6368, #8f8f8f);
+      --color-primary: light-dark(#4f44e1, #7e75ff);
+      --color-primary-text: light-dark(#ffffff, #111111);
+      --color-primary-container: light-dark(#e8e5ff, #34306b);
+      --color-secondary: light-dark(#f3f4f6, #262432);
+      --color-secondary-hover: light-dark(#e5e7eb, #302e3e);
+      --color-outline: light-dark(#c4c7c5, #3a3b47);
+      --color-border: light-dark(#e1e3e1, #272832);
+      --color-border-subtle: light-dark(#f1f3f1, #272832);
+      --radius-button: 100px;
+      --radius-chip: 8px;
+      --radius-card: 12px;
+      --space-table-cell: 8px 14px;
+    }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      overflow-x: hidden; overflow-y: auto;
+      font-family: var(--font-family);
+      background: var(--color-bg);
+      color: var(--color-text-primary);
+    }
+    .dashboard-container { max-width: 1400px; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 20px; }
+    .dashboard-title { font-size: 22px; font-weight: 500; margin: 0 0 4px 0; }
+    .dashboard-subtitle { font-size: 14px; color: var(--color-text-secondary); margin: 0; max-width: 920px; }
+    .kpi-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--color-border); border-radius: var(--radius-card);
+      overflow: hidden; background: var(--color-surface);
+    }
+    .kpi-item { padding: 14px 18px; border-right: 1px solid var(--color-border); }
+    .kpi-item:last-child { border-right: none; }
+    .kpi-value { font-size: 24px; font-weight: 500; color: var(--color-primary); font-family: var(--font-mono); margin-bottom: 2px; }
+    .kpi-label { font-size: 12px; color: var(--color-text-muted); }
+    .grid-2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 1040px) { .grid-2 { grid-template-columns: 1fr; } .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
+    .card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: 16px; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .card-title { font-size: 15px; font-weight: 500; margin: 0; }
+    .card-meta { font-size: 12px; color: var(--color-text-muted); }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
+      border-radius: var(--radius-chip); font-family: inherit; font-size: 12.5px; font-weight: 500;
+      border: 1px solid var(--color-outline); background: transparent; color: var(--color-text-primary); cursor: pointer;
+    }
+    .chip:hover { background: var(--color-surface-hover); }
+    .chip.selected { background: var(--color-primary-container); border-color: var(--color-primary); color: var(--color-primary); }
+    .bit-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 14px; }
+    @media (max-width: 700px) { .bit-grid { grid-template-columns: repeat(3, 1fr); } }
+    .bit-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 8px 6px; border-radius: 8px; border: 1.5px solid var(--color-outline);
+      background: var(--color-surface-subtle); cursor: pointer; font-family: var(--font-mono);
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .bit-btn.on { background: var(--color-primary-container); border-color: var(--color-primary); }
+    .bit-btn.gate { border-color: #f43f5e; }
+    .bit-btn.gate.on { background: rgba(244,63,94,0.22); border-color: #f43f5e; }
+    .bit-name { font-size: 11.5px; font-weight: 600; color: var(--color-text-primary); }
+    .bit-role { font-size: 9.5px; font-family: var(--font-family); color: var(--color-text-muted); margin-top: 2px; }
+    .bit-val { font-size: 15px; font-weight: 700; margin-top: 3px; color: var(--color-primary); }
+    .bit-btn.gate.on .bit-val { color: #f43f5e; }
+    .status-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+    .status-box { padding: 10px 12px; border-radius: 8px; border: 1px solid var(--color-border); background: var(--color-surface-subtle); }
+    .status-lbl { font-size: 11px; color: var(--color-text-muted); }
+    .status-val { font-family: var(--font-mono); font-size: 15px; font-weight: 600; margin-top: 2px; }
+    .svg-wrap svg { display: block; width: 100%; height: auto; }
+    .chart-box { width: 100%; height: 380px; }
+    .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+    .search-in {
+      border-radius: 28px; border: 1px solid var(--color-outline); background: var(--color-surface-subtle);
+      color: var(--color-text-primary); padding: 6px 14px; font-family: inherit; font-size: 13px; width: 220px;
+    }
+    .table-wrap { max-height: 310px; overflow-y: auto; border: 1px solid var(--color-border); border-radius: 8px; }
+    table.csw-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    table.csw-table thead th {
+      position: sticky; top: 0; background: var(--color-surface-subtle); color: var(--color-text-muted);
+      font-size: 12px; font-weight: 500; padding: var(--space-table-cell); border-bottom: 1px solid var(--color-border); text-align: left;
+    }
+    table.csw-table tbody tr { border-bottom: 1px solid var(--color-border-subtle); }
+    table.csw-table tbody tr:hover { background: var(--color-surface-hover); }
+    table.csw-table td { padding: var(--space-table-cell); font-family: var(--font-mono); font-size: 12.5px; }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 100px; font-size: 11px; font-weight: 500; font-family: var(--font-family); }
+    .note-text { font-size: 12px; color: var(--color-text-muted); margin-top: 8px; line-height: 1.45; }
+  </style>
+<script type="application/json" id="asw-segments">{"version":1,"segments":[{"id":"root_pair","label":"Blank-page root mirror pair (s0, s486): Phi\u003d(17/40, 23/40)","kind":"mirror_pair","data_ref":{"path":"conant_gasket_viz/data/v9_726_mirror_pairs.csv","match":{"contains_root":"True"}}},{"id":"phi_0","label":"15 m\u003d2 bubble mirror pairs: Phi\u003d(0, 1)","kind":"phi_stratum","data_ref":{"path":"conant_gasket_viz/data/v9_726_mirror_pairs.csv","match":{"phi_a":"0"}}},{"id":"phi_1_4","label":"24 mirror pairs: Phi\u003d(1/4, 3/4)","kind":"phi_stratum","data_ref":{"path":"conant_gasket_viz/data/v9_726_mirror_pairs.csv","match":{"phi_a":"1/4"}}},{"id":"phi_3_8","label":"28 mirror pairs: Phi\u003d(3/8, 5/8)","kind":"phi_stratum","data_ref":{"path":"conant_gasket_viz/data/v9_726_mirror_pairs.csv","match":{"phi_a":"3/8"}}},{"id":"phi_2_5","label":"124 mirror pairs: Phi\u003d(2/5, 3/5)","kind":"phi_stratum","data_ref":{"path":"conant_gasket_viz/data/v9_726_mirror_pairs.csv","match":{"phi_a":"2/5"}}},{"id":"phi_17_40","label":"68 mirror pairs (incl. root): Phi\u003d(17/40, 23/40)","kind":"phi_stratum","data_ref":{"path":"conant_gasket_viz/data/v9_726_mirror_pairs.csv","match":{"phi_a":"17/40"}}},{"id":"phi_9_20","label":"12 mirror pairs: Phi\u003d(9/20, 11/20)","kind":"phi_stratum","data_ref":{"path":"conant_gasket_viz/data/v9_726_mirror_pairs.csv","match":{"phi_a":"9/20"}}},{"id":"phi_1_2","label":"92 self-balanced mirror pairs: Phi\u003d(1/2, 1/2)","kind":"phi_stratum","data_ref":{"path":"conant_gasket_viz/data/v9_726_mirror_pairs.csv","match":{"phi_a":"1/2"}}}]}</script>
+</head>
+<body>
+<div id="app-root" class="dashboard-container">
+  <div>
+    <h1 class="dashboard-title">The 363-Pair Z/2Z Mirror &amp; V<sub>9</sub>/H<sub>11</sub> Conservation-Law Fracture Lab</h1>
+    <p class="dashboard-subtitle">Interactive exploration of the exact polarity dichotomy on (b=2, m=8): toggle any of the 12 basis coordinates in F<sub>2</sub><sup>12</sup> to watch the codimension-1 hyperplane H<sub>11</sub> = {Y&sup2;R = 0} fracture into universal 2-vs-2 child splits (&Phi; = 1/2), and inspect all 363 Z/2Z conjugate mirror pairs across the 726 blank-page reachable states.</p>
+  </div>
+
+  <div class="kpi-strip">
+    <div class="kpi-item"><div class="kpi-value">363 pairs</div><div class="kpi-label">726 States: &Phi;(s) + &Phi;(s &oplus; e<sub>X&sup2;Y&sup2;P</sub>) = 1</div></div>
+    <div class="kpi-item"><div class="kpi-value">17/40</div><div class="kpi-label">Root &Phi;(s<sub>0</sub>) = 0.425 (Mirror s<sub>486</sub>: 23/40)</div></div>
+    <div class="kpi-item"><div class="kpi-value">2,048 / 4,096</div><div class="kpi-label">Arbitrary F<sub>2</sub><sup>12</sup> Doodles Fractured at &Phi;=1/2</div></div>
+    <div class="kpi-item"><div class="kpi-value">Y&sup2;R = 0</div><div class="kpi-label">Exact Codim-1 Polarity Hyperplane H<sub>11</sub></div></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Live F<sub>2</sub><sup>12</sup> Conservation-Law &amp; Fracture Simulator</h2>
+        <span class="card-meta">Click any bit to toggle; M<sub>0</sub>..M<sub>3</sub> executed verbatim</span>
+      </div>
+      <div class="preset-row">
+        <button class="chip" data-preset="zero">Settled Bubble (0 &rarr; &Phi;=1)</button>
+        <button class="chip" data-preset="p22">Settled Non-Bubble (X&sup2;Y&sup2;P=1 &rarr; &Phi;=0)</button>
+        <button class="chip" data-preset="cex">Minimal Counterexample (Y&sup2;R=1 &rarr; &Phi;=1/2)</button>
+        <button class="chip" data-preset="shift">H<sub>11</sub>\V<sub>10</sub> Shift (XYR=1 &rarr; &Phi;=0)</button>
+        <button class="chip" data-preset="rand_v10">Random V<sub>10</sub> State</button>
+        <button class="chip" data-preset="rand_frac">Random Fractured Doodle</button>
+      </div>
+      <div class="bit-grid" id="bit-grid"></div>
+      <div class="status-grid">
+        <div class="status-box"><div class="status-lbl">Exact Harmonic &Phi;(s)</div><div class="status-val" id="st-phi">1/2</div></div>
+        <div class="status-box"><div class="status-lbl">Hyperplane H<sub>11</sub> (Y&sup2;R=0)</div><div class="status-val" id="st-h11">VIOLATED</div></div>
+        <div class="status-box"><div class="status-lbl">Subspace V<sub>10</sub> (&delta;=0)</div><div class="status-val" id="st-v10">SAFE</div></div>
+        <div class="status-box"><div class="status-lbl">&psi; / &psi;+&delta; (mod 2)</div><div class="status-val" id="st-psi">0 / 0</div></div>
+      </div>
+      <div class="svg-wrap" id="orbit-svg-wrap"></div>
+      <p class="note-text">Closed-form theorem on all 4,096 states of F<sub>2</sub><sup>12</sup>: if Y&sup2;R = 0 (H<sub>11</sub>, 2,048 states), &Phi;(s) = 1 &minus; (&psi;(s) + XYR + XY&sup2;R mod 2) &isin; {0, 1}; if Y&sup2;R = 1 (2,048 states), every child drops into H<sub>11</sub> in 1 step with an exact 2-vs-2 split {0, 0, 1, 1}, forcing &Phi;(s) = 1/2 identically.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Exact Z/2Z Mirror Distribution Across 726 States</h2>
+        <span class="card-meta">Click any bar to filter mirror pairs below</span>
+      </div>
+      <div id="mirror-chart" class="chart-box"></div>
+      <p class="note-text">Every blank-page reachable state s pairs bijectively with s* = s &oplus; e<sub>X&sup2;Y&sup2;P</sub> satisfying &Phi;(s) + &Phi;(s*) = 1. All 30 reachable m=2 bubble states sit at the exact extremes (15 at &Phi;=0, 15 at &Phi;=1); all 696 live states remain strictly inside [1/4, 3/4].</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h2 class="card-title">363 Exact Z/2Z Involution Pairs (Blank-Page Reachable Automaton)</h2>
+      <span class="card-meta" id="pair-count-meta">Showing 363 pairs</span>
+    </div>
+    <div class="filter-bar">
+      <input type="text" class="search-in" id="pair-search" placeholder="Search state ID or pair #...">
+      <button class="chip selected" data-pfilter="all">All 363 Pairs</button>
+      <button class="chip" data-pfilter="bubble" data-asw-segment="phi_0">15 m=2 Bubble Pairs (0, 1)</button>
+      <button class="chip" data-pfilter="root" data-asw-segment="root_pair">Root Pair (17/40, 23/40)</button>
+      <button class="chip" data-pfilter="half" data-asw-segment="phi_1_2">92 Self-Balanced (1/2, 1/2)</button>
+    </div>
+    <div class="table-wrap">
+      <table class="csw-table">
+        <thead>
+          <tr><th>Pair #</th><th>State A</th><th>State B (A&oplus;e)</th><th>&Phi;(A)</th><th>&Phi;(B)</th><th>m=2 Bubble</th><th>Depth (A, B)</th><th>Note</th></tr>
+        </thead>
+        <tbody id="pair-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+const V9_DATA = {"n_states":726,"n_pairs":363,"phi_dist":[["0",15],["1/4",24],["3/8",28],["2/5",124],["17/40",68],["9/20",12],["1/2",184],["11/20",12],["23/40",68],["3/5",124],["5/8",28],["3/4",24],["1",15]],"pairs":[[0,0,486,17,0,0,6,1],[1,1,487,17,0,1,6,0],[2,2,436,16,0,1,6,0],[3,3,437,18,0,1,6,0],[4,4,252,16,0,2,5,0],[5,5,253,16,0,2,5,0],[6,6,552,20,0,2,6,0],[7,7,553,16,0,2,6,0],[8,8,356,17,0,2,6,0],[9,9,357,15,0,2,6,0],[10,10,170,16,0,2,5,0],[11,11,171,16,0,2,5,0],[12,12,635,20,0,2,7,0],[13,13,636,20,0,2,7,0],[14,14,637,17,0,2,7,0],[15,15,638,15,0,2,7,0],[16,16,488,20,0,3,6,0],[17,17,489,10,0,3,6,0],[18,18,254,16,0,3,5,0],[19,19,255,16,0,3,5,0],[20,20,688,20,0,3,7,0],[21,21,689,20,0,3,7,0],[22,22,694,20,0,3,7,0],[23,23,695,20,0,3,7,0],[24,24,366,17,0,3,6,0],[25,25,367,17,0,3,6,0],[26,26,696,10,0,3,7,0],[27,27,697,20,0,3,7,0],[28,28,599,20,0,3,7,0],[29,29,600,20,0,3,7,0],[30,30,440,20,0,3,6,0],[31,31,441,0,1,3,6,0],[32,32,358,15,0,3,6,0],[33,33,359,17,0,3,6,0],[34,34,99,16,0,3,4,0],[35,35,100,16,0,3,4,0],[36,718,36,16,0,8,3,0],[37,37,719,16,0,3,8,0],[38,720,38,16,0,8,3,0],[39,39,721,16,0,3,8,0],[40,40,623,16,0,3,7,0],[41,624,41,16,0,7,3,0],[42,42,536,16,0,3,6,0],[43,537,43,16,0,6,3,0],[44,44,494,16,0,3,6,0],[45,45,495,18,0,3,6,0],[46,46,279,17,0,3,5,0],[47,47,280,17,0,3,5,0],[48,48,658,20,0,3,7,0],[49,49,659,0,1,3,7,0],[50,50,722,20,0,3,8,0],[51,51,723,20,0,3,8,0],[52,52,672,16,0,4,7,0],[53,673,53,16,0,7,4,0],[54,54,589,16,0,4,6,0],[55,590,55,16,0,6,4,0],[56,56,558,20,0,4,6,0],[57,57,559,20,0,4,6,0],[58,58,560,0,1,4,6,0],[59,59,561,0,1,4,6,0],[60,60,490,20,0,4,6,0],[61,61,491,10,0,4,6,0],[62,62,492,17,0,4,6,0],[63,63,493,17,0,4,6,0],[64,64,164,16,0,4,5,0],[65,65,165,16,0,4,5,0],[66,66,166,16,0,4,5,0],[67,67,167,16,0,4,5,0],[68,627,68,15,0,7,4,0],[69,628,69,17,0,7,4,0],[70,70,650,16,0,4,7,0],[71,71,651,16,0,4,7,0],[72,456,72,16,0,6,4,0],[73,457,73,16,0,6,4,0],[74,74,448,16,0,4,6,0],[75,75,449,16,0,4,6,0],[76,595,76,15,0,7,4,0],[77,596,77,17,0,7,4,0],[78,78,625,17,0,4,7,0],[79,79,626,15,0,4,7,0],[80,597,80,16,0,7,4,0],[81,598,81,16,0,7,4,0],[82,82,605,16,0,4,7,0],[83,83,606,16,0,4,7,0],[84,84,607,16,0,4,7,0],[85,85,608,20,0,4,7,0],[86,86,190,17,0,4,5,0],[87,87,191,17,0,4,5,0],[88,88,394,18,0,4,6,0],[89,89,395,16,0,4,6,0],[90,90,609,20,0,4,7,0],[91,91,610,20,0,4,7,0],[92,92,647,0,1,4,7,0],[93,378,93,16,0,6,4,0],[94,94,379,16,0,4,6,0],[95,95,196,16,0,4,5,0],[96,96,197,16,0,4,5,0],[97,639,97,15,0,7,4,0],[98,640,98,17,0,7,4,0],[99,101,643,16,0,4,7,0],[100,644,102,16,0,7,4,0],[101,103,645,16,0,4,7,0],[102,646,104,16,0,7,4,0],[103,105,349,0,1,4,6,0],[104,106,601,20,0,4,7,0],[105,107,602,20,0,4,7,0],[106,108,442,0,1,4,6,0],[107,109,443,20,0,4,6,0],[108,110,603,17,0,4,7,0],[109,111,604,17,0,4,7,0],[110,112,216,17,0,4,5,0],[111,113,217,15,0,4,5,0],[112,114,220,15,0,4,5,0],[113,115,221,17,0,4,5,0],[114,116,684,20,0,4,7,0],[115,685,117,10,0,7,4,0],[116,577,118,17,0,6,4,0],[117,578,119,17,0,6,4,0],[118,120,633,16,0,4,7,0],[119,121,634,16,0,4,7,0],[120,293,122,16,0,5,4,0],[121,294,123,16,0,5,4,0],[122,579,124,16,0,6,4,0],[123,580,125,16,0,6,4,0],[124,126,567,16,0,4,6,0],[125,127,568,16,0,4,6,0],[126,128,285,16,0,4,5,0],[127,129,286,16,0,4,5,0],[128,668,130,10,0,7,4,0],[129,131,669,20,0,4,7,0],[130,500,132,17,0,6,4,0],[131,501,133,17,0,6,4,0],[132,134,569,17,0,4,6,0],[133,135,570,17,0,4,6,0],[134,136,682,20,0,4,7,0],[135,137,683,10,0,4,7,0],[136,670,138,16,0,7,4,0],[137,671,139,16,0,7,4,0],[138,484,140,16,0,6,4,0],[139,485,141,16,0,6,4,0],[140,142,631,16,0,4,7,0],[141,143,632,16,0,4,7,0],[142,144,398,17,0,4,6,0],[143,145,399,15,0,4,6,0],[144,146,676,17,0,4,7,0],[145,147,677,15,0,4,7,0],[146,148,512,20,0,4,6,0],[147,149,513,20,0,4,6,0],[148,150,277,16,0,4,5,0],[149,151,278,18,0,4,5,0],[150,152,514,20,0,4,6,0],[151,153,515,16,0,4,6,0],[152,154,556,16,0,4,6,0],[153,557,155,16,0,6,4,0],[154,454,156,15,0,6,4,0],[155,455,157,17,0,6,4,0],[156,158,283,16,0,5,5,0],[157,159,284,16,0,5,5,0],[158,698,160,10,0,7,5,0],[159,161,699,20,0,5,7,0],[160,345,162,17,0,5,5,0],[161,346,163,17,0,5,5,0],[162,168,704,15,0,5,7,0],[163,169,705,17,0,5,7,0],[164,452,172,16,0,6,5,0],[165,453,173,16,0,6,5,0],[166,174,464,16,0,5,6,0],[167,465,175,16,0,6,5,0],[168,176,562,20,0,5,6,0],[169,177,563,20,0,5,6,0],[170,178,674,16,0,5,7,0],[171,179,675,18,0,5,7,0],[172,180,313,17,0,5,5,0],[173,181,314,17,0,5,5,0],[174,182,315,20,0,5,5,0],[175,183,316,10,0,5,5,0],[176,184,321,20,0,5,5,0],[177,185,322,10,0,5,5,0],[178,186,716,20,0,5,8,0],[179,187,717,20,0,5,8,0],[180,470,188,0,1,6,5,0],[181,189,471,20,0,5,6,0],[182,354,192,18,0,6,5,0],[183,355,193,16,0,6,5,0],[184,194,692,17,0,5,7,0],[185,195,693,15,0,5,7,0],[186,410,198,17,0,6,5,0],[187,411,199,15,0,6,5,0],[188,662,200,15,0,7,5,0],[189,663,201,17,0,7,5,0],[190,202,652,17,0,5,7,0],[191,203,653,15,0,5,7,0],[192,204,382,16,0,5,6,0],[193,205,383,16,0,5,6,0],[194,206,400,15,0,5,6,0],[195,207,401,17,0,5,6,0],[196,474,208,18,0,6,5,0],[197,475,209,16,0,6,5,0],[198,420,210,17,0,6,5,0],[199,421,211,17,0,6,5,0],[200,212,654,16,0,5,7,0],[201,213,655,18,0,5,7,0],[202,214,496,20,0,5,6,0],[203,215,497,0,1,5,6,0],[204,432,218,16,0,6,5,0],[205,433,219,16,0,6,5,0],[206,222,690,16,0,5,7,0],[207,223,691,16,0,5,7,0],[208,224,518,10,0,5,6,0],[209,225,519,20,0,5,6,0],[210,226,700,17,0,5,7,0],[211,227,701,17,0,5,7,0],[212,228,714,20,0,5,8,0],[213,229,715,10,0,5,8,0],[214,230,341,20,0,5,5,0],[215,231,342,20,0,5,5,0],[216,232,613,20,0,5,7,0],[217,233,614,20,0,5,7,0],[218,234,392,16,0,5,6,0],[219,235,393,20,0,5,6,0],[220,236,396,20,0,5,6,0],[221,237,397,20,0,5,6,0],[222,238,587,15,0,5,6,0],[223,239,588,17,0,5,6,0],[224,240,641,17,0,5,7,0],[225,241,642,15,0,5,7,0],[226,242,575,20,0,5,6,0],[227,576,243,10,0,6,5,0],[228,352,244,0,1,6,5,0],[229,245,353,20,0,5,6,0],[230,476,246,17,0,6,5,0],[231,477,247,17,0,6,5,0],[232,248,724,20,0,5,8,0],[233,249,725,10,0,5,8,0],[234,250,544,17,0,5,6,0],[235,251,545,17,0,5,6,0],[236,573,256,16,0,6,5,0],[237,574,257,16,0,6,5,0],[238,258,426,16,0,5,6,0],[239,259,427,16,0,5,6,0],[240,384,260,17,0,6,5,0],[241,385,261,15,0,6,5,0],[242,388,262,16,0,6,5,0],[243,263,389,16,0,5,6,0],[244,335,264,16,0,5,5,0],[245,265,336,16,0,5,5,0],[246,266,434,17,0,5,6,0],[247,267,435,17,0,5,6,0],[248,268,438,20,0,5,6,0],[249,269,439,20,0,5,6,0],[250,270,325,20,0,5,5,0],[251,271,326,20,0,5,5,0],[252,380,272,16,0,6,5,0],[253,273,381,16,0,5,6,0],[254,566,274,0,1,6,5,0],[255,275,480,20,0,5,6,0],[256,276,481,20,0,5,6,0],[257,281,482,20,0,5,6,0],[258,483,282,16,0,6,5,0],[259,528,287,17,0,6,5,0],[260,529,288,17,0,6,5,0],[261,530,289,10,0,6,5,0],[262,290,531,20,0,5,6,0],[263,532,291,10,0,6,5,0],[264,292,533,20,0,5,6,0],[265,295,478,16,0,5,6,0],[266,296,479,16,0,5,6,0],[267,297,520,10,0,5,6,0],[268,298,521,20,0,5,6,0],[269,299,307,17,0,5,5,0],[270,300,308,17,0,5,5,0],[271,591,301,16,0,6,5,0],[272,302,592,20,0,5,6,0],[273,364,303,16,0,6,5,0],[274,365,304,16,0,6,5,0],[275,540,305,18,0,6,5,0],[276,541,306,16,0,6,5,0],[277,309,317,16,0,5,5,0],[278,310,318,16,0,5,5,0],[279,311,708,20,0,5,7,0],[280,312,709,16,0,5,7,0],[281,548,319,16,0,6,5,0],[282,549,320,16,0,6,5,0],[283,323,404,20,0,5,6,0],[284,324,405,0,1,5,6,0],[285,327,686,20,0,5,7,0],[286,328,687,20,0,5,7,0],[287,466,329,16,0,6,5,0],[288,330,467,16,0,5,6,0],[289,468,331,16,0,6,5,0],[290,332,469,16,0,5,6,0],[291,333,680,16,0,5,7,0],[292,681,334,16,0,7,5,0],[293,337,450,17,0,5,6,0],[294,338,451,15,0,5,6,0],[295,339,516,20,0,5,6,0],[296,340,517,20,0,5,6,0],[297,343,664,10,0,5,7,0],[298,344,665,20,0,5,7,0],[299,347,702,20,0,5,7,0],[300,348,703,10,0,5,7,0],[301,418,350,18,0,6,6,0],[302,419,351,16,0,6,6,0],[303,660,360,15,0,7,6,0],[304,661,361,17,0,7,6,0],[305,362,546,16,0,6,6,0],[306,363,547,16,0,6,6,0],[307,506,368,10,0,6,6,0],[308,369,507,20,0,6,6,0],[309,370,508,15,0,6,6,0],[310,371,509,17,0,6,6,0],[311,372,458,17,0,6,6,0],[312,373,459,15,0,6,6,0],[313,374,550,16,0,6,6,0],[314,375,551,18,0,6,6,0],[315,376,554,16,0,6,6,0],[316,555,377,16,0,6,6,0],[317,446,386,0,1,6,6,0],[318,447,387,0,1,6,6,0],[319,390,593,16,0,6,7,0],[320,594,391,16,0,7,6,0],[321,611,402,17,0,7,6,0],[322,612,403,17,0,7,6,0],[323,406,621,20,0,6,7,0],[324,407,622,20,0,6,7,0],[325,414,408,0,1,6,6,0],[326,409,415,20,0,6,6,0],[327,412,428,15,0,6,6,0],[328,413,429,17,0,6,6,0],[329,416,619,20,0,6,7,0],[330,417,620,20,0,6,7,0],[331,648,422,15,0,7,6,0],[332,649,423,17,0,7,6,0],[333,424,629,20,0,6,7,0],[334,425,630,20,0,6,7,0],[335,538,430,16,0,6,6,0],[336,431,539,20,0,6,6,0],[337,444,524,20,0,6,6,0],[338,445,525,20,0,6,6,0],[339,460,571,20,0,6,6,0],[340,461,572,10,0,6,6,0],[341,564,462,16,0,6,6,0],[342,463,565,16,0,6,6,0],[343,472,710,20,0,6,7,0],[344,473,711,20,0,6,7,0],[345,498,615,10,0,6,7,0],[346,499,616,20,0,6,7,0],[347,502,581,17,0,6,6,0],[348,503,582,17,0,6,6,0],[349,504,583,10,0,6,6,0],[350,505,584,20,0,6,6,0],[351,666,510,17,0,7,6,0],[352,667,511,15,0,7,6,0],[353,678,522,18,0,7,6,0],[354,679,523,16,0,7,6,0],[355,526,534,20,0,6,6,0],[356,527,535,20,0,6,6,0],[357,542,706,20,0,6,7,0],[358,707,543,10,0,7,6,0],[359,585,656,20,0,6,7,0],[360,586,657,20,0,6,7,0],[361,712,617,10,0,8,7,0],[362,618,713,20,0,7,8,0]],"names":["P_X0Y2","P_X1Y2","P_X2Y0","P_X2Y1","P_X2Y2","R_X0Y2","R_X1Y0","R_X1Y1","R_X1Y2","R_X2Y0","R_X2Y1","R_X2Y2"],"Msub":[[[0,1,0,0,0,1,0,0,0,0,0,0],[0,1,0,0,0,0,0,0,0,0,0,0],[0,0,0,1,0,0,0,1,0,0,0,0],[0,0,0,1,0,0,0,1,0,0,0,0],[0,0,0,0,1,0,0,0,1,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0],[0,0,1,0,0,0,1,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,1,0,0,0,1,0,0,0,0]],[[0,1,0,0,0,1,0,0,0,0,0,0],[0,1,0,0,0,0,0,0,0,0,0,0],[0,0,1,1,0,0,1,1,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,1,1,0,0,1,1,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0],[0,0,1,0,0,0,1,0,0,0,0,0],[0,0,1,0,0,0,1,0,0,0,0,0],[0,0,0,1,0,0,0,1,0,0,0,0]],[[1,1,0,0,0,1,0,0,0,0,0,0],[0,0,0,0,0,1,0,0,0,0,0,0],[0,0,0,1,0,0,0,1,0,0,0,0],[0,0,0,1,0,0,0,1,0,0,0,0],[0,1,0,0,1,0,0,0,1,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0],[0,0,1,0,0,0,1,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,1,0,0,0,1,0,0,0,0]],[[1,1,0,0,0,1,0,0,0,0,0,0],[0,0,0,0,0,1,0,0,0,0,0,0],[0,0,1,1,0,0,1,1,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0],[0,1,0,1,1,0,0,1,1,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0],[0,0,1,0,0,0,1,0,0,0,0,0],[0,0,1,0,0,0,1,0,0,0,0,0],[0,0,0,1,0,0,0,1,0,0,0,0]]]};
+
+const BIT_META = [
+  { short: 'Y\u00b2P', role: 'P-coord' },
+  { short: 'XY\u00b2P', role: '\u03c8 term' },
+  { short: 'X\u00b2P', role: 'P-coord' },
+  { short: 'X\u00b2YP', role: '\u03c8 term' },
+  { short: 'X\u00b2Y\u00b2P', role: '\u03c8 / Z2 flip' },
+  { short: 'Y\u00b2R', role: 'H11 GATE', gate: true },
+  { short: 'XR', role: 'R-coord' },
+  { short: 'XYR', role: '\u03b4 term' },
+  { short: 'XY\u00b2R', role: '\u03b4 term' },
+  { short: 'X\u00b2R', role: 'R-coord' },
+  { short: 'X\u00b2YR', role: 'R-coord' },
+  { short: 'X\u00b2Y\u00b2R', role: 'R-coord' }
+];
+
+const NUM_TO_FRAC = {0:'0',10:'1/4',15:'3/8',16:'2/5',17:'17/40',18:'9/20',20:'1/2',22:'11/20',23:'23/40',24:'3/5',25:'5/8',30:'3/4',40:'1'};
+const FRAC_TO_SEG = {'0':'phi_0','1/4':'phi_1_4','3/8':'phi_3_8','2/5':'phi_2_5','17/40':'phi_17_40','9/20':'phi_9_20','1/2':'phi_1_2','11/20':'phi_9_20','23/40':'phi_17_40','3/5':'phi_2_5','5/8':'phi_3_8','3/4':'phi_1_4','1':'phi_0'};
+
+let stateVec = [0,0,0,0,0,1,0,0,0,0,0,0]; // Start on minimal counterexample Y^2 R = 1!
+let activePairFilter = 'all';
+let activePhiNumFilter = null;
+
+function getTheme() {
+  const probe = document.createElement('span');
+  probe.style.display = 'none';
+  document.documentElement.appendChild(probe);
+  const v = (k) => { probe.style.color = `var(${k})`; return getComputedStyle(probe).color; };
+  try {
+    return {
+      bg: v('--color-bg'), surface: v('--color-surface'), subtle: v('--color-surface-subtle'),
+      textPrimary: v('--color-text-primary'), textSecondary: v('--color-text-secondary'),
+      textMuted: v('--color-text-muted'), primary: v('--color-primary'),
+      border: v('--color-border'), borderSubtle: v('--color-border-subtle'), outline: v('--color-outline')
+    };
+  } finally { probe.remove(); }
+}
+
+function mulM(d, v) {
+  const M = V9_DATA.Msub[d];
+  const out = new Array(12).fill(0);
+  for (let i = 0; i < 12; i++) {
+    let s = 0;
+    for (let j = 0; j < 12; j++) s ^= (M[i][j] & v[j]);
+    out[i] = s;
+  }
+  return out;
+}
+
+function evalState(v) {
+  const gate = v[5];
+  const psi = v[1] ^ v[3] ^ v[4];
+  const delta = v[7] ^ v[8];
+  const comb = psi ^ delta;
+  const phi = gate === 1 ? 0.5 : (comb === 0 ? 1.0 : 0.0);
+  return { gate, psi, delta, comb, phi, inH11: gate === 0, inV10: gate === 0 && delta === 0 };
+}
+
+function phiColor(phi) {
+  if (phi === 1.0) return '#f59e0b';
+  if (phi === 0.0) return '#0ea5e9';
+  return '#f43f5e';
+}
+
+function renderSimulator() {
+  const grid = document.getElementById('bit-grid');
+  grid.innerHTML = '';
+  stateVec.forEach((b, idx) => {
+    const m = BIT_META[idx];
+    const btn = document.createElement('button');
+    btn.className = 'bit-btn' + (b ? ' on' : '') + (m.gate ? ' gate' : '');
+    btn.innerHTML = `<span class="bit-name">${m.short}</span><span class="bit-role">${m.role}</span><span class="bit-val">${b}</span>`;
+    btn.addEventListener('click', () => {
+      stateVec[idx] ^= 1;
+      renderSimulator();
+    });
+    grid.appendChild(btn);
+  });
+
+  const info = evalState(stateVec);
+  const elPhi = document.getElementById('st-phi');
+  elPhi.textContent = info.phi === 0.5 ? '1/2 (FRACTURED)' : (info.phi === 1 ? '1 (BUBBLE)' : '0 (NON-BUBBLE)');
+  elPhi.style.color = phiColor(info.phi);
+
+  const elH11 = document.getElementById('st-h11');
+  elH11.textContent = info.inH11 ? 'SATISFIED' : 'VIOLATED (Y\u00b2R=1)';
+  elH11.style.color = info.inH11 ? '#10b981' : '#f43f5e';
+
+  const elV10 = document.getElementById('st-v10');
+  elV10.textContent = info.inV10 ? 'IN V\u2081\u2080' : (info.inH11 ? 'H\u2081\u2081 \\ V\u2081\u2080' : 'OUTSIDE');
+  elV10.style.color = info.inV10 ? '#10b981' : (info.inH11 ? '#f59e0b' : '#f43f5e');
+
+  document.getElementById('st-psi').textContent = `${info.psi} / ${info.comb}`;
+
+  renderOrbitSVG();
+}
+
+function vecBitsStr(v) { return v.join(''); }
+
+function renderOrbitSVG() {
+  const t = getTheme();
+  const W = 620, H = 220;
+  const rootInfo = evalState(stateVec);
+  const children = [0,1,2,3].map(d => {
+    const cv = mulM(d, stateVec);
+    return { d, v: cv, info: evalState(cv), gc: [0,1,2,3].map(d2 => evalState(mulM(d2, cv))) };
+  });
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
+  const rx = W / 2, ry = 32;
+  const cXs = [82, 234, 386, 538], cy = 114;
+  const gy = 186;
+
+  // Edges root -> children
+  children.forEach((ch, idx) => {
+    const col = phiColor(ch.info.phi);
+    svg += `<line x1="${rx}" y1="${ry+16}" x2="${cXs[idx]}" y2="${cy-18}" stroke="${col}" stroke-width="2" stroke-opacity="0.75"/>`;
+    svg += `<text x="${(rx+cXs[idx])/2 + (idx<2?-12:12)}" y="${(ry+cy)/2 - 2}" text-anchor="middle" font-family="Google Sans Mono, monospace" font-size="10" fill="${t.textMuted}">M${idx}</text>`;
+    // Grandchildren mini-nodes
+    ch.gc.forEach((g, gi) => {
+      const gx = cXs[idx] - 42 + gi * 28;
+      const gcol = phiColor(g.phi);
+      svg += `<line x1="${cXs[idx]}" y1="${cy+18}" x2="${gx}" y2="${gy-10}" stroke="${gcol}" stroke-width="1.3" stroke-opacity="0.65"/>`;
+      svg += `<circle cx="${gx}" cy="${gy}" r="9" fill="${gcol}" fill-opacity="0.22" stroke="${gcol}" stroke-width="1.5"/>`;
+      svg += `<text x="${gx}" y="${gy+3.5}" text-anchor="middle" font-family="Google Sans Mono, monospace" font-size="9.5" font-weight="600" fill="${t.textPrimary}">${g.phi === 0.5 ? '\u00bd' : g.phi}</text>`;
+    });
+  });
+
+  // Root node
+  const rcol = phiColor(rootInfo.phi);
+  svg += `<rect x="${rx-86}" y="${ry-18}" width="172" height="36" rx="18" fill="${rcol}" fill-opacity="0.18" stroke="${rcol}" stroke-width="2"/>`;
+  svg += `<text x="${rx}" y="${ry-2}" text-anchor="middle" font-family="Google Sans Mono, monospace" font-size="11.5" font-weight="700" fill="${t.textPrimary}">s (\u03a6 = ${rootInfo.phi === 0.5 ? '1/2' : rootInfo.phi})</text>`;
+  svg += `<text x="${rx}" y="${ry+11}" text-anchor="middle" font-family="Google Sans Mono, monospace" font-size="9.5" fill="${t.textMuted}">${vecBitsStr(stateVec)}</text>`;
+
+  // Child nodes
+  children.forEach((ch, idx) => {
+    const col = phiColor(ch.info.phi);
+    const x = cXs[idx];
+    svg += `<rect x="${x-54}" y="${cy-18}" width="108" height="36" rx="10" fill="${col}" fill-opacity="0.16" stroke="${col}" stroke-width="1.8"/>`;
+    svg += `<text x="${x}" y="${cy-2}" text-anchor="middle" font-family="Google Sans Mono, monospace" font-size="11" font-weight="700" fill="${t.textPrimary}">\u03a6=${ch.info.phi === 0.5 ? '1/2' : ch.info.phi} | \u03c8=${ch.info.psi}</text>`;
+    svg += `<text x="${x}" y="${cy+11}" text-anchor="middle" font-family="Google Sans Mono, monospace" font-size="9" fill="${t.textMuted}">H\u2081\u2081:${ch.info.inH11 ? 'OK' : 'NO'} V\u2081\u2080:${ch.info.inV10 ? 'OK' : 'NO'}</text>`;
+  });
+
+  svg += `<text x="14" y="213" font-size="10.5" fill="${t.textMuted}">Depth 0 (Input s) \u2192 Depth 1 (M\u2080..M\u2083 children) \u2192 Depth 2 (16 grandchildren)</text>`;
+  svg += `</svg>`;
+  document.getElementById('orbit-svg-wrap').innerHTML = svg;
+}
+
+function renderMirrorChart() {
+  const t = getTheme();
+  const labels = V9_DATA.phi_dist.map(d => d[0]);
+  const counts = V9_DATA.phi_dist.map(d => d[1]);
+  const colors = labels.map(lbl => {
+    if (lbl === '0' || lbl === '1') return '#f59e0b';
+    if (lbl === '17/40' || lbl === '23/40') return '#7e75ff';
+    if (lbl === '1/2') return '#10b981';
+    return '#0ea5e9';
+  });
+  const segs = labels.map(lbl => FRAC_TO_SEG[lbl] || 'phi_1_2');
+
+  const trace = {
+    x: labels, y: counts, customdata: segs,
+    type: 'bar', marker: { color: colors, line: { width: 0 } },
+    text: counts.map(String), textposition: 'outside',
+    textfont: { family: '"Google Sans Mono", monospace', size: 11, color: t.textPrimary },
+    hovertemplate: '<b>\u03a6 = %{x}</b><br>Reachable states: %{y}<br>Mirror partner: 1 \u2212 %{x}<extra></extra>'
+  };
+  const layout = {
+    font: { family: '"Google Sans", Roboto, sans-serif', color: t.textPrimary, size: 12 },
+    paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
+    margin: { t: 24, r: 16, b: 54, l: 48 },
+    xaxis: { title: { text: 'Exact harmonic bubble potential \u03a6 (exact rational)', font: { size: 12, color: t.textSecondary } }, tickfont: { family: '"Google Sans Mono", monospace', size: 10.5, color: t.textMuted } },
+    yaxis: { title: { text: 'Reachable states (total = 726)', font: { size: 12, color: t.textSecondary } }, range: [0, 212], gridcolor: t.borderSubtle, tickfont: { family: '"Google Sans Mono", monospace', color: t.textMuted } },
+    shapes: [{ type: 'line', x0: '1/2', x1: '1/2', y0: 0, y1: 205, line: { color: t.outline, width: 1.3, dash: 'dash' } }],
+    annotations: [
+      { x: '0', y: 27, text: '15 m=2<br>bubbles', showarrow: false, font: { size: 10, color: '#f59e0b' } },
+      { x: '1', y: 27, text: '15 m=2<br>bubbles', showarrow: false, font: { size: 10, color: '#f59e0b' } },
+      { x: '17/40', y: 84, text: 'Root s\u2080', showarrow: false, font: { size: 10.5, color: '#7e75ff' } }
+    ],
+    hoverlabel: { bgcolor: t.surface, bordercolor: t.border, font: { color: t.textPrimary } }
+  };
+  Plotly.react('mirror-chart', [trace], layout, { responsive: true, displayModeBar: 'hover', displaylogo: false, toImageButtonOptions: { format: 'png', scale: 2 } });
+}
+
+function renderPairTable() {
+  const q = document.getElementById('pair-search').value.trim().toLowerCase();
+  const rows = V9_DATA.pairs.filter(p => {
+    if (activePairFilter === 'bubble' && !p[4]) return false;
+    if (activePairFilter === 'root' && !p[7]) return false;
+    if (activePairFilter === 'half' && p[3] !== 20) return false;
+    if (activePhiNumFilter !== null && p[3] !== activePhiNumFilter) return false;
+    if (q) {
+      const fA = NUM_TO_FRAC[p[3]];
+      const s = `${p[0]} ${p[1]} ${p[2]} ${fA} ${NUM_TO_FRAC[40-p[3]]}`.toLowerCase();
+      if (!s.includes(q)) return false;
+    }
+    return true;
+  });
+
+  document.getElementById('pair-count-meta').textContent = `Showing ${rows.length} of 363 pairs`;
+  const tbody = document.getElementById('pair-tbody');
+  const shown = rows.slice(0, 120);
+  tbody.innerHTML = shown.map(p => {
+    const fA = NUM_TO_FRAC[p[3]], fB = NUM_TO_FRAC[40 - p[3]];
+    const note = p[7] ? '<span class="pill" style="background:var(--color-primary-container);color:var(--color-primary);">Blank-Page Root</span>' :
+                 (p[4] ? '<span class="pill" style="background:rgba(245,158,11,0.18);color:#d97706;">m=2 Bubble Pair</span>' : '');
+    return `<tr><td>#${p[0]}</td><td>s${p[1]}</td><td>s${p[2]}</td><td>${fA}</td><td>${fB}</td><td>${p[4] ? 'True' : 'False'}</td><td>(${p[5]}, ${p[6]})</td><td>${note}</td></tr>`;
+  }).join('') + (rows.length > 120 ? `<tr><td colspan="8" style="text-align:center;color:var(--color-text-muted);font-family:var(--font-family);">Showing first 120 of ${rows.length} matching pairs (refine filter or inspect v9_726_mirror_pairs.csv)</td></tr>` : '');
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('[data-preset]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const k = btn.dataset.preset;
+      if (k === 'zero') stateVec = [0,0,0,0,0,0,0,0,0,0,0,0];
+      else if (k === 'p22') stateVec = [0,0,0,0,1,0,0,0,0,0,0,0];
+      else if (k === 'cex') stateVec = [0,0,0,0,0,1,0,0,0,0,0,0];
+      else if (k === 'shift') stateVec = [0,0,0,0,0,0,0,1,0,0,0,0];
+      else if (k === 'rand_v10') {
+        stateVec = Array.from({length: 12}, () => Math.random() < 0.5 ? 1 : 0);
+        stateVec[5] = 0; stateVec[8] = stateVec[7];
+      } else if (k === 'rand_frac') {
+        stateVec = Array.from({length: 12}, () => Math.random() < 0.5 ? 1 : 0);
+        stateVec[5] = 1;
+      }
+      renderSimulator();
+    });
+  });
+
+  document.querySelectorAll('[data-pfilter]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activePairFilter = btn.dataset.pfilter;
+      activePhiNumFilter = null;
+      document.querySelectorAll('[data-pfilter]').forEach(b => b.classList.toggle('selected', b === btn));
+      if (btn.dataset.aswSegment) window.aswSegments?.select([btn.dataset.aswSegment]);
+      renderPairTable();
+    });
+  });
+
+  document.getElementById('pair-search').addEventListener('input', renderPairTable);
+
+  renderSimulator();
+  renderMirrorChart();
+  renderPairTable();
+
+  const chartEl = document.getElementById('mirror-chart');
+  const FRAC_TO_NUM = {'0':0,'1/4':10,'3/8':15,'2/5':16,'17/40':17,'9/20':18,'1/2':20,'11/20':18,'23/40':17,'3/5':16,'5/8':15,'3/4':10,'1':0};
+  chartEl.on('plotly_click', (ev) => {
+    const lbl = ev.points?.[0]?.x;
+    if (lbl && FRAC_TO_NUM[lbl] !== undefined) {
+      activePairFilter = 'all';
+      activePhiNumFilter = FRAC_TO_NUM[lbl];
+      document.querySelectorAll('[data-pfilter]').forEach(b => b.classList.remove('selected'));
+      renderPairTable();
+    }
+  });
+
+  window.addEventListener('asw:theme_change', () => { renderOrbitSVG(); renderMirrorChart(); });
+  window.aswSegments?.onHighlight((ids) => {
+    if (!ids || !ids.length) return;
+    const id = ids[0];
+    const map = { phi_0: 0, phi_1_4: 10, phi_3_8: 15, phi_2_5: 16, phi_17_40: 17, phi_9_20: 18, phi_1_2: 20 };
+    if (id === 'root_pair') { activePairFilter = 'root'; activePhiNumFilter = null; renderPairTable(); }
+    else if (map[id] !== undefined) { activePairFilter = 'all'; activePhiNumFilter = map[id]; renderPairTable(); }
+  });
+});
+</script>
+</body>
+</html>

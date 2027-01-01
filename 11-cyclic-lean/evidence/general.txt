@@ -1,0 +1,402 @@
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e  lean-toolchain
+c6f0d94127a815b08fbfcb2015af6bae7ac53b1613675f99915ebd639b3f8021  Control.lean
+6c21e011518992d23347d3a1c484ce076532ade9121ac0975a384f0dcf37a893  Drop.lean
+19b7e78593d8765fc854784420c483548b2880e34748b4a80ede6c476639abaf  High.lean
+4fe9a146507216391bb69cd429fd418bee298fe8b5ade6bbbd7d8618748bf49d  Settlement.lean
+feb3e292e3f55d33d3680f9ff776dcb26a26dbaac11328ed4b3922a2d499aa6a  Bands.lean
+d76d94d856ec6ff90b53390c913b728599ada72a6a1a81b3e7e6e1faf4dda59f  Pulses.lean
+30da040b169cd365f7b71df37622b7aea37dd1d0bb43c0ba824c9fb431016cde  Reach.lean
+fb40a65c2b29d56f601c0aa0f95a3ddbbe08d24d6363b6ce0562e9b18ada76d4  Lift.lean
+8f0dbaebeac2be335b7d19c0e0394778134a89af090eb8caea3ffc210f29086c  Seed.lean
+85c2a494ea0d5ad5ac89524e62349a0d8c3c8f2e52d348e1b0687aee52cf3bd3  Project.lean
+996b5d9cba38d65b3d96b9a15d71bdaf7c4f571d04940274f8ccf0cb94a00e67  Align.lean
+46bef31f59b113ff64b65c3c976f4868321127a09ff70848387f335754843107  Canonical.lean
+b813dc59a8a1f6b70f270f11c2b1ae6a3ac07bdba667a0e95916f7a4b5790a55  Synth.lean
+1f7ea2580c7bf78c0034c1e8388ba0db15b6994adec1b1c890b6d860b178b401  Direct.lean
+6fe57419c83f91d9b23206a18ed9b496e7c55e0bb641ab8cdc103026f068ddda  Kernel.lean
+d4959a70bfeba4cea146a13cfa68c5e319d595af2539c9202986df20447f56ff  Interval.lean
+72c5f34d3bf144fc2349d64409ec2d211d7ade7e7ae435d6da38806d3fce37af  Dual.lean
+536b02f2a1e6a85efe7dc96d6298af024bdb4029b18921c4ed307d22bd5a23a3  Realize.lean
+a0cadcfd386c3a0af22481a56bb2ec02ad560886a495384295ac04a35be46eeb  Two.lean
+5b2af4ca59f847627996fb171ef8a8c9125312961d04bcb1633572fd26102387  Cyclic.lean
+b5973c58d6667d0315438f9b880cb76adf7e43bf4ebe3dda4c4c6697cf59415f  Cylinders.lean
+0de95549228e4debf5394802797519f32796322d5220663ef0d80cce278f5091  general.roots
+replaying Control
+replaying Drop
+replaying High
+replaying Settlement
+replaying Bands
+replaying Pulses
+replaying Reach
+replaying Lift
+replaying Seed
+replaying Project
+replaying Align
+replaying Canonical
+replaying Synth
+replaying Direct
+replaying Kernel
+replaying Interval
+replaying Dual
+replaying Realize
+replaying Two
+replaying Cyclic
+replaying Cylinders
+Gasket.gate_commutator {n : Nat} (i j k : Fin n) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (x : Gasket.Vec n) :
+  Gasket.gate j k (Gasket.gate i j (Gasket.gate j k (Gasket.gate i j x))) = Gasket.gate i k x
+'Gasket.gate_commutator' depends on axioms: [propext, Quot.sound]
+Gasket.control {n : Nat} (hn : 3 ≤ n) (R : Gasket.Vec n → Gasket.Vec n → Prop) (hrefl : ∀ (x : Gasket.Vec n), R x x)
+  (htrans : ∀ (x y z : Gasket.Vec n), R x y → R y z → R x z)
+  (h₂ : ∀ (x : Gasket.Vec n) (i j : Fin n), ↑j = (↑i + 2) % n → R x (Gasket.gate i j x))
+  (h₃ : 4 ≤ n → ∀ (x : Gasket.Vec n) (i j : Fin n), ↑j = (↑i + 3) % n → R x (Gasket.gate i j x)) (x y : Gasket.Vec n)
+  (hx : x ≠ fun x => false) (hy : y ≠ fun x => false) : R x y
+'Gasket.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.control_odd {n : Nat} (_hn : 3 ≤ n) (R : Gasket.Vec n → Gasket.Vec n → Prop)
+  (hrefl : ∀ (x : Gasket.Vec n), R x x) (htrans : ∀ (x y z : Gasket.Vec n), R x y → R y z → R x z)
+  (h₂ : ∀ (x : Gasket.Vec n) (i j : Fin n), ↑j = (↑i + 2) % n → R x (Gasket.gate i j x)) (hodd : n % 2 = 1)
+  (x y : Gasket.Vec n) (hx : x ≠ fun x => false) (hy : y ≠ fun x => false) : R x y
+'Gasket.control_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.rankDrop {n : Nat} (hn : 2 ≤ n) (F : (Fin n → Bool) → Fin n → Bool) (t : (Fin n → Bool) → Bool)
+  (hF : ∀ (x y : Fin n → Bool) (i : Fin n), F (fun j => x j ^^ y j) i = (F x i ^^ F y i))
+  (ht : ∀ (x y : Fin n → Bool), (t fun j => x j ^^ y j) = (t x ^^ t y)) (hne : ∃ x, t x = true) :
+  ∃ x, (x ≠ fun x => false) ∧ ∃ r b, ∀ (i : Fin n), F x i = (t x && (decide (↑r < ↑i) ^^ b))
+'Gasket.rankDrop' depends on axioms: [propext, Quot.sound]
+Gasket.High.collapse_0011 {D : Nat} {s₀ s₁ s₂ s₃ s₄ : Gasket.High.State} (ht : Gasket.High.Face.t ∈ s₀.axes)
+  (a₁ : Gasket.High.Sweep s₀ (List.replicate D false) s₁) (a₂ : Gasket.High.Sweep s₁ (List.replicate D false) s₂)
+  (a₃ : Gasket.High.Sweep s₂ (List.replicate D true) s₃) (a₄ : Gasket.High.Sweep s₃ (List.replicate D true) s₄) :
+  s₄ = { wait := 0, axes := List.replicate D Gasket.High.Face.t }
+'Gasket.High.collapse_0011' depends on axioms: [propext, Quot.sound]
+Gasket.High.unique_padded_trace {s : Gasket.High.State} (hs : Gasket.High.Ready s) (words : List (List Bool))
+  (hw : ∀ (ds : List Bool), ds ∈ words → ds.length = s.axes.length) :
+  ∃ hist,
+    Gasket.High.Trace s (words ++ Gasket.High.padding s.axes.length) hist
+        { wait := 0, axes := List.replicate s.axes.length Gasket.High.Face.t } ∧
+      Gasket.High.Unbroken s (words ++ Gasket.High.padding s.axes.length) hist
+          { wait := 0, axes := List.replicate s.axes.length Gasket.High.Face.t } ∧
+        ∀ (hist' : List Gasket.High.State) (last' : Gasket.High.State),
+          Gasket.High.Trace s (words ++ Gasket.High.padding s.axes.length) hist' last' →
+            hist' = hist ∧ last' = { wait := 0, axes := List.replicate s.axes.length Gasket.High.Face.t }
+'Gasket.High.unique_padded_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Settlement.Lift.padded {n : Nat} {I L : Type} {M : Gasket.Settlement.Model n I L}
+  {enc : Gasket.High.State → Gasket.Settlement.Space I} (h : Gasket.Settlement.Lift M enc)
+  (w : Gasket.Settlement.Word n) (x : Gasket.Settlement.Space I) (hx : M.project x = Gasket.Settlement.nilv) :
+  Gasket.Settlement.run M.step (w ++ Gasket.Settlement.finish) x = Gasket.Settlement.nilv ∨
+    Gasket.Settlement.run M.step (w ++ Gasket.Settlement.finish) x = M.z
+'Gasket.Settlement.Lift.padded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Settlement.Lift.readyHit {n : Nat} {I L : Type} {M : Gasket.Settlement.Model n I L}
+  {enc : Gasket.High.State → Gasket.Settlement.Space I} {s : Gasket.High.State} (h : Gasket.Settlement.Lift M enc)
+  (hs : Gasket.High.Ready s) (len : s.axes.length = n) (w : Gasket.Settlement.Word n) :
+  Gasket.Settlement.run M.step (w ++ Gasket.Settlement.finish) (enc s) = M.z
+'Gasket.Settlement.Lift.readyHit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Settlement.dropWord {n : Nat} {I L : Type} {M : Gasket.Settlement.Model n I L} (hn : 2 ≤ n)
+  (h : Gasket.Settlement.LowLaws M) :
+  ∃ w x,
+    x ≠ Gasket.Settlement.nilv ∧
+      Gasket.Settlement.run M.qstep w (M.C x) = Gasket.Settlement.nilv ∧
+        ∀ (y : Gasket.Vec n), ∃ z, Gasket.Settlement.run M.qstep w (M.C y) = M.C z
+'Gasket.Settlement.dropWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Settlement.quotientWord {n : Nat} {I L : Type} {M : Gasket.Settlement.Model n I L} (hn : 3 ≤ n)
+  (h : Gasket.Settlement.LowLaws M) (g : Gasket.Settlement.Gates M) :
+  ∃ w, ∀ (s : Gasket.Settlement.Space L), Gasket.Settlement.run M.qstep w s = Gasket.Settlement.nilv
+'Gasket.Settlement.quotientWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Settlement.twoOutcomes {n : Nat} {I L : Type} {M : Gasket.Settlement.Model n I L} (hn : 3 ≤ n)
+  (h : Gasket.Settlement.LowLaws M) (g : Gasket.Settlement.Gates M) (c : Gasket.Settlement.Cleanup M)
+  {enc : Gasket.High.State → Gasket.Settlement.Space I} (seed : Gasket.Settlement.Seed M enc)
+  (live : Gasket.Settlement.Protected M enc) :
+  ∃ w,
+    Gasket.Settlement.Settled M w ∧
+      Gasket.Settlement.FromFrame M w Gasket.Settlement.nilv ∧
+        Gasket.Settlement.FromFrame M w M.z ∧ M.z ≠ Gasket.Settlement.nilv
+'Gasket.Settlement.twoOutcomes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Bands.reduction {n : Nat} {I L : Type} {M : Gasket.Settlement.Model n I L} {B : Gasket.Bands.Atom n L}
+  (h : Gasket.Bands.Basis M B) (hn : 2 ≤ n) (s : Gasket.Settlement.Space L) :
+  ∃ x b, Gasket.Settlement.run M.qstep Gasket.Settlement.zeros s = M.band x b
+'Gasket.Bands.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Bands.pulseH {n : Nat} {I L : Type} {M : Gasket.Settlement.Model n I L} {B : Gasket.Bands.Atom n L}
+  (h : Gasket.Bands.Basis M B) (hn : 2 ≤ n) (r : Fin n) :
+  Gasket.Settlement.run M.qstep [Gasket.Settlement.unit r, Gasket.Settlement.nilv, Gasket.Settlement.nilv] M.H =
+    M.C (Gasket.Settlement.after r)
+'Gasket.Bands.pulseH' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Bands.laws {n : Nat} {I L : Type} {M : Gasket.Settlement.Model n I L} {B : Gasket.Bands.Atom n L} (hn : 2 ≤ n)
+  (h : Gasket.Bands.Basis M B) : Gasket.Settlement.LowLaws M
+'Gasket.Bands.laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Pulses.pair_paths {n : Nat} (a b c : Fin n) (ab : a ≠ b) (ac : a ≠ c) (bc : b ≠ c) (k : Fin n) :
+  Gasket.Pulses.paths (Gasket.Pulses.pair a b c) k Gasket.Settlement.nilv = Gasket.gate a c (Gasket.Settlement.unit k)
+'Gasket.Pulses.pair_paths' depends on axioms: [propext, Quot.sound]
+Gasket.Pulses.triple_paths {n : Nat} (a b c d : Fin n) (ab : a ≠ b) (ac : a ≠ c) (ad : a ≠ d) (bc : b ≠ c) (bd : b ≠ d)
+  (cd : c ≠ d) (k : Fin n) :
+  Gasket.Pulses.paths (Gasket.Pulses.triple a b c d) k Gasket.Settlement.nilv =
+    Gasket.Pulses.extra a b c d (Gasket.Settlement.unit k)
+'Gasket.Pulses.triple_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.SeedProof.Raw.axis_tensor {n : Nat} (j : Nat) (hj : j < n) (b : Bool) (k : Nat) (x : Gasket.SeedProof.Faces) :
+  Gasket.SeedProof.Raw.axis n j b (Gasket.SeedProof.E (Gasket.SeedProof.Raw.tensor n) n k x) =
+    Gasket.SeedProof.walk n (fun x => b) (Gasket.SeedProof.E (Gasket.SeedProof.Raw.tensor n) n) 1 j k x
+'Gasket.SeedProof.Raw.axis_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.SeedProof.Raw.fixes {n : Nat} (e : Gasket.Vec n) :
+  Gasket.SeedProof.Raw.sweep e (Gasket.SeedProof.Raw.corner n) = Gasket.SeedProof.Raw.corner n
+'Gasket.SeedProof.Raw.fixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.SeedProof.seed_word {n : Nat} {I L : Type} {M : Gasket.Settlement.Model n I L}
+  {enc : Gasket.High.State → Gasket.Settlement.Space I} (R : Gasket.SeedProof.Rules M enc) (hn : 1 < n) :
+  ∃ y u,
+    Gasket.SeedProof.Tail M u ∧
+      Gasket.SeedProof.pad M (M.step Gasket.Settlement.allv (Gasket.SeedProof.E enc n 1 fun x => Gasket.High.Face.a)) =
+        Gasket.Settlement.add (M.K y) (Gasket.Settlement.add (enc (Gasket.SeedProof.live n)) u)
+'Gasket.SeedProof.seed_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.SeedProof.padded_basis {n : Nat} {I L : Type} {M : Gasket.Settlement.Model n I L}
+  {enc : Gasket.High.State → Gasket.Settlement.Space I} (R : Gasket.SeedProof.Rules M enc) (h : Fin n)
+  (w : Gasket.Settlement.Word n) (off : ∀ (e : Gasket.Vec n), e ∈ w → e h = false) (i : Fin n) :
+  ∃ y, Gasket.Settlement.run M.step (w ++ Gasket.SeedProof.threeZeros) (M.K (Gasket.Settlement.unit i)) = M.K y
+'Gasket.SeedProof.padded_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Project.raw_act {n : Nat} {J L : Type} {M : Gasket.Settlement.Model n J L} (R : Gasket.Pulses.Axis M)
+  (P : Gasket.Settlement.Space (Gasket.SeedProof.Raw.Coord n) → Gasket.Settlement.Space L)
+  (lin : Gasket.Settlement.Linear P)
+  (proj :
+    ∀ (i : Fin n) (x : Gasket.SeedProof.Faces),
+      P (Gasket.SeedProof.E (Gasket.SeedProof.Raw.tensor n) n (Gasket.SeedProof.inc n ↑i) x) =
+        if ∀ (j : Fin n), x ↑j ≠ Gasket.High.Face.t then R.atom i fun j => decide (x ↑j = Gasket.High.Face.v)
+        else Gasket.Settlement.nilv)
+  (e : Gasket.Vec n) (i : Fin n) (x : Gasket.SeedProof.Faces) :
+  P
+      (Gasket.SeedProof.Raw.sweep e
+        (Gasket.SeedProof.E (Gasket.SeedProof.Raw.tensor n) n (Gasket.SeedProof.inc n ↑i) x)) =
+    Gasket.Pulses.act R
+      (List.map (fun j => { src := Gasket.SeedProof.Raw.pred j, dst := j, bit := e j }) (List.finRange n))
+      (P (Gasket.SeedProof.E (Gasket.SeedProof.Raw.tensor n) n (Gasket.SeedProof.inc n ↑i) x))
+'Gasket.Project.raw_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Align.laws {n : Nat} {I L : Type} {M : Gasket.Settlement.Model n I L}
+  {enc : Gasket.High.State → Gasket.Settlement.Space I} (hn : 3 ≤ n) (H : Gasket.SeedProof.Rules M enc)
+  {R : Gasket.Pulses.Axis M} (Q : Gasket.Align.Compatible R) : Gasket.Pulses.LocalLaws M
+'Gasket.Align.laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Align.gates {n : Nat} {I L : Type} {M : Gasket.Settlement.Model n I L}
+  {enc : Gasket.High.State → Gasket.Settlement.Space I} (hn : 3 ≤ n) (H : Gasket.SeedProof.Rules M enc)
+  {R : Gasket.Pulses.Axis M} (Q : Gasket.Align.Compatible R) (low : Gasket.Settlement.LowLaws M) :
+  Gasket.Settlement.Gates M
+'Gasket.Align.gates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Canonical.step_atom {n : Nat} (v : Gasket.Pulses.Visit n) (k : Fin n) (x : Gasket.Vec n) :
+  Gasket.Canonical.step v (Gasket.Canonical.atom k x) =
+    Gasket.Settlement.add (Gasket.Canonical.atom k (Gasket.Pulses.write x v.dst v.bit))
+      (if k = v.src ∧ x v.dst ≠ v.bit then Gasket.Canonical.atom v.dst x else Gasket.Settlement.nilv)
+'Gasket.Canonical.step_atom' depends on axioms: [propext, Quot.sound]
+Gasket.Canonical.independent {n : Nat} {I : Type} {M : Gasket.Settlement.Model n I (Gasket.Canonical.Coord n)}
+  (C : M.C = Gasket.Canonical.constants) (H : M.H = Gasket.Canonical.circ n) (hn : 0 < n) (x y : Gasket.Vec n)
+  (b c : Bool) : M.band x b = M.band y c → x = y ∧ b = c
+'Gasket.Canonical.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Synth.span {n : Nat} (P : Gasket.Settlement.Space (Gasket.SeedProof.Raw.Coord n) → Prop)
+  (zero : P Gasket.Settlement.nilv)
+  (additive :
+    ∀ (x y : Gasket.Settlement.Space (Gasket.SeedProof.Raw.Coord n)), P x → P y → P (Gasket.Settlement.add x y))
+  (atom :
+    ∀ (k : Nat), k < n → ∀ (x : Gasket.SeedProof.Faces), P (Gasket.SeedProof.E (Gasket.SeedProof.Raw.tensor n) n k x))
+  (s : Gasket.Settlement.Space (Gasket.SeedProof.Raw.Coord n)) : P s
+'Gasket.Synth.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Direct.cleanup {n : Nat} {I L : Type} {M : Gasket.Settlement.Model n I L}
+  {enc : Gasket.High.State → Gasket.Settlement.Space I} (R : Gasket.SeedProof.Rules M enc)
+  (corner : enc (Gasket.Settlement.pole n) = M.z)
+  (kernel :
+    ∀ (x : Gasket.Settlement.Space I),
+      M.project x = Gasket.Settlement.nilv →
+        ∃ xs,
+          (∀ (s : Gasket.High.State), s ∈ xs → Gasket.Settlement.Mixed n s) ∧ x = Gasket.Settlement.xorList enc xs) :
+  Gasket.Settlement.Cleanup M
+'Gasket.Direct.cleanup' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Direct.protect {n : Nat} {I L : Type} {M : Gasket.Settlement.Model n I L}
+  {enc : Gasket.High.State → Gasket.Settlement.Space I} (R : Gasket.SeedProof.Rules M enc)
+  (corner : enc (Gasket.Settlement.pole n) = M.z) : Gasket.Settlement.Protected M enc
+'Gasket.Direct.protect' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Kernel.kernel_iff {n : Nat} [DecidableEq (Gasket.Kernel.Low n)]
+  (P : Gasket.Settlement.Space (Gasket.SeedProof.Raw.Coord n) → Gasket.Settlement.Space (Gasket.Kernel.Low n))
+  (lin : Gasket.Settlement.Linear P)
+  (proj :
+    ∀ (i : Fin n) (x : Gasket.SeedProof.Faces),
+      P (Gasket.SeedProof.E (Gasket.SeedProof.Raw.tensor n) n (Gasket.SeedProof.inc n ↑i) x) =
+        if ∀ (j : Fin n), x ↑j ≠ Gasket.High.Face.t then fun p =>
+          decide (p = (i, fun j => decide (x ↑j = Gasket.High.Face.v)))
+        else Gasket.Settlement.nilv)
+  (s : Gasket.Settlement.Space (Gasket.SeedProof.Raw.Coord n)) :
+  P s = Gasket.Settlement.nilv ↔
+    ∃ xs,
+      (∀ (a : Gasket.High.State), a ∈ xs → Gasket.Settlement.Mixed n a) ∧
+        s = Gasket.Settlement.xorList (Gasket.SeedProof.Raw.tensor n) xs
+'Gasket.Kernel.kernel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Kernel.project_section {n : Nat} [DecidableEq (Gasket.Kernel.Low n)]
+  (P : Gasket.Settlement.Space (Gasket.SeedProof.Raw.Coord n) → Gasket.Settlement.Space (Gasket.Kernel.Low n))
+  (lin : Gasket.Settlement.Linear P)
+  (proj :
+    ∀ (i : Fin n) (x : Gasket.SeedProof.Faces),
+      P (Gasket.SeedProof.E (Gasket.SeedProof.Raw.tensor n) n (Gasket.SeedProof.inc n ↑i) x) =
+        if ∀ (j : Fin n), x ↑j ≠ Gasket.High.Face.t then fun p =>
+          decide (p = (i, fun j => decide (x ↑j = Gasket.High.Face.v)))
+        else Gasket.Settlement.nilv)
+  (q : Gasket.Settlement.Space (Gasket.Kernel.Low n)) : P (Gasket.Kernel.sectionMap n q) = q
+'Gasket.Kernel.project_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Interval.sweep {n : Nat} {I L : Type} {M : Gasket.Settlement.Model n I L} (R : Gasket.Pulses.Axis M) (i : Fin n)
+  (v d : Gasket.Vec n) :
+  Gasket.Pulses.act R (Gasket.Align.sweep d) (R.atom i v) =
+    Gasket.Settlement.add (R.atom i d) (Gasket.Bands.total (Gasket.Bands.extra R.atom i v d))
+'Gasket.Interval.sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Dual.proj {n : Nat} (i : Fin n) (x : Gasket.SeedProof.Faces) :
+  Gasket.Dual.project (Gasket.SeedProof.E (Gasket.SeedProof.Raw.tensor n) n (Gasket.SeedProof.inc n ↑i) x) =
+    if ∀ (j : Fin n), x ↑j ≠ Gasket.High.Face.t then Gasket.Canonical.atom i fun j => decide (x ↑j = Gasket.High.Face.v)
+    else Gasket.Settlement.nilv
+'Gasket.Dual.proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Cyclic.factor {n : Nat} (P : Gasket.Cyclic.Projection n) (h : 0 < n) (d : Gasket.Vec n)
+  (s : Gasket.Cyclic.Full n) :
+  P.map (Gasket.SeedProof.Raw.sweep d s) =
+    Gasket.Pulses.act (Gasket.Cyclic.elementary P h) (Gasket.Align.sweep d) (P.map s)
+'Gasket.Cyclic.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Cyclic.cleanup {n : Nat} (P : Gasket.Cyclic.Projection n) (h : 0 < n) :
+  Gasket.Settlement.Cleanup (Gasket.Cyclic.model P h)
+'Gasket.Cyclic.cleanup' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Two.functional (s : Gasket.Settlement.Space (Gasket.SeedProof.Raw.Coord 2)) :
+  Gasket.Settlement.run Gasket.SeedProof.Raw.sweep Gasket.Two.word s =
+    Gasket.Two.read (Gasket.Two.last (Gasket.Two.coefficient (Gasket.Two.tab s)))
+'Gasket.Two.functional' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Two.main :
+  ∃ w,
+    (∀ (s : Gasket.Settlement.Space (Gasket.SeedProof.Raw.Coord 2)),
+        Gasket.Settlement.run Gasket.SeedProof.Raw.sweep w s = Gasket.Settlement.nilv ∨
+          Gasket.Settlement.run Gasket.SeedProof.Raw.sweep w s = Gasket.SeedProof.Raw.corner 2) ∧
+      (∃ p,
+          Gasket.Settlement.run Gasket.SeedProof.Raw.sweep (p ++ w)
+              (Gasket.SeedProof.Raw.constants Gasket.Settlement.allv) =
+            Gasket.Settlement.nilv) ∧
+        ∃ p,
+          Gasket.Settlement.run Gasket.SeedProof.Raw.sweep (p ++ w)
+              (Gasket.SeedProof.Raw.constants Gasket.Settlement.allv) =
+            Gasket.SeedProof.Raw.corner 2
+'Gasket.Two.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Cyclic.corner_coordinate {n : Nat} (j : Fin n) (y : Fin n → Gasket.SeedProof.Raw.Order) :
+  Gasket.SeedProof.Raw.corner n (j, y) = decide (↑j = 0 ∧ ∀ (i : Fin n), y i = Gasket.SeedProof.Raw.Order.two)
+'Gasket.Cyclic.corner_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Cyclic.reachConstants {n : Nat} (hn : 3 ≤ n) (x y : Gasket.Vec n) (hx : x ≠ Gasket.Settlement.nilv)
+  (hy : y ≠ Gasket.Settlement.nilv) :
+  ∃ p,
+    Gasket.Settlement.run Gasket.SeedProof.Raw.sweep p (Gasket.SeedProof.Raw.constants x) =
+        Gasket.SeedProof.Raw.constants y ∧
+      ∀ (u : Gasket.Vec n),
+        ∃ v,
+          Gasket.Settlement.run Gasket.SeedProof.Raw.sweep p (Gasket.SeedProof.Raw.constants u) =
+            Gasket.SeedProof.Raw.constants v
+'Gasket.Cyclic.reachConstants' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Cyclic.settlingReachability {n : Nat} (hn : 2 ≤ n) :
+  ∃ w,
+    (∀ (s : Gasket.Settlement.Space (Gasket.SeedProof.Raw.Coord n)),
+        Gasket.Settlement.run Gasket.SeedProof.Raw.sweep w s = Gasket.Settlement.nilv ∨
+          Gasket.Settlement.run Gasket.SeedProof.Raw.sweep w s = Gasket.SeedProof.Raw.corner n) ∧
+      (∃ p,
+          Gasket.Settlement.run Gasket.SeedProof.Raw.sweep (p ++ w)
+              (Gasket.SeedProof.Raw.constants Gasket.Settlement.allv) =
+            Gasket.Settlement.nilv) ∧
+        ∃ p,
+          Gasket.Settlement.run Gasket.SeedProof.Raw.sweep (p ++ w)
+              (Gasket.SeedProof.Raw.constants Gasket.Settlement.allv) =
+            Gasket.SeedProof.Raw.corner n
+'Gasket.Cyclic.settlingReachability' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Cyclic.permanent {n : Nat} (hn : 2 ≤ n) :
+  ∃ w p q,
+    List.length p = List.length q ∧
+      p ≠ q ∧
+        Gasket.SeedProof.Raw.corner n ≠ Gasket.Settlement.nilv ∧
+          (∀ (y : Gasket.Settlement.Space (Gasket.SeedProof.Raw.Coord n)),
+              (∃ x, Gasket.Settlement.run Gasket.SeedProof.Raw.sweep w x = y) ↔
+                y = Gasket.Settlement.nilv ∨ y = Gasket.SeedProof.Raw.corner n) ∧
+            (∀ (s : Gasket.Settlement.Space (Gasket.SeedProof.Raw.Coord n)) (u : Gasket.Settlement.Word n),
+                Gasket.Settlement.run Gasket.SeedProof.Raw.sweep (w ++ u) s =
+                  Gasket.Settlement.run Gasket.SeedProof.Raw.sweep w s) ∧
+              (∀ (u : Gasket.Settlement.Word n),
+                  Gasket.Settlement.run Gasket.SeedProof.Raw.sweep (p ++ w ++ u)
+                      (Gasket.SeedProof.Raw.constants Gasket.Settlement.allv) =
+                    Gasket.Settlement.nilv) ∧
+                ∀ (u : Gasket.Settlement.Word n),
+                  Gasket.Settlement.run Gasket.SeedProof.Raw.sweep (q ++ w ++ u)
+                      (Gasket.SeedProof.Raw.constants Gasket.Settlement.allv) =
+                    Gasket.SeedProof.Raw.corner n
+'Gasket.Cyclic.permanent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Cylinders.complete {n : Nat} (x : Gasket.Settlement.Word n) (k : Nat) :
+  x ∈ Gasket.Cylinders.words n k ↔ List.length x = k
+'Gasket.Cylinders.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Cylinders.unique (n k : Nat) : (Gasket.Cylinders.words n k).Nodup
+'Gasket.Cylinders.unique' depends on axioms: [propext, Quot.sound]
+Gasket.Cylinders.card (n k : Nat) : (Gasket.Cylinders.words n k).length = (2 ^ n) ^ k
+'Gasket.Cylinders.card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Cylinders.counts {n : Nat} (hn : 2 ≤ n) :
+  ∃ l,
+    0 < l ∧
+      2 ≤ (2 ^ n) ^ l ∧
+        (∀ (k : Nat), (Gasket.Cylinders.words n (l * k)).length = ((2 ^ n) ^ l) ^ k) ∧
+          (∀ (k : Nat) (x : Gasket.Cyclic.Full n),
+              Gasket.Cylinders.count (l * k) x Gasket.Cylinders.pending ≤ ((2 ^ n) ^ l - 2) ^ k) ∧
+            (∀ (k : Nat),
+                ((2 ^ n) ^ l) ^ k ≤
+                  Gasket.Cylinders.count (l * (k + 1)) (Gasket.SeedProof.Raw.constants Gasket.Settlement.allv) fun s =>
+                    s = Gasket.Settlement.nilv) ∧
+              ∀ (k : Nat),
+                ((2 ^ n) ^ l) ^ k ≤
+                  Gasket.Cylinders.count (l * (k + 1)) (Gasket.SeedProof.Raw.constants Gasket.Settlement.allv) fun s =>
+                    s = Gasket.SeedProof.Raw.corner n
+'Gasket.Cylinders.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Export SHA256 9ef66840e89aae6840e82043d9626918afe997b184c8d3667afc59bd2e91ae5e
+44 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Gasket.Align.gates
+Gasket.Align.laws
+Gasket.Bands.laws
+Gasket.Bands.pulseH
+Gasket.Bands.reduction
+Gasket.Canonical.independent
+Gasket.Canonical.step_atom
+Gasket.Cyclic.cleanup
+Gasket.Cyclic.corner_coordinate
+Gasket.Cyclic.factor
+Gasket.Cyclic.permanent
+Gasket.Cyclic.reachConstants
+Gasket.Cyclic.settlingReachability
+Gasket.Cylinders.card
+Gasket.Cylinders.complete
+Gasket.Cylinders.counts
+Gasket.Cylinders.unique
+Gasket.Direct.cleanup
+Gasket.Direct.protect
+Gasket.Dual.proj
+Gasket.High.collapse_0011
+Gasket.High.unique_padded_trace
+Gasket.Interval.sweep
+Gasket.Kernel.kernel_iff
+Gasket.Kernel.project_section
+Gasket.Project.raw_act
+Gasket.Pulses.pair_paths
+Gasket.Pulses.triple_paths
+Gasket.SeedProof.Raw.axis_tensor
+Gasket.SeedProof.Raw.fixes
+Gasket.SeedProof.padded_basis
+Gasket.SeedProof.seed_word
+Gasket.Settlement.Lift.padded
+Gasket.Settlement.Lift.readyHit
+Gasket.Settlement.dropWord
+Gasket.Settlement.quotientWord
+Gasket.Settlement.twoOutcomes
+Gasket.Synth.span
+Gasket.Two.functional
+Gasket.Two.main
+Gasket.control
+Gasket.control_odd
+Gasket.gate_commutator
+Gasket.rankDrop
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+checked 4900 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: stats: phases: parse 0.1s (index 0.0s), check 3.0s
+con-leche: stats: check (one worker): 3.045s wall, 1 worker, 4904 records, busy 3.043s (99.9%)
+con-leche: accepted 4903 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: accepted 4903 declarations (--verified)
+con-ron exit 0

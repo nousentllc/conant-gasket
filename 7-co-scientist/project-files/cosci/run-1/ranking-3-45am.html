@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="asw-viz-live">
+<title>Abstract &amp; Intersectional Structure of the Conant Gasket</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #fff;
+  color: #5e5e5e;
+  font: 14px/20px "Google Sans Text", "Google Sans", Roboto, system-ui, -apple-system,
+    "Segoe UI", Arial, sans-serif;
+}
+main { max-width: 960px; margin: 0 auto; padding: 24px; }
+.head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+h1 { margin: 0; color: #1b1b1b; font-size: 22px; line-height: 28px; font-weight: 500; }
+h1, .card-title, .summary, .card-field, .insights-summary { overflow-wrap: anywhere; }
+.chip {
+  background: #fef7e0; color: #7a5900; border-radius: 8px; padding: 2px 10px;
+  font-size: 12px; line-height: 20px;
+}
+.insights-wrap { margin: 16px 0 24px; }
+.warning-banner {
+  display: flex; align-items: center; gap: 10px; background: #fef7e0; color: #7a5900;
+  border: 1px solid #f5dd9d; border-bottom: 0; border-radius: 12px 12px 0 0;
+  padding: 10px 16px; font-size: 13px; line-height: 18px;
+}
+.warning-icon { flex-shrink: 0; }
+.insights { border: 1px solid #e3e3e3; border-radius: 12px; overflow: hidden; }
+.insights.has-warning { border-top-left-radius: 0; border-top-right-radius: 0; }
+.insights-toggle {
+  appearance: none; background: none; border: 0; width: 100%; padding: 14px 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  font: inherit; color: #1b1b1b; font-weight: 500; cursor: pointer; text-align: left;
+}
+.insights-title { display: flex; align-items: center; gap: 10px; }
+.insights-icon {
+  width: 28px; height: 28px; border-radius: 8px; background: #d3e3fd; color: #0b57d0;
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.insights-chevron { color: #5e5e5e; flex-shrink: 0; transition: transform 0.15s; }
+.insights-toggle[aria-expanded="false"] .insights-chevron { transform: rotate(180deg); }
+.insights-body { padding: 0 16px 16px; }
+.insights-summary { margin: 0 0 12px; color: #1b1b1b; }
+.metrics {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  border: 1px solid #e3e3e3; border-radius: 12px; overflow: hidden;
+}
+.tile { padding: 12px 16px; border-left: 1px solid #e3e3e3; }
+.tile:first-child { border-left: 0; }
+.tile-label { font-size: 12px; line-height: 16px; }
+.tile-value { margin-top: 4px; color: #0b57d0; font-size: 20px; line-height: 28px; }
+.tile-note { margin-top: 4px; font-size: 12px; line-height: 16px; }
+.tabs { display: flex; gap: 24px; border-bottom: 1px solid #e3e3e3; overflow-x: auto; }
+.tab {
+  appearance: none; background: none; border: 0; border-bottom: 3px solid transparent;
+  padding: 10px 2px; font: inherit; color: #8e8e8e; cursor: pointer; white-space: nowrap;
+}
+.tab[aria-selected="true"] { color: #1b1b1b; border-bottom-color: #0b57d0; font-weight: 500; }
+.panel { padding-top: 16px; }
+.card, .skeleton {
+  border: 1px solid #e3e3e3; border-radius: 12px; padding: 16px; margin-bottom: 12px;
+}
+.card { cursor: pointer; transition: border-color 0.15s, background-color 0.15s; }
+.card:hover { border-color: #c7c7c7; }
+.card[aria-pressed="true"] {
+  border-color: #0b57d0; background: #f8faff; box-shadow: 0 0 0 1px #0b57d0;
+}
+.title-link {
+  appearance: none; background: none; border: 0; padding: 0; font: inherit; color: #0b57d0;
+  text-align: left; text-decoration: underline; cursor: pointer;
+}
+.skeleton { border-style: dashed; }
+.card-title {
+  margin: 0; color: #1b1b1b; font-size: 14px; line-height: 20px; font-weight: 500;
+  display: flex; align-items: baseline;
+}
+.rank { color: #8e8e8e; margin-right: 6px; flex-shrink: 0; }
+.group {
+  margin: 24px 0 12px; color: #1b1b1b; font-size: 14px; line-height: 20px; font-weight: 500;
+}
+.summary, .card-field { margin: 8px 0 0; }
+.field-label { color: #1b1b1b; font-weight: 500; }
+.file-tile {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin: 12px 0 0; padding: 8px 12px; border: 1px solid #e3e3e3; border-radius: 8px;
+}
+.file-name {
+  min-width: 0; color: #1b1b1b; overflow: hidden; text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.file-open {
+  appearance: none; background: #fff; color: #0b57d0; border: 1px solid #c7c7c7;
+  border-radius: 16px; padding: 2px 12px; font: inherit; font-size: 12px;
+  line-height: 18px; font-weight: 500; cursor: pointer; flex-shrink: 0;
+}
+.file-open:hover { background: #edf2fc; border-color: #0b57d0; }
+.empty { margin: 8px 0 16px; color: #8e8e8e; }
+.note { margin: 8px 0 16px; }
+.bar { height: 10px; border-radius: 5px; background: #eee; margin: 8px 0; }
+.bar.short { width: 40%; }
+.bar.long { width: 85%; }
+@media (prefers-reduced-motion: no-preference) {
+  .bar { animation: pulse 1.6s ease-in-out infinite; }
+}
+@keyframes pulse { 50% { opacity: 0.5; } }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+<header class="head"><h1>Abstract &amp; Intersectional Structure of the Conant Gasket</h1></header>
+<div class="insights-wrap">
+<section class="insights">
+<button type="button" class="insights-toggle" data-insights-toggle aria-expanded="true" aria-controls="insights-body"><span class="insights-title"><span class="insights-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25L19 15z"/></svg></span>Agent Insights</span><svg class="insights-chevron" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z"/></svg></button>
+<div class="insights-body" id="insights-body">
+<div class="metrics">
+<div class="tile"><div class="tile-label">Sources analyzed</div><div class="tile-value">2295</div></div>
+<div class="tile"><div class="tile-label">Total ideas explored</div><div class="tile-value">25</div><div class="tile-note">Includes 1 abandoned before they were written up.</div></div>
+<div class="tile"><div class="tile-label">High potential ideas</div><div class="tile-value">7</div></div>
+<div class="tile"><div class="tile-label">Non-viable ideas</div><div class="tile-value">7</div></div>
+<div class="tile"><div class="tile-label">Eliminated ideas</div><div class="tile-value">0</div></div>
+<div class="tile"><div class="tile-label">Unscored ideas</div><div class="tile-value">10</div></div>
+</div>
+</div>
+</section>
+</div>
+<div class="tabs" role="tablist">
+<button type="button" class="tab" role="tab" id="tab-high-potential" data-tab="high-potential" aria-controls="panel-high-potential" aria-selected="true" tabindex="0">High potential ideas</button>
+<button type="button" class="tab" role="tab" id="tab-non-viable" data-tab="non-viable" aria-controls="panel-non-viable" aria-selected="false" tabindex="-1">Non-viable ideas</button>
+<button type="button" class="tab" role="tab" id="tab-eliminated" data-tab="eliminated" aria-controls="panel-eliminated" aria-selected="false" tabindex="-1">Eliminated ideas</button>
+<button type="button" class="tab" role="tab" id="tab-in-ranking" data-tab="in-ranking" aria-controls="panel-in-ranking" aria-selected="false" tabindex="-1">Unscored ideas (10)</button>
+</div>
+<section class="panel" role="tabpanel" id="panel-high-potential" data-panel="high-potential" aria-labelledby="tab-high-potential" tabindex="0">
+<article class="card" data-card="6893528887829987329" role="button" tabindex="0" aria-pressed="false"><h2 class="card-title"><span class="rank">#1</span><button type="button" class="title-link" data-report="high-potential/observability-submodules-and-cocycle-reduction-explain-the-1-5f8d1bfc.md">Observability Submodules and Cocycle Reduction Explain the 17/40 Bubble Share</button></h2><p class="card-field"><span class="field-label">Description: </span>Lifting ray-crossing rules to iterated prefix-sum jets reduces global bubble detection to a local linear substitution on a dual quotient.</p><p class="card-field"><span class="field-label">Risk: </span>Rapid growth of the dual quotient size |V_{b, p^k}| with k makes direct state enumeration intractable for large prime powers without a general classification of kernel invariants.</p><p class="card-field"><span class="field-label">Thesis: </span>The proposal&#39;s conjectures would be falsified if an exact rational solve of the mod-4 cocycle system disagrees with 17/40, if the mod-16 kernel contains transient states with intermediate absorption probabilities or non-linearly separated traps, or if (3, 27) and higher powers of 3 retain bubble share 1.</p></article>
+<article class="card" data-card="1987138568786542593" role="button" tabindex="0" aria-pressed="false"><h2 class="card-title"><span class="rank">#2</span><button type="button" class="title-link" data-report="high-potential/use-a-p-adic-jet-trichotomy-to-explain-the-17-40-bubble-shar-2a5a29e0.md">Use a p-adic jet trichotomy to explain the 17/40 bubble share</button></h2><p class="card-field"><span class="field-label">Description: </span>Lifting cell states to a finite p-adic quotient of iterated prefix sums turns the nonlocal (b, m) ray-crossing operator into a local tree automaton.</p><p class="card-field"><span class="field-label">Risk: </span>Trapping could arise in odd-prime or 4 | b gaskets via higher-dimensional forward-invariant subspaces without a common 1-eigenvector on K_k, or base-dependent reachability and higher-order obstructions could bypass Phi.</p><p class="card-field"><span class="field-label">Thesis: </span>If direct computation of (2, 16) on K_4 finds a trapping component inside ker(Phi mod 4), if exact rational shares q_k fail to satisfy q_k = O(2^{-k}), or if (6, 8) has bubble share 1, then Phi is either not the sole obstruction for k &gt;= 4 or can be bypassed by base-dependent reachability.</p></article>
+<article class="card" data-card="9120840378541408257" role="button" tabindex="0" aria-pressed="false"><h2 class="card-title"><span class="rank">#3</span><button type="button" class="title-link" data-report="high-potential/use-cartier-operators-and-p-adic-jet-filtrations-to-compute-180f3b87.md">Use Cartier Operators and p-Adic Jet Filtrations to Compute Bubble Shares</button></h2><p class="card-field"><span class="field-label">Description: </span>Radix-b Cartier operators and an asymmetric p-adic filtration reduce ray-crossing prefix-sum recurrences modulo prime powers to finite-state b-automatic Markov chains.</p><p class="card-field"><span class="field-label">Thesis: </span>The framework would be falsified if solving the absorption linear system on the reachable orbit of the 15-coordinate transfer system for (2, 8) fails to reproduce 17/40 exactly, or if the 22-coordinate system for (2, 16) fails to match the empirical share of approximately 0.2138787.</p></article>
+<article class="card" data-card="3434764374009446401" role="button" tabindex="0" aria-pressed="false"><h2 class="card-title"><span class="rank">#4</span><button type="button" class="title-link" data-report="high-potential/factored-mahler-matrices-and-prefix-sum-jets-analyze-ray-cro-bb39db6b.md">Factored Mahler Matrices and Prefix-Sum Jets Analyze Ray-Crossing Dynamics</button></h2><p class="card-field"><span class="field-label">Description: </span>Factoring the ray-crossing operator into Mahler matrices and applying radix-b section operators lifts cell dynamics onto prefix-sum jets over finite local rings.</p><p class="card-field"><span class="field-label">Risk: </span>Exponential decay of prime-power bubble shares to zero profinite Haar measure fails if the conditional distribution of halved states entering lower-order jets concentrates progressively on 0 mod p or high-survival states as k grows.</p><p class="card-field"><span class="field-label">Thesis: </span>If completing the 2-torsion observability check of the 15-variable Z/8Z-module beyond depth 4 finds no nonzero bubble state in the trapped coset 2J(2, 8) + e_{P(2,2)}, the algebraic proof that the (2, 8) bubble share is exactly 17/40 would be established.</p></article>
+<article class="card" data-card="2203311350900326401" role="button" tabindex="0" aria-pressed="false"><h2 class="card-title"><span class="rank">#5</span><button type="button" class="title-link" data-report="high-potential/use-b-adic-weighted-jet-modules-to-prove-rationality-of-bubb-cdc6f2f0.md">Use b-adic weighted jet modules to prove rationality of bubble coverage</button></h2><p class="card-field"><span class="field-label">Description: </span>Scaling iterated prefix sums by triangular powers of the base collapses the ray-crossing operator into a finite Markov chain when the base is nilpotent.</p><p class="card-field"><span class="field-label">Risk: </span>Even though diagonal higher-order ghost traps vanish for odd primes and multiples of 4, remaining active upward and downward couplings could still create multi-weight non-diagonal anti-bubble cycles in the kernel of the tower maps.</p><p class="card-field"><span class="field-label">Thesis: </span>If the exact Markov-chain ratio \beta(2, 32)/\beta(2, 16) deviates sharply from 1/2, the predicted single-bit X^2 Y^2 P geometric decay rate would be falsified and require refinement by the rank of the non-bubble invariant subspace.</p></article>
+<article class="card" data-card="257756311876272129" role="button" tabindex="0" aria-pressed="false"><h2 class="card-title"><span class="rank">#6</span><button type="button" class="title-link" data-report="high-potential/triangular-number-jet-closure-turns-global-prefix-sums-into-bfdf64e9.md">Triangular-number jet closure turns global prefix sums into finite automata</button></h2><p class="card-field"><span class="field-label">Description: </span>When the base is nilpotent in the coefficient ring, the ray-crossing operator&#39;s global prefix sums collapse to a finite-state Markov chain with rational bubble measure.</p><p class="card-field"><span class="field-label">Risk: </span>Explicit enumeration of the reachable jet graph faces quadratic digit growth of Theta(alpha^2 / v_p(b)), which will hit memory limits by alpha &gt;= 5 at b = 2 unless incremental R-jet pruning and automaton minimization are used.</p><p class="card-field"><span class="field-label">Thesis: </span>The framework&#39;s finite-level predictions for (2, 16) would be confirmed if the computed reduced fraction matches 0.2138787... to all reported digits and perturbing X^3 Y^2 P or X^2 Y^2 R never alters cell fate.</p></article>
+<h2 class="group">Not yet compared</h2>
+<article class="card" data-card="8244608776041136129" role="button" tabindex="0" aria-pressed="false"><h2 class="card-title"><button type="button" class="title-link" data-report="high-potential/local-jet-space-substitutions-and-observability-quotients-de-c553dbd1.md">Local Jet-Space Substitutions and Observability Quotients Determine the 17/40 Bubble Share</button></h2><p class="card-field"><span class="field-label">Description: </span>By quotienting cell prefix-sum histories by an observability submodule, this framework reduces ray-crossing dynamics to linear maps, proving 17/40 bubble coverage and 2D automaticity.</p><p class="card-field"><span class="field-label">Risk: </span>Exponential growth of the state space (reaching 739,032 reachable states at (2, 8) and 2^{84} ambient states at (2, 64)) combined with the lack of a finite-level convergence bound prevents determining whether the 2-adic profinite bubble measure vanishes or stays positive.</p><p class="card-field"><span class="field-label">Thesis: </span>If backward reachability from zero across the 3^{14}-state kernel from mod 81 to mod 27 reveals a nonlinear trap rather than universal absorption, it would falsify even-base trap specificity and confirm delayed odd-prime trap onset.</p></article>
+</section>
+<section class="panel" role="tabpanel" id="panel-non-viable" data-panel="non-viable" aria-labelledby="tab-non-viable" tabindex="0" hidden>
+<article class="card" data-card="8904667596427624449" role="button" tabindex="0" aria-pressed="false"><h2 class="card-title"><span class="rank">#7</span><button type="button" class="title-link" data-report="non-viable/triangular-weight-jet-modules-and-parity-invariants-govern-c-69fefa68.md">Triangular-Weight Jet Modules and Parity Invariants Govern Conant Gaskets</button></h2><p class="summary">The proposed framework models the (b, m) Conant gasket operator globally as a shear-factored bivariate matrix b-Mahler operator and locally as a linear map on infinite jets of mixed prefix sums (X^a Y^c P, X^a Y^c R) that preserves a lattice weighted by b^binoma2 + binomc2. Whenever every prime dividing m also divides b, these triangular weights vanish modulo m outside a finite index set,…</p></article>
+<article class="card" data-card="5445903082607083521" role="button" tabindex="0" aria-pressed="false"><h2 class="card-title"><span class="rank">#8</span><button type="button" class="title-link" data-report="non-viable/formal-group-jet-operators-reveal-rational-bubble-shares-via-eca11653.md">Formal-group jet operators reveal rational bubble shares via p-automaticity</button></h2><p class="summary">The proposed framework generalizes the (b, m) ray-crossing operator to d-dimensional cubical dual 1-cochains over a commutative ring A with transverse coupling matrix M and sweep permutation π, lifting cell states to formal power series jets of all iterated directional prefix sums where subdivision acts via the formal multiplicative group endomorphism u_i mapsto (1+u_i)^b - 1. In the contracting…</p><div class="file-tile"><span class="file-name">formal-group-jet-operators-reveal-rational-bubble-shares-via-eca11653.png</span><button type="button" class="file-open" data-report="non-viable/formal-group-jet-operators-reveal-rational-bubble-shares-via-eca11653.png" aria-label="Open formal-group-jet-operators-reveal-rational-bubble-shares-via-eca11653.png">Open</button></div></article>
+<article class="card" data-card="8039976467972489217" role="button" tabindex="0" aria-pressed="false"><h2 class="card-title"><span class="rank">#9</span><button type="button" class="title-link" data-report="non-viable/valuation-filtered-jet-modules-and-cartier-cocycles-govern-c-4f3fc961.md">Valuation-Filtered Jet Modules and Cartier Cocycles Govern Conant Gasket Bubble Shares</button></h2><p class="summary">The proposed framework models the (b, m) ray-crossing operator as a b-adic Cartier cocycle (dual to a 2D matrix Mahler operator) acting on a valuation-filtered module of mixed prefix sums over a finite commutative local ring (R, mathfrakm), showing that its dynamical regimes are governed by whether b and b-1 are units and by the nilpotency index of b. When b in mathfrakm—such as prime-power moduli…</p></article>
+<article class="card" data-card="4148866389924380673" role="button" tabindex="0" aria-pressed="false"><h2 class="card-title"><span class="rank">#10</span><button type="button" class="title-link" data-report="non-viable/weighted-jet-modules-and-markov-absorption-explain-conant-ga-edd2ff46.md">Weighted Jet Modules and Markov Absorption Explain Conant Gasket Bubble Shares</button></h2><p class="summary">The proposed framework unifies the (b, m) Conant gasket ray-crossing operator via a universal square-root factorization Φ_b = S_b²—a single-axis b-subdivision followed by a coordinate-and-field transpose—that isolates nonlocal prefix sums into one coordinate at a time across any associative ring. Tracking iterated prefix sums as discrete integrals under a base-b umbral difference operator…</p></article>
+<article class="card" data-card="3932693607810596865" role="button" tabindex="0" aria-pressed="false"><h2 class="card-title"><span class="rank">#11</span><button type="button" class="title-link" data-report="non-viable/unipotent-sl2-mahler-equations-and-cartier-operators-govern-c86348ba.md">Unipotent SL2 Mahler Equations and Cartier Operators Govern Ray-Crossing Bubble Shares</button></h2><p class="summary">The proposal reformulates the (b, m) Conant gasket ray-crossing operator as a 2D Mahler functional equation driven by unipotent SL₂(Z[[x, y]]) shear matrices acting on discrete 2-cochain generating functions, generalizing directly to arbitrary commutative rings and d-dimensional SL_d grids. Dualizing this action via Cartier decimation operators on prefix-sum polynomial modules yields…</p></article>
+<article class="card" data-card="5662075864720867329" role="button" tabindex="0" aria-pressed="false"><h2 class="card-title"><span class="rank">#12</span><button type="button" class="title-link" data-report="non-viable/sl2-mahler-cocycles-and-cartier-mahler-jet-modules-model-con-af695324.md">SL2 Mahler Cocycles and Cartier-Mahler Jet Modules Model Conant Gasket Bubbles</button></h2><p class="summary">The proposed framework reformulates the (b, m) ray-crossing recurrence for the Conant gasket as a unimodular SL₂ Mahler cocycle over bivariate formal power series, factored into non-commuting horizontal and vertical shears driven by a single univariate rational function α(x). Examining the singularity of α(x) at x = 1 pmod L recovers the baseline no-bubble regimes—corresponding to removable (L mid…</p></article>
+<article class="card" data-card="7391458121631137793" role="button" tabindex="0" aria-pressed="false"><h2 class="card-title"><span class="rank">#13</span><button type="button" class="title-link" data-report="non-viable/sl2-mahler-cocycles-and-jet-modules-govern-conant-gasket-bub-a0652ca9.md">SL2-Mahler Cocycles and Jet Modules Govern Conant Gasket Bubble Regimes</button></h2><p class="summary">The proposed framework recasts the (b,m) ray-crossing operator as a gauge-split SL₂-Mahler cocycle on bivariate generating functions, showing that the (P,R) grids truncate a universal array governed by a 2D Mahler functional equation, an exact finite-level convolution Wronskian, and an algebraic Artin–Schreier collapse in characteristic p when b=p^r and m=p. Using Cartier child-decimation…</p></article>
+</section>
+<section class="panel" role="tabpanel" id="panel-eliminated" data-panel="eliminated" aria-labelledby="tab-eliminated" tabindex="0" hidden>
+<p class="empty">No eliminated ideas.</p>
+</section>
+<section class="panel" role="tabpanel" id="panel-in-ranking" data-panel="in-ranking" aria-labelledby="tab-in-ranking" tabindex="0" hidden>
+<p class="note">These ideas have no deep review score, so they are in neither the High potential ideas tab nor the Non-viable ideas tab.</p>
+<h2 class="group">Not yet compared</h2>
+<article class="card" data-card="246215837831135233" role="button" tabindex="0" aria-pressed="false"><h2 class="card-title"><button type="button" class="title-link" data-report="unscored/use-p-adic-jet-trichotomy-and-observability-submodules-to-an-0a441e31.md">Use p-adic jet trichotomy and observability submodules to analyze ray-crossing operators</button></h2><p class="summary">The proposed p-Adic Jet Trichotomy and Dual Observability Framework reduces the (b, m) ray-crossing operator via the Chinese Remainder Theorem to prime powers p^k and lifts the nonlocal spatial recurrence to an infinite jet space of iterated strict prefix sums, converting child subdivisions into coordinate-independent linear maps M_(e,f) that match bivariate base-b Cartier operators on a pole-free…</p></article>
+<article class="card" data-card="5002017044334379009" role="button" tabindex="0" aria-pressed="false"><h2 class="card-title"><button type="button" class="title-link" data-report="unscored/lifting-nonlocal-recurrences-to-infinite-jet-spaces-of-itera-c57e9bf0.md">Lifting Nonlocal Recurrences to Infinite Jet Spaces of Iterated Prefix Sums</button></h2><p class="summary">The provided idea text is truncated mid-sentence and consists only of a brief introductory fragment. Within this fragment, it defines the strict prefix-sum operators (XF)(p, q) = Σ_(l &lt; p) F(l, q) and (YF)(p, q) = Σ_(k &lt; q) F(p, k) and states that three proposals share a common paradigm of lifting the nonlocal (X, Y) recurrence to an infinite jet space of iterated operators (cutting off at the…</p></article>
+<article class="card" data-card="7596090429699784705" role="button" tabindex="0" aria-pressed="false"><h2 class="card-title"><button type="button" class="title-link" data-report="unscored/use-twisted-cartier-operators-and-mahler-cartier-duality-to-59ed1a1b.md">Use Twisted Cartier Operators and Mahler-Cartier Duality to Study Ray Crossings</button></h2><p class="summary">The proposed framework localizes the global (b, m) ray-crossing operator by lifting cell states to the jet space of iterated strict prefix sums and dualizing to an observability module of bivariate rational functions with poles along (1 - x)(1 - y) = 0. In these coordinates, the grid satisfies an exact 2 × 2 matrix b-Mahler equation whose dual pullbacks act as twisted bivariate b-section (Cartier)…</p></article>
+<article class="card" data-card="3921153133765459969" role="button" tabindex="0" aria-pressed="false"><h2 class="card-title"><button type="button" class="title-link" data-report="unscored/local-jet-space-substitution-and-observability-quotients-cla-68e76467.md">Local Jet-Space Substitution and Observability Quotients Classify Conant Gasket Ray-Crossing Dynamics</button></h2><p class="summary">This proposal reformulates the (b, m) Conant gasket ray-crossing recurrence as a level-independent family of linear maps on an iterated prefix-sum jet space, descending to a minimal observability quotient V_(b,m) whose sole bubble state is 0. Analyzing V_(b,p^k) yields a three-regime prime-power classification: quadratic p-adic jet contraction when p mid b (implying finite quotients, 2D…</p></article>
+<article class="card" data-card="6515226519130865665" role="button" tabindex="0" aria-pressed="false"><h2 class="card-title"><button type="button" class="title-link" data-report="unscored/local-jet-space-quotients-and-p-adic-trichotomy-reveal-conan-6f7c2f67.md">Local Jet-Space Quotients and p-Adic Trichotomy Reveal Conant Gasket Bubble Shares</button></h2><p class="summary">The proposal lifts the (b, m) ray-crossing operator onto a prefix-sum jet space and its dual observability quotient V_(b, m), establishing an exact p-adic valuation trichotomy for prime-power moduli m = p^k: infinite observability and arbitrary-boundary no-bubble rigidity when p nmid b(b-1); linear jet truncation with an SL₂ shear cocycle and a sharp bubble-exclusion strip of width lceil k /…</p></article>
+<article class="card" data-card="3056462005310324737" role="button" tabindex="0" aria-pressed="false"><h2 class="card-title"><button type="button" class="title-link" data-report="unscored/jet-space-observability-quotients-and-cocycles-govern-bubble-cad3b65b.md">Jet-space observability quotients and cocycles govern bubble shares in ray-crossing operators</button></h2><p class="summary">The proposed framework lifts the (b, m) ray-crossing recurrence to an infinite jet space of iterated prefix sums, where subdivision acts via b² local linear maps that descend to a minimal observability quotient V_(b,m) in which 0 is the unique bubble state. This unifies prime-power dynamics into three regimes—expansive (p nmid b(b-1)), boundary-contractive (p mid b-1), and base-contractive (p mid…</p></article>
+<article class="card" data-card="1327079748400054273" role="button" tabindex="0" aria-pressed="false"><h2 class="card-title"><button type="button" class="title-link" data-report="unscored/use-observability-submodules-and-cocycle-reductions-to-compu-940c3986.md">Use observability submodules and cocycle reductions to compute bubble shares</button></h2><p class="summary">The proposed framework reformulates the (b, m) Conant gasket recurrence as a position-independent family of linear child maps acting on an infinite jet space of iterated prefix sums (X^a Y^c P, X^a Y^c R), and quotients by an observability submodule O_(b,m) to produce a canonical state space V_(b,m) in which 0 is the unique bubble state. This unifies all parameter regimes: when rad(m) mid b, jet…</p></article>
+<article class="card" data-card="4353498697993027585" role="button" tabindex="0" aria-pressed="false"><h2 class="card-title"><button type="button" class="title-link" data-report="unscored/jet-space-observability-duality-and-p-adic-truncation-explai-2f777474.md">Jet-space observability duality and p-adic truncation explain ray-crossing bubble dynamics</button></h2><p class="summary">The proposed framework lifts the nonlocal (b, m) ray-crossing operator to a local family of linear maps M_(e,f) on an infinite jet space of horizontal and vertical prefix sums, passing to a minimal observable quotient V_(b,m) in which 0 is the unique bubble state. Factoring across prime powers p^k parallel m via the Chinese Remainder Theorem classifies all parameter regimes and, whenever p mid b,…</p></article>
+<article class="card" data-card="894734184172486657" role="button" tabindex="0" aria-pressed="false"><h2 class="card-title"><button type="button" class="title-link" data-report="unscored/use-factored-b-mahler-jets-and-kernel-cocycles-to-analyze-co-8e546c65.md">Use Factored b-Mahler Jets and Kernel Cocycles to Analyze Conant Gaskets</button></h2><p class="summary">The proposed framework reformulates the (b,m) ray-crossing recurrence as a factored b-Mahler generating-series operator and lifts it via Cartier sections to exact linear maps M_(e,f) on a prefix-sum jet space, equipped with an asymmetric p-adic filtration and a minimal observability quotient V_(b,m) where a cell is a bubble if and only if its state is zero. This yields a three-way prime-power…</p></article>
+<article class="card" data-card="7812263211813568513" role="button" tabindex="0" aria-pressed="false"><h2 class="card-title"><button type="button" class="title-link" data-report="unscored/using-observability-submodules-and-cocycles-to-determine-con-914ca2e7.md">Using Observability Submodules and Cocycles to Determine Conant Gasket Bubble Shares</button></h2><p class="summary">This framework reformulates the (b, m) ray-crossing operator as local linear transition maps on an infinite jet space of iterated prefix sums, quotiented by an observability submodule to yield a state space V_(b,m) in which 0 is the unique bubble state. Whenever rad(m) mid b, vanishing lift coefficients truncate V_(b,m) to a finite set, proving that the bubble measure μ(b,m) is an exact rational…</p></article>
+</section>
+</main>
+<script>
+(function () {
+  var tabs = document.querySelectorAll('[data-tab]');
+  var panels = document.querySelectorAll('[data-panel]');
+  var cards = document.querySelectorAll('[data-card]');
+  var reportBtns = document.querySelectorAll('[data-report]');
+  var insightsToggle = document.querySelector('[data-insights-toggle]');
+  var insightsBody = document.getElementById('insights-body');
+  var picked = null;
+  var selectedCard = null;
+  var insightsExpanded = true;
+  var lastReported = null;
+  function setInsightsExpanded(expanded) {
+    insightsExpanded = expanded;
+    if (insightsToggle) {
+      insightsToggle.setAttribute('aria-expanded', String(expanded));
+    }
+    if (insightsBody) {
+      insightsBody.hidden = !expanded;
+    }
+  }
+  function select(index) {
+    var id = tabs[index].getAttribute('data-tab');
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].setAttribute('aria-selected', String(i === index));
+      tabs[i].tabIndex = i === index ? 0 : -1;
+    }
+    for (var j = 0; j < panels.length; j++) {
+      panels[j].hidden = panels[j].getAttribute('data-panel') !== id;
+    }
+  }
+  function selectCard(cardKey) {
+    for (var i = 0; i < cards.length; i++) {
+      cards[i].setAttribute(
+        'aria-pressed',
+        String(cards[i].getAttribute('data-card') === cardKey)
+      );
+    }
+  }
+  function cardText(card) {
+    var parts = [];
+    var titleEl = card.querySelector('.card-title');
+    if (titleEl) {
+      var rankEl = titleEl.querySelector('.rank');
+      var rankText = rankEl && rankEl.textContent ? rankEl.textContent.trim() : '';
+      var fullTitle = titleEl.textContent ? titleEl.textContent.trim() : '';
+      var restTitle =
+        rankText && fullTitle.indexOf(rankText) === 0
+          ? fullTitle.slice(rankText.length).trim()
+          : fullTitle;
+      var titleLine = rankText && restTitle ? rankText + ' ' + restTitle : fullTitle;
+      if (titleLine) {
+        parts.push(titleLine);
+      }
+    }
+    var bodyEls = card.querySelectorAll('.card-field, .summary');
+    for (var i = 0; i < bodyEls.length; i++) {
+      var line = bodyEls[i].textContent ? bodyEls[i].textContent.trim() : '';
+      if (line) {
+        parts.push(line);
+      }
+    }
+    return parts.join('\n');
+  }
+  function emitSelection(card) {
+    if (window.parent === window) {
+      return;
+    }
+    var text = card ? cardText(card) : '';
+    var selector = card ? '[data-card="' + card.getAttribute('data-card') + '"]' : undefined;
+    window.parent.postMessage(
+      {type: 'asw:selection_change', selectedText: text, anchorSelector: selector},
+      '*'
+    );
+  }
+  function report() {
+    if (window.parent === window) {
+      return;
+    }
+    var state = JSON.stringify({
+      tab: picked,
+      y: Math.round(window.scrollY),
+      card: selectedCard,
+      insights: insightsExpanded
+    });
+    if (state !== lastReported) {
+      lastReported = state;
+      window.parent.postMessage({type: 'asw:view_state', state: state}, '*');
+    }
+  }
+  function pick(index) {
+    picked = tabs[index].getAttribute('data-tab');
+    select(index);
+    report();
+  }
+  function toggleCard(card) {
+    var key = card.getAttribute('data-card');
+    if (selectedCard === key) {
+      selectedCard = null;
+      selectCard(null);
+      emitSelection(null);
+    } else {
+      selectedCard = key;
+      selectCard(key);
+      emitSelection(card);
+    }
+    report();
+  }
+  Array.prototype.forEach.call(tabs, function (tab, index) {
+    tab.addEventListener('click', function () {
+      pick(index);
+    });
+    tab.addEventListener('keydown', function (event) {
+      if (event.altKey || event.ctrlKey || event.metaKey) {
+        return;
+      }
+      var step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+      if (step !== 0) {
+        var next = (index + step + tabs.length) % tabs.length;
+        pick(next);
+        tabs[next].focus();
+        event.preventDefault();
+      }
+    });
+  });
+  Array.prototype.forEach.call(cards, function (card) {
+    card.addEventListener('click', function (event) {
+      if (event.target && event.target.closest && event.target.closest('[data-report]')) {
+        return;
+      }
+      if (window.getSelection && String(window.getSelection()).trim().length > 0) {
+        return;
+      }
+      toggleCard(card);
+    });
+    card.addEventListener('keydown', function (event) {
+      if (event.target === card && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault();
+        toggleCard(card);
+      }
+    });
+  });
+  Array.prototype.forEach.call(reportBtns, function (btn) {
+    btn.addEventListener('click', function (event) {
+      event.stopPropagation();
+      var path = btn.getAttribute('data-report');
+      if (path && window.parent !== window) {
+        window.parent.postMessage({type: 'asw:open_artifact', path: path}, '*');
+      }
+    });
+  });
+  if (insightsToggle) {
+    insightsToggle.addEventListener('click', function () {
+      setInsightsExpanded(!insightsExpanded);
+      report();
+    });
+  }
+  window.addEventListener('scroll', report);
+  window.addEventListener('message', function (event) {
+    var message = event.data;
+    if (!message) {
+      return;
+    }
+    if (message.type === 'asw:selection_clear') {
+      selectedCard = null;
+      selectCard(null);
+      report();
+      return;
+    }
+    if (message.type !== 'asw:view_restore') {
+      return;
+    }
+    if (typeof message.state !== 'string') {
+      return;
+    }
+    var state;
+    try {
+      state = JSON.parse(message.state);
+    } catch (e) {
+      return;
+    }
+    if (!state || typeof state !== 'object') {
+      return;
+    }
+    if (typeof state.insights === 'boolean') {
+      setInsightsExpanded(state.insights);
+    }
+    var matched = false;
+    for (var i = 0; i < tabs.length && !matched; i++) {
+      if (tabs[i].getAttribute('data-tab') === state.tab) {
+        matched = true;
+        picked = state.tab;
+        select(i);
+      }
+    }
+    if (typeof state.card === 'string') {
+      for (var k = 0; k < cards.length; k++) {
+        if (cards[k].getAttribute('data-card') === state.card) {
+          selectedCard = state.card;
+          selectCard(selectedCard);
+          break;
+        }
+      }
+    }
+    // An offset saved on a tab that is gone (the "in ranking" tab once ranking stops) was
+    // measured against a different list.
+    if (state.tab !== null && !matched) {
+      return;
+    }
+    if (typeof state.y === 'number' && isFinite(state.y) && state.y >= 0) {
+      window.scrollTo(0, state.y);
+    }
+  });
+})();
+</script>
+</body>
+</html>

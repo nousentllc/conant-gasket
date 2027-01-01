@@ -1,0 +1,3 @@
+periodic: all pair counts equal in 3924 shifts over 9 cuts; 49056 cells
+triples (0,1,4): 1 0
+open: product correlations equal at 6 cuts

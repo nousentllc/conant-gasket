@@ -1,0 +1,4 @@
+b=2: same matrices for digits 0,1: True; states sure to clear: 128, never: 128, others 32512 with chance in [0.2500000000, 0.7500000000]; (b-2)/(4(b-1)) = 0.0000000000; blank page 0.4250000000
+b=6: same matrices for digits 0,1: True; states sure to clear: 8, never: 8, others 32752 with chance in [0.2000000000, 0.8000000000]; (b-2)/(4(b-1)) = 0.2000000000; blank page 0.5164453617
+b=10: same matrices for digits 0,1: True; states sure to clear: 8, never: 8, others 32752 with chance in [0.2222222222, 0.7777777778]; (b-2)/(4(b-1)) = 0.2222222222; blank page 0.5196856735
+b=14: same matrices for digits 0,1: True; states sure to clear: 8, never: 8, others 32752 with chance in [0.2307692308, 0.7692307692]; (b-2)/(4(b-1)) = 0.2307692308; blank page 0.5206098559

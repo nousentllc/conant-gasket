@@ -1,0 +1,90 @@
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+replaying Trap
+32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e  lean-toolchain
+bedd5637ede93a979e02a3712db38913ca0a1a173a3dec4f87cbc2a91904f5ce  Binary.lean
+622d372a33d4df43f9d2fde7fd75049af242623b41184668d60a81c424b719dc  Cover.lean
+1c8d17a25c7441fbda80e4b5c2474a29823962ae875d60fd317c9a389543a10d  Criterion.lean
+80e2adcd7954c8d51be63eaeca8d1b4bfead33f9780a4da0c73a61b7a2c23ba6  Network.lean
+08e1afb36fc747c244b8addea189a16c72e666554cdf80f72e49979beac0eb2d  Physical.lean
+ac0086ad07a383c83e4465e48e639d8fac845f14b764b2c1305e90ddf927c3bb  Query.lean
+a67064a8030d29ae83df288a8c3d416b5518eb53c83c53d85d87bdfb1edd68d8  Rank.lean
+7b7b2f78609784167631d070da113b8b5948545072fdb63164d001285974df73  Region.lean
+dfac2cfb078b85c526c5f915d2c9cf62c1757106a884468ef59d9937b12ad09e  Strip.lean
+3a935ab61872224e58913acea1874c12a551e65af653dc5373a4c8365146d174  Trap.lean
+2a1bfa1f16be0dbe808254337eeecb94531f96c67abdd99e8f92f18470d537f0  combined.roots
+Export SHA256 daa3d285527d19c15d00f7e73e33fce933e67412affec3706c60ce42f9b49fe7
+55 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Gasket.Inverse.cellTest
+Gasket.Inverse.empty
+Gasket.Inverse.firstPulse
+Gasket.Inverse.homometry
+Gasket.Inverse.localize
+Gasket.Inverse.opposite
+Gasket.Inverse.permBits
+Gasket.Inverse.region
+Gasket.Inverse.sig
+Gasket.Inverse.superpose
+Gasket.Inverse.tile
+Gasket.Inverse.translate
+Gasket.Inverse.tripleTest
+Gasket.Network.box
+Gasket.Network.bridge
+Gasket.Network.catG
+Gasket.Network.classification
+Gasket.Network.criterion
+Gasket.Network.decay
+Gasket.Network.enough
+Gasket.Network.evenColumn
+Gasket.Network.exactBoard
+Gasket.Network.exactPrefix
+Gasket.Network.exactStep
+Gasket.Network.finiteTrim
+Gasket.Network.future
+Gasket.Network.hereditary
+Gasket.Network.invisible
+Gasket.Network.necessary
+Gasket.Network.obstruction
+Gasket.Network.part
+Gasket.Network.preAdd
+Gasket.Network.preSmall
+Gasket.Network.preserve
+Gasket.Network.runAdd
+Gasket.Network.runSmall
+Gasket.Network.sound
+Gasket.Network.synchronize
+Gasket.Query.allMasks
+Gasket.Query.difference
+Gasket.Query.experiment
+Gasket.Query.exponential
+Gasket.Query.formula
+Gasket.Query.isolate
+Gasket.Query.lin
+Gasket.Query.lower
+Gasket.Query.maxLen
+Gasket.Query.move
+Gasket.Query.pad
+Gasket.Query.table
+Gasket.Trap.distinct
+Gasket.Trap.exhaust
+Gasket.Trap.noScale
+Gasket.Trap.stable
+Gasket.Trap.trapped
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+[anonymous]:thmDecl Gasket.Pulses.triple_clean: lean4lean took 2098
+checked 6115 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: stats: phases: parse 0.4s (index 0.0s), check 13.1s
+con-leche: stats: check (one worker): 13.151s wall, 1 worker, 6119 records, busy 13.142s (99.9%)
+con-leche: accepted 6118 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: accepted 6118 declarations (--verified)
+con-ron exit 0

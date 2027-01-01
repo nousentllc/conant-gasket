@@ -1,0 +1,12 @@
+D=4: 236 two-word states, 196 unordered types
+   8 cuts: one path 125, two 192, three 193, opposite 189 (silent share determined), two designs together 193
+   9 cuts: one path 159, two 195, three 196, opposite 192 (silent share determined), two designs together 196
+   one path, 12 cuts: 180, short by 16
+D=5: 1009 two-word states, 913 unordered types
+   10 cuts: one path 513, two 899, three 902, opposite 894 (silent share determined), two designs together 902
+   11 cuts: one path 677, two 910, three 913, opposite 905 (silent share determined), two designs together 913
+   one path, 16 cuts: 865, short by 48
+D=6: 4065 two-word states, 3841 unordered types
+   12 cuts: one path 2049, two 3808, three 3815, opposite 3799 (silent share determined), two designs together 3815
+   13 cuts: one path 2753, two 3834, three 3841, opposite 3825 (silent share determined), two designs together 3841
+   one path, 19 cuts: 3713, short by 128

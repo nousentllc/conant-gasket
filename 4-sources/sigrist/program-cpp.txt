@@ -1,0 +1,88 @@
+
+#include <bitset>
+#include <iostream>
+using namespace std;
+
+#define MAX 	131072ll
+
+bitset<MAX*MAX> *grid = 0;
+
+bool get(size_t x, size_t y) {
+	return grid->test(x*MAX+y);
+}
+bool set(size_t x, size_t y) {
+	grid->set(x*MAX+y);
+}
+
+int main() {
+	grid = new bitset<MAX*MAX>;
+
+	for (size_t b=0; b<MAX; b++) {
+		set(b,0);
+		set(0,b);
+	}
+
+	size_t s = MAX;	// step size
+	size_t r = 1;	// # of rectangles
+
+	cout << 0 << " " << r << endl;
+
+	for (size_t n=1;; n++) {
+		// cut vertically
+		for (size_t x = s/2; x<MAX; x+=s) {
+			bool prec = false;
+			bool write = false;
+			for (size_t y = 0; y<MAX; y++) {
+				bool curr = get(x,y);
+
+				if (prec && !curr) {
+					write = !write;
+					if (write) {
+						r++;
+					}
+				}
+				if (write) {
+					set(x,y);
+				}
+
+				prec = curr;
+			}
+		}
+
+		cout << 2*n-1 << " " << r << endl;
+		
+		// cut horizontally
+		if (s>2) {
+			for (size_t y = s/2; y<MAX; y+=s) {
+				bool prec = false;
+				bool write = false;
+				for (size_t x = 0; x<MAX; x++) {
+					bool curr = get(x,y);
+
+					if (prec && !curr) {
+						write = !write;
+						if (write) {
+							r++;
+						}
+					}
+					if (write) {
+						set(x,y);
+					}
+
+					prec = curr;
+				}
+			}
+
+			cout << 2*n << " " << r << endl;
+		}
+
+		if (s==2) {
+			break;
+		} else {
+			s /= 2;
+		}
+	}
+
+	return 0;
+}
+

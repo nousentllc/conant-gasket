@@ -1,0 +1,15 @@
+upper 1 6019 loss 64
+upper 2 5955 loss 64
+upper 3 5891 loss 64
+upper 4 5827 loss 64
+upper 5 5795 loss 32
+upper 6 5763 loss 32
+upper 7 5763 loss 0
+S 1457
+single 5763 320 False
+pair 6068 15 False
+opposite 6051 32 True
+triple 6083 0 True
+joint 6083 0 True
+support 73 [6, 14, 10, 9, 9, 9, 9, 9, 9, 12, 12, 16, 12, 18, 9]
+small [(6, {921: -1, 1415: -12, 1457: -3, 1542: 6, 1829: 4, 4611: 6})]

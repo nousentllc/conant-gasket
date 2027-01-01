@@ -1,0 +1,17 @@
+matched rot
+matched lift
+matched triple
+matched early
+matched opposite
+matched cross
+matched arithmetic
+sign, raw, ordered 1 961 367
+reflection, unordered, silent 54 45 1
+events 115 534 terms 127 max 11
+det 52656145834278593348959013841835216159447547700274555627155488768
+D 4 free False raw 10913 classes 3243
+D 4 free True raw 10913 classes 196
+matched Recover.lean
+matched Four.lean
+matched events3.txt
+matched events4.txt

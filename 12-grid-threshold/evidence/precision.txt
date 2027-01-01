@@ -1,0 +1,273 @@
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e  lean-toolchain
+c6f0d94127a815b08fbfcb2015af6bae7ac53b1613675f99915ebd639b3f8021  ../11-cyclic-lean/Control.lean
+6c21e011518992d23347d3a1c484ce076532ade9121ac0975a384f0dcf37a893  ../11-cyclic-lean/Drop.lean
+19b7e78593d8765fc854784420c483548b2880e34748b4a80ede6c476639abaf  ../11-cyclic-lean/High.lean
+4fe9a146507216391bb69cd429fd418bee298fe8b5ade6bbbd7d8618748bf49d  ../11-cyclic-lean/Settlement.lean
+feb3e292e3f55d33d3680f9ff776dcb26a26dbaac11328ed4b3922a2d499aa6a  ../11-cyclic-lean/Bands.lean
+d76d94d856ec6ff90b53390c913b728599ada72a6a1a81b3e7e6e1faf4dda59f  ../11-cyclic-lean/Pulses.lean
+30da040b169cd365f7b71df37622b7aea37dd1d0bb43c0ba824c9fb431016cde  ../11-cyclic-lean/Reach.lean
+fb40a65c2b29d56f601c0aa0f95a3ddbbe08d24d6363b6ce0562e9b18ada76d4  ../11-cyclic-lean/Lift.lean
+8f0dbaebeac2be335b7d19c0e0394778134a89af090eb8caea3ffc210f29086c  ../11-cyclic-lean/Seed.lean
+85c2a494ea0d5ad5ac89524e62349a0d8c3c8f2e52d348e1b0687aee52cf3bd3  ../11-cyclic-lean/Project.lean
+996b5d9cba38d65b3d96b9a15d71bdaf7c4f571d04940274f8ccf0cb94a00e67  ../11-cyclic-lean/Align.lean
+46bef31f59b113ff64b65c3c976f4868321127a09ff70848387f335754843107  ../11-cyclic-lean/Canonical.lean
+b813dc59a8a1f6b70f270f11c2b1ae6a3ac07bdba667a0e95916f7a4b5790a55  ../11-cyclic-lean/Synth.lean
+1f7ea2580c7bf78c0034c1e8388ba0db15b6994adec1b1c890b6d860b178b401  ../11-cyclic-lean/Direct.lean
+6fe57419c83f91d9b23206a18ed9b496e7c55e0bb641ab8cdc103026f068ddda  ../11-cyclic-lean/Kernel.lean
+d4959a70bfeba4cea146a13cfa68c5e319d595af2539c9202986df20447f56ff  ../11-cyclic-lean/Interval.lean
+72c5f34d3bf144fc2349d64409ec2d211d7ade7e7ae435d6da38806d3fce37af  ../11-cyclic-lean/Dual.lean
+536b02f2a1e6a85efe7dc96d6298af024bdb4029b18921c4ed307d22bd5a23a3  ../11-cyclic-lean/Realize.lean
+a0cadcfd386c3a0af22481a56bb2ec02ad560886a495384295ac04a35be46eeb  ../11-cyclic-lean/Two.lean
+5b2af4ca59f847627996fb171ef8a8c9125312961d04bcb1633572fd26102387  ../11-cyclic-lean/Cyclic.lean
+b5973c58d6667d0315438f9b880cb76adf7e43bf4ebe3dda4c4c6697cf59415f  ../11-cyclic-lean/Cylinders.lean
+e3324dbdd0ffa0f9c1ba8d41822a0b5f6de3c6c205752408e9a8ac75bba50ee9  Sheet.lean
+180e49a8d4521e748d0d45a2ed7807f63813d9b62b881c283644ec0f9ddc4b78  Machine.lean
+53f19627db08eb3310933816ee140da4dc4b64d5ff1487ef017bfa4a8837127e  Weight.lean
+82a09e8e094c51f32043f8ad97ac54b822db2ff5c7ee5ea68bc49d8a786416bb  Clear.lean
+c3b48c9a13d3126eebc56b8b466d85cbd0694086d635ae11b82855bc6ce5ed15  Promote.lean
+ad6bc3231042c7cf6ffae369abe6f03015567f878b2b3f4caffd0cac157cb3bb  Silence.lean
+18f913f6982282271231c26d82a312c6985cfb462ae991b0086b95ba77ed5bf9  Expose.lean
+19a7177e83bc70c65f71d643b02d79f739e8bfbdda10eac566d2478c38569b32  Threshold.lean
+6d29d70f42260f7d951ab6cd2f0a2a676be53eb16d0a626dbf19953a8cdf07b8  Volume.lean
+a02b78543d5b86f7060371d0666691de817cd21841db40763316c36ac2ca3485  Grid.lean
+bd4741a86df1386dd420c3fcc592b33d0466f3475cac64a10d64be3aec636322  precision.roots
+replaying Control
+replaying Drop
+replaying High
+replaying Settlement
+replaying Bands
+replaying Pulses
+replaying Reach
+replaying Lift
+replaying Seed
+replaying Project
+replaying Align
+replaying Canonical
+replaying Synth
+replaying Direct
+replaying Kernel
+replaying Interval
+replaying Dual
+replaying Realize
+replaying Two
+replaying Cyclic
+replaying Cylinders
+replaying Sheet
+replaying Machine
+replaying Weight
+replaying Clear
+replaying Promote
+replaying Silence
+replaying Expose
+replaying Threshold
+replaying Volume
+replaying Grid
+Gasket.Sheet.double (b : Bool) (f : Gasket.Sheet.Jet) (j r : Nat) :
+  Gasket.Sheet.moment (Gasket.Sheet.child b f) j (2 * r) = Gasket.Sheet.row b j false (Gasket.Sheet.atCell f r) ∧
+    Gasket.Sheet.moment (Gasket.Sheet.child b f) j (2 * r + 1) = Gasket.Sheet.row b j true (Gasket.Sheet.atCell f r)
+'Gasket.Sheet.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Sheet.sheet (f g : Gasket.Sheet.Jet) (j r : Nat) (e : Bool) :
+  Gasket.Sheet.moment (Gasket.Sheet.plus (Gasket.Sheet.child false f) (Gasket.Sheet.child true g)) j (2 * r + e.toNat) =
+    Gasket.Sheet.row false j e (Gasket.Sheet.atCell f r) + Gasket.Sheet.row true j e (Gasket.Sheet.atCell g r)
+'Gasket.Sheet.sheet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Sheet.leading (b : Bool) (j : Nat) (e : Bool) (x : Gasket.Sheet.Jet) (m : Nat)
+  (lo : ∀ (i : Nat), i < j + Gasket.Sheet.offset b → m ∣ x i) :
+  ∃ q, Gasket.Sheet.row b j e x = 2 ^ j * x (j + Gasket.Sheet.offset b) + m * q
+'Gasket.Sheet.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Sheet.weighted (b : Bool) (s U V h j : Nat) (e : Bool) (x : Gasket.Sheet.Jet)
+  (cost : Gasket.Sheet.offset b + s ≤ 1) (base : U ≤ V)
+  (hx : ∀ (i : Nat), 2 ^ (h - (U + Gasket.Sheet.tri (i + s))) ∣ x i) :
+  2 ^ (h - (V + Gasket.Sheet.tri j)) ∣ Gasket.Sheet.row b j e x
+'Gasket.Sheet.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Sheet.contraction (b : Bool) (j : Nat) (e : Bool) (x : Gasket.Sheet.Jet)
+  (lo : ∀ (i : Nat), i ≤ j / 2 + Gasket.Sheet.offset b → 2 ∣ x i) : 2 ∣ Gasket.Sheet.row b j e x
+'Gasket.Sheet.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Machine.mod_row (b e : Bool) (j : Gasket.SeedProof.Raw.Order) (x : Gasket.Sheet.Jet) :
+  Gasket.Machine.bit (Gasket.Sheet.row b (Gasket.Machine.num j) e x) =
+    (if b = true then Gasket.SeedProof.Raw.adv else Gasket.SeedProof.Raw.copy) e
+      (fun o => Gasket.Machine.bit (x (Gasket.Machine.num o))) j
+'Gasket.Machine.mod_row' depends on axioms: [propext]
+Gasket.Machine.read_axis {n : Nat} (j : Fin n) (e : Bool) (x : Gasket.Machine.State n) :
+  Gasket.Machine.read (Gasket.Machine.axis j e x) = Gasket.SeedProof.Raw.axis n (↑j) e (Gasket.Machine.read x)
+'Gasket.Machine.read_axis' depends on axioms: [propext, Quot.sound]
+Gasket.Machine.read_play {n : Nat} (w : Gasket.Settlement.Word n) (x : Gasket.Machine.State n) :
+  Gasket.Machine.read (Gasket.Machine.play w x) =
+    Gasket.Settlement.run Gasket.SeedProof.Raw.sweep w (Gasket.Machine.read x)
+'Gasket.Machine.read_play' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Machine.settle {n : Nat} (hn : 2 ≤ n) :
+  ∃ w,
+    ∀ (x : Gasket.Machine.State n) (u : Gasket.Settlement.Word n),
+      Gasket.Machine.read (Gasket.Machine.play (w ++ u) x) = Gasket.Settlement.nilv ∨
+        Gasket.Machine.read (Gasket.Machine.play (w ++ u) x) = Gasket.SeedProof.Raw.corner n
+'Gasket.Machine.settle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Machine.preserved {n : Nat} (k : Fin n) (d : Bool) (x : Gasket.Machine.State n) (h : Nat)
+  (hx : Gasket.Machine.layer (↑k) h x) : Gasket.Machine.layer (↑k + 1) h (Gasket.Machine.axis k d x)
+'Gasket.Machine.preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Machine.invariant {n : Nat} (d : Gasket.Vec n) (x : Gasket.Machine.State n) (h : Nat)
+  (hx : Gasket.Machine.layer 0 h x) : Gasket.Machine.layer 0 h (Gasket.Machine.sweep d x)
+'Gasket.Machine.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Machine.sweep_clear {n : Nat} {b : Bool} (m : Nat) (hm : 2 ≤ m) (d : Gasket.Vec n) (x : Gasket.Machine.State n)
+  (h : Gasket.Machine.clear b m 0 x) : Gasket.Machine.clear b (m + 1) 0 (Gasket.Machine.sweep d x)
+'Gasket.Machine.sweep_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Machine.ordinary {n : Nat} (hn : 2 ≤ n) :
+  ∃ w,
+    ∀ (x : Gasket.Machine.State n) (l : Fin n) (y : Gasket.Machine.Orders n),
+      Gasket.Machine.weight 0 l y < n → 2 ∣ Gasket.Machine.play w x l y
+'Gasket.Machine.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Machine.even_pad {n : Nat} (x : Gasket.Machine.State n) (h : Gasket.Machine.read x = Gasket.Settlement.nilv)
+  (l : Fin n) (y : Gasket.Machine.Orders n) (hy : Gasket.Machine.weight 0 l y < n + 1) :
+  2 ∣ Gasket.Machine.play (List.replicate n Gasket.Settlement.nilv) x l y
+'Gasket.Machine.even_pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Machine.promote {n : Nat} (h : Nat) (w : Gasket.Settlement.Word n)
+  (hw : ∀ (s : Gasket.Machine.State n), Gasket.Machine.layer 0 h (Gasket.Machine.play w s)) (x : Gasket.Machine.State n)
+  (even : ∀ (l : Fin n) (y : Gasket.Machine.Orders n), Gasket.Machine.weight 0 l y < h + 1 → 2 ∣ x l y) :
+  Gasket.Machine.layer 0 (h + 1) (Gasket.Machine.play w x)
+'Gasket.Machine.promote' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Machine.force {n : Nat} (hn : 2 ≤ n) :
+  ∃ w, ∀ (s : Gasket.Machine.State n), Gasket.Machine.layer 0 n (Gasket.Machine.play w s)
+'Gasket.Machine.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Machine.even_force {n : Nat} (hn : 2 ≤ n) :
+  ∃ w,
+    ∀ (s : Gasket.Machine.State n),
+      Gasket.Machine.read s = Gasket.Settlement.nilv → Gasket.Machine.layer 0 (n + 1) (Gasket.Machine.play w s)
+'Gasket.Machine.even_force' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Machine.silent {n h : Nat} {x : Gasket.Machine.State n} (p : Gasket.Machine.layer 0 h x) :
+  Gasket.Machine.bubble h x
+'Gasket.Machine.silent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Machine.shed {n : Nat} (k : Fin n) (e : Bool) (x : Gasket.Machine.State n) (hx : Gasket.Machine.layer (↑k) n x)
+  (silent : 2 ^ (n + 1) ∣ x k (Gasket.Machine.origin n)) (y : Gasket.Machine.Orders n) :
+  2 ^ (n + 1 - Gasket.Machine.weight (↑k + 1) k y) ∣
+    Gasket.Sheet.row false (y k) e fun r => x k (Gasket.Machine.putAt y k r)
+'Gasket.Machine.shed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Machine.warm {n : Nat} (x : Gasket.Machine.State n) (d : Gasket.Vec n) (p : Gasket.Machine.layer 0 n x)
+  (q : Gasket.Machine.quiet (n + 1) x d) : Gasket.Machine.ready (Gasket.Machine.sweep d x)
+'Gasket.Machine.warm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Machine.zeros {n : Nat} (hn : 2 ≤ n) (x : Gasket.Machine.State n) (p : Gasket.Machine.layer 0 n x)
+  (q : Gasket.Machine.quiet (n + 1) x Gasket.Settlement.nilv) (r : Gasket.Machine.ready x) (j : Nat) (hj : j ≤ n) :
+  (2 ^ (n - j) * Gasket.Machine.pool j (Gasket.Machine.val hn Gasket.Settlement.nilv x j hj) fun x => 2) %
+      Gasket.Machine.M n =
+    (2 ^ n * x ⟨0, ⋯⟩ fun x => 2) % Gasket.Machine.M n
+'Gasket.Machine.zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Machine.ones {n : Nat} (hn : 2 ≤ n) (x : Gasket.Machine.State n) (p : Gasket.Machine.layer 0 n x)
+  (q : Gasket.Machine.quiet (n + 1) x Gasket.Settlement.allv) (r : Gasket.Machine.ready x) (j : Nat) (hj : j ≤ n)
+  (y : Gasket.Machine.Orders n) (hy : ∀ (i : Fin n), y i ≤ 1) (lo : ∀ (i : Fin n), ↑i < j → y i = 0) :
+  Gasket.Machine.val hn Gasket.Settlement.allv x j hj y % Gasket.Machine.M n =
+    Gasket.Machine.pool j (x ⟨0, ⋯⟩) y % Gasket.Machine.M n
+'Gasket.Machine.ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Machine.readout {n : Nat} (hn : 2 ≤ n) (x : Gasket.Machine.State n) (p : Gasket.Machine.layer 0 n x)
+  (r : Gasket.Machine.ready x) (q : Gasket.Machine.bubble (n + 1) x) : 2 ∣ x ⟨0, ⋯⟩ fun x => 2
+'Gasket.Machine.readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Machine.excludes {n : Nat} (hn : 2 ≤ n) (x : Gasket.Machine.State n)
+  (odd : Gasket.Machine.read x = Gasket.SeedProof.Raw.corner n) : ¬Gasket.Machine.bubble (n + 1) x
+'Gasket.Machine.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Machine.threshold {n : Nat} (hn : 2 ≤ n) :
+  (∃ w, ∀ (x : Gasket.Machine.State n), Gasket.Machine.bubble n (Gasket.Machine.play w x)) ∧
+    ∃ a b,
+      List.length a = List.length b ∧
+        (∀ (u : Gasket.Settlement.Word n),
+            Gasket.Machine.bubble (n + 1) (Gasket.Machine.play (a ++ u) (Gasket.Machine.frame n))) ∧
+          ∀ (u : Gasket.Settlement.Word n),
+            ¬Gasket.Machine.bubble (n + 1) (Gasket.Machine.play (b ++ u) (Gasket.Machine.frame n))
+'Gasket.Machine.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Machine.decay {n : Nat} (a : Gasket.Settlement.Word n) (h : Nat)
+  (ha : ∀ (x : Gasket.Machine.State n), Gasket.Machine.bubble h (Gasket.Machine.play a x)) (k r : Nat)
+  (x : Gasket.Machine.State n) :
+  Gasket.Machine.number (List.length a * k + r) x (Gasket.Machine.miss h) ≤
+    ((2 ^ n) ^ List.length a - 1) ^ k * (2 ^ n) ^ r
+'Gasket.Machine.decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Machine.full_iff {n : Nat} (hn : 2 ≤ n) (h : Nat) : Gasket.Machine.full h n ↔ h ≤ n
+'Gasket.Machine.full_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Machine.positive {n : Nat} (hn : 2 ≤ n) :
+  ∃ l,
+    ∀ (k : Nat),
+      (2 ^ n) ^ k ≤ Gasket.Machine.number (l + k) (Gasket.Machine.frame n) (Gasket.Machine.bubble (n + 1)) ∧
+        (2 ^ n) ^ k ≤ Gasket.Machine.number (l + k) (Gasket.Machine.frame n) (Gasket.Machine.miss (n + 1))
+'Gasket.Machine.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Grid.commute {n : Nat} (i j : Fin n) (ne : i ≠ j) (A : Gasket.Grid.Op) (ha : Gasket.Grid.linear A)
+  (f : Gasket.Grid.Field n) (r : Nat) :
+  Gasket.Grid.mom i r (Gasket.Grid.act j A f) = Gasket.Grid.act j A (Gasket.Grid.mom i r f)
+'Gasket.Grid.commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Grid.transport {n : Nat} (j : Fin n) (b e : Bool) (f : Gasket.Grid.Field n) (q y : Gasket.Machine.Orders n) :
+  Gasket.Grid.jet (Gasket.Machine.putAt q j (2 * q j + e.toNat)) (Gasket.Grid.act j (Gasket.Sheet.child b) f) y =
+    Gasket.Sheet.row b (y j) e fun t => Gasket.Grid.jet q f (Gasket.Machine.putAt y j t)
+'Gasket.Grid.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Grid.exact_visit {n : Nat} (j : Fin n) (e : Bool) (s : Gasket.Grid.Cell n) :
+  Gasket.Grid.observe (Gasket.Grid.visit j e s) = Gasket.Machine.axis j e (Gasket.Grid.observe s)
+'Gasket.Grid.exact_visit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Grid.exact_grid {n : Nat} (w : Gasket.Settlement.Word n) (s : Gasket.Grid.Cell n) :
+  Gasket.Grid.observe (Gasket.Grid.runGrid w s) = Gasket.Machine.play w (Gasket.Grid.observe s)
+'Gasket.Grid.exact_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Grid.framed (n : Nat) : Gasket.Grid.observe (Gasket.Grid.blank n) = Gasket.Machine.frame n
+'Gasket.Grid.framed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Grid.silence_iff {n : Nat} (h : Nat) (s : Gasket.Grid.Cell n) :
+  Gasket.Grid.silentCell h s ↔ Gasket.Machine.bubble h (Gasket.Grid.observe s)
+'Gasket.Grid.silence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Grid.measure (h n r : Nat) :
+  Gasket.Grid.countGrid h n r true = Gasket.Machine.number r (Gasket.Machine.frame n) (Gasket.Machine.bubble h) ∧
+    Gasket.Grid.countGrid h n r false = Gasket.Machine.number r (Gasket.Machine.frame n) (Gasket.Machine.miss h)
+'Gasket.Grid.measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Grid.critical {n : Nat} (hn : 2 ≤ n) (h : Nat) :
+  (∀ (m : Nat), ∃ N, ∀ (j : Nat), j ≥ N → m * Gasket.Grid.countGrid h n j false ≤ (2 ^ n) ^ j) ↔ h ≤ n
+'Gasket.Grid.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Grid.coexistence {n : Nat} (hn : 2 ≤ n) :
+  ∃ l,
+    ∀ (k : Nat),
+      (2 ^ n) ^ k ≤ Gasket.Grid.countGrid (n + 1) n (l + k) true ∧
+        (2 ^ n) ^ k ≤ Gasket.Grid.countGrid (n + 1) n (l + k) false
+'Gasket.Grid.coexistence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Export SHA256 0d8d896b06f142ca7be4319cee8d73d10fcb7e68bd3353da2fffa003887d58a1
+37 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Gasket.Grid.coexistence
+Gasket.Grid.commute
+Gasket.Grid.critical
+Gasket.Grid.exact_grid
+Gasket.Grid.exact_visit
+Gasket.Grid.framed
+Gasket.Grid.measure
+Gasket.Grid.silence_iff
+Gasket.Grid.transport
+Gasket.Machine.decay
+Gasket.Machine.even_force
+Gasket.Machine.even_pad
+Gasket.Machine.excludes
+Gasket.Machine.force
+Gasket.Machine.full_iff
+Gasket.Machine.invariant
+Gasket.Machine.mod_row
+Gasket.Machine.ones
+Gasket.Machine.ordinary
+Gasket.Machine.positive
+Gasket.Machine.preserved
+Gasket.Machine.promote
+Gasket.Machine.read_axis
+Gasket.Machine.read_play
+Gasket.Machine.readout
+Gasket.Machine.settle
+Gasket.Machine.shed
+Gasket.Machine.silent
+Gasket.Machine.sweep_clear
+Gasket.Machine.threshold
+Gasket.Machine.warm
+Gasket.Machine.zeros
+Gasket.Sheet.contraction
+Gasket.Sheet.double
+Gasket.Sheet.leading
+Gasket.Sheet.sheet
+Gasket.Sheet.weighted
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+checked 5753 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.1s (index 0.0s), check 5.0s
+con-leche: stats: check (one worker): 5.083s wall, 1 worker, 5757 records, busy 5.079s (99.9%)
+con-leche: accepted 5756 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 5756 declarations (--verified)
+con-ron exit 0

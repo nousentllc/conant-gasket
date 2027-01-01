@@ -1,0 +1,12 @@
+1. recurrence against drawings: 2464 checks, 0 mismatches
+2. weight lemma: 1945216 coefficients, 0 violations
+3. b=2: lowest odd order rose in 78 of 78; highest did not drop in 50
+3. b=6: lowest odd order rose in 93 of 93; highest did not drop in 83
+3. b=10: lowest odd order rose in 92 of 92; highest did not drop in 73
+4. largest growth rate reached from the 63 nonzero tallies: [3.8494]
+5. m=2^4: column 1 gives z = 2^1 mod 2^2 with all sums divisible by 2^1
+5. m=2^5: column 7 gives z = 2^2 mod 2^3 with all sums divisible by 2^2
+5. m=2^6: column 11 gives z = 2^3 mod 2^4 with all sums divisible by 2^3
+5. m=2^7: column 3 gives z = 2^4 mod 2^5 with all sums divisible by 2^4
+5. m=2^8: column 19 gives z = 2^5 mod 2^6 with all sums divisible by 2^5
+all checks passed

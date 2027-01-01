@@ -1,0 +1,258 @@
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+0ec1d142d02fd88d8dcd99dab177e335cc0b162539548e5325cd0eef5329d6f3  Motif.lean
+abccedeaab4d8f0d9431cc7a1789ccacf0b0e9891d6c1b81767881da92d29541  Designs.lean
+cfdd1def3d73ee87c1accb2a044c11e34dbd0df94144dbef702c479cfff39175  Reach.lean
+5fa9f4b5e46114de862be2d93f6f07a118fce95b0ba4f80698e5b14333aa90e0  Laws.lean
+361b5c8658916605bd8c5e1f54f41dd75514ec89a0e8bb03c0c3b028b45eacb1  Routing.lean
+1be8fe58791c00be72c5cf3c3e9a5b8da1f9d73113ce3378ea6b83ed010a38d9  Delay.lean
+ef09a032cc688982ae4ddd6bd2934df1e807ef536137ecc87b40b9f505a3aa3d  Score.lean
+95a5fc6f519e248633eef623ef2fa281af18473d53eb10417051deaa90ecd215  Population.lean
+32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e  lean-toolchain
+873e942e9d085d6aa63d2ed9188343b9122360e05290b3f63d3f19bcf9e35ba5  roots
+d22e0d00948fccca6cd31ec7f9ee8da3dea77f051af27a8e6b1643ed06cda4a0  kernels.py
+replaying Motif
+replaying Designs
+replaying Reach
+replaying Laws
+replaying Routing
+replaying Delay
+replaying Score
+replaying Population
+Motif.branch (r s d t : Int) (h : 2 * d = r + s) : Motif.plane (Motif.start r s d t)
+'Motif.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+Motif.indistinguishable (x y : Motif.Law) (hx : Motif.plane x) (hy : Motif.plane y) : Motif.mix (Motif.prod x y) = 0
+'Motif.indistinguishable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Motif.uniquePair (w : Motif.Law) (h0 : Motif.test w Motif.one = 0) (h1 : Motif.test w Motif.x = 0)
+  (h2 : Motif.test w Motif.y = 0) (h3 : Motif.test w (Motif.prod Motif.x Motif.x) = 0)
+  (h4 : Motif.test w (Motif.prod Motif.x Motif.y) = 0) :
+  w.s = 3 * w.a ∧ w.c = 12 * w.a ∧ w.b = -4 * w.a ∧ w.d = -6 * w.a ∧ w.e = -6 * w.a
+'Motif.uniquePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Motif.recover (w : Motif.Law) (h0 : Motif.test w Motif.one = 0) (h1 : Motif.test w Motif.x = 0)
+  (h2 : Motif.test w Motif.y = 0) (h3 : Motif.test w (Motif.prod Motif.x Motif.x) = 0)
+  (h4 : Motif.test w (Motif.prod Motif.x Motif.y) = 0)
+  (h5 : Motif.test w (Motif.prod (Motif.prod Motif.x Motif.x) Motif.x) = 0) :
+  w.a = 0 ∧ w.s = 0 ∧ w.b = 0 ∧ w.c = 0 ∧ w.d = 0 ∧ w.e = 0
+'Motif.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Designs.pairTest {S : Type} (T : Designs.Fork S) (l : List S) (w : S → Int) (b : Bool) (f g : S → Int)
+  (h : Designs.score T l w b (Designs.independent T f g) = 0) :
+  Designs.score T l w b (Designs.opposite T f g) = 0 ↔ Designs.score T l w b (Designs.lift T fun i => f i * g i) = 0
+'Designs.pairTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+Designs.gap {S : Type} (l : List S) (p q g : S → Int) (s : S) (hp : ∀ (i : S), 0 ≤ p i) (hq : ∀ (i : S), 0 ≤ q i)
+  (hg : ∀ (i : S), 0 ≤ g i ∧ g i ≤ 3) (mass : Designs.total l p = Designs.total l q)
+  (cert : 16 * (p s - q s) = Designs.pay l p g - Designs.pay l q g) :
+  -(3 * Designs.total l p) ≤ 16 * (p s - q s) ∧ 16 * (p s - q s) ≤ 3 * Designs.total l p
+'Designs.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fold.backward {α : Type} (f : α → α) (ok R : α → Prop) (keep : ∀ (a : α), ok a → ok (f a))
+  (inj : ∀ (a b : α), ok a → ok b → f a = f b → a = b) (pres : ∀ (a : α), R a → R (f a)) (all : List α)
+  (cover : ∀ (a : α), ok a → a ∈ all) (s : α) (hs : ok s) (hr : R (f s)) : R s
+'Fold.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fold.prior {d : Nat} (x y : Fold.Bits) (hx : List.length x = d + 1) (hy : List.length y = d + 1)
+  (h : Fold.Reach (d + 1) (Fold.turn (x, y))) : Fold.Reach (d + 1) (x, y)
+'Fold.prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fold.shorten {d : Nat} (n m : Nat) (h : Fold.Reach (d + 2) (Fold.I (n + 1) ++ Fold.Z m, Fold.Z (d + 2))) :
+  Fold.Reach (d + 2) (true :: Fold.Z (m + n), Fold.Z (d + 2))
+'Fold.shorten' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fold.unit (d : Nat) : Fold.Reach (d + 2) (true :: Fold.Z (d + 1), Fold.Z (d + 2))
+'Fold.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fold.pulse {d : Nat} (n m : Nat) (x : Fold.Bits) (h : Fold.Reach d (Fold.Z n ++ x, Fold.Z n ++ true :: Fold.Z m)) :
+  Fold.Reach d (x ++ Fold.I n, true :: Fold.Z (m + n))
+'Fold.pulse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fold.returnPulse {d : Nat} (n m : Nat) (x : Fold.Bits) (hx : n + List.length x = d + 1) (hy : n + m = d)
+  (h : Fold.Reach (d + 1) (x ++ Fold.I n, true :: Fold.Z (m + n))) :
+  Fold.Reach (d + 1) (Fold.Z n ++ x, Fold.Z n ++ true :: Fold.Z m)
+'Fold.returnPulse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fold.cross (d : Nat) : Fold.Reach (d + 2) (Fold.I (d + 2), true :: Fold.Z (d + 1))
+'Fold.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fold.charged (d : Nat) : Fold.Reach (d + 2) (Fold.Z (d + 2), true :: Fold.Z (d + 1))
+'Fold.charged' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fold.reachA (n : Nat) : Fold.Reach (n + 4) (Fold.A n)
+'Fold.reachA' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fold.reachB (n : Nat) : Fold.Reach (n + 4) (Fold.B n)
+'Fold.reachB' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fold.reachC (n : Nat) : Fold.Reach (n + 4) (Fold.C n)
+'Fold.reachC' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fold.reachE (n : Nat) : Fold.Reach (n + 4) (Fold.E n)
+'Fold.reachE' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fold.reachSix (n : Nat) :
+  Fold.Reach (n + 4) (Fold.A n) ∧
+    Fold.Reach (n + 4) (Fold.S n) ∧
+      Fold.Reach (n + 4) (Fold.B n) ∧
+        Fold.Reach (n + 4) (Fold.C n) ∧ Fold.Reach (n + 4) (Fold.Dp n) ∧ Fold.Reach (n + 4) (Fold.E n)
+'Fold.reachSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fold.singlePulse (n j m : Nat) (h : j ≤ n) (x : Fold.Bits) :
+  Fold.EqLaw (Fold.Z n ++ x, Fold.Z j ++ true :: Fold.Z m) (Fold.Z n ++ x, true :: Fold.Z (j + m))
+'Fold.singlePulse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fold.aliases (n : Nat) (w : Fold.Bits) :
+  Fold.ct w (Fold.G n) = Fold.ct w (Fold.T n) ∧
+    Fold.ct w (Fold.H n) = Fold.ct w (Fold.T n) ∧ Fold.ct w (Fold.C2 n) = Fold.ct w (Fold.T n)
+'Fold.aliases' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fold.aliases2 (n : Nat) (w : Fold.Bits) :
+  Fold.ct w (Fold.J n) = Fold.ct w (Fold.R n) ∧
+    Fold.ct w (Fold.C1 n) = Fold.ct w (Fold.Dp n) ∧
+      2 * Fold.ct w (Fold.Dp n) = Fold.ct w (Fold.R n) + Fold.ct w (Fold.S n)
+'Fold.aliases2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fold.allColumns (n : Nat) (w : Fold.Bits) : Motif.plane (Fold.column n w)
+'Fold.allColumns' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fold.allPairs (n : Nat) (u v : Fold.Bits) : Motif.mix (Motif.prod (Fold.column n u) (Fold.column n v)) = 0
+'Fold.allPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fold.events (n : Nat) :
+  Fold.column n Fold.e3 = { a := 0, s := 0, b := 0, c := 4, d := 4, e := 4 } ∧
+    Fold.column n Fold.e4 = { a := 16, s := 0, b := 4, c := 4, d := 0, e := 8 }
+'Fold.events' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fold.triple (n : Nat) :
+  have x := Fold.column n Fold.e4;
+  Motif.mix (Motif.prod (Motif.prod x x) x) = 1536
+'Fold.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fold.routedShort (n : Nat) :
+  have r := Fold.oppositeBoth;
+  Motif.mix
+      { a := r (Fold.A n), s := r (Fold.S n), b := r (Fold.B n), c := r (Fold.C n), d := r (Fold.Dp n),
+        e := r (Fold.E n) } =
+    0
+'Fold.routedShort' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fold.routed (n : Nat) :
+  have r := Fold.routedScore;
+  { a := r (Fold.A n), s := r (Fold.S n), b := r (Fold.B n), c := r (Fold.C n), d := r (Fold.Dp n),
+      e := r (Fold.E n) } =
+    { a := 64, s := 0, b := 0, c := 0, d := 0, e := 0 }
+'Fold.routed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fold.silentExactly (n : Nat) :
+  Fold.Silent (Fold.S n) ∧
+    ¬Fold.Silent (Fold.A n) ∧
+      ¬Fold.Silent (Fold.B n) ∧ ¬Fold.Silent (Fold.C n) ∧ ¬Fold.Silent (Fold.Dp n) ∧ ¬Fold.Silent (Fold.E n)
+'Fold.silentExactly' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fold.mass (a b : Int) (ha : 0 ≤ a) (hb : 0 ≤ b) :
+  a + 3 * a + (4 * a + 8 * b) = 8 * (a + b) ∧
+    4 * a + (2 * a + 4 * b) + (2 * a + 4 * b) = 8 * (a + b) ∧
+      3 * a ≥ 0 ∧ 4 * a + 8 * b ≥ 0 ∧ 4 * a ≥ 0 ∧ 2 * a + 4 * b ≥ 0
+'Fold.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fold.hidden (n : Nat) (a b : Int) (u v : Fold.Bits) : Fold.mixRoute a b (Fold.route a b u v) n = 0
+'Fold.hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fold.otherDesign (n : Nat) (a b c d : Int) :
+  Fold.mixRoute a b (Fold.route c d Fold.e3 Fold.e3) n = 128 * (a * d - b * c)
+'Fold.otherDesign' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fold.twoDesigns (a b c d x y : Int) (det : a * d - b * c ≠ 0) : a * x + b * y = 0 ∧ c * x + d * y = 0 ↔ x = 0 ∧ y = 0
+'Fold.twoDesigns' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fold.sameEndpoint (n : Nat) (u v : Fold.Bits) :
+  2 * Fold.route 1 0 u v (Fold.Dp n) = Fold.route 1 0 u v (Fold.R n) + Fold.route 1 0 u v (Fold.S n)
+'Fold.sameEndpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fold.reachR (n : Nat) : Fold.Reach (n + 4) (Fold.R n) ∧ ¬Fold.Silent (Fold.R n)
+'Fold.reachR' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fold.reachDelays (n k m : Nat) (h : k + m = n + 2) :
+  Fold.Reach (n + 4) (Fold.double k m) ∧ Fold.Reach (n + 4) (Fold.both k m) ∧ Fold.Reach (n + 4) (Fold.late k m)
+'Fold.reachDelays' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fold.reachWrap (n : Nat) : Fold.Reach (n + 4) (Fold.wrap n)
+'Fold.reachWrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fold.delayLaws (n k m : Nat) (h : k + m = n + 2) (w : Fold.Bits) :
+  2 ^ k * (Fold.ct w (Fold.double k m) - Fold.ct w (Fold.S n)) = Fold.ct w (Fold.late k m) - Fold.ct w (Fold.S n) ∧
+    2 ^ k * (Fold.ct w (Fold.both k m) - Fold.ct w (Fold.late k m)) =
+      Fold.delay w (Fold.late k m) - Fold.ct w (Fold.late k m)
+'Fold.delayLaws' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fold.singleGap (n : Nat) (w : Fold.Bits) :
+  have a := 2 ^ (n + 2);
+  a * Fold.ct w (Fold.S n) + Fold.ct w (Fold.both (n + 2) 0) =
+    2 * Fold.ct w (Fold.wrap n) + (a - 1) * Fold.ct w (Fold.double (n + 2) 0)
+'Fold.singleGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fold.nextBit (a b : Bool) (x y : Fold.Bits) (e : Fold.out (a :: x, b :: y) = false) :
+  Fold.reset (a :: x, b :: y) = (x ++ [false], b :: Fold.Z (List.length y)) ∧
+    Fold.turn (a :: x, b :: y) = (x ++ [false], y ++ [a]) ∧
+      Fold.out (x ++ [false], b :: Fold.Z (List.length y)) = Fold.out (x ++ [false], y ++ [a])
+'Fold.nextBit' depends on axioms: [propext, Classical.choice]
+Fold.four (h : Nat) (s : Fold.State) : Fold.value (h + 2) s = 0 ∨ 4 ≤ Fold.value (h + 2) s
+'Fold.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fold.zeroOnly (d : Nat) (s : Fold.State) (x : List.length s.fst = d + 1) (y : List.length s.snd = d + 1)
+  (v : Fold.value (d + 1) s = 0) : s = (Fold.Z (d + 1), Fold.Z (d + 1))
+'Fold.zeroOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fold.afterReset (u : Fold.Bits) (k : Nat) (b : Bool) (w : Fold.Bits) (h : 2 ≤ List.length u) :
+  Fold.value (List.length u) (u ++ Fold.Z k, b :: (Fold.Z (List.length u - 1) ++ w)) ≤ 2 ^ List.length u
+'Fold.afterReset' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fold.cap (u : Fold.Bits) (k : Nat) (y : Fold.Bits) (h : 2 ≤ List.length u) (g : List.length u ≤ List.length y) :
+  Fold.value (List.length u) (u ++ Fold.Z k, y) ≤ 2 ^ List.length u + 4
+'Fold.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fold.scoreBounds (d : Nat) (s : Fold.State) (x : List.length s.fst = d + 2) (y : List.length s.snd = d + 2)
+  (ne : s ≠ (Fold.Z (d + 2), Fold.Z (d + 2))) : 4 ≤ Fold.value (d + 2) s ∧ Fold.value (d + 2) s ≤ 2 ^ (d + 2) + 4
+'Fold.scoreBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fold.scoreSilent (n h : Nat) : Fold.value h (Fold.S n) = 0
+'Fold.scoreSilent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fold.observed (n : Nat) (xs : List Fold.State) :
+  Fold.totalValue n xs =
+    2 ^ (n + 4) * ↑xs.length + Fold.readings xs (Fold.Z (n + 4)) - Fold.readings xs (Fold.Z (n + 5))
+'Fold.observed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fold.rangeTotal (n : Nat) (xs : List Fold.State)
+  (ok : ∀ (s : Fold.State), s ∈ xs → List.length s.fst = n + 4 ∧ List.length s.snd = n + 4) :
+  have r := ↑xs.length - Fold.silentCount n xs;
+  4 * r ≤ Fold.totalValue n xs ∧ Fold.totalValue n xs ≤ (2 ^ (n + 4) + 4) * r
+'Fold.rangeTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fold.singleUpper (n : Nat) (p q : List Fold.State)
+  (op : ∀ (s : Fold.State), s ∈ p → List.length s.fst = n + 4 ∧ List.length s.snd = n + 4)
+  (oq : ∀ (s : Fold.State), s ∈ q → List.length s.fst = n + 4 ∧ List.length s.snd = n + 4) (sz : p.length = q.length)
+  (laws : ∀ (w : Fold.Bits), Fold.readings p w = Fold.readings q w) :
+  (2 ^ (n + 2) + 1) * (Fold.silentCount n p - Fold.silentCount n q) ≤ 2 ^ (n + 2) * ↑p.length
+'Fold.singleUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Export SHA256 441e216513f93f57cd1e3e2912e7571665528ec105a57a7922970eefb44d0971
+49 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Designs.gap
+Designs.pairTest
+Fold.afterReset
+Fold.aliases
+Fold.aliases2
+Fold.allColumns
+Fold.allPairs
+Fold.backward
+Fold.cap
+Fold.charged
+Fold.cross
+Fold.delayLaws
+Fold.events
+Fold.four
+Fold.hidden
+Fold.mass
+Fold.nextBit
+Fold.observed
+Fold.otherDesign
+Fold.prior
+Fold.pulse
+Fold.rangeTotal
+Fold.reachA
+Fold.reachB
+Fold.reachC
+Fold.reachDelays
+Fold.reachE
+Fold.reachR
+Fold.reachSix
+Fold.reachWrap
+Fold.returnPulse
+Fold.routed
+Fold.routedShort
+Fold.sameEndpoint
+Fold.scoreBounds
+Fold.scoreSilent
+Fold.shorten
+Fold.silentExactly
+Fold.singleGap
+Fold.singlePulse
+Fold.singleUpper
+Fold.triple
+Fold.twoDesigns
+Fold.unit
+Fold.zeroOnly
+Motif.branch
+Motif.indistinguishable
+Motif.recover
+Motif.uniquePair
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+checked 3895 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.0s (index 0.0s), check 1.5s
+con-leche: stats: check (one worker): 1.540s wall, 1 worker, 3899 records, busy 1.538s (99.9%)
+con-leche: accepted 3898 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 3898 declarations (--verified)
+con-ron exit 0

@@ -1,0 +1,133 @@
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+5cca30dca222a4112729c2807a294948580f814de60b9ba6b963144db4b02bce  Gram.lean
+63be54c306a25ad1122bb9860310871a73209b490585ee3ba2fd5c1fd01453ec  Pooled.lean
+0ec1d142d02fd88d8dcd99dab177e335cc0b162539548e5325cd0eef5329d6f3  Motif.lean
+abccedeaab4d8f0d9431cc7a1789ccacf0b0e9891d6c1b81767881da92d29541  Designs.lean
+32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e  lean-toolchain
+27bfec0ce0ace83cee2f76e1f32bcd3cede4252b667cca4de8e645f7affbac7b  pooled.roots
+d22e0d00948fccca6cd31ec7f9ee8da3dea77f051af27a8e6b1643ed06cda4a0  kernels.py
+replaying Gram
+replaying Pooled
+replaying Motif
+replaying Designs
+Gram.orbitA (a : Int) :
+  Gram.u0 (Gram.A a) = Gram.A (16 * a) ∧
+    Gram.u1 (Gram.A a) = Gram.C (16 * (a + 1)) ∧
+      Gram.u2 (Gram.A a) = Gram.scale 4 (Gram.B (4 * a)) ∧ Gram.u3 (Gram.A a) = Gram.C (16 * (a - 1))
+'Gram.orbitA' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gram.orbitB (a : Int) :
+  Gram.u0 (Gram.B a) = Gram.C (16 * (a - 1)) ∧
+    Gram.u1 (Gram.B a) = Gram.C (16 * (a + 1)) ∧
+      Gram.u2 (Gram.B a) = Gram.C (16 * (a - 1)) ∧ Gram.u3 (Gram.B a) = Gram.C (16 * (a + 1))
+'Gram.orbitB' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gram.orbitC (a : Int) :
+  Gram.u0 (Gram.C a) = Gram.C (16 * a) ∧
+    Gram.u1 (Gram.C a) = Gram.C (16 * a) ∧ Gram.u2 (Gram.C a) = Gram.C (16 * a) ∧ Gram.u3 (Gram.C a) = Gram.C (16 * a)
+'Gram.orbitC' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gram.conserved (v : Gram.R) : (Gram.u0 v).fst + (Gram.u1 v).fst + (Gram.u2 v).fst + (Gram.u3 v).fst = 64 * v.fst
+'Gram.conserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pooled.raiseDeg (k : Nat) (b a : Int) (f : Int → Int) (h : Pooled.poly k f) :
+  Pooled.poly (k + 1) fun x => b + (x - a) * f x
+'Pooled.raiseDeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pooled.rebase (k : Nat) (a : Int) (f : Int → Int) (h : Pooled.poly (k + 1) f) :
+  ∃ b g, Pooled.poly k g ∧ ∀ (x : Int), f x = b + (x - a) * g x
+'Pooled.rebase' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pooled.coordinates (k : Nat) (a : Pooled.Seq) (f : Int → Int) :
+  Pooled.poly k f ↔ ∃ c, ∀ (x : Int), f x = Pooled.series a c k x
+'Pooled.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pooled.triangular (k m : Nat) (a c d : Pooled.Seq) (ha : Pooled.distinct a) :
+  (∀ (i : Nat), i < m → Pooled.series a c k (a i) = Pooled.series a d k (a i)) ↔ ∀ (j : Nat), j < min k m → c j = d j
+'Pooled.triangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pooled.separated {b : Nat} (hb : b > 0) : Pooled.distinct (Pooled.nodes b)
+'Pooled.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pooled.axisExact (b k m : Nat) (hb : b > 0) (c d : Pooled.Seq) :
+  (∀ (i : Nat), i < m → Pooled.axis b k c i = Pooled.axis b k d i) ↔ ∀ (i : Nat), i < min k m → c i = d i
+'Pooled.axisExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pooled.pooledCoordinates (H k : Nat) (p q : Pooled.Coeff) :
+  Pooled.agree H k p q ↔
+    p.origin = q.origin ∧ (∀ (i : Nat), i < min k H → p.a i = q.a i) ∧ ∀ (i : Nat), i < min k (H - 1) → p.b i = q.b i
+'Pooled.pooledCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pooled.exactSlots (H k : Nat) (p q : Pooled.Coeff) : Pooled.agree H k p q ↔ Pooled.project H k p = Pooled.project H k q
+'Pooled.exactSlots' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pooled.allSlots (H k : Nat) (x : Pooled.Slots H k) : ∃ p, Pooled.project H k p = x
+'Pooled.allSlots' depends on axioms: [propext, Quot.sound]
+Pooled.threshold (H k : Nat) (h : 0 < H) : 1 + min k H + min k (H - 1) = 2 * H ↔ H ≤ k
+'Pooled.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Motif.branch (r s d t : Int) (h : 2 * d = r + s) : Motif.plane (Motif.start r s d t)
+'Motif.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+Motif.indistinguishable (x y : Motif.Law) (hx : Motif.plane x) (hy : Motif.plane y) : Motif.mix (Motif.prod x y) = 0
+'Motif.indistinguishable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Motif.cubic : Motif.mix (Motif.prod (Motif.prod Motif.x Motif.x) Motif.x) = 24
+'Motif.cubic' does not depend on any axioms
+Motif.uniquePair (w : Motif.Law) (h0 : Motif.test w Motif.one = 0) (h1 : Motif.test w Motif.x = 0)
+  (h2 : Motif.test w Motif.y = 0) (h3 : Motif.test w (Motif.prod Motif.x Motif.x) = 0)
+  (h4 : Motif.test w (Motif.prod Motif.x Motif.y) = 0) :
+  w.s = 3 * w.a ∧ w.c = 12 * w.a ∧ w.b = -4 * w.a ∧ w.d = -6 * w.a ∧ w.e = -6 * w.a
+'Motif.uniquePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Motif.recover (w : Motif.Law) (h0 : Motif.test w Motif.one = 0) (h1 : Motif.test w Motif.x = 0)
+  (h2 : Motif.test w Motif.y = 0) (h3 : Motif.test w (Motif.prod Motif.x Motif.x) = 0)
+  (h4 : Motif.test w (Motif.prod Motif.x Motif.y) = 0)
+  (h5 : Motif.test w (Motif.prod (Motif.prod Motif.x Motif.x) Motif.x) = 0) :
+  w.a = 0 ∧ w.s = 0 ∧ w.b = 0 ∧ w.c = 0 ∧ w.d = 0 ∧ w.e = 0
+'Motif.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Pooled.linear (a c d : Pooled.Seq) (u v : Int) (k : Nat) (x : Int) :
+  Pooled.series a (fun i => u * c i + v * d i) k x = u * Pooled.series a c k x + v * Pooled.series a d k x
+'Pooled.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+Designs.split {S : Type} (T : Designs.Fork S) (l : List S) (w : S → Int) (b : Bool) (f g : S → Int) :
+  Designs.score T l w b (Designs.independent T f g) =
+    Designs.score T l w b (Designs.opposite T f g) + Designs.score T l w b (Designs.lift T fun i => f i * g i)
+'Designs.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Designs.pairTest {S : Type} (T : Designs.Fork S) (l : List S) (w : S → Int) (b : Bool) (f g : S → Int)
+  (h : Designs.score T l w b (Designs.independent T f g) = 0) :
+  Designs.score T l w b (Designs.opposite T f g) = 0 ↔ Designs.score T l w b (Designs.lift T fun i => f i * g i) = 0
+'Designs.pairTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+Designs.range {S : Type} (l : List S) (p g : S → Int) (hp : ∀ (i : S), 0 ≤ p i) (hg : ∀ (i : S), 0 ≤ g i ∧ g i ≤ 3) :
+  0 ≤ Designs.pay l p g ∧ Designs.pay l p g ≤ 3 * Designs.total l p
+'Designs.range' depends on axioms: [propext, Classical.choice, Quot.sound]
+Designs.gap {S : Type} (l : List S) (p q g : S → Int) (s : S) (hp : ∀ (i : S), 0 ≤ p i) (hq : ∀ (i : S), 0 ≤ q i)
+  (hg : ∀ (i : S), 0 ≤ g i ∧ g i ≤ 3) (mass : Designs.total l p = Designs.total l q)
+  (cert : 16 * (p s - q s) = Designs.pay l p g - Designs.pay l q g) :
+  -(3 * Designs.total l p) ≤ 16 * (p s - q s) ∧ 16 * (p s - q s) ≤ 3 * Designs.total l p
+'Designs.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Export SHA256 ec9a924e6fe6a0282714fea44ec3cc178564887d3ff4560f75b2cac333f2f3f0
+24 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Designs.gap
+Designs.pairTest
+Designs.range
+Designs.split
+Gram.conserved
+Gram.orbitA
+Gram.orbitB
+Gram.orbitC
+Motif.branch
+Motif.cubic
+Motif.indistinguishable
+Motif.recover
+Motif.uniquePair
+Pooled.allSlots
+Pooled.axisExact
+Pooled.coordinates
+Pooled.exactSlots
+Pooled.linear
+Pooled.pooledCoordinates
+Pooled.raiseDeg
+Pooled.rebase
+Pooled.separated
+Pooled.threshold
+Pooled.triangular
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+checked 2793 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.0s (index 0.0s), check 1.0s
+con-leche: stats: check (one worker): 1.026s wall, 1 worker, 2797 records, busy 1.025s (99.9%)
+con-leche: accepted 2796 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 2796 declarations (--verified)
+con-ron exit 0

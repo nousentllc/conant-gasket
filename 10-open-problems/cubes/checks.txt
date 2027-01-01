@@ -1,0 +1,8 @@
+D = 2 rank-one word of 8 sweeps. Both frame outcomes.
+D = 3 rank-one word of 19 sweeps. Both frame outcomes.
+D = 3 pulse gates and hidden-tensor witness checked.
+D = 4 pulse gates and hidden-tensor witness checked.
+D = 5 pulse gates and hidden-tensor witness checked.
+D = 6 pulse gates and hidden-tensor witness checked.
+D = 2 reverse rows 54 recurrent 48 share 17/40
+D = 3 reverse rows 488 recurrent 440 share 294619023251/569055820288

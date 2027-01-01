@@ -1,0 +1,5 @@
+types 196
+rank of the pair laws 195
+relation ['-1', '-12', '-3', '4', '6', '6'] holds for all 314028 pairs of words: True
+the six laws lie in a plane, at (0,0) (0,1/4) (0,1) (1/2,0) (1/2,1/4) (1/2,1/2)
+nine zeros on three paths: 51/256 39/256

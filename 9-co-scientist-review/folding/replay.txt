@@ -1,0 +1,21 @@
+(2,2) weighted=35, observable=35, active=34, active SCCs={34: 1}
+  p = x**7 - x**6 - 2*x**5 + 2*x**4 - 4*x**3 + 4*x - 4 
+  q = y**7 - 5*y**6 + 20*y**4 - 8*y**3 - 16*y**2 + 16*y - 16
+  full radius, dimension (rounded): 3.849376920743612 1.944624942924257
+(2,4) weighted=3503, observable=3444, active=3443, active SCCs={1: 67, 37: 2, 3264: 1, 34: 1, 4: 1}
+  dominant blocks, direct edges, lesser nontrivial factors: 3264 34 8 {37: x**13*(x - 1)**3*(x + 1)**3*(x**2 - 2)*(x**2 + 1)**2*(x**4 + x**2 + 2)**3, 4: (x - 1)*(x + 1)*(x**2 + 1)}
+(4,2) weighted=36, observable=16, active=15, active SCCs={15: 1}
+  six-tally states, of which silent: 36 3
+  p = x**5 - 3*x**4 - 2*x**3 - 8*x - 16 
+  q = y**5 - 13*y**4 - 12*y**3 - 64*y**2 + 64*y - 256
+  full radius, dimension (rounded): 14.15135830113272 1.911434314970832
+(4,4) weighted=1648, observable=544, active=543, active SCCs={504: 1, 15: 1, 1: 24}
+  six-tally states, of which silent: 1044 3
+  dominant blocks, direct edges, lesser nontrivial factors: 504 15 64 {}
+(3,3) weighted=113, observable=65, active=64, active SCCs={64: 1}
+  p = x**15 - 2*x**14 - 6*x**13 + 8*x**12 + 5*x**11 + x**10 - x**8 + 14*x**7 + 6*x**6 + 10*x**5 - 4*x**4 + 2*x**3 + 4*x + 4 
+  q = y**15 - 16*y**14 + 78*y**13 - 120*y**12 + 33*y**11 - 109*y**10 - 86*y**9 + 135*y**8 + 204*y**7 + 212*y**6 + 196*y**5 + 144*y**4 + 36*y**3 + 48*y**2 + 16*y - 16
+  full radius, dimension (rounded): 8.340037450573695 1.930679029094503
+(3,9) weighted=46943, observable=25909, active=25908, active SCCs={1: 1756, 24072: 1, 64: 1, 16: 1}
+  dominant blocks, direct edges, lesser nontrivial factors: 24072 64 0 {16: (x - 1)*(x + 1)*(x**2 + 1)*(x**4 + 1)*(x**8 + 1)}
+All exact spectral checks passed.

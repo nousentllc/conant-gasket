@@ -1,0 +1,6 @@
+1  prime number of colours, both cuts 0 or 1 mod l, not both 1: 245 cases (l <= 7, cuts <= 15): the stated address kills every state
+2  cuts (2, 3) with 4 colours, blank page: 1584 states, 132 unsettled classes; bubbles cover exactly 133393/1158626 = 0.1151303354
+2  cuts (3, 2) with 4 colours, blank page: 1872 states, 213 unsettled classes; bubbles cover exactly 150893/1158626 = 0.1302344329
+3  b = 2 | growth rates of the crossed classes, (rate, size): 2 colours [(3.849376921, 34)] | 4 colours [(3.849376921, 3288), (3.849376921, 34)] | ratio of successive counts at level 300, 500, 1000: {300: 3.861141, 500: 3.856678, 1000: 3.853124}
+3  b = 4 | growth rates of the crossed classes, (rate, size): 2 colours [(14.151358301, 33)] | 4 colours [(14.151358301, 948), (14.151358301, 33)] | ratio of successive counts at level 300, 500, 1000: {300: 14.197275, 500: 14.179204, 1000: 14.165395}
+ALL CHECKS PASSED

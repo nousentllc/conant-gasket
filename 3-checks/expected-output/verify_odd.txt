@@ -1,0 +1,26 @@
+1  recurrence = pen rule for 11 pairs (b,m) with m | b, blank page and random doodles
+2  all 256 cell states reach a bubble within 4 levels; every live state leads into the 77; growth rate 3.849376921
+3  16 squares of side 1/128 are blank under every doodle (none of side 1/64 is); for m=3 one of side 1/27
+4  a fixed address empties every cell under every doodle: all m | b, b <= 120; address lengths used {3: 332, 6: 66, 7: 30, 10: 54}
+5  no uncrossed cell for 8 pairs with gcd(b-1,m)>1; colours = continued-fraction numerators; thirds, drawn share 0.6749 0.6612
+6  600 random grafts exact; G4G blank to stage 20 and nothing changes beyond one cell; 694 of 8192 pieces altered
+6  two strokes, at 1/32 from the left and 2/32 from the top, keep the rest of the page blank
+7  m = 2 via prime 2 : growth 3.84938 of 4  dimension 1.9446
+7  m = 3 via prime 3 : growth 8.34004 of 9  dimension 1.9307
+7  m = 4 via prime 2 : growth 14.15136 of 16  dimension 1.9114
+7  m = 5 via prime 5 : growth 24.3695 of 25  dimension 1.9841
+7  m = 6 via prime 2 : growth 34.77743 of 36  dimension 1.9807
+7  m = 6 via prime 3 : growth 33.36015 of 36  dimension 1.9575
+7  m = 7 via prime 7 : growth 48.54253 of 49  dimension 1.9952
+8  b,m = (2, 3) level-k cells uncrossed at level 12 : [0, 0, 0, 0, 0, 0, 0, 0, 1, 1460, 463055]
+8  b,m = (2, 5) level-k cells uncrossed at level 12 : [0, 0, 0, 0, 0, 0, 0, 0, 0, 77, 167102]
+8  b,m = (2, 7) level-k cells uncrossed at level 12 : [0, 0, 0, 0, 0, 0, 0, 0, 0, 11, 85676]
+8  b,m = (3, 5) level-k cells uncrossed at level 7 : [0, 0, 0, 0, 1, 20578]
+8  b,m = (3, 7) level-k cells uncrossed at level 7 : [0, 0, 0, 0, 1, 10541]
+8  b,m = (2, 4) level-k cells uncrossed at level 12 : [0, 0, 0, 0, 2, 37, 234, 1345, 7309, 37836, 452841]
+8  b,m = (2, 8) level-k cells uncrossed at level 12 : [0, 0, 0, 0, 0, 0, 0, 0, 23, 859, 110974]
+8  rank of the decimated drawings by depth, b,m = (2, 2) : [2, 4, 8, 8, 8, 8]
+8  rank of the decimated drawings by depth, b,m = (3, 2) : [2, 4, 4, 4]
+8  rank of the decimated drawings by depth, b,m = (2, 3) : [2, 4, 8, 14, 22, 32]
+8  rank of the decimated drawings by depth, b,m = (2, 5) : [2, 4, 8, 14, 22, 32]
+ALL CHECKS PASSED

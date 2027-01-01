@@ -1,0 +1,19 @@
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+8baaf13836974367b3fe5cd60660ff1c13efb090820499efec608d90d3acb268  Audit.lean
+204e9ae0b5272262824675ec3b15f327c3b8141edfe8af2f0e4d0427df9ec04d  Crosscheck.lean
+944089bbe85be5b76da6f844450a39aa1715c50e5bbc1db0e4088c18610c153f  CyclicFinite.lean
+e9658f2736781c3c6ae15dd8ca8afaa0fa4aea9c015a5c725bf32415c4c3f369  CyclicSix.lean
+637532811c5fff9bdcce221526da145e8a04dae91fa61098cc70124d2ef9eb73  crosscheck.py
+32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e  lean-toolchain
+'CyclicFinite.rank_from_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicFinite.ofCheck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicFinite.settles2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicFinite.settles3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicFinite.settles4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicFinite.settles5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicFinite.settles6' depends on axioms: [propext, Classical.choice, Quot.sound]
+D=2 n=18 levels=8 matched 72 scalar columns, 72 packed rows and 18 word rows. Prefixes 0=00 1=01.
+D=3 n=81 levels=19 matched 486 scalar columns, 486 packed rows and 81 word rows. Prefixes 0=101 1=000.
+D=4 n=324 levels=22 matched 2592 scalar columns, 2592 packed rows and 324 word rows. Prefixes 0=0000 1=0011.
+D=5 n=1215 levels=26 matched 12150 scalar columns, 12150 packed rows and 1215 word rows. Prefixes 0=00110 1=00000.
+D=6 n=4374 levels=33 verified rank one independently and matched all 6 final row chunks. Prefixes 0=001100 1=000000.

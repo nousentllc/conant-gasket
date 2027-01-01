@@ -1,0 +1,6 @@
+tau: norm exponent 0 divisible by lambda True
+tau scaled valuation by radius [1000000000, 0, 0, 0, 2, 3, 7, 10, 16, 20, 28, 32, 42, 47]
+R=12: slices differ from the ideal recurrence by at most 2^-(6) M; whole state at most 2^(3) M after the kill
+R=16: slices differ from the ideal recurrence by at most 2^-(10) M; whole state at most 2^(3) M after the kill
+R=20: slices differ from the ideal recurrence by at most 2^-(15) M; whole state at most 2^(3) M after the kill
+R=24: slices differ from the ideal recurrence by at most 2^-(20) M; whole state at most 2^(2) M after the kill

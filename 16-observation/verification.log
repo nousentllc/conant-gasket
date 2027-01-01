@@ -1,0 +1,127 @@
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+aab25ace6296da4cbee7cb5d4dace5d0d8374892b2cf6cd339f86554e6a67311  Lineage.lean
+ba06545e6b997c1b72f487124eca6c237f38f412136e50271c2b656462fd2b18  Sampling.lean
+572ec7c39cd197e9440512c3e2aa6bba0a2049b6fa158765aa40ffa88b18f761  Sharp.lean
+53aac6cbb1bad432e97a838abc74ec7928832497f4208a57e06f895f18a48b23  Recover.lean
+06f783fef04875ce164e42e773398baaada7e52298672dc36dc064762ca20664  Four.lean
+32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e  lean-toolchain
+f52e7f4b84a0494984be24d7a7481ef8702a11ae47f2a80a1c23ee1bad57243b  roots
+d22e0d00948fccca6cd31ec7f9ee8da3dea77f051af27a8e6b1643ed06cda4a0  kernels.py
+replaying Lineage
+replaying Sampling
+replaying Sharp
+replaying Recover
+replaying Four
+Lineage.auxiliary (w : List Nat) : Lineage.paths 35 w + Lineage.paths 36 w = Lineage.paths 33 w + Lineage.paths 37 w
+'Lineage.auxiliary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.hidden (w : List Nat) : Lineage.paths 25 w + Lineage.paths 36 w = Lineage.paths 30 w + Lineage.paths 33 w
+'Lineage.hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.pairWitness : Lineage.hit 25 ^ 2 + Lineage.hit 36 ^ 2 = 4160 ∧ Lineage.hit 30 ^ 2 + Lineage.hit 33 ^ 2 = 2880
+'Lineage.pairWitness' does not depend on any axioms
+Lineage.finiteTest : (List.range 45).all Lineage.check = true
+'Lineage.finiteTest' does not depend on any axioms
+Lineage.fourCuts (s : Nat) (h : s < 45) : Lineage.plus s = Lineage.minus s + Lineage.mass s
+'Lineage.fourCuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.mixture (ss : List Nat) (h : ∀ (s : Nat), s ∈ ss → s < 45) :
+  Lineage.total Lineage.plus ss = Lineage.total Lineage.minus ss + Lineage.total Lineage.mass ss
+'Lineage.mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.silent : Lineage.forever 36
+'Lineage.silent' depends on axioms: [propext]
+Lineage.liveChecks : (List.range 45).all Lineage.testLive = true
+'Lineage.liveChecks' does not depend on any axioms
+Lineage.silentIff (s : Nat) (h : s < 45) : Lineage.forever s ↔ s = 36
+'Lineage.silentIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.impossible : ¬∃ f, ∀ (s t : Nat), s < 45 → t < 45 → f (Lineage.pairLaw s t) = Lineage.mass s + Lineage.mass t
+'Lineage.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.commonBias (a b : Nat) : Lineage.leftLaw a b = Lineage.rightLaw a b
+'Lineage.commonBias' depends on axioms: [propext]
+Lineage.independentAxes : 1 * 3 ≠ 2 * 1
+'Lineage.independentAxes' does not depend on any axioms
+Sampling.step {S E : Type} (r : S → E → Int) (a : S → Int) (l : List S) (e : E) (es : List E) (c : Int) :
+  Sampling.moment r (fun s => a s * (r s e - c)) l es = Sampling.moment r a l (e :: es) - c * Sampling.moment r a l es
+'Sampling.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sampling.identify {S E : Type} (r : S → E → Int) (t : S) (l : List S) (a : S → Int)
+  (sep : ∀ (s : S), s ∈ l → ∃ e, r t e ≠ r s e)
+  (h : ∀ (es : List E), es.length ≤ l.length → Sampling.moment r a (t :: l) es = 0) : a t = 0
+'Sampling.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sampling.extendBasis {S E : Type} (r : S → E → Int) (t : S) (core extra : List S) (base : Sampling.detects r t core)
+  (sep : ∀ (s : S), s ∈ extra → ∃ e, r t e ≠ r s e) (a : S → Int)
+  (h : ∀ (w : List E), w.length ≤ extra.length + 1 → Sampling.moment r a (extra ++ core) w = 0) : a t = 0
+'Sampling.extendBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sampling.nMinusRank {S E : Type} (r : S → E → Int) (t : S) (core extra : List S) (n rank : Nat)
+  (hn : n = (extra ++ core).length) (hr : rank = core.length) (base : Sampling.detects r t core)
+  (sep : ∀ (s : S), s ∈ extra → ∃ e, r t e ≠ r s e) (a : S → Int)
+  (h : ∀ (w : List E), w.length ≤ n - rank + 1 → Sampling.moment r a (extra ++ core) w = 0) : a t = 0
+'Sampling.nMinusRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Recover.allRows : (List.range 45).all Recover.row = true
+'Recover.allRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Recover.distribute (a : Nat → Int) (S : List Nat) (c : Int) (x y : List Nat) (t : Recover.Recipe) :
+  Recover.total a (fun s => Recover.score s ((c, x, y) :: t)) S =
+    c * Recover.total a (fun s => ↑(Lineage.paths s x) * ↑(Lineage.paths s y)) S +
+      Recover.total a (fun s => Recover.score s t) S
+'Recover.distribute' depends on axioms: [propext, Classical.choice, Quot.sound]
+Recover.combine (a : Nat → Int) (S : List Nat) (h : Recover.zeroPair a S) (t : Recover.Recipe)
+  (good : (List.all t fun z => z.snd.fst.length == 7 && z.snd.snd.length == 7) = true) :
+  Recover.total a (fun s => Recover.score s t) S = 0
+'Recover.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Recover.single (a : Nat → Int) (S : List Nat) (i : Nat) (d : Int) (ok : S.Nodup) :
+  Recover.total a (fun j => if j = i then d else 0) S = if i ∈ S then a i * d else 0
+'Recover.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+Recover.fullRank (a : Nat → Int) (h : Recover.zeroPair a (List.range 45)) (i : Nat) (hi : i < 45) : a i = 0
+'Recover.fullRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.coord (w : List Nat) :
+  4 * Four.p 77 w = Four.p 44 w + Four.p 44 w + Four.p 81 w + Four.p 103 w ∧
+    4 * Four.p 91 w = Four.p 44 w + Four.p 44 w + Four.p 103 w + Four.p 103 w ∧
+      4 * Four.p 112 w = Four.p 81 w + Four.p 103 w + Four.p 103 w + Four.p 103 w ∧
+        4 * Four.p 122 w = Four.p 81 w + Four.p 81 w + Four.p 44 w + Four.p 44 w
+'Four.coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.pairNull (x y : List Nat) :
+  (Four.left fun i => Four.p i x * Four.p i y) = Four.right fun i => Four.p i x * Four.p i y
+'Four.pairNull' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four.tripleGap : (Four.left fun i => Four.p i Four.z ^ 3) = (Four.right fun i => Four.p i Four.z ^ 3) + 100663296
+'Four.tripleGap' does not depend on any axioms
+Export SHA256 50be78ca6a88a12abd7c84d72558f2cc48a81b68a1bbc07ead9d5e0c480d98c5
+24 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Four.coord
+Four.pairNull
+Four.tripleGap
+Lineage.auxiliary
+Lineage.commonBias
+Lineage.finiteTest
+Lineage.fourCuts
+Lineage.hidden
+Lineage.impossible
+Lineage.independentAxes
+Lineage.liveChecks
+Lineage.mixture
+Lineage.pairWitness
+Lineage.silent
+Lineage.silentIff
+Recover.allRows
+Recover.combine
+Recover.distribute
+Recover.fullRank
+Recover.single
+Sampling.extendBasis
+Sampling.identify
+Sampling.nMinusRank
+Sampling.step
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+[anonymous]:thmDecl Four.tripleGap: lean4lean took 2475
+checked 2112 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: stats: phases: parse 0.0s (index 0.0s), check 15.3s
+con-leche: stats: check (one worker): 15.365s wall, 1 worker, 2116 records, busy 15.365s (99.9%)
+con-leche: accepted 2115 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: accepted 2115 declarations (--verified)
+con-ron exit 0

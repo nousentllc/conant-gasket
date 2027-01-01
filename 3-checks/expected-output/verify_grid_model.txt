@@ -1,0 +1,5 @@
+D=2: 255 cells before cuts, all equal
+D=3: 511 cells before cuts, all equal
+D=4: 255 cells before cuts, all equal
+D=5: 1023 cells before cuts, all equal
+D=6: 4095 cells before cuts, all equal

@@ -1,0 +1,180 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\eb}{\bar e}
+\newcommand{\fb}{\bar f}
+
+\title{The bubbles in the Conant gasket persist}
+\author[Draft, December 2026]{Draft prepared for Justin Candler, with Claude}
+\date{30 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Jim Conant's gasket is drawn by shooting rays across a square and lifting or lowering the pen at each segment already drawn. Pictures show large empty blocks that later rays never seem to enter, and Conant asked for a proof that they survive. We give one. Six parities attached to a dyadic cell obey a linear recurrence modulo 2; if all six vanish, they vanish for every descendant of the cell, and no segment is ever drawn inside it. Two squares of side $1/8$ pass this test after stage 6, by a three-step hand computation. We also show that the empty blocks have total area 1, that the closure of the drawing has Hausdorff dimension $1.9446\ldots$, and, by a finite computer check, that every permanent bubble is a square or an upright $1\times2$ rectangle.
+\end{abstract}
+
+\maketitle
+
+\section{The construction}
+
+Start with the unit square, frame drawn. Odd stages add vertical rays from the top edge, one midway between each pair of neighbouring verticals. Even stages add horizontal rays from the left edge in the same way. A ray starts with the pen down and toggles the pen (down to up, up to down) each time it meets a segment already drawn \cite{talk,oeis}.
+
+After $2n$ stages, cut the square into $2^n\times2^n$ cells, with column $p$ counted from the left and row $q$ counted from the top. We call this \emph{level} $n$. Let $v(p,q)=1$ if the left side of cell $(p,q)$ is drawn and $0$ otherwise, and let $h(p,q)$ say the same for its top side. The frame gives $v(0,q)=h(p,0)=1$. All arithmetic on these bits is modulo 2.
+
+Count the frame as the first segment a ray meets. The pen is then down exactly when the number of drawn segments met so far is odd.
+
+\section{Six parities}
+
+\begin{definition}
+At a fixed level, put
+\[
+\begin{aligned}
+P(p,q)&=\sum_{k\le q}h(p,k), & R(p,q)&=\sum_{k\le p}v(k,q), & Q(p,q)&=\sum_{l\le p}P(l,q),\\
+W(p,q)&=\sum_{k\le q}R(p,k), & A(p,q)&=\sum_{k\le q}P(p,k), & B(p,q)&=\sum_{l\le p}A(l,q).
+\end{aligned}
+\]
+The \emph{tally} of a cell is $(P,R,Q,W,A,B)$.
+\end{definition}
+
+$P$ is the parity of the horizontals above a point of the cell, and $R$ the parity of the verticals to its left. The other four are running sums of these, included because they make the system close.
+
+\begin{lemma}\label{rec}
+Let cell $(p,q)$ at level $n$ have bits $v,h$ and tally $(P,R,Q,W,A,B)$. Let $e,f\in\{0,1\}$, $\eb=1-e$, $\fb=1-f$, and $T=R+Q+\eb P$. Its child $(2p+e,2q+f)$ at level $n+1$ has
+\[
+\begin{aligned}
+v'&=\eb\,v+e\,P, & h'&=\fb\,h+f\,T,\\
+P'&=P+W+B+\eb A+\fb\,T, & R'&=T,\\
+Q'&=\begin{cases}B+\fb Q&(e=1)\\P+W+\fb R&(e=0),\end{cases} & W'&=\fb\,T,\\
+A'&=\begin{cases}W+B+\eb A&(f=1)\\P&(f=0),\end{cases} & B'&=\begin{cases}eB+\eb W&(f=1)\\\eb P&(f=0).\end{cases}
+\end{aligned}
+\]
+\end{lemma}
+
+\begin{proof}
+Old lines keep their bits, which gives $v'$ for $e=0$ and $h'$ for $f=0$.
+
+\emph{New verticals.} The ray at $x=2p+1$ meets only level-$n$ horizontals. In rows $2q$ and $2q+1$ it has met those of column $p$ at heights $0,\dots,q$, so $v'=P(p,q)$. In particular $v'$ is the same in rows $2q$ and $2q+1$, for old and new verticals alike.
+
+\emph{$R'$ and $h'$.} Sum $v'$ along a row over columns $0,\dots,2p+e$. The even columns contribute $R(p,q)$. The odd columns contribute $\sum_{m\le p-\eb}P(m,q)=Q+\eb P$. So $R'=T$ in both rows. The new ray at $y=2q+1$ has met exactly these verticals, so $h'=T$ for $f=1$.
+
+\emph{$W'$.} $R'$ agrees in rows $2k$ and $2k+1$, so complete pairs cancel. This leaves $0$ for $f=1$ and $T$ for $f=0$.
+
+\emph{$P'$.} Sum $h'$ down a column. Even rows give $P$. Odd rows $2k+1$ with $k\le q$ give $\sum_{k\le q}(R+Q+\eb P)(p,k)=W+B+\eb A$, since $\sum_{k\le q}Q(p,k)=B(p,q)$. If $f=0$ the last odd row is not included, so add back $T$.
+
+\emph{$A'$.} We have $P'(\cdot,2k)+P'(\cdot,2k+1)=h'(\cdot,2k+1)=(R+Q+\eb P)(p,k)$. Summing over $k\le q$ gives $A'=W+B+\eb A$ for $f=1$. For $f=0$ add $P'(\cdot,2q+1)=P+W+B+\eb A$, which leaves $P$.
+
+\emph{$Q'$.} By the formula for $P'$, columns $2m$ and $2m+1$ have $P'$ summing to $A(m,q)+\fb P(m,q)$. Summing over $m\le p$ gives $B+\fb Q$ for $e=1$. For $e=0$ add $P'(2p+1,\cdot)=P+W+B+\fb(R+Q)$.
+
+\emph{$B'$.} Columns $2m$ and $2m+1$ have $A'$ summing to $A(m,q)$ if $f=1$ and to $0$ if $f=0$. So for $e=1$ we get $B$ and $0$. For $e=0$ add $A'(2p+1,\cdot)$, which is $W+B$ and $P$ respectively.
+\end{proof}
+
+At level 0 there is one cell and all eight bits equal 1. So the bits of any cell follow from the binary digits of $p$ and $q$, read together from the top, by eight-bit linear updates. In particular $v$ and $h$ are generated by a finite automaton. It has 81 reachable states.
+
+\section{Persistence}
+
+\begin{theorem}\label{main}
+If a dyadic cell has tally zero at some level, then no segment is ever drawn in its interior. Conversely, if its tally is not zero, a segment is drawn in its interior within the next two levels.
+\end{theorem}
+
+\begin{proof}
+Every term in the formulas for $P',R',Q',W',A',B'$ is a tally entry, so a zero tally passes to all four children and hence to all descendants. A segment inside the cell would lie on the midline of some descendant. Midlines get the values $v'=P$ (at $e=1$) and $h'=R+Q+\eb P$ (at $f=1$), which are $0$ for a zero tally, and undrawn pieces stay undrawn. The converse is a check of the 77 reachable states with nonzero tally.
+\end{proof}
+
+\begin{theorem}\label{blocks}
+The squares
+\[
+B_1=[\tfrac58,\tfrac34]\times[\tfrac38,\tfrac12]\qquad\text{and}\qquad B_2=[\tfrac34,\tfrac78]\times[\tfrac78,1]
+\]
+($y$ measured downward) are never entered by any segment.
+\end{theorem}
+
+\begin{proof}
+They are cells $(5,3)$ and $(6,7)$ at level 3. In binary $5=101$, $3=011$, $6=110$, $7=111$. Apply Lemma \ref{rec} three times to each:
+\begin{center}
+\begin{tabular}{lcccccc@{\qquad\qquad}lcccccc}
+\toprule
+\multicolumn{7}{l}{$B_1$: cell $(5,3)$} & \multicolumn{7}{l}{$B_2$: cell $(6,7)$}\\
+$(e,f)$&$P$&$R$&$Q$&$W$&$A$&$B$&$(e,f)$&$P$&$R$&$Q$&$W$&$A$&$B$\\
+\midrule
+start&1&1&1&1&1&1&start&1&1&1&1&1&1\\
+$(1,0)$&1&0&0&0&1&0&$(1,1)$&1&0&1&0&0&1\\
+$(0,1)$&0&1&1&0&1&0&$(1,1)$&0&1&1&0&1&1\\
+$(1,1)$&0&0&0&0&0&0&$(0,1)$&0&0&0&0&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both tallies are zero, so Theorem \ref{main} applies.
+\end{proof}
+
+The two tallies can also be counted directly off a picture of stage 6, with no recurrence.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{bubbles.png}
+\caption{(a) The gasket after 14 stages, with permanent bubbles shaded (those narrower than $4/1024$ are omitted). (b) The empty block that contains $B_1$ after 6, 8, 10 and 12 stages.}
+\label{fig}
+\end{figure}
+
+\begin{theorem}[The shaving]\label{shave}
+Let $n\ge3$ and $u=2^{n-3}$. At level $n$, in units of $2^{-n}$, the empty block containing $B_1$ is $[5u-1,6u]\times[3u-1,4u+1]$ and the one containing $B_2$ is $[6u,7u+1]\times[7u-1,8u]$.
+\end{theorem}
+
+\begin{proof}
+The cells along a side of $B_i$ at level $n$ are the descendants of its level-3 neighbours reached by digits that keep hugging that side. Their states form a finite set, and in every one of them the wall named in the theorem is drawn. The same holds for the corner cells. The script checks every member of these sets.
+\end{proof}
+
+So the block around $B_1$ measures $(\frac18+2^{-n})\times(\frac18+2\cdot2^{-n})$: each open side loses half its remaining margin per level, and the margin tends to zero (Figure \ref{fig}b). This is the behaviour Conant described. $B_1$ and $B_2$ are the two largest bubbles, because at level 6 every other empty block already has area at most $54/4096<1/64$.
+
+\section{Area, dimension and shape}
+
+Let $K$ be the closure of the set of all drawn segments.
+
+\begin{theorem}\label{size}
+The permanent bubbles have total area $1$, so $K$ has area $0$. Its Hausdorff and box dimensions both equal $\log_2\lambda=1.94462\ldots$, where $\lambda=3.84937\ldots$ is the largest real root of
+\[
+y^7-5y^6+20y^4-8y^3-16y^2+16y-16 .
+\]
+\end{theorem}
+
+\begin{proof}
+Each of the 81 states has a zero-tally descendant within three levels. So every three levels at least $1/64$ of the area not yet in permanent bubbles joins them, and the remainder is at most $(63/64)^{\lfloor n/3\rfloor}\to0$.
+
+By Theorem \ref{main}, a cell has a drawn segment in its interior at some stage exactly when its tally is nonzero. The points all of whose cells have nonzero tally therefore form a graph-directed self-similar set with ratio $\frac12$, whose graph is the 77 nonzero-tally states. This set lies in $K$, and what it omits of $K$ lies in countably many segments. The graph is strongly connected and the open set condition holds with open squares, so the dimension is $\log_2$ of the spectral radius \cite{mw}. The displayed polynomial divides the characteristic polynomial of the $77\times77$ transition matrix, exactly in integer arithmetic, and the spectral radius is its largest real root. The number of level-$n$ cells that meet $K$ is of order $\lambda^n$, which gives the box dimension.
+\end{proof}
+
+\begin{remark}
+With $p(x)=x^7-x^6-2x^5+2x^4-4x^3+4x-4$, the polynomial above is $-p(x)p(-x)$ at $y=x^2$. The reciprocal of $p$ is the degree-7 factor in the denominator that Barker conjectured for the number of regions after $n$ stages \cite{oeis}. His formula has since been proved, in Lean, in the project Open Math Agents (\url{https://github.com/lefttosolve2/open-math-agents}, December 2026), with the same 81-state machine. So the number of regions and the dimension are governed by the same number.
+\end{remark}
+
+\begin{theorem}[Computer-assisted]\label{shape}
+Every connected component of the complement of $K$ in the open square is an open rectangle, either a square of side $2^{-k}$ or a rectangle of width $2^{-k}$ and height $2^{-k+1}$.
+\end{theorem}
+
+\begin{proof}
+A component contains permanent cells; take the first level at which it has one, and join neighbouring permanent cells across undrawn sides. What this gives depends only on the states in a $5\times5$ neighbourhood, and hence on the parent $3\times3$ neighbourhood. Exactly 1824 of the latter occur at any level (closure under subdivision, frame included). In all of them the joined cells form a $1\times1$, $1\times2$ or $2\times2$ rectangle. Along each side of it, every neighbouring cell is either behind a drawn wall or in a state none of whose descendants on that side is ever a bubble. So every point of the sides lies in $K$, and the component is exactly this rectangle.
+\end{proof}
+
+\section{What is proved by hand and what is not}
+
+Lemma \ref{rec}, the forward half of Theorem \ref{main}, and Theorem \ref{blocks} need no computer, and they answer Conant's question. They have also been checked in Lean 4 (file \texttt{Conant.lean}: \texttt{never\_crossed}, \texttt{B1\_persists}, \texttt{B2\_persists}). The converse in Theorem \ref{main} and Theorems \ref{shave}--\ref{shape} rest on finite enumerations carried out by the accompanying script \texttt{verify\_bubbles.py}. The script also simulates the pen rule directly and confirms Lemma \ref{rec} on every cell through level 8 and Theorem \ref{shave} through level 10.
+
+McIlroy \cite{mc} earlier found recurrences for $v$ and $h$, proved a periodicity theorem, and described families of similar facets in successive gaskets. He left open whether all such families are infinite, and asked for formulas for $v$ and $h$ in terms of binary digits. Lemma \ref{rec} gives $v$ and $h$ as products of $8\times8$ matrices over $\mathbb F_2$ indexed by the digits. A facet that contains a zero-tally cell keeps a facet around that cell at every later level. We have not matched his full list of facet classes against Theorem \ref{shape}.
+
+\begin{thebibliography}{9}
+\bibitem{talk} J. Conant, \emph{A fractal gasket construction}, talk at G4G16, February 2026 (video, G4G Celebration).
+\bibitem{mw} R. D. Mauldin and S. C. Williams, \emph{Hausdorff dimension in graph directed constructions}, Trans. Amer. Math. Soc. \textbf{309} (1988), 811--829.
+\bibitem{mc} M. D. McIlroy, \emph{Reasoning about the Conant gasket}, Dartmouth Computer Science Technical Report TR2023-1003 (2023).
+\bibitem{oeis} OEIS Foundation, \emph{Sequence A328078}, \url{https://oeis.org/A328078}.
+\end{thebibliography}
+
+\end{document}

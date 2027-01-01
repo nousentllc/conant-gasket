@@ -1,0 +1,28 @@
+D4
+flint 0.9.0 numpy 2.3.5 mod 65537
+triple 9 196
+combined 9 196
+single 12 180
+pair 12 195
+opposite 13 192
+D5
+flint 0.9.0 numpy 2.3.5 mod 65537
+triple 11 913
+combined 11 913
+single 15 865
+pair 15 910
+opposite 16 905
+D6
+flint 0.9.0 numpy 2.3.5 mod 65537
+triple 13 3841
+combined 13 3841
+single 18 3713
+pair 18 3834
+opposite 19 3825
+D7
+flint 0.9.0 numpy 2.3.5 mod 65537
+triple 15 6083
+combined 15 6083
+single 21 5763
+pair 21 6068
+opposite 22 6051

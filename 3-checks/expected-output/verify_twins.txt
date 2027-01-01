@@ -1,0 +1,22 @@
+order 8: z of G(al,be) = z of G(0,0) + al*carry(x) + be*carry(y) on every segment of level 9
+order 16, r,s : D16, QD16, Q16 have the same quotient picture and differ only by the central element
+order 16, s,r : D16, QD16, Q16 have the same quotient picture and differ only by the central element
+order 16, s,rs : D16, QD16, Q16 have the same quotient picture and differ only by the central element
+Q8         order  8: cells blank until level 12: {8: 1, 9: 10, 10: 1564}
+D8(s,sr)   order  8: cells blank until level 12: {8: 1, 9: 20, 10: 1622}
+D8(r,s)    order  8: cells blank until level 12: {8: 3, 9: 34, 10: 1583}
+D8(s,r)    order  8: cells blank until level 12: {8: 2, 9: 18, 10: 1628}
+M16(r,s)   order 16: cells blank until level 12: {8: 0, 9: 2, 10: 279}
+M16(r,rs)  order 16: cells blank until level 12: {8: 0, 9: 1, 10: 175}
+Z8(1,0)    order  8: cells blank until level 12: {8: 1, 9: 11, 10: 1115}
+Z8(1,1)    order  8: cells blank until level 12: {8: 0, 9: 23, 10: 859}
+D16(r,s)   order 16: cells blank until level 12: {8: 0, 9: 0, 10: 31}
+QD16(r,s)  order 16: cells blank until level 12: {8: 0, 9: 0, 10: 30}
+Q16(r,s)   order 16: cells blank until level 12: {8: 0, 9: 0, 10: 34}
+cell (217,135) of level 8 blank: {'D8(s,sr)': True, 'Q8': False, 'D8(r,s)': False, 'D8(s,r)': False}
+M16(r,s) blank cells of level 10 contained in both parents: 273 outside Z8; 279 against 1115 for Z8
+M16(r,rs) blank cells of level 10 contained in both parents: 170 outside Z8; 175 against 859 for Z8
+S3 strip: rows blank through 9 levels: [False, False, False, False, True] ; product down the strip True
+S3 strips 1 x 2, left sides 1, coloured first edge, labels generate S3: rows blank through 6 levels: {}
+S3 strips 1 x 3, left sides 1, coloured first edge, labels generate S3: rows blank through 6 levels: {}
+S3 strips 1 x 4, left sides 1, coloured first edge, labels generate S3: rows blank through 6 levels: {(np.int64(2),): 12}

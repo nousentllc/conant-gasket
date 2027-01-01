@@ -1,0 +1,16 @@
+D=4: 10913 states, 145 silent, 3243 types, 196 unordered types
+  cuts, different laws | one path, two, three | opposite halves | two independent + two opposite;  * = silent share determined
+   8 193 | 125 192 193* | 189* | 193* | one-path space on all states 125
+   9 196 | 159 195 196* | 192* | 196* | one-path space on all states 159
+   10 196 | 175 195 196* | 192* | 196* | one-path space on all states 175
+   11 196 | 180 195 196* | 192* | 196* | one-path space on all states 180
+   12 196 | 180 195 196* | 192* | 196* | one-path space on all states 180
+   the one-path space has stopped growing: these ranks hold for every longer path
+D=5: 116689 states, 865 silent, 30043 types, 913 unordered types
+  cuts, different laws | one path, two, three | opposite halves | two independent + two opposite;  * = silent share determined
+   10 902 | 513 899 902* | 894* | 902* | one-path space on all states 513
+   11 913 | 677 910 913* | 905* | 913* | one-path space on all states 677
+   12 913 | 769 910 913* | 905* | 913* | one-path space on all states 769
+   13 913 | 832 910 913* | 905* | 913* | one-path space on all states 832
+   14 913 | 859 910 913* | 905* | 913* | one-path space on all states 859
+   15 913 | 865 910 913* | 905* | 913* | one-path space on all states 865

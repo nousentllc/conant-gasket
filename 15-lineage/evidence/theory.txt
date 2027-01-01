@@ -1,0 +1,446 @@
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e  lean-toolchain
+07e92bd876749901169bb49f5f6750e322df24bd0b6007ee5642ce8fefd463cc  Entropy.lean
+523d2f501941005d787f2567c442f94fe3fe5394b61bdac98af2391e377ee6ad  Histogram.lean
+c09261e022b8f4dc650107c7721cfb1cb9368a838a415c397f37bc99a22b785f  Growth.lean
+480498af0eabb89f9b68ab586f46be4ec689597afaa2efeea106f50ae1e49557  Symmetry.lean
+548c144cc1965fa1943a0abeeff297dde7354db191c8d3f559548927ac49af1c  Ordered.lean
+e7e4b27951e771cbe68ac2ce45cbf0e9d290c1e3d2a758081ed253c486f75403  Unordered.lean
+e1753e50bce438516b4b6625c54d2272f96106d70ca22d15862a3ec2f44143b5  Rates.lean
+c058d123cc8d43cffc4f86419678167784d0fcf78534e7e8f959b6d6e97d5438  theory.roots
+replaying Entropy
+replaying Histogram
+replaying Growth
+replaying Symmetry
+replaying Ordered
+replaying Unordered
+replaying Rates
+Lineage.Entropy.bern (a k : Nat) : (a + 1) ^ (k + 1) ≤ (a + 1) * a ^ k + k * (a + 1) ^ k
+'Lineage.Entropy.bern' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Entropy.strict (n : Nat) :
+  Lineage.Entropy.mass (n + 1) * Lineage.Entropy.mass (n + 1) < Lineage.Entropy.mass n * Lineage.Entropy.mass (n + 2)
+'Lineage.Entropy.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Entropy.ratios (a b : Nat) (hab : a ≤ b) :
+  Lineage.Entropy.mass (a + 1) * Lineage.Entropy.mass b ≤ Lineage.Entropy.mass a * Lineage.Entropy.mass (b + 1)
+'Lineage.Entropy.ratios' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Entropy.transfer (s a b : Nat) (ab : a ≤ b) (bs : b ≤ s) :
+  Lineage.Entropy.mass s * Lineage.Entropy.mass b ≤ Lineage.Entropy.mass (s + (b - a)) * Lineage.Entropy.mass a
+'Lineage.Entropy.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Entropy.concentrate (cap s : Nat) (before after : List Nat) (h : Lineage.Entropy.Shrinks cap before after)
+  (hs : cap ≤ s) :
+  after.sum ≤ before.sum ∧
+    Lineage.Entropy.mass s * Lineage.Entropy.prod before ≤
+      Lineage.Entropy.mass (s + (before.sum - after.sum)) * Lineage.Entropy.prod after
+'Lineage.Entropy.concentrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Entropy.bracket {K l u : Nat} {xs : List Nat} (h : Lineage.Entropy.Bracket K xs l u) :
+  2 ^ l ≤ Lineage.Entropy.prod xs ^ K ∧ Lineage.Entropy.prod xs ^ K ≤ 2 ^ u
+'Lineage.Entropy.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Entropy.compare {x y : List Nat} {K a b c d : Nat} (sx : Lineage.Entropy.Bracket K x a b)
+  (sy : Lineage.Entropy.Bracket K y c d) (sum : x.sum = y.sum) (gap : b < c) : Lineage.Entropy.higher x y
+'Lineage.Entropy.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Entropy.scaling (b : Nat) (x : List Nat) :
+  Lineage.Entropy.prod (Lineage.Entropy.scale b x) = b ^ (b * x.sum) * Lineage.Entropy.prod x ^ b
+'Lineage.Entropy.scaling' depends on axioms: [propext, Classical.choice]
+Lineage.Histogram.bracketed (l : Lineage.Histogram.Data) (h : Lineage.Histogram.checks l = true) :
+  Lineage.Entropy.Bracket Lineage.Histogram.K (Lineage.Histogram.counts l) (Lineage.Histogram.lower l)
+    (Lineage.Histogram.lower l + (Lineage.Histogram.counts l).sum)
+'Lineage.Histogram.bracketed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Histogram.order {x y : Lineage.Histogram.Data} {a b : Nat} (hx : Lineage.Histogram.cert x a = true)
+  (hy : Lineage.Histogram.cert y b = true) (gap : a + Lineage.Histogram.N < b) :
+  Lineage.Entropy.higher (Lineage.Histogram.counts x) (Lineage.Histogram.counts y)
+'Lineage.Histogram.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Histogram.shrink {s : Nat} {p : Lineage.Histogram.Data} (h : Lineage.Histogram.tailOK s p = true) :
+  Lineage.Entropy.Shrinks (8 * s) (Lineage.Entropy.scale 8 (Lineage.Histogram.counts p)) (List.map Prod.snd p)
+'Lineage.Histogram.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Histogram.boundAt {r q u : Nat} {p : Lineage.Histogram.Data} (h : Lineage.Histogram.bounds r q u p = true)
+  (x y : Nat) (atRow : (x, y) ∈ p) : 0 < x ∧ r * x ≤ q * y ∧ q * y ≤ u * x
+'Lineage.Histogram.boundAt' depends on axioms: [propext, Quot.sound]
+Lineage.Growth.combine {I : Type} (L : List I) (a b : Nat) (v w : I → Nat) (h : ∀ (i : I), a * v i ≤ b * w i) :
+  a * Lineage.Growth.total L v ≤ b * Lineage.Growth.total L w
+'Lineage.Growth.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Growth.propagate {I : Type} (P : I → List I) (v : I → Nat) (a b t : Nat)
+  (hyp : ∀ (i : I), a * Lineage.Growth.counts P v t i ≤ b * Lineage.Growth.counts P v (t + 1) i) (k : Nat) (i : I) :
+  a * Lineage.Growth.counts P v (t + k) i ≤ b * Lineage.Growth.counts P v (t + k + 1) i
+'Lineage.Growth.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Growth.ratio {I : Type} (P : I → List I) (v : I → Nat) (a b t : Nat)
+  (hyp : ∀ (i : I), a * Lineage.Growth.counts P v t i ≤ b * Lineage.Growth.counts P v (t + 1) i) (L : List I)
+  (k : Nat) :
+  a ^ k * Lineage.Growth.total L (Lineage.Growth.counts P v t) ≤
+    b ^ k * Lineage.Growth.total L (Lineage.Growth.counts P v (t + k))
+'Lineage.Growth.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Growth.upperStep {I : Type} (P : I → List I) (v : I → Nat) (a b t : Nat)
+  (hyp : ∀ (i : I), b * Lineage.Growth.counts P v (t + 1) i ≤ a * Lineage.Growth.counts P v t i) (k : Nat) (i : I) :
+  b * Lineage.Growth.counts P v (t + k + 1) i ≤ a * Lineage.Growth.counts P v (t + k) i
+'Lineage.Growth.upperStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Growth.ceiling {I : Type} (P : I → List I) (v : I → Nat) (a b t : Nat)
+  (hyp : ∀ (i : I), b * Lineage.Growth.counts P v (t + 1) i ≤ a * Lineage.Growth.counts P v t i) (L : List I)
+  (k : Nat) :
+  b ^ k * Lineage.Growth.total L (Lineage.Growth.counts P v (t + k)) ≤
+    a ^ k * Lineage.Growth.total L (Lineage.Growth.counts P v t)
+'Lineage.Growth.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Growth.entropyStep {I : Type} (P : I → List I) (v : I → Nat) (B t s : Nat)
+  (hyp : ∀ (i : I), Lineage.Growth.counts P v (t + 1) i ≤ B * Lineage.Growth.counts P v t i) (parts : List (List I))
+  (cap : ∀ (L : List I), L ∈ parts → Lineage.Growth.total L (Lineage.Growth.counts P v t) ≤ s) (k : Nat) :
+  have old := Lineage.Entropy.scale B (Lineage.Growth.grouped parts (Lineage.Growth.counts P v (t + k)));
+  have new := Lineage.Growth.grouped parts (Lineage.Growth.counts P v (t + k + 1));
+  have sink := B ^ (k + 1) * s;
+  new.sum ≤ old.sum ∧
+    Lineage.Entropy.mass sink * Lineage.Entropy.prod old ≤
+      Lineage.Entropy.mass (sink + (old.sum - new.sum)) * Lineage.Entropy.prod new
+'Lineage.Growth.entropyStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Histogram.cert_ordered0 : Lineage.Histogram.cert Lineage.Histogram.ordered0 58798996734949195776 = true
+'Lineage.Histogram.cert_ordered0' does not depend on any axioms
+Lineage.Histogram.cert_ordered1 : Lineage.Histogram.cert Lineage.Histogram.ordered1 55340232221128654848 = true
+'Lineage.Histogram.cert_ordered1' does not depend on any axioms
+Lineage.Histogram.cert_ordered2 : Lineage.Histogram.cert Lineage.Histogram.ordered2 52777859955015286784 = true
+'Lineage.Histogram.cert_ordered2' does not depend on any axioms
+Lineage.Histogram.cert_ordered3 : Lineage.Histogram.cert Lineage.Histogram.ordered3 51241908181709881344 = true
+'Lineage.Histogram.cert_ordered3' does not depend on any axioms
+Lineage.Histogram.cert_ordered4 : Lineage.Histogram.cert Lineage.Histogram.ordered4 50758281944918654976 = true
+'Lineage.Histogram.cert_ordered4' does not depend on any axioms
+Lineage.Histogram.cert_ordered5 : Lineage.Histogram.cert Lineage.Histogram.ordered5 50650031932787654656 = true
+'Lineage.Histogram.cert_ordered5' does not depend on any axioms
+Lineage.Histogram.cert_ordered6 : Lineage.Histogram.cert Lineage.Histogram.ordered6 50632122142501634048 = true
+'Lineage.Histogram.cert_ordered6' does not depend on any axioms
+Lineage.Histogram.cert_ordered7 : Lineage.Histogram.cert Lineage.Histogram.ordered7 50649340852148633600 = true
+'Lineage.Histogram.cert_ordered7' does not depend on any axioms
+Lineage.Histogram.cert_ordered8 : Lineage.Histogram.cert Lineage.Histogram.ordered8 50683851844769284096 = true
+'Lineage.Histogram.cert_ordered8' does not depend on any axioms
+Lineage.Histogram.cert_ordered9 : Lineage.Histogram.cert Lineage.Histogram.ordered9 50729123187970277376 = true
+'Lineage.Histogram.cert_ordered9' does not depend on any axioms
+Lineage.Histogram.cert_ordered10 : Lineage.Histogram.cert Lineage.Histogram.ordered10 50781336964698210304 = true
+'Lineage.Histogram.cert_ordered10' does not depend on any axioms
+Lineage.Histogram.cert_ordered11 : Lineage.Histogram.cert Lineage.Histogram.ordered11 50838419358565793792 = true
+'Lineage.Histogram.cert_ordered11' does not depend on any axioms
+Lineage.Histogram.cert_ordered12 : Lineage.Histogram.cert Lineage.Histogram.ordered12 50898869441606352896 = true
+'Lineage.Histogram.cert_ordered12' does not depend on any axioms
+Lineage.Histogram.cert_ordered13 : Lineage.Histogram.cert Lineage.Histogram.ordered13 50961560223020060672 = true
+'Lineage.Histogram.cert_ordered13' does not depend on any axioms
+Lineage.Histogram.cert_ordered14 : Lineage.Histogram.cert Lineage.Histogram.ordered14 51025747480597784576 = true
+'Lineage.Histogram.cert_ordered14' does not depend on any axioms
+Lineage.Histogram.cert_ordered15 : Lineage.Histogram.cert Lineage.Histogram.ordered15 51091792406817917120 = true
+'Lineage.Histogram.cert_ordered15' does not depend on any axioms
+Lineage.Histogram.cert_ordered16 : Lineage.Histogram.cert Lineage.Histogram.ordered16 51158285964750245048 = true
+'Lineage.Histogram.cert_ordered16' does not depend on any axioms
+Lineage.Histogram.cert_ordered17 : Lineage.Histogram.cert Lineage.Histogram.ordered17 51225836009722210892 = true
+'Lineage.Histogram.cert_ordered17' does not depend on any axioms
+Lineage.Histogram.ordered_step0 :
+  Lineage.Entropy.higher (Lineage.Histogram.counts Lineage.Histogram.ordered1)
+    (Lineage.Histogram.counts Lineage.Histogram.ordered0)
+'Lineage.Histogram.ordered_step0' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Histogram.ordered_step1 :
+  Lineage.Entropy.higher (Lineage.Histogram.counts Lineage.Histogram.ordered2)
+    (Lineage.Histogram.counts Lineage.Histogram.ordered1)
+'Lineage.Histogram.ordered_step1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Histogram.ordered_step2 :
+  Lineage.Entropy.higher (Lineage.Histogram.counts Lineage.Histogram.ordered3)
+    (Lineage.Histogram.counts Lineage.Histogram.ordered2)
+'Lineage.Histogram.ordered_step2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Histogram.ordered_step3 :
+  Lineage.Entropy.higher (Lineage.Histogram.counts Lineage.Histogram.ordered4)
+    (Lineage.Histogram.counts Lineage.Histogram.ordered3)
+'Lineage.Histogram.ordered_step3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Histogram.ordered_step4 :
+  Lineage.Entropy.higher (Lineage.Histogram.counts Lineage.Histogram.ordered5)
+    (Lineage.Histogram.counts Lineage.Histogram.ordered4)
+'Lineage.Histogram.ordered_step4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Histogram.ordered_step5 :
+  Lineage.Entropy.higher (Lineage.Histogram.counts Lineage.Histogram.ordered6)
+    (Lineage.Histogram.counts Lineage.Histogram.ordered5)
+'Lineage.Histogram.ordered_step5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Histogram.ordered_step6 :
+  Lineage.Entropy.higher (Lineage.Histogram.counts Lineage.Histogram.ordered6)
+    (Lineage.Histogram.counts Lineage.Histogram.ordered7)
+'Lineage.Histogram.ordered_step6' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Histogram.ordered_step7 :
+  Lineage.Entropy.higher (Lineage.Histogram.counts Lineage.Histogram.ordered7)
+    (Lineage.Histogram.counts Lineage.Histogram.ordered8)
+'Lineage.Histogram.ordered_step7' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Histogram.ordered_step8 :
+  Lineage.Entropy.higher (Lineage.Histogram.counts Lineage.Histogram.ordered8)
+    (Lineage.Histogram.counts Lineage.Histogram.ordered9)
+'Lineage.Histogram.ordered_step8' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Histogram.ordered_step9 :
+  Lineage.Entropy.higher (Lineage.Histogram.counts Lineage.Histogram.ordered9)
+    (Lineage.Histogram.counts Lineage.Histogram.ordered10)
+'Lineage.Histogram.ordered_step9' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Histogram.ordered_step10 :
+  Lineage.Entropy.higher (Lineage.Histogram.counts Lineage.Histogram.ordered10)
+    (Lineage.Histogram.counts Lineage.Histogram.ordered11)
+'Lineage.Histogram.ordered_step10' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Histogram.ordered_step11 :
+  Lineage.Entropy.higher (Lineage.Histogram.counts Lineage.Histogram.ordered11)
+    (Lineage.Histogram.counts Lineage.Histogram.ordered12)
+'Lineage.Histogram.ordered_step11' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Histogram.ordered_step12 :
+  Lineage.Entropy.higher (Lineage.Histogram.counts Lineage.Histogram.ordered12)
+    (Lineage.Histogram.counts Lineage.Histogram.ordered13)
+'Lineage.Histogram.ordered_step12' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Histogram.ordered_step13 :
+  Lineage.Entropy.higher (Lineage.Histogram.counts Lineage.Histogram.ordered13)
+    (Lineage.Histogram.counts Lineage.Histogram.ordered14)
+'Lineage.Histogram.ordered_step13' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Histogram.ordered_step14 :
+  Lineage.Entropy.higher (Lineage.Histogram.counts Lineage.Histogram.ordered14)
+    (Lineage.Histogram.counts Lineage.Histogram.ordered15)
+'Lineage.Histogram.ordered_step14' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Histogram.ordered_step15 :
+  Lineage.Entropy.higher (Lineage.Histogram.counts Lineage.Histogram.ordered15)
+    (Lineage.Histogram.counts Lineage.Histogram.ordered16)
+'Lineage.Histogram.ordered_step15' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Histogram.ordered_step16 :
+  Lineage.Entropy.higher (Lineage.Histogram.counts Lineage.Histogram.ordered16)
+    (Lineage.Histogram.counts Lineage.Histogram.ordered17)
+'Lineage.Histogram.ordered_step16' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Histogram.ordered_seed : Lineage.Histogram.tailOK 408111581879139 Lineage.Histogram.orderedTail = true
+'Lineage.Histogram.ordered_seed' does not depend on any axioms
+Lineage.Histogram.cert_free0 : Lineage.Histogram.cert Lineage.Histogram.free0 58798996734949195776 = true
+'Lineage.Histogram.cert_free0' does not depend on any axioms
+Lineage.Histogram.cert_free1 : Lineage.Histogram.cert Lineage.Histogram.free1 55628462597280366592 = true
+'Lineage.Histogram.cert_free1' does not depend on any axioms
+Lineage.Histogram.cert_free2 : Lineage.Histogram.cert Lineage.Histogram.free2 53809149085311041536 = true
+'Lineage.Histogram.cert_free2' does not depend on any axioms
+Lineage.Histogram.cert_free3 : Lineage.Histogram.cert Lineage.Histogram.free3 53564841999665725440 = true
+'Lineage.Histogram.cert_free3' does not depend on any axioms
+Lineage.Histogram.cert_free4 : Lineage.Histogram.cert Lineage.Histogram.free4 53585462240733036544 = true
+'Lineage.Histogram.cert_free4' does not depend on any axioms
+Lineage.Histogram.cert_free5 : Lineage.Histogram.cert Lineage.Histogram.free5 53594017815586668544 = true
+'Lineage.Histogram.cert_free5' does not depend on any axioms
+Lineage.Histogram.cert_free6 : Lineage.Histogram.cert Lineage.Histogram.free6 53601650075550875648 = true
+'Lineage.Histogram.cert_free6' does not depend on any axioms
+Lineage.Histogram.cert_free7 : Lineage.Histogram.cert Lineage.Histogram.free7 53610724492117540864 = true
+'Lineage.Histogram.cert_free7' does not depend on any axioms
+Lineage.Histogram.cert_free8 : Lineage.Histogram.cert Lineage.Histogram.free8 53621839724671926272 = true
+'Lineage.Histogram.cert_free8' does not depend on any axioms
+Lineage.Histogram.cert_free9 : Lineage.Histogram.cert Lineage.Histogram.free9 53635567009451212800 = true
+'Lineage.Histogram.cert_free9' does not depend on any axioms
+Lineage.Histogram.cert_free10 : Lineage.Histogram.cert Lineage.Histogram.free10 53652943260648210432 = true
+'Lineage.Histogram.cert_free10' does not depend on any axioms
+Lineage.Histogram.cert_free11 : Lineage.Histogram.cert Lineage.Histogram.free11 53672459190946234368 = true
+'Lineage.Histogram.cert_free11' does not depend on any axioms
+Lineage.Histogram.cert_free12 : Lineage.Histogram.cert Lineage.Histogram.free12 53694743668353466368 = true
+'Lineage.Histogram.cert_free12' does not depend on any axioms
+Lineage.Histogram.cert_free13 : Lineage.Histogram.cert Lineage.Histogram.free13 53718839815779196928 = true
+'Lineage.Histogram.cert_free13' does not depend on any axioms
+Lineage.Histogram.cert_free14 : Lineage.Histogram.cert Lineage.Histogram.free14 53744422003965799936 = true
+'Lineage.Histogram.cert_free14' does not depend on any axioms
+Lineage.Histogram.cert_free15 : Lineage.Histogram.cert Lineage.Histogram.free15 53772237157399125568 = true
+'Lineage.Histogram.cert_free15' does not depend on any axioms
+Lineage.Histogram.cert_free16 : Lineage.Histogram.cert Lineage.Histogram.free16 53800884595203626304 = true
+'Lineage.Histogram.cert_free16' does not depend on any axioms
+Lineage.Histogram.cert_free17 : Lineage.Histogram.cert Lineage.Histogram.free17 53830816266890453183 = true
+'Lineage.Histogram.cert_free17' does not depend on any axioms
+Lineage.Histogram.free_step0 :
+  Lineage.Entropy.higher (Lineage.Histogram.counts Lineage.Histogram.free1)
+    (Lineage.Histogram.counts Lineage.Histogram.free0)
+'Lineage.Histogram.free_step0' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Histogram.free_step1 :
+  Lineage.Entropy.higher (Lineage.Histogram.counts Lineage.Histogram.free2)
+    (Lineage.Histogram.counts Lineage.Histogram.free1)
+'Lineage.Histogram.free_step1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Histogram.free_step2 :
+  Lineage.Entropy.higher (Lineage.Histogram.counts Lineage.Histogram.free3)
+    (Lineage.Histogram.counts Lineage.Histogram.free2)
+'Lineage.Histogram.free_step2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Histogram.free_step3 :
+  Lineage.Entropy.higher (Lineage.Histogram.counts Lineage.Histogram.free3)
+    (Lineage.Histogram.counts Lineage.Histogram.free4)
+'Lineage.Histogram.free_step3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Histogram.free_step4 :
+  Lineage.Entropy.higher (Lineage.Histogram.counts Lineage.Histogram.free4)
+    (Lineage.Histogram.counts Lineage.Histogram.free5)
+'Lineage.Histogram.free_step4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Histogram.free_step5 :
+  Lineage.Entropy.higher (Lineage.Histogram.counts Lineage.Histogram.free5)
+    (Lineage.Histogram.counts Lineage.Histogram.free6)
+'Lineage.Histogram.free_step5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Histogram.free_step6 :
+  Lineage.Entropy.higher (Lineage.Histogram.counts Lineage.Histogram.free6)
+    (Lineage.Histogram.counts Lineage.Histogram.free7)
+'Lineage.Histogram.free_step6' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Histogram.free_step7 :
+  Lineage.Entropy.higher (Lineage.Histogram.counts Lineage.Histogram.free7)
+    (Lineage.Histogram.counts Lineage.Histogram.free8)
+'Lineage.Histogram.free_step7' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Histogram.free_step8 :
+  Lineage.Entropy.higher (Lineage.Histogram.counts Lineage.Histogram.free8)
+    (Lineage.Histogram.counts Lineage.Histogram.free9)
+'Lineage.Histogram.free_step8' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Histogram.free_step9 :
+  Lineage.Entropy.higher (Lineage.Histogram.counts Lineage.Histogram.free9)
+    (Lineage.Histogram.counts Lineage.Histogram.free10)
+'Lineage.Histogram.free_step9' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Histogram.free_step10 :
+  Lineage.Entropy.higher (Lineage.Histogram.counts Lineage.Histogram.free10)
+    (Lineage.Histogram.counts Lineage.Histogram.free11)
+'Lineage.Histogram.free_step10' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Histogram.free_step11 :
+  Lineage.Entropy.higher (Lineage.Histogram.counts Lineage.Histogram.free11)
+    (Lineage.Histogram.counts Lineage.Histogram.free12)
+'Lineage.Histogram.free_step11' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Histogram.free_step12 :
+  Lineage.Entropy.higher (Lineage.Histogram.counts Lineage.Histogram.free12)
+    (Lineage.Histogram.counts Lineage.Histogram.free13)
+'Lineage.Histogram.free_step12' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Histogram.free_step13 :
+  Lineage.Entropy.higher (Lineage.Histogram.counts Lineage.Histogram.free13)
+    (Lineage.Histogram.counts Lineage.Histogram.free14)
+'Lineage.Histogram.free_step13' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Histogram.free_step14 :
+  Lineage.Entropy.higher (Lineage.Histogram.counts Lineage.Histogram.free14)
+    (Lineage.Histogram.counts Lineage.Histogram.free15)
+'Lineage.Histogram.free_step14' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Histogram.free_step15 :
+  Lineage.Entropy.higher (Lineage.Histogram.counts Lineage.Histogram.free15)
+    (Lineage.Histogram.counts Lineage.Histogram.free16)
+'Lineage.Histogram.free_step15' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Histogram.free_step16 :
+  Lineage.Entropy.higher (Lineage.Histogram.counts Lineage.Histogram.free16)
+    (Lineage.Histogram.counts Lineage.Histogram.free17)
+'Lineage.Histogram.free_step16' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Histogram.free_seed : Lineage.Histogram.tailOK 408111581879139 Lineage.Histogram.freeTail = true
+'Lineage.Histogram.free_seed' does not depend on any axioms
+Lineage.Histogram.rate17 :
+  Lineage.Histogram.bounds 777395691282 100000000000 798589371086 Lineage.Histogram.data17 = true
+'Lineage.Histogram.rate17' does not depend on any axioms
+Lineage.Histogram.rate100 :
+  Lineage.Histogram.bounds 788607386207 100000000000 788607386209 Lineage.Histogram.data100 = true
+'Lineage.Histogram.rate100' does not depend on any axioms
+Lineage.Machine.shorter {X A : Type} (M : Lineage.Machine X A) {s : Bool} {k l : Nat} (le : k ≤ l) {x y : X}
+  (h : M.view s l x y) : M.view s k x y
+'Lineage.Machine.shorter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Machine.forget {X A : Type} (M : Lineage.Machine X A) {k : Nat} {x y : X} (h : M.view false k x y) :
+  M.view true k x y
+'Lineage.Machine.forget' does not depend on any axioms
+Lineage.Machine.allDepths {X A : Type} (M : Lineage.Machine X A) {s : Bool} {x y : X} (h : M.equivTree s x y)
+  (k : Nat) : M.view s k x y
+'Lineage.Machine.allDepths' does not depend on any axioms
+Lineage.Machine.stabilize {X A : Type} (M : Lineage.Machine X A) (s : Bool) (k : Nat)
+  (stable : ∀ (x y : X), M.view s k x y → M.view s (k + 1) x y) (x y : X) : M.equivTree s x y ↔ M.view s k x y
+'Lineage.Machine.stabilize' does not depend on any axioms
+Lineage.Machine.coherent {X A : Type} (M : Lineage.Machine X A) (s : Bool) (x y : X) :
+  M.equivTree s x y ↔ ∀ (k : Nat), M.view s k x y
+'Lineage.Machine.coherent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Machine.sameSilence {X A : Type} (M : Lineage.Machine X A) (zero : A) (s : Bool) (k : Nat) (x y : X)
+  (h : M.view s k x y) : M.silent zero k x ↔ M.silent zero k y
+'Lineage.Machine.sameSilence' depends on axioms: [propext]
+Lineage.Machine.pairLaw (s : Bool) (a b c d : Nat) :
+  Lineage.Machine.both s a b = Lineage.Machine.both s c d ↔ a = c ∧ b = d ∨ s = true ∧ a = d ∧ b = c
+'Lineage.Machine.pairLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Export SHA256 1d2c8db4f239c353d304dc1fa9d1c5dad4ba2b0fb98b2ed3368609df44f8acce
+99 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Lineage.Entropy.bern
+Lineage.Entropy.bracket
+Lineage.Entropy.compare
+Lineage.Entropy.concentrate
+Lineage.Entropy.ratios
+Lineage.Entropy.scaling
+Lineage.Entropy.strict
+Lineage.Entropy.transfer
+Lineage.Growth.ceiling
+Lineage.Growth.combine
+Lineage.Growth.entropyStep
+Lineage.Growth.propagate
+Lineage.Growth.ratio
+Lineage.Growth.upperStep
+Lineage.Histogram.boundAt
+Lineage.Histogram.bracketed
+Lineage.Histogram.cert_free0
+Lineage.Histogram.cert_free1
+Lineage.Histogram.cert_free10
+Lineage.Histogram.cert_free11
+Lineage.Histogram.cert_free12
+Lineage.Histogram.cert_free13
+Lineage.Histogram.cert_free14
+Lineage.Histogram.cert_free15
+Lineage.Histogram.cert_free16
+Lineage.Histogram.cert_free17
+Lineage.Histogram.cert_free2
+Lineage.Histogram.cert_free3
+Lineage.Histogram.cert_free4
+Lineage.Histogram.cert_free5
+Lineage.Histogram.cert_free6
+Lineage.Histogram.cert_free7
+Lineage.Histogram.cert_free8
+Lineage.Histogram.cert_free9
+Lineage.Histogram.cert_ordered0
+Lineage.Histogram.cert_ordered1
+Lineage.Histogram.cert_ordered10
+Lineage.Histogram.cert_ordered11
+Lineage.Histogram.cert_ordered12
+Lineage.Histogram.cert_ordered13
+Lineage.Histogram.cert_ordered14
+Lineage.Histogram.cert_ordered15
+Lineage.Histogram.cert_ordered16
+Lineage.Histogram.cert_ordered17
+Lineage.Histogram.cert_ordered2
+Lineage.Histogram.cert_ordered3
+Lineage.Histogram.cert_ordered4
+Lineage.Histogram.cert_ordered5
+Lineage.Histogram.cert_ordered6
+Lineage.Histogram.cert_ordered7
+Lineage.Histogram.cert_ordered8
+Lineage.Histogram.cert_ordered9
+Lineage.Histogram.free_seed
+Lineage.Histogram.free_step0
+Lineage.Histogram.free_step1
+Lineage.Histogram.free_step10
+Lineage.Histogram.free_step11
+Lineage.Histogram.free_step12
+Lineage.Histogram.free_step13
+Lineage.Histogram.free_step14
+Lineage.Histogram.free_step15
+Lineage.Histogram.free_step16
+Lineage.Histogram.free_step2
+Lineage.Histogram.free_step3
+Lineage.Histogram.free_step4
+Lineage.Histogram.free_step5
+Lineage.Histogram.free_step6
+Lineage.Histogram.free_step7
+Lineage.Histogram.free_step8
+Lineage.Histogram.free_step9
+Lineage.Histogram.order
+Lineage.Histogram.ordered_seed
+Lineage.Histogram.ordered_step0
+Lineage.Histogram.ordered_step1
+Lineage.Histogram.ordered_step10
+Lineage.Histogram.ordered_step11
+Lineage.Histogram.ordered_step12
+Lineage.Histogram.ordered_step13
+Lineage.Histogram.ordered_step14
+Lineage.Histogram.ordered_step15
+Lineage.Histogram.ordered_step16
+Lineage.Histogram.ordered_step2
+Lineage.Histogram.ordered_step3
+Lineage.Histogram.ordered_step4
+Lineage.Histogram.ordered_step5
+Lineage.Histogram.ordered_step6
+Lineage.Histogram.ordered_step7
+Lineage.Histogram.ordered_step8
+Lineage.Histogram.ordered_step9
+Lineage.Histogram.rate100
+Lineage.Histogram.rate17
+Lineage.Histogram.shrink
+Lineage.Machine.allDepths
+Lineage.Machine.coherent
+Lineage.Machine.forget
+Lineage.Machine.pairLaw
+Lineage.Machine.sameSilence
+Lineage.Machine.shorter
+Lineage.Machine.stabilize
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+checked 3802 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.0s (index 0.0s), check 1.8s
+con-leche: stats: check (one worker): 1.875s wall, 1 worker, 3806 records, busy 1.874s (99.9%)
+con-leche: accepted 3805 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 3805 declarations (--verified)
+con-ron exit 0

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html><head><meta charset='utf-8'>
+<style>
+  body {
+    font-family: "Liberation Sans", Arial, Helvetica, sans-serif;
+    font-size: 10pt;
+    line-height: 1.42;
+    color: #1f1f1f;
+  }
+  h1 { font-size: 21pt; line-height: 1.2; margin: 2pt 0 8pt; }
+  h2 {
+    font-size: 14pt; margin: 16pt 0 6pt;
+    padding-bottom: 3pt; border-bottom: 1px solid #d9d9d9;
+  }
+  h3 { font-size: 11pt; margin: 12pt 0 4pt; }
+  h4 { font-size: 10pt; margin: 10pt 0 3pt; }
+  p { margin: 4pt 0 6pt; }
+  ul, ol { margin: 3pt 0 6pt; padding-left: 16pt; }
+  li { margin: 2pt 0; }
+  a { color: #1a56db; text-decoration: none; }
+  table { border-collapse: collapse; width: 100%; font-size: 8.8pt; margin: 4pt 0 8pt; }
+  th, td {
+    border-bottom: 1px solid #e3e3e3; padding: 3pt 5pt;
+    text-align: left; vertical-align: top;
+  }
+  th { color: #444; border-bottom: 1.5px solid #9e9e9e; font-weight: bold; }
+  .page { page-break-before: always; }
+  .kicker {
+    text-transform: uppercase; letter-spacing: 0.06em;
+    font-size: 7.5pt; color: #6b6b6b; margin-bottom: 2pt;
+  }
+  .kicker a { color: #6b6b6b; }
+  .lead { font-size: 11.5pt; line-height: 1.45; }
+  .muted { color: #6b6b6b; }
+  .small { font-size: 8.5pt; }
+  .box {
+    border-left: 4px solid #1a56db; background: #f2f5fc;
+    padding: 6pt 12pt; margin: 8pt 0 10pt;
+  }
+  .box .label, .label {
+    font-size: 7.5pt; font-weight: bold; text-transform: uppercase;
+    letter-spacing: 0.06em; color: #1a56db;
+  }
+  .score { text-align: center; font-weight: bold; white-space: nowrap; }
+  .lo { background: #fbe3e0; }
+  .mid { background: #fcf1d6; }
+  .hi { background: #e2f2e5; }
+  .strip { font-size: 8.8pt; margin: 4pt 0 8pt; }
+  .strip span {
+    display: inline-block; padding: 1pt 6pt; margin: 0 3pt 3pt 0;
+    border-radius: 3pt; font-weight: bold;
+  }
+  .stars { color: #b7791f; letter-spacing: 1pt; }
+  .tag {
+    display: inline-block; font-size: 7pt; font-weight: bold;
+    text-transform: uppercase; padding: 0 4pt; border-radius: 3pt;
+    margin-right: 3pt;
+  }
+  .critical { background: #b3261e; color: white; }
+  .major { background: #f6cdc9; color: #7a1a14; }
+  .minor { background: #ececec; color: #555; }
+  .flag { color: #b3261e; font-weight: bold; }
+  sup.c { font-size: 6.5pt; }
+  sup.c:has(> a:only-child:empty) { display: none; }
+  sup.c a { color: #6b6b6b; }
+  sup.c a.f { color: #b3261e; font-weight: bold; }
+  .appendix { font-size: 9pt; }
+  .appendix h2 { font-size: 12.5pt; }
+  .appendix table { font-size: 8.3pt; }
+  .claim { margin: 0 0 8pt; page-break-inside: avoid; }
+  .claim .sources { margin: 2pt 0 0 14pt; color: #444; }
+  .family-dot {
+    display: inline-block; width: 7pt; height: 7pt;
+    border-radius: 50%; margin-right: 3pt;
+  }
+  .contents a { margin-right: 8pt; }
+  figure { margin: 6pt 0 10pt; }
+  .card { font-size: 9.4pt; }
+  .card h3 { margin: 8pt 0 3pt; }
+  .card .lead { font-size: 10.6pt; }
+  .card .abstract { margin-top: 1pt; }
+  .label-inline {
+    font-size: 7.5pt; font-weight: bold; letter-spacing: 0.06em;
+    color: #1a56db; margin-right: 3pt;
+  }
+  .card-figure { width: 94%; margin: 4pt auto 6pt; page-break-inside: avoid; }
+  .card-figure img { width: 100%; display: block; }
+  .mermaid-figure { page-break-inside: avoid; }
+  figcaption { font-size: 8pt; color: #6b6b6b; }
+  pre.goal {
+    white-space: pre-wrap; font-family: inherit; font-size: 8.8pt;
+    background: #f7f7f7; padding: 6pt 8pt;
+  }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap">
+<style>
+:root {
+  --font-family: "Google Sans", Roboto, Helvetica, Arial, sans-serif;
+  --color-surface: #FFFFFF;
+  --color-text-primary: #1F1F1F;
+  --color-border: #E1E3E1;
+}
+/* A root with no background of its own passes the body's to the whole page, which would hide
+   the panel around the card. */
+html { background-image: linear-gradient(transparent, transparent); }
+body {
+  color: var(--color-text-primary);
+  font-family: var(--font-family);
+  line-height: 1.6;
+  text-align: left;
+}
+h1, h2, h3, h4, h5, h6, p { font-family: var(--font-family); }
+h1, h2, h3, h4, h5, h6 { line-height: 1.3; }
+h1 { color: var(--color-text-primary); }
+.reference-item { line-height: 1.6; text-align: left; }
+hr { border: none; border-top: 1px solid var(--color-border); }
+/* Each proposal's heading block sets Arial inline. */
+div[style^="font-family: Arial"] { font-family: var(--font-family) !important; }
+/* A wide table, code block or formula scrolls inside the card. */
+table { display: block; width: fit-content; max-width: 100%; overflow-x: auto; }
+pre { max-width: 100%; overflow-x: auto; }
+.katex-display { overflow-x: auto; overflow-y: hidden; }
+@media screen {
+  body {
+    box-sizing: border-box;
+    width: min(760px, 100% - 32px);
+    margin: 16px auto;
+    padding: 32px 40px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  }
+}
+</style>
+
+<!-- LINT.IfChange(katex_script_url) -->
+<link rel="stylesheet" href="https://www.gstatic.com/external_hosted/katex/dist/katex.min.css">
+<script defer src="https://www.gstatic.com/external_hosted/katex/dist/katex.min.js"></script>
+<script defer src="https://www.gstatic.com/external_hosted/katex/dist/contrib/mhchem.min.js"></script>
+<!-- LINT.ThenChange(//depot/google3/java/com/google/labs/science/cosci/report/PdfGenerator.kt:katex_script_url, //depot/google3/java/com/google/cloud/ai/science/coscientist/enterprise/reportpdf/ReportPdfRenderer.kt:engine_katex_base_url) -->
+<script>
+  // Redefines \mathcal and \mathscr as \mathit: the script font KaTeX uses
+  // for \mathcal renders some glyphs as squares when it isn't available, and
+  // \mathit degrades gracefully everywhere.
+  window.__cosciKatexMacros = {
+    '\\mathcal': '\\mathit',
+    '\\mathscr': '\\mathit',
+  };
+
+  // Typesets every '.mathjax-latex' element under 'root' (default: the whole
+  // document) that KaTeX has not already rendered. g3mark emits these
+  // elements from render_math_as_preparsed_latex_elements: a <div> for
+  // display math, a <span> for inline math, each holding raw LaTeX as its
+  // text content.
+  //
+  // This header calls it at DOMContentLoaded, or after fetching KaTeX again
+  // (below). Content spliced in afterwards (e.g. the idea table or chat
+  // history, both replaced via innerHTML) is never rescanned automatically --
+  // callers that insert such content must call this again on the inserted
+  // subtree.
+  window.cosciTypesetMath = function(root) {
+    if (typeof katex === 'undefined') return;
+    (root || document).querySelectorAll('.mathjax-latex').forEach(function(el) {
+      if (el.dataset.katexRendered) return;
+      // throwOnError only suppresses KaTeX's own ParseError (with
+      // throwOnError: false, an unsupported command renders as plain text
+      // instead of throwing); a rarer, non-ParseError failure still throws.
+      // Catch per-element so one such failure can't abort the rest of this
+      // scan -- or, worse, propagate into whatever caller (e.g. an
+      // innerHTML assignment's next line) invoked this.
+      try {
+        katex.render(el.textContent, el, {
+          throwOnError: false,
+          displayMode: el.tagName === 'DIV',
+          macros: window.__cosciKatexMacros,
+        });
+      } catch (e) {
+        console.error('KaTeX failed to render', el.textContent, e);
+      }
+      el.dataset.katexRendered = 'true';
+    });
+  };
+
+  (function() {
+    function loadScript(src, onDone) {
+      var script = document.createElement('script');
+      script.src = src;
+      script.onload = onDone;
+      script.onerror = onDone;
+      document.head.appendChild(script);
+    }
+
+    // Fetches katex.min.js again, then mhchem.min.js, which registers \ce
+    // with KaTeX and so could not register it either, and typesets when both
+    // are done.
+    function fetchKatexAgain() {
+      console.warn('KaTeX failed to load; fetching it again.');
+      var katexScript = document.querySelector('script[src$="/katex.min.js"]');
+      var mhchemScript =
+          document.querySelector('script[src$="/mhchem.min.js"]');
+      loadScript(katexScript.src, function() {
+        if (typeof katex === 'undefined') {
+          console.error('KaTeX failed to load twice; math stays raw LaTeX.');
+          return;
+        }
+        loadScript(mhchemScript.src, function() {
+          window.cosciTypesetMath();
+        });
+      });
+    }
+
+    // Returns whether katex.min.css applies, by checking one of the rules that
+    // hide KaTeX's MathML copy: `.katex .katex-mathml {position: absolute}`.
+    function katexStylesApply() {
+      var probe = document.createElement('span');
+      probe.className = 'katex';
+      var mathml = document.createElement('span');
+      mathml.className = 'katex-mathml';
+      probe.appendChild(mathml);
+      document.body.appendChild(probe);
+      var applies = getComputedStyle(mathml).position === 'absolute';
+      probe.remove();
+      return applies;
+    }
+
+    // The stylesheet and the deferred KaTeX scripts above have loaded, or
+    // failed to, by DOMContentLoaded: the browser runs deferred scripts before
+    // it, and they wait for the stylesheets before them. Fetch once more
+    // whichever of katex.min.js and katex.min.css failed. Stylesheets and
+    // scripts inserted here delay the window 'load' event, so after a
+    // successful retry the math is typeset and styled by 'load', when the PDF
+    // export (export/html_to_pdf.py) scales it to fit the page.
+    document.addEventListener('DOMContentLoaded', function() {
+      if (typeof katex !== 'undefined') {
+        window.cosciTypesetMath();
+      } else {
+        fetchKatexAgain();
+      }
+      // Without katex.min.css every formula shows twice: the MathML copy it
+      // hides and the HTML one. The link's `sheet` cannot tell whether it
+      // failed, since Chrome sets one even after an HTTP error.
+      if (!katexStylesApply()) {
+        console.warn('KaTeX stylesheet failed to load; fetching it again.');
+        var stylesheet =
+            document.querySelector('link[href$="/katex.min.css"]');
+        var retry = stylesheet.cloneNode();
+        retry.onerror = function() {
+          console.error('KaTeX stylesheet failed to load twice; ' +
+              'typeset formulas show twice.');
+        };
+        // Right after the original, so it keeps the original's place in the
+        // cascade, ahead of page styles that override KaTeX's.
+        stylesheet.after(retry);
+      }
+    });
+  })();
+</script>
+</head><body><div id="brief"></div>
+<div class="kicker">AI co-scientist &middot; research report &middot; 2026-12-31 &middot; for research purposes only</div>
+<h1>Local Jet Spaces and p-Adic Filtrations for the Ray-Crossing Operator</h1>
+<p><b>Question.</b> What algebraic, dynamical, or geometric frameworks explain the (b, m) ray-crossing operator&#39;s no-bubble regimes, prime-power bubble shares such as 17/40 at (2, 8) and ~0.2138787 at (2, 16), and computable structural obstructions?</p>
+<div class="box"><div class="label">Bottom line</div><p class="lead">Pursue <a href="#idea-1">Idea 1</a>, which lifts nonlocal (P, R) prefix sums to finite p-adic jet and dual observability quotients. This turns prime-power dynamics into finite-state Markov chains and 2D [b, b]-automatic sequences<sup class="c"><a data-sources="1,2,3"></a></sup>, proving rational bubble shares, share-1 coverage for p|b outside b = 2 mod 4, and 17/40 at (2, 8), while exposing Bockstein obstructions to Z/4Z lifts. Core results passed verification (4/5 stars), but major flaws in k &gt;= 5 factorization, exclusion strips, rank counts, 3D cochains, and state-space scaling require fixes first.</p></div>
+<h3>Recommended ideas</h3><table><tr><th>Role</th><th>Idea</th><th>Why</th><th>Main risk</th></tr><tr><td><b>Lead</b></td><td><a href="#idea-1">Idea 1</a>: Local Jet Spaces and p-Adic Filtrations</td><td>Localizes prefix sums into finite p-adic jet quotients, proving share-1 regimes and 17/40 at (2, 8), matching OEIS A328078/A328080 spectral radii, and exposing Bockstein lift obstructions at b = 2 mod 4.</td><td>Unreduced quotients grow exponentially for k &gt;= 5, and four other major errors affect halving cascades, exclusion strips, Bockstein ranks, and 3D cochains.</td></tr></table>
+<h3>Next steps</h3><ol><li>Apply exact state-lumping to the 117,784-state graph A_{2,16}/4A_{2,16} to compute exact rational mu(2, 16), and test whether basin(B_4(A)) equals ker Phi_4 on K_4(A). <span class="small">(Idea <a href="#idea-1">1</a>)</span><br><span class="muted">&rarr; Whether the shaved-quotient model reproduces 0.2138787... and whether the Phi_k separation conjecture holds without trapping states in ker Phi_4.</span></li><li>Repair three core proof errors: restrict the p|(b-1) exclusion strip to invertible top-edge colours mod p, define nu_k on 2A_{2,2^k}, and quotient out redundant L_4 relations. <span class="small">(Idea <a href="#idea-1">1</a>)</span><br><span class="muted">&rarr; Whether the p|(b-1) exclusion theorem, k &gt;= 5 halving cascade, and Z/4Z Bockstein rank-1 computation hold rigorously.</span></li><li>Use the lumped ~3,250-state quotient with multi-modular Krylov/Wiedemann rational reconstruction for (2, 16) and Q_3(6), and test whether lumping compresses the 63-bit m = 32 quotient. <span class="small">(Idea <a href="#idea-1">1</a>)</span><br><span class="muted">&rarr; Whether exact rational bubble-share computation scales beyond m = 16 to k &gt;= 5 without exponential blowup.</span></li><li>Reformulate (P, R) via Hodge-dual transverse integration, specify explicit 3D complementary cochain update rules and pass order, and benchmark against finite-level grid simulations. <span class="small">(Idea <a href="#idea-1">1</a>)</span><br><span class="muted">&rarr; Whether the 3D cochain generalization is well-defined and matches planar ray-crossing behavior before pursuing non-abelian asymptotics.</span></li></ol>
+<h3>Before acting</h3><ul><li>The halving-cascade factorization fails for k &gt;= 5 because states projecting to 0 in E_4 have distinct shares (1, 17/40, 0); nu_k must live on 2A_{2,2^k}.</li><li>The p|(b-1) bubble-exclusion strip omits the unit condition h(p,0) != 0 mod p (failing at (3,4) with h(p,0)=2), and the Bockstein proposition misreports Z/2Z-rank 8 instead of 1.</li><li>Exact rational recovery on unreduced A_{2,16}/4A_{2,16} involves a 105,520-state SCC (~2x10^5 determinant bits, &gt;6,000 primes), and k &gt;= 5 quotients grow exponentially without exact state-lumping.</li><li>The 3D cochain operator is misframed via the cup product without explicit update rules or pass order, and finite-level simulations (n &lt;= 10) cannot decide non-abelian asymptotics.</li></ul>
+<p class="small muted">How this report was made: the run generated 42 ideas, reviewed 42 in depth and ranked them in a tournament of 422 pairwise comparisons. For the 1 idea below, fact-checking tested 7 cited claims and flagged 0 (marked &dagger;). Scores are the reviewers'. The report text was written by gemini-4-neon-beyond-critical from the proposals and reviews and checked against them; see <a href="#method">How this report was made</a>.</p>
+<p class="small contents"><b>Contents</b> &nbsp;<a href="#landscape">The ideas at a glance</a><a href="#ideas">Idea cards</a><a href="#directions">Research directions explored</a><a href="#resources">Resources</a><a href="#glossary">Glossary</a><a href="#method">How this report was made</a><a href="#appendix-d">Further reading</a></p>
+<div class="page" id="landscape"></div>
+<div class="kicker">Part 1</div><h1>The ideas at a glance</h1>
+<p class="lead">The goal is to construct rigorous algebraic, dynamical, combinatorial, or geometric frameworks for the (b, m) ray-crossing operator that explain coprime no-bubble regimes and prime-power bubble shares (17/40 at (2, 8); ~0.2138787 at (2, 16)) and yield computable invariants or obstructions. The central difficulty is that strict prefix sums X and Y make subdivision nonlocal across rows and columns, while prime-power state spaces grow rapidly, separating exact structural reductions from informal analogies.</p>
+<h3>Scorecard</h3>
+<table><tr><th>Rank</th><th>Idea</th><th class="score">Verification</th><th class="score">Flagged claims</th></tr><tr><td>1</td><td><span class="family-dot" style="background:#1a56db"></span><a href="#idea-1">Local Jet Spaces and p-Adic Filtrations</a></td><td class="score"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span></td><td class="score hi">0/7</td></tr></table>
+<p class="small muted">Scores are out of 10, from the deepest review each idea received. Verification is the reviewers' overall rating, out of 5 stars. Flagged claims counts the cited claims that fact-checking found inaccurate, unsupported or disputed, out of those checked. Colored dots mark the families below.</p>
+
+<h3>Families</h3><p><span class="family-dot" style="background:#1a56db"></span><b>Local Jet Spaces and p-Adic Filtrations</b> <span class="muted">(Idea <a href="#idea-1">1</a>)</span>. Lifts the nonlocal ray-crossing operator to a local prefix-sum jet space with finite p-adic quotients. Dual p-adic filtrations prove share-1 coverage for p | b outside b = 2 mod 4, derive 17/40 at (2, 8), and expose a monoid-cohomology obstruction to Z/4Z lifts.</p>
+<h3>Compared with existing approaches</h3><table><tr><th>Approach</th><th>Limitation</th><th>What the ideas add</th></tr><tr><td><b>Baseline mod-L iterated prefix-sum no-bubble proof</b></td><td>Applies only when a prime L divides m but not b, leaving non-coprime prime-power bubble shares like 17/40 at (2, 8) unexplained.</td><td><a href="#idea-1">Idea 1</a> lifts (P, R) to finite p-adic jet quotients and dual filtrations, proving share-1 coverage for p|b outside b=2 mod 4 and deriving 17/40.</td></tr><tr><td><b>Direct finite-level grid simulation and exhaustive computation</b></td><td>Produces empirical numbers such as 0.2138787 at (2, 16) without proving exact rationality, structural mechanisms, or asymptotic limits across higher levels and moduli.</td><td><a href="#idea-1">Idea 1</a> builds finite-state Markov chains on dual observability and shaved quotients, proving rational shares for p|b and isolating the X^2 Y^2 P invariant functional.</td></tr><tr><td><b>Automatic sequences, Mahler systems, and local-rule cellular automata</b></td><td>Local-rule automata do not directly handle nonlocal directional prefix sums, and finite-field theory does not capture Z/p^k Z carry and lift obstructions.</td><td><a href="#idea-1">Idea 1</a> linearizes prefix sums into local jet quotients yielding 2D [b, b]-automatic sequences<sup class="c"><a data-sources="1,2,3"></a></sup> via factored b-Mahler systems, and detects monoid-cohomology Bockstein obstructions to Z/4Z lifts.</td></tr><tr><td><b>Conant gasket spectral conjectures and multigraph fractal dimension</b></td><td>Benchmarks such as OEIS A328078 and A328080 address small cases like (2, 2) and (2, 4) without a general algebraic reduction for arbitrary (b, p^k).</td><td><a href="#idea-1">Idea 1</a> constructs observability quotients V_{b,p^k} via p-adic HNF closure, computing transient spectral radii rho(A_trans) to obtain Hausdorff dimension via multigraph theory<sup class="c"><a data-sources="4,5,6"></a></sup> and match OEIS A328078/A328080.</td></tr></table>
+<div class="card"><div class="page" id="ideas"></div><div class="kicker">Part 2</div><h1>Idea cards</h1><p class="small muted">One card per idea, with the same fields in the same order, so that cards compare side by side.</p>
+<div id="idea-1" class="kicker">Idea 1 of 1 &middot; rank 1 &middot; <span class="family-dot" style="background:#1a56db"></span>Local Jet Spaces and p-Adic Filtrations &middot; <a href="#brief">back to brief</a></div>
+<h2 style='border:none;margin-top:2pt'>Local Jet Spaces and p-Adic Filtrations</h2>
+<p class="small muted">Use Local Jet Spaces and p-Adic Filtrations to Analyze Ray-Crossing Dynamics</p>
+<div class="strip"><span>Verification <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span></span><span class="hi">0 of 7 cited claims flagged</span></div>
+<p class="lead"><span class="label-inline">TL;DR</span> Lifting the ray-crossing operator to iterated prefix sums turns its nonlocal dynamics into local prime-power quotients, p-adic filtrations, and cochain extensions.</p>
+<div class="label">Abstract</div><p class="abstract">The proposal lifts the nonlocal (b, m) ray-crossing operator to an <b>infinite jet space of iterated prefix sums</b>, turning cell subdivision into coordinate-independent linear maps equivalent to a factored matrix b-Mahler equation. Because prefix sums along the two axes commute, splitting the modulus via the Chinese Remainder Theorem into prime powers yields minimal finite quotients and a <b>three-way p-adic trichotomy</b> separating coprime no-bubble regimes, degenerate boundary-exclusion strips, and divisible rational-share regimes. For primes dividing b, a <b>bottom-up p-adic filtration</b> yields a mod-p contraction theorem proving that bubble share equals 1 whenever p is odd or 4 divides b, while explaining the 17/40 first-stage hitting probability and recursive halving cascade at b = 2. Conversely, a <b>top-down precision filtration</b> explains nontrivial trapping exclusively for b congruent to 2 mod 4 through an infinite tower of mod-2 invariants and a nonvanishing monoid-cohomology Bockstein obstruction to mod-4 lifts. The framework also extends to <b>higher-dimensional cubical cochains and non-abelian finite groups</b>, establishing a (d-1)-divisibility collapse in d-dimensional all-crossings models, exact rational shares and Hausdorff dimensions in divisible regimes, and commutator-driven bubble revival in early non-abelian levels.</p>
+<p><b>Crux.</b> The proposal&#39;s open conjectures would be falsified if p-adic Hermite Normal Form checks at (2, 32), (2, 64), (5, 25), or (6, 16) violate one-step bubble annihilation, if the exact rational share on the 117,784-state shaved quotient disagrees with 0.2138787..., or if any b congruent to 2 mod 4 parameter admits a Z/4Z lift or a trapping state inside ker Phi_k for k &gt;= 5.</p>
+<p><b>What sets it apart.</b> <a href="#idea-1">Idea 1</a> is the only idea in this report; it converts nonlocal prefix sums into coordinate-aligned p-adic jet quotients, pairing mod-p contraction with a monoid-cohomology Bockstein obstruction, d &gt;= 3 hyperplane descents, and non-abelian path-ordered operators.</p>
+<h3>Why it might work</h3><ul><li>On finite jet quotients A_{b,p^k} and A&#39;_{b,p^k}, the framed root is a fixed point of M_{0,0}, producing 2D [b,b]-automatic sequences<sup class="c"><a data-sources="1,2,3"></a></sup> via a factored b-Mahler system analogous to prime-power automatic congruences<sup class="c"><a data-sources="7,8,9"></a></sup>.</li><li>On dual observability quotients V_{b,p^k}, finite-state Markov chains prove rational bubble shares, and multigraph fractal dimension theory<sup class="c"><a data-sources="4,5,6"></a></sup> yields dim_H = log_b rho(A_trans), matching OEIS A328078/A328080 for (2, 2) and (2, 4).</li><li>Freshman&#39;s-Dream mod-p vanishing forces joint nilpotency of higher jet kernels, proving universal share-1 coverage for p|b (p odd or 4|b) and exact 17/40 first-stage hitting probability for b=2, k&gt;=3.</li><li>At b = 2 mod 4, X^2 Y^2 P self-coupling creates invariant hyperplanes {Phi_k = 1} disjoint from bubbles, while nonvanishing Bockstein classes obstruct Z/4Z lifts at (b,k) = (2,4), (2,5), (6,4).</li></ul>
+<h3>Reviewers' assessment</h3>
+<div class="label">Weaknesses</div><ul><li><span class="tag major">major</span>The Section 2 halving-cascade factorization is ill-defined for k &gt;= 5: mu(2, 2^{k-1}; Y) does not factor through E_{k-1}, as states in A_{2,16} projecting to 0 in E_4 have shares 1, 17/40, and 0. <span class="muted">Fix: Define nu_k on the full subgroup 2A_{2,2^k} = A_{2,2^{k-1}} rather than its mod-2 quotient E_{k-1}.</span></li><li><span class="tag major">major</span>The Section 1 bubble-exclusion strip for p|(b-1) omits the unit condition h(p,0) != 0 mod p; at (3,4) with h(p,0)=2, bubbles appear in row q=1 &lt; 2. <span class="muted">Fix: Restrict the exclusion strip theorem to starting pictures with top-edge colours invertible modulo p.</span></li><li><span class="tag major">major</span>The Section 3 Bockstein proposition reports Z/2Z-rank 8 for H^0(Sigma_2, Hom(L_4, Z/4Z)(chi)), contradicting its own exact sequence (order &lt;= 4); true Z/2Z-rank is 1, though nonvanishing of beta_4 still holds. <span class="muted">Fix: Quotient out the 7 redundant order-2 relations on L_4 before computing the Z/4Z Smith Normal Form.</span></li><li><span class="tag major">major</span>The 3D complementary 1-cochain/2-cochain operator is misframed via the bilinear cup product and lacks an explicit recurrence or pass ordering, and Section 4 misidentifies transverse sums (P, R) as Poincare homotopy integrals. <span class="muted">Fix: Formulate (P, R) via Hodge-dual transverse integration and specify explicit 3D cochain update rules and pass order.</span></li><li><span class="tag major">major</span>Exact rational recovery of mu(2, 16) on A_{2,16}/4A_{2,16} faces a 105,520-state irreducible SCC (~2x10^5 determinant bits), and shaved quotients grow exponentially at k &gt;= 5 (63 bits at m = 32) without state-lumping. <span class="muted">Fix: Derive an exact state-lumping quotient (numerical solves show ~3,250 distinct values) before multi-modular rational reconstruction.</span></li></ul>
+<p><b>Feasibility.</b> Core proofs, p-adic HNF checks, and numerical solves up to m = 16 require standard symbolic and sparse linear algebra and passed verification (4/5 stars). Exact rational recovery for (2, 16) and (6, 8), k &gt;= 5 quotients, and non-abelian asymptotics remain blocked without state-lumping or algebraic reductions.</p>
+<p><b>First test.</b> Apply exact state-lumping to the 117,784-state graph A_{2,16}/4A_{2,16} to compute exact rational mu(2, 16), and verify basin(B_4(A)) = ker Phi_4 on K_4(A). Disagreement with 0.2138787... or a trapping state inside ker Phi_4 would refute the shaved-quotient model or Phi_k separation conjecture.</p>
+<h3>Resources with a concern</h3><table><tr><th>Resource</th><th>Identifier</th><th>Concern</th></tr><tr><td>p-adic HNF and Z/4Z SNF linear algebra solvers</td><td></td><td class='flag'>Omitting order-2 relations on L_4 produced an inconsistent Z/2Z-rank of 8.</td></tr><tr><td>Multi-modular Krylov/Wiedemann solver with rational reconstruction</td><td></td><td class='flag'>Unreduced 105,520-state SCC needs ~2x10^5 determinant bits and &gt;6,000 primes without lumping.</td></tr><tr><td>Finite-level ray-crossing grid simulator</td><td></td><td class='flag'>Levels n &lt;= 10 cannot decide non-abelian asymptotics; 3D cochain operator is under-specified.</td></tr></table>
+<p class="small muted">Every resource this idea depends on is listed under <a href="#resources">Resources</a>.</p></div>
+<div class="page" id="reference"></div>
+<div class="kicker">Part 3</div><h1>Reference</h1>
+<div id="directions"><h2>Research directions explored</h2><p class="small muted">The main research directions the run identified across all the ideas it generated, as the run wrote them. The families in The ideas at a glance group only the ideas that this report covers.</p><p>Based on the explored focus areas and the generated idea pool, research on the Conant gasket and its generalized <span class="mathjax-latex">(b, m)</span> ray-crossing operator <span class="mathjax-latex">(R&#39;, P&#39;) = (T_e, P + (b-1)Y(T_e) + f T_e)</span> organizes around six main research directions, together with several unexpected structural anomalies and cross-disciplinary extensions.</p>
+<hr>
+<h4>Main Research Directions</h4>
+<h5>1. Local Jet-Space Linearization, Bivariate <span class="mathjax-latex">b</span>-Mahler–Cartier Duality, and <span class="mathjax-latex">2</span>D <span class="mathjax-latex">[b, b]</span>-Automaticity</h5>
+<p>A central unifying step across the pool is removing the nonlocality of the strict prefix-sum operators <span class="mathjax-latex">(X, Y)</span> by lifting each cell state to the infinite jet space <span class="mathjax-latex">\mathcal{J}</span> of all iterated horizontal and vertical strict prefix sums, <span class="mathjax-latex">\{X^a Y^c P, X^a Y^c R\}_{a, c \ge 0}</span>. On <span class="mathjax-latex">\mathcal{J}</span>, level subdivision becomes a collection of <span class="mathjax-latex">b^2</span> coordinate- and level-independent <span class="mathjax-latex">\mathbb{Z}</span>-linear child endomorphisms <span class="mathjax-latex">M_{e, f}</span> (alternatively factored into alternating 1D horizontal and vertical prefix-sum shears).</p>
+<ul>
+<li><strong>Mahler–Cartier correspondence:</strong> Dualizing this action yields a factored <span class="mathjax-latex">2 \times 2</span> rational/matrix <span class="mathjax-latex">b</span>-Mahler system on bivariate generating series, where dual pullbacks act as twisted bivariate radix-<span class="mathjax-latex">b</span> Cartier section operators <span class="mathjax-latex">\mathcal{C}_{e, f}(\omega) = \Lambda_{e, f}(\omega A)</span> on observability modules of rational functions with poles along <span class="mathjax-latex">(1-x)(1-y) = 0</span> (linking the operator to multivariate Christol–Mahler theory and Dwork crystals).</li>
+<li><strong>Observability minimization and automaticity:</strong> Over finite Frobenius (self-injective) rings <span class="mathjax-latex">\mathbb{Z}/p^k\mathbb{Z}</span>, Pontryagin duality and Hermite Normal Form pullback closure compress coordinate-aligned jet quotients onto minimal observability quotients <span class="mathjax-latex">V_{b, m} = A_{b, m}/\mathcal{B}_{b, m}</span>, where the zero state is the unique bubble state. Whenever <span class="mathjax-latex">V_{b, m}</span> is finite, the dynamics generate 2D <span class="mathjax-latex">[b, b]</span>-automatic sequences, clarifying precisely where the coupled directional prefix sums reduce to finite-state transducers versus where they depart from standard local-rule linear cellular automata.</li>
+</ul>
+<h5>2. Chinese Remainder Decomposition and the Prime-Power <span class="mathjax-latex">p</span>-Adic Trichotomy</h5>
+<p>Decomposing composite moduli <span class="mathjax-latex">m</span> via the Chinese Remainder Theorem into prime-power factors <span class="mathjax-latex">p^k \parallel m</span> (with composite bubble coverage governed by coupled absorption along the diagonal of the product automaton) partitions the parameter space into three sharp <span class="mathjax-latex">p</span>-adic regimes:</p>
+<ul>
+<li><strong>Non-degenerate coprime (<span class="mathjax-latex">p \nmid b(b-1)</span>):</strong> The observability module has infinite rank and no finite jet quotient closes, enforcing arbitrary-boundary no-bubble persistence on framed or nonzero-top-edge pages.</li>
+<li><strong>Degenerate coprime (<span class="mathjax-latex">p \mid b-1</span>):</strong> Jets truncate along a linear precision profile to finite abelian <span class="mathjax-latex">p</span>-group quotients <span class="mathjax-latex">A&#39;_{b, p^k}</span> (cubic bit-length growth) governed by <span class="mathjax-latex">\mathrm{SL}_2(\mathbb{F}_p)</span> shear dynamics. Despite being 2D <span class="mathjax-latex">[b, b]</span>-automatic, framed pages remain bubble-free and satisfy a sharp row-wise bubble-exclusion strip <span class="mathjax-latex">0 \le q &lt; \lceil k / v_p(b-1) \rceil</span>.</li>
+<li><strong>Divisible / base-contractive (<span class="mathjax-latex">p \mid b</span>):</strong> Jets truncate along a quadratic precision profile to minimal coordinate-aligned finite <span class="mathjax-latex">p</span>-group quotients <span class="mathjax-latex">A_{b, p^k}</span> (quadratic bit-length growth) and observable quotients <span class="mathjax-latex">V_{b, p^k}</span>. Whenever <span class="mathjax-latex">\mathrm{rad}(m) \mid b</span>, this establishes that bubble Lebesgue shares <span class="mathjax-latex">\mu(b, m)</span> are exact rational Markov absorption probabilities.</li>
+</ul>
+<h5>3. <span class="mathjax-latex">p</span>-Adic Filtrations, Prime-Power Bubble Shares, and Profinite <span class="mathjax-latex">\mathbb{Z}_p</span> Scaling</h5>
+<p>Within the divisible regime <span class="mathjax-latex">p \mid b</span>, analyzing the interplay between bottom-up <span class="mathjax-latex">p</span>-adic filtrations and top-down elementary abelian kernel filtrations <span class="mathjax-latex">K_k = \ker(A_{b, p^k} \to A_{b, p^{k-1}})</span> drives both exact finite-level share computations and asymptotic <span class="mathjax-latex">\mathbb{Z}_p</span> dynamics:</p>
+<ul>
+<li><strong>Universal share-<span class="mathjax-latex">1</span> regime:</strong> Freshman&#39;s-Dream mod-<span class="mathjax-latex">p</span> contraction and co-kernel nilpotency arguments show that high-order jet blocks are jointly nilpotent whenever <span class="mathjax-latex">p</span> is odd or <span class="mathjax-latex">4 \mid b</span>, yielding full bubble coverage <span class="mathjax-latex">\mu(b, p^k) = 1</span> across all <span class="mathjax-latex">k \ge 1</span> (e.g., <span class="mathjax-latex">(3, 9)</span>, <span class="mathjax-latex">(3, 27)</span>, <span class="mathjax-latex">(4, 32)</span>).</li>
+<li><strong>Exact cocycle reductions and cascades for <span class="mathjax-latex">b \equiv 2 \pmod 4</span>:</strong> In the anomalous <span class="mathjax-latex">2</span>-adic regime, reducing the Markov absorption problem via <span class="mathjax-latex">\mathbb{F}_2</span>-cocycles over <span class="mathjax-latex">V_{2, 4}</span> proves <span class="mathjax-latex">\mu(2, 8) = 17/40</span> (isolating a <span class="mathjax-latex">151</span>-state trapping component and explaining the baseline mod-<span class="mathjax-latex">2</span> parity rule on <span class="mathjax-latex">X^2 Y^2 P</span>), establishes positive-measure trapping at <span class="mathjax-latex">(6, 8)</span>, and compresses higher powers such as <span class="mathjax-latex">(2, 16)</span> (<span class="mathjax-latex">\approx 0.2138787</span>) into tractable reductions—including a <span class="mathjax-latex">37</span>-bit halving cascade, a <span class="mathjax-latex">30</span>-bit twisted cocycle <span class="mathjax-latex">Q_4^{\mathrm{red}}(2)</span>, and factored Walsh–Fourier fiber-bias transfer operators <span class="mathjax-latex">T_\psi = T_\psi^H \circ T_\psi^V</span> that reduce out-degree from <span class="mathjax-latex">b^2</span> to <span class="mathjax-latex">2b</span>.</li>
+<li><strong>Profinite limits:</strong> Passing to the inverse limit <span class="mathjax-latex">\mathbb{Z}_p = \varprojlim \mathbb{Z}/p^k\mathbb{Z}</span> frames open questions on the asymptotic decay rate of <span class="mathjax-latex">\mu(2, 2^k)</span> and whether the profinite <span class="mathjax-latex">\mathbb{Z}_2</span> bubble measure vanishes as <span class="mathjax-latex">k \to \infty</span>.</li>
+</ul>
+<h5>4. Spectral Theory and Graph-Directed Fractal Geometry of Non-Bubble Loci</h5>
+<p>In the finite-quotient regime (<span class="mathjax-latex">\mathrm{rad}(m) \mid b</span>), the complement of the bubble set forms a graph-directed iterated function system (GD-IFS) encoded by the transition matrix <span class="mathjax-latex">A_{\mathrm{trans}}</span> on the transient states of <span class="mathjax-latex">V_{b, m}</span>:</p>
+<ul>
+<li><strong>Hausdorff dimension and spectral invariants:</strong> The non-bubble fractal has exact Hausdorff dimension <span class="mathjax-latex">\dim_H = \log_b \rho(A_{\mathrm{trans}})</span> (when <span class="mathjax-latex">\{0\}</span> is the sole absorbing component).</li>
+<li><strong>Tower-level spectral behavior:</strong> Studying the block-triangular structure of <span class="mathjax-latex">A_{\mathrm{trans}}</span> across prime-power towers <span class="mathjax-latex">p^k</span> leads to testable conjectures on odd-prime spectral invariance and reveals how higher <span class="mathjax-latex">p</span>-adic layers modify fine geometric measures without changing the leading eigenvalue.</li>
+</ul>
+<h5>5. Generalized Coefficient Algebras: Nilpotent Local Rings, Matrix Rings, and Non-Abelian Groups</h5>
+<p>Lifting the alphabet beyond <span class="mathjax-latex">\mathbb{Z}/m\mathbb{Z}</span> isolates which phenomena stem from nilpotency, arithmetic carries, commutativity, or self-injectivity:</p>
+<ul>
+<li><strong>Equal-characteristic and non-commutative rings:</strong> Deforming the operator to <span class="mathjax-latex">\mathbb{F}_p[t]/(t^k)</span> separates <span class="mathjax-latex">p</span>-adic carry propagation from pure nilpotent-ideal dynamics, while lifting to matrix rings <span class="mathjax-latex">M_r(\mathbb{Z}/p^k\mathbb{Z})</span> tests finite-rank observable closure under nilpotent deformations. Over non-self-injective rings, <span class="mathjax-latex">\mathrm{Ext}^1_R</span> duality obstructions govern when minimal observability quotients fail to align cleanly with Pontryagin duals.</li>
+<li><strong>Non-abelian group operators:</strong> Replacing additive prefix sums with path-ordered cumulative products over non-abelian finite groups introduces genuinely nonlinear dynamics beyond jet linearization.</li>
+</ul>
+<h5>6. Higher-Dimensional (<span class="mathjax-latex">d \ge 3</span>) Cubical Grids and Discrete Cochain Complexes</h5>
+<p>Extending the factored Mahler/shear architecture to <span class="mathjax-latex">d</span>-dimensional cubical subdivisions probes the interplay between geometry, sweep ordering, and topological cochain structures:</p>
+<ul>
+<li><strong>Sweep-coupling architectures:</strong> Comparing isotropic (all-transverse) hyperplane crossing rules against cyclic crossing rules reveals sharp dimensional phase transitions in bubble persistence and predicts dimension-shifted parity/trapping thresholds such as <span class="mathjax-latex">m = 2^{d+1}</span>.</li>
+<li><strong>Discrete cochain formulations:</strong> Framing the ray-crossing state on subdivided cubical complexes rules out <span class="mathjax-latex">1</span>-cochain curl invariance while motivating investigations into complementary <span class="mathjax-latex">k</span>-cochain pairings and ordering asymmetries.</li>
+</ul>
+<hr>
+<h4>Unexpected Directions</h4>
+<ol>
+<li>
+<p><strong>The <span class="mathjax-latex">b \equiv 2 \pmod 4</span> Arithmetic Selection Rule and Non-Split Bockstein Obstructions:</strong> Rather than nontrivial bubble trapping appearing across all divisible prime powers <span class="mathjax-latex">p \mid b</span>, the pool singles out <span class="mathjax-latex">b \equiv 2 \pmod 4</span> (<span class="mathjax-latex">k \ge 3</span>) as the unique prime-power family supporting positive-measure non-bubble traps. This arises from a <span class="mathjax-latex">2</span>-adic valuation drop <span class="mathjax-latex">v_2(\binom{b}{2}) &lt; v_2(b)</span> that activates diagonal self-coupling on <span class="mathjax-latex">X^2 Y^2 P</span>, producing an infinite tower of single-step <span class="mathjax-latex">\mathbb{F}_2</span>-invariant functionals <span class="mathjax-latex">\Phi_k</span> on <span class="mathjax-latex">K_k</span> that vanish on bubbles and carve out forward-invariant trapping hyperplanes <span class="mathjax-latex">\{\Phi_k = 1\}</span>. Surprisingly, the resulting quotient extensions <span class="mathjax-latex">Q_k = A_{b, 2^k}/\ker \Phi_k</span> split at <span class="mathjax-latex">k = 3</span> (<span class="mathjax-latex">m = 8</span>) but become non-split abelian <span class="mathjax-latex">2</span>-group extensions for all <span class="mathjax-latex">k \ge 4</span>, while mod-<span class="mathjax-latex">4</span> diagonal sign oscillation <span class="mathjax-latex">(-1)^{e+f}</span> and a nonvanishing monoid-cohomology Bockstein class in <span class="mathjax-latex">H^1</span> obstruct any <span class="mathjax-latex">\mathbb{Z}/4\mathbb{Z}</span> or continuous <span class="mathjax-latex">\mathbb{Z}_2</span>-valued conserved lift.</p>
+</li>
+<li>
+<p><strong>The <span class="mathjax-latex">(d-1)</span>-Divisibility Collapse in <span class="mathjax-latex">d \ge 3</span> All-Crossings Cubical Grids:</strong> Generalizing the 2D operator to <span class="mathjax-latex">d \ge 3</span> under an isotropic all-crossings hyperplane rule unexpectedly breaks the coprime no-bubble theorem: whenever <span class="mathjax-latex">m \mid (d-1)</span> (or <span class="mathjax-latex">p \mid (d-1)</span>), the system suffers an instantaneous collapse into complete bubbles (permanent coset lock), requiring the stronger coprimality condition <span class="mathjax-latex">L \nmid b(b-1)(d-1)</span> for persistence. This obstruction is completely invisible in <span class="mathjax-latex">d = 2</span> because <span class="mathjax-latex">d - 1 = 1</span>, yet disappears entirely in <span class="mathjax-latex">d \ge 3</span> if the crossing rule is changed to a cyclic sweep ordering.</p>
+</li>
+<li>
+<p><strong>Jordan-Block Hausdorff Measure Divergence Under Spectral Invariance:</strong> Across prime-power towers in the <span class="mathjax-latex">p \mid b</span> regime, the block-triangular structure of the transition operator can preserve the spectral radius <span class="mathjax-latex">\rho(A_{\mathrm{trans}})</span>—keeping the Hausdorff dimension <span class="mathjax-latex">\dim_H</span> of the non-bubble fractal invariant—while introducing nontrivial Jordan blocks (such as size-<span class="mathjax-latex">2</span> Jordan blocks at <span class="mathjax-latex">(3, 9)</span>) that force the <span class="mathjax-latex">\dim_H</span>-dimensional Hausdorff measure to diverge (<span class="mathjax-latex">\mathcal{H}^{\dim_H} = \infty</span>).</p>
+</li>
+<li>
+<p><strong>Non-Abelian Commutator Revival and Discrete Chen Iterated-Integral Cocycles:</strong> In path-ordered non-abelian generalizations, non-commutativity disrupts abelian blank absorption in structurally distinct ways: commutator subgroups revive blanks of the underlying Conant gasket in <span class="mathjax-latex">S_3</span>, while the quaternion group <span class="mathjax-latex">Q_8</span> exhibits discrete Chen iterated-integral cocycles, opening an unexpected bridge between ray-crossing combinatorics and discrete non-abelian path integration.</p>
+</li>
+</ol>
+</div>
+<h2 id="resources">Resources the ideas depend on</h2>
+<p class="small muted">Merged from the idea cards. A concern means the reviewers or fact-checking questioned the resource or how an idea uses it.</p>
+<table><tr><th>Resource</th><th>Identifier</th><th>Used by</th><th>Concerns</th></tr><tr><td>co-scientist-brief.md</td><td></td><td>Idea <a href="#idea-1">1</a></td><td class='flag'></td></tr><tr><td>OEIS A328078 and A328080</td><td>A328078, A328080</td><td>Idea <a href="#idea-1">1</a></td><td class='flag'></td></tr><tr><td>p-adic HNF and Z/4Z SNF linear algebra solvers</td><td></td><td>Idea <a href="#idea-1">1</a></td><td class='flag'><a href="#idea-1">Idea 1</a>: Omitting order-2 relations on L_4 produced an inconsistent Z/2Z-rank of 8.</td></tr><tr><td>Multi-modular Krylov/Wiedemann solver with rational reconstruction</td><td></td><td>Idea <a href="#idea-1">1</a></td><td class='flag'><a href="#idea-1">Idea 1</a>: Unreduced 105,520-state SCC needs ~2x10^5 determinant bits and &gt;6,000 primes without lumping.</td></tr><tr><td>Finite-level ray-crossing grid simulator</td><td></td><td>Idea <a href="#idea-1">1</a></td><td class='flag'><a href="#idea-1">Idea 1</a>: Levels n &lt;= 10 cannot decide non-abelian asymptotics; 3D cochain operator is under-specified.</td></tr></table>
+<h2 id="glossary">Glossary</h2>
+<table><tr><td style='width:28%'><b>2D [b, b]-automatic sequence</b></td><td>A two-dimensional grid pattern whose entries are generated by a finite-state machine reading base-b coordinates.</td></tr><tr><td style='width:28%'><b>b-Mahler system</b></td><td>A system of functional equations relating a power series to its evaluation at powers of b, used to analyze automatic sequences.</td></tr><tr><td style='width:28%'><b>Bockstein obstruction</b></td><td>A cohomological barrier that prevents lifting a mathematical structure or solution from modulo p^k arithmetic to modulo p^(k+1).</td></tr><tr><td style='width:28%'><b>Bubble</b></td><td>A grid cell in the ray-crossing process where every line added inside it at all subsequent refinement levels has colour zero.</td></tr><tr><td style='width:28%'><b>Cochain</b></td><td>A mathematical function that assigns algebraic values, such as integers or group elements, to geometric cells like edges or faces.</td></tr><tr><td style='width:28%'><b>Conant gasket</b></td><td>The fractal pattern produced by the ray-crossing operator when b = 2 and m = 2, where each line crossing toggles colour.</td></tr><tr><td style='width:28%'><b>Cup product</b></td><td>An algebraic operation that multiplies two cochains of lower dimensions to produce a cochain of higher dimension.</td></tr><tr><td style='width:28%'><b>Dual observability quotient</b></td><td>A reduced finite state space formed by merging states that produce identical future observable outputs under an operator.</td></tr><tr><td style='width:28%'><b>Exact state-lumping</b></td><td>Merging groups of Markov chain states with identical transition behavior to shrink the state space without losing exactness.</td></tr><tr><td style='width:28%'><b>Freshman&#39;s Dream</b></td><td>The identity (x + y)^p = x^p + y^p in modulo-p arithmetic, where intermediate binomial terms vanish.</td></tr><tr><td style='width:28%'><b>Hausdorff dimension</b></td><td>A measure of fractal complexity that generalizes ordinary geometric dimension to non-integer values.</td></tr><tr><td style='width:28%'><b>HNF (Hermite Normal Form)</b></td><td>A canonical upper-triangular form of an integer matrix, analogous to reduced row echelon form, used for exact lattice calculations.</td></tr><tr><td style='width:28%'><b>Hodge-dual</b></td><td>A geometric correspondence pairing k-dimensional objects in an n-dimensional space with complementary (n minus k)-dimensional objects.</td></tr><tr><td style='width:28%'><b>Joint nilpotency</b></td><td>The property that any sufficiently long product of matrices chosen from a given set equals the zero matrix.</td></tr><tr><td style='width:28%'><b>Krylov/Wiedemann solver</b></td><td>A fast iterative algorithm for solving large sparse linear systems over finite fields using matrix-vector multiplications.</td></tr><tr><td style='width:28%'><b>Monoid cohomology</b></td><td>An algebraic tool measuring structural invariants and extension obstructions for a monoid, which is a set with an associative operation and identity.</td></tr><tr><td style='width:28%'><b>OEIS</b></td><td>The Online Encyclopedia of Integer Sequences, a searchable public database of mathematically important number sequences.</td></tr><tr><td style='width:28%'><b>p-adic filtration</b></td><td>A nested sequence of subspaces or subgroups ordered by divisibility by increasing powers of a prime number p.</td></tr><tr><td style='width:28%'><b>p-adic jet space</b></td><td>A local state space recording iterated prefix sums or derivatives up to a finite order, taken modulo powers of a prime p.</td></tr><tr><td style='width:28%'><b>Rational reconstruction</b></td><td>A technique that recovers an exact fraction from its remainder modulo one or more large prime numbers.</td></tr><tr><td style='width:28%'><b>SCC (Strongly Connected Component)</b></td><td>A maximal subset of nodes in a directed graph where every node can reach every other node along directed paths.</td></tr><tr><td style='width:28%'><b>SNF (Smith Normal Form)</b></td><td>A canonical diagonal form of a matrix over integers or modular rings that reveals its invariant factors and group structure.</td></tr><tr><td style='width:28%'><b>Spectral radius</b></td><td>The largest absolute value among the eigenvalues of a matrix, governing its long-term growth or decay rate.</td></tr></table>
+<h2 id="method">How this report was made</h2>
+<p>How this report was made: the run generated 42 ideas, reviewed 42 in depth and ranked them in a tournament of 422 pairwise comparisons. For the 1 idea below, fact-checking tested 7 cited claims and flagged 0 (marked &dagger;). Scores are the reviewers'. The report text was written by gemini-4-neon-beyond-critical from the proposals and reviews and checked against them; see <a href="#method">How this report was made</a>.</p>
+<p>Each layer of this report was written from the layer beneath it and then checked against it by a separate model call: an idea card from the proposal, its reviews and its claim checks; the map of the ideas and the brief from the cards and the scores. The checks corrected 4 statements in the cards and 4 in the map and brief; they are listed below. The scorecard, the chart, the counts, the research directions, the unexpected connections and the further reading come from the run's data without a model.</p>
+<p>Each card opens with the structured summary the run wrote for the proposal, reproduced as the run stored it: a one-sentence TL;DR, an abstract, the crux (the check that would decide the idea) and the risk (the assumption most likely to be wrong). The crux and the risk appear only where the proposal states them. These summaries were not checked again for this report.</p>
+<p>Each card's infographic was drawn by an image model from a description that a model wrote from the checked card and the proposal; a second call checked the description against the card, the proposal and the flagged claims. One style instruction, shared by every card, gives the same kind of thing the same color. The infographics were drawn by ags. A vision model checked each drawing against its description for labels, numbers, formulas and steps that differ from it or are invented, for exact content such as structures and plots, and for repeated or garbled panels. A drawing with problems was drawn again with the problems named, up to 3 drawings in all. A drawing that still had problems was left out. 0 of 1 cards have an infographic, and 1 have none because of that.</p>
+<p>Idea numbers are ranks. The rank comes from a tournament of pairwise comparisons judged against the research goal, where Idea 1 ranked highest.</p>
+<h3>The research goal, as submitted</h3>
+<pre class="goal">What abstract mathematical structures, cross-disciplinary correspondences, and parameter-regime anomalies govern the Conant gasket and its <span class="mathjax-latex">(b, m)</span> ray-crossing operator? Fixing integers <span class="mathjax-latex">b \ge 2</span> and <span class="mathjax-latex">m \ge 2</span>, the baseline planar construction in `co-scientist-brief.md` subdivides a framed unit square into <span class="mathjax-latex">b^n \times b^n</span> cells whose cumulative top-edge and left-edge sums <span class="mathjax-latex">(P, R)</span> over <span class="mathjax-latex">\mathbb{Z}/m\mathbb{Z}</span> evolve across levels via <span class="mathjax-latex">R&#39; = T_e = R + (b-1)XP + eP</span> and <span class="mathjax-latex">P&#39; = P + (b-1)Y(T_e) + f T_e</span> for child indices <span class="mathjax-latex">0 \le e, f &lt; b</span>. Known baselines include the no-bubble regime when a prime <span class="mathjax-latex">L \mid m</span> satisfies <span class="mathjax-latex">L \nmid b</span> (with stronger arbitrary-boundary persistence when <span class="mathjax-latex">L \nmid b(b-1)</span>) and non-coprime prime-power bubble-coverage regimes such as <span class="mathjax-latex">17/40</span> for <span class="mathjax-latex">(b, m) = (2, 8)</span> and <span class="mathjax-latex">\approx 0.2138787</span> for <span class="mathjax-latex">(b, m) = (2, 16)</span>.
+
+The objective is to discover rigorous algebraic, dynamical, combinatorial, or geometric frameworks that illuminate this operator and uncover structural oddities, cracks, or intersectional bridges to other branches of mathematics—for example, multidimensional automatic sequences, linear cellular automata over finite rings, <span class="mathjax-latex">p</span>-adic or profinite dynamics, fractal geometry, discrete cochain complexes, or higher-dimensional and non-abelian generalizations. Generalizing beyond <span class="mathjax-latex">\mathbb{Z}/m\mathbb{Z}</span> or two dimensions (for example, to finite rings, <span class="mathjax-latex">\mathbb{Z}_p</span>, polynomial rings, or <span class="mathjax-latex">d \ge 3</span> cubical grids) is permitted whenever mathematically productive, without requiring any single generalization axis or formalism. Every proposed hypothesis must formulate an explicit algebraic, combinatorial, or dynamical correspondence rather than an informal analogy, and must specify concrete finite-level computable invariants, scaling laws, obstructions, or explicit parameter-regime anomalies that can be tested analytically or computationally against the baseline construction.
+Important: Prefer a truly novel idea. We are interested in true novelty which would be interesting to domain experts.
+Examples of not truly novel ideas:
+- combinations of existing well known mechanisms have limited novelty.
+- suggesting that an already known mechanism is the main mechanism has limited novelty.
+- suggesting that influence is direct when the influence is already known has limited novelty.
+- suggesting a known mechanism and testing it in a new way has limited novelty.
+</pre>
+<h3>Corrections made by the checks</h3><ul class="small"><li>Idea 1 card: Clarified in pitch and approach that share-1 coverage outside b = 2 mod 4 applies to p | b, and specified Z/4Z lift obstruction in pitch.</li><li>Idea 1 card: Clarified rationale items 3 and 4 to specify p | b for share-1 coverage and label (2,4), (2,5), (6,4) as (b,k) pairs.</li><li>Idea 1 card: Shortened the second weakness text from 37 to 27 words to meet the 35-word limit.</li><li>Idea 1 card: Replaced unsupported &#39;partition-refinement lumping&#39; with &#39;exact state-lumping&#39; and changed &#39;and&#39; to &#39;or&#39; for the two refutation outcomes in first_test.</li><li>Map and brief: Cleared landscape.beyond_top_ideas because the listed alternative directions (Cartier operators, Walsh-Fourier operators, CRT absorption, and alternative rings) are not supported by the provided material.</li><li>Map and brief: Restored claim tags [C1] and [C2] on 2D [b, b]-automatic sequences and multigraph Hausdorff dimension statements in landscape and recommendation.bottom_line.</li><li>Map and brief: Corrected recommendation.picks[0].risk to avoid double-counting the exponential-growth weakness among the four other major proof and modeling errors.</li><li>Map and brief: Changed &#39;exclusion bounds&#39; to &#39;exclusion strips&#39; in recommendation.bottom_line and removed unsupported &#39;minimal&#39; qualifier on V_{b,p^k} in landscape.existing_approaches.</li><li>Idea 1 infographic description: Restricted the top-down K_k(A), Φ_k, and Q_k(A) branch to b ≡ 2 mod 4, k ≥ 3, rather than implying it holds for all p | b.</li><li>Idea 1 infographic description: Qualified the Bockstein H^1 obstruction as proved at (2, 4), since the general b ≡ 2 mod 4 case is conjectured in the proposal.</li><li>Idea 1 infographic description: Softened the caption from &#39;resolving divisible bubble shares&#39; to &#39;governing divisible bubble shares&#39; and separated Bockstein obstructions to Z/4Z lifts.</li></ul>
+<h3>Problems that left infographics out</h3><ul class="small"><li>Idea 1 infographic, drawing 1: Missing title &quot;Local Jet-Space Architecture for the (b, m) Operator&quot;.</li><li>Idea 1 infographic, drawing 2: Arrow to Extensions starts from &#39;CRT Split: Moduli p^k&#39; instead of &#39;Prefix-Sum Jet Space J (b-Mahler)&#39;.</li><li>Idea 1 infographic, drawing 2: Top-down arrow label reads &#39;K_b(A)&#39; instead of &#39;K_k(A)&#39;.</li><li>Idea 1 infographic, drawing 3: In Extensions, both split arrows point to the first box, leaving Non-Abelian Groups (S_3, Q_8) disconnected.</li><li>Idea 1 infographic, drawing 3: Missing main title &#39;Local Jet-Space Architecture for the (b, m) Operator&#39;.</li></ul>
+<div class="page appendix" id="appendix-d">
+<h1>Further reading</h1>
+<p class="small muted">Sources retrieved while writing the proposals beyond those they cite, each listed once.</p>
+<p>None.</p>
+</div></body></html><script type="application/json" id="cosci-report-source-list">{"version": 1, "sources": [{"id": 1, "cited": true, "title": "Multidimensional Generalized Automatic Sequences and Shape-symmetric\n  Morphic Words", "url": "https://arxiv.org/abs/0907.0615", "link": "https://arxiv.org/abs/0907.0615", "source": "https://arxiv.org/abs/0907.0615", "authors": "Charlier Emilie, Karki Tomi, Rigo Michel", "author_names": [{"family": "Charlier", "given": "Emilie"}, {"family": "Karki", "given": "Tomi"}, {"family": "Rigo", "given": "Michel"}], "date": "2009-07-03", "journal": "", "doi": "", "claims": [{"claim": "Salon 1986, 1987", "status": "ACCURATE"}]}, {"id": 2, "cited": true, "title": "Numeration Systems: a Link between Number Theory and Formal Language\n  Theory", "url": "https://arxiv.org/abs/1204.5887", "link": "https://arxiv.org/abs/1204.5887", "source": "https://arxiv.org/abs/1204.5887", "authors": "Rigo Michel", "author_names": [{"family": "Rigo", "given": "Michel"}], "date": "2012-04-26", "journal": "", "doi": "", "claims": [{"claim": "Salon 1986, 1987", "status": "ACCURATE"}]}, {"id": 3, "cited": true, "title": "Hankel determinants of the Cantor sequence", "url": "https://arxiv.org/abs/1407.3578", "link": "https://arxiv.org/abs/1407.3578", "source": "https://arxiv.org/abs/1407.3578", "authors": "Wen Zhi-xiong, Wu Wen", "author_names": [{"family": "Wen", "given": "Zhi-xiong"}, {"family": "Wu", "given": "Wen"}], "date": "2014-07-14", "journal": "", "doi": "10.1360/012014-53", "claims": [{"claim": "Salon 1986, 1987", "status": "ACCURATE"}]}, {"id": 4, "cited": true, "title": "The Entropy and Hausdorff Dimension of self-similar sets", "url": "https://arxiv.org/abs/2012.00177", "link": "https://arxiv.org/abs/2012.00177", "source": "https://arxiv.org/abs/2012.00177", "authors": "Evans James", "author_names": [{"family": "Evans", "given": "James"}], "date": "2020-11-30", "journal": "", "doi": "", "claims": [{"claim": "Mauldin and Williams (1988)", "status": "ACCURATE"}]}, {"id": 5, "cited": true, "title": "The dimension spectrum of graph directed Markov systems", "url": "https://arxiv.org/abs/1802.01125", "link": "https://arxiv.org/abs/1802.01125", "source": "https://arxiv.org/abs/1802.01125", "authors": "Chousionis Vasileios, Leykekhman Dmitriy, Urbański Mariusz", "author_names": [{"family": "Chousionis", "given": "Vasileios"}, {"family": "Leykekhman", "given": "Dmitriy"}, {"family": "Urbański", "given": "Mariusz"}], "date": "2018-02-04", "journal": "", "doi": "", "claims": [{"claim": "Mauldin and Williams (1988)", "status": "ACCURATE"}]}, {"id": 6, "cited": true, "title": "Hausdorff dimension and infinitesimal similitudes on complete metric spaces", "url": "https://arxiv.org/abs/2101.07520", "link": "https://arxiv.org/abs/2101.07520", "source": "https://arxiv.org/abs/2101.07520", "authors": "Verma S.", "author_names": [{"family": "Verma", "given": "S."}], "date": "2021-01-19", "journal": "", "doi": "", "claims": [{"claim": "Mauldin and Williams (1988)", "status": "ACCURATE"}]}, {"id": 7, "cited": true, "title": "Automatic congruences for diagonals of rational functions. - Open Research Online", "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF2yfk1HBL0DdJI2eUyxh5Rx0oGmLT-lAgVp_AYh08f9VN8odcDodSsuRKoAWxTW38uCsLyPvNK1Whrg_r-CmvDN37MrhHkEMwUx4se7RNq1N_Gcu6OmDyS", "link": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF2yfk1HBL0DdJI2eUyxh5Rx0oGmLT-lAgVp_AYh08f9VN8odcDodSsuRKoAWxTW38uCsLyPvNK1Whrg_r-CmvDN37MrhHkEMwUx4se7RNq1N_Gcu6OmDyS", "source": "open.ac.uk", "authors": "", "author_names": [], "date": "", "journal": "", "doi": "", "claims": [{"claim": "Christol–Salon–Denef–Lipshitz established \\(p\\)-automaticity modulo \\(p^k\\) for algebraic power series and rational diagonals", "status": "ACCURATE"}, {"claim": "Rowland–Yassawi (2015, 2024) provided constructive algorithms and minimal automaton size bounds for these sequences modulo prime powers", "status": "ACCURATE"}]}, {"id": 8, "cited": true, "title": "Algebraic power series and their automatic complexity II: modulo prime powers", "url": "https://arxiv.org/abs/2408.00750", "link": "https://arxiv.org/abs/2408.00750", "source": "https://arxiv.org/abs/2408.00750", "authors": "Rowland Eric, Yassawi Reem", "author_names": [{"family": "Rowland", "given": "Eric"}, {"family": "Yassawi", "given": "Reem"}], "date": "2024-08-01", "journal": "", "doi": "", "claims": [{"claim": "Christol–Salon–Denef–Lipshitz established \\(p\\)-automaticity modulo \\(p^k\\) for algebraic power series and rational diagonals", "status": "ACCURATE"}]}, {"id": 9, "cited": true, "title": "Algebraic power-series and diagonals - Lirias - KU Leuven", "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEZ3v1HEPpdU9-C01nLNKgoEh22wfarX4Tgy7P_zwcyukPaIpuHunN55rU2A3hb3_rN4LIyKCj0wgjnJmxs9s-HtHd-vVgXreJXcOLB4mWRAgkaSr3UvwWckzJcZcU=", "link": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEZ3v1HEPpdU9-C01nLNKgoEh22wfarX4Tgy7P_zwcyukPaIpuHunN55rU2A3hb3_rN4LIyKCj0wgjnJmxs9s-HtHd-vVgXreJXcOLB4mWRAgkaSr3UvwWckzJcZcU=", "source": "kuleuven.be", "authors": "", "author_names": [], "date": "", "journal": "", "doi": "", "claims": [{"claim": "Christol–Salon–Denef–Lipshitz established \\(p\\)-automaticity modulo \\(p^k\\) for algebraic power series and rational diagonals", "status": "ACCURATE"}]}]}</script>

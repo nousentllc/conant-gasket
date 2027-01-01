@@ -1,0 +1,231 @@
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e  lean-toolchain
+c6f0d94127a815b08fbfcb2015af6bae7ac53b1613675f99915ebd639b3f8021  ../11-cyclic-lean/Control.lean
+6c21e011518992d23347d3a1c484ce076532ade9121ac0975a384f0dcf37a893  ../11-cyclic-lean/Drop.lean
+19b7e78593d8765fc854784420c483548b2880e34748b4a80ede6c476639abaf  ../11-cyclic-lean/High.lean
+4fe9a146507216391bb69cd429fd418bee298fe8b5ade6bbbd7d8618748bf49d  ../11-cyclic-lean/Settlement.lean
+feb3e292e3f55d33d3680f9ff776dcb26a26dbaac11328ed4b3922a2d499aa6a  ../11-cyclic-lean/Bands.lean
+d76d94d856ec6ff90b53390c913b728599ada72a6a1a81b3e7e6e1faf4dda59f  ../11-cyclic-lean/Pulses.lean
+30da040b169cd365f7b71df37622b7aea37dd1d0bb43c0ba824c9fb431016cde  ../11-cyclic-lean/Reach.lean
+fb40a65c2b29d56f601c0aa0f95a3ddbbe08d24d6363b6ce0562e9b18ada76d4  ../11-cyclic-lean/Lift.lean
+8f0dbaebeac2be335b7d19c0e0394778134a89af090eb8caea3ffc210f29086c  ../11-cyclic-lean/Seed.lean
+85c2a494ea0d5ad5ac89524e62349a0d8c3c8f2e52d348e1b0687aee52cf3bd3  ../11-cyclic-lean/Project.lean
+996b5d9cba38d65b3d96b9a15d71bdaf7c4f571d04940274f8ccf0cb94a00e67  ../11-cyclic-lean/Align.lean
+46bef31f59b113ff64b65c3c976f4868321127a09ff70848387f335754843107  ../11-cyclic-lean/Canonical.lean
+b813dc59a8a1f6b70f270f11c2b1ae6a3ac07bdba667a0e95916f7a4b5790a55  ../11-cyclic-lean/Synth.lean
+1f7ea2580c7bf78c0034c1e8388ba0db15b6994adec1b1c890b6d860b178b401  ../11-cyclic-lean/Direct.lean
+6fe57419c83f91d9b23206a18ed9b496e7c55e0bb641ab8cdc103026f068ddda  ../11-cyclic-lean/Kernel.lean
+d4959a70bfeba4cea146a13cfa68c5e319d595af2539c9202986df20447f56ff  ../11-cyclic-lean/Interval.lean
+72c5f34d3bf144fc2349d64409ec2d211d7ade7e7ae435d6da38806d3fce37af  ../11-cyclic-lean/Dual.lean
+536b02f2a1e6a85efe7dc96d6298af024bdb4029b18921c4ed307d22bd5a23a3  ../11-cyclic-lean/Realize.lean
+a0cadcfd386c3a0af22481a56bb2ec02ad560886a495384295ac04a35be46eeb  ../11-cyclic-lean/Two.lean
+5b2af4ca59f847627996fb171ef8a8c9125312961d04bcb1633572fd26102387  ../11-cyclic-lean/Cyclic.lean
+b5973c58d6667d0315438f9b880cb76adf7e43bf4ebe3dda4c4c6697cf59415f  ../11-cyclic-lean/Cylinders.lean
+e3324dbdd0ffa0f9c1ba8d41822a0b5f6de3c6c205752408e9a8ac75bba50ee9  ../12-grid-threshold/Sheet.lean
+180e49a8d4521e748d0d45a2ed7807f63813d9b62b881c283644ec0f9ddc4b78  ../12-grid-threshold/Machine.lean
+53f19627db08eb3310933816ee140da4dc4b64d5ff1487ef017bfa4a8837127e  ../12-grid-threshold/Weight.lean
+82a09e8e094c51f32043f8ad97ac54b822db2ff5c7ee5ea68bc49d8a786416bb  ../12-grid-threshold/Clear.lean
+c3b48c9a13d3126eebc56b8b466d85cbd0694086d635ae11b82855bc6ce5ed15  ../12-grid-threshold/Promote.lean
+ad6bc3231042c7cf6ffae369abe6f03015567f878b2b3f4caffd0cac157cb3bb  ../12-grid-threshold/Silence.lean
+18f913f6982282271231c26d82a312c6985cfb462ae991b0086b95ba77ed5bf9  ../12-grid-threshold/Expose.lean
+19a7177e83bc70c65f71d643b02d79f739e8bfbdda10eac566d2478c38569b32  ../12-grid-threshold/Threshold.lean
+6d29d70f42260f7d951ab6cd2f0a2a676be53eb16d0a626dbf19953a8cdf07b8  ../12-grid-threshold/Volume.lean
+a02b78543d5b86f7060371d0666691de817cd21841db40763316c36ac2ca3485  ../12-grid-threshold/Grid.lean
+c4006b403a4af6a0348a2c7ac426f34d64376866eb144a0b64ca7afd8f2ca779  Memory.lean
+132e8f5a80b9033e067e4e8d253c41a5ac5dc0dee5abd01820f3c050f94df9ac  Odd.lean
+3df9c6b74f241ae5f2a3e21db21d448eef3581339db79cc3a51e13d00eb38b55  Coupling.lean
+e3cf9e304d568aeed5d4b609a2480a0e5925667be087527777b30e04c7ad1bf4  Inverse.lean
+b7d688a24868b20949a33def3947d7a9a42de78ac8f9d389767197b4eeb317f6  wave.roots
+replaying Control
+replaying Drop
+replaying High
+replaying Settlement
+replaying Bands
+replaying Pulses
+replaying Reach
+replaying Lift
+replaying Seed
+replaying Project
+replaying Align
+replaying Canonical
+replaying Synth
+replaying Direct
+replaying Kernel
+replaying Interval
+replaying Dual
+replaying Realize
+replaying Two
+replaying Cyclic
+replaying Cylinders
+replaying Sheet
+replaying Machine
+replaying Weight
+replaying Clear
+replaying Promote
+replaying Silence
+replaying Expose
+replaying Threshold
+replaying Volume
+replaying Grid
+replaying Memory
+replaying Odd
+replaying Coupling
+replaying Inverse
+Gasket.Predict.separate {n : Nat} (hn : 3 ≤ n) (x y : Gasket.Machine.State n) (a b : Gasket.Vec n)
+  (hx : Gasket.Machine.read x = Gasket.SeedProof.Raw.constants a)
+  (hy : Gasket.Machine.read y = Gasket.SeedProof.Raw.constants b) (ne : a ≠ b) :
+  ∃ w,
+    ∀ (u v : Gasket.Settlement.Word n),
+      Gasket.Machine.bubble (n + 1) (Gasket.Machine.play (w ++ u) x) ↔
+        ¬Gasket.Machine.bubble (n + 1) (Gasket.Machine.play (w ++ v) y)
+'Gasket.Predict.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Predict.accessible {n : Nat} (hn : 3 ≤ n) (a : Gasket.Vec n) :
+  ∃ w, Gasket.Machine.read (Gasket.Machine.play w (Gasket.Machine.frame n)) = Gasket.SeedProof.Raw.constants a
+'Gasket.Predict.accessible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Predict.memory {n : Nat} (hn : 3 ≤ n) {S : Type} (encode : Gasket.Settlement.Word n → S)
+  (predict : S → Gasket.Settlement.Word n → Prop)
+  (ok :
+    ∀ (a u : Gasket.Settlement.Word n),
+      predict (encode a) u ↔ Gasket.Machine.bubble (n + 1) (Gasket.Machine.play (a ++ u) (Gasket.Machine.frame n))) :
+  ∃ f, ∀ (a b : Gasket.Vec n), f a = f b → a = b
+'Gasket.Predict.memory' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Odd.catW {n : Nat} (c : Gasket.Odd.Coeff n) (v w : Gasket.Settlement.Word n) (x : Gasket.Machine.State n) :
+  Gasket.Odd.act c (v ++ w) x = Gasket.Odd.act c w (Gasket.Odd.act c v x)
+'Gasket.Odd.catW' depends on axioms: [propext, Quot.sound]
+Gasket.Odd.liftExtra {n : Nat} (c : Gasket.Odd.Coeff n) (k : Fin n) (e : Bool) (x : Gasket.Machine.State n) (h : Nat)
+  (p : Gasket.Machine.layer (↑k) h x) : Gasket.Machine.layer (↑k + 1) (h + 1) (Gasket.Odd.extra c k e x)
+'Gasket.Odd.liftExtra' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Odd.join {n : Nat} {x y : Gasket.Machine.State n} {j h k : Nat} (p : Gasket.Machine.layer j h x)
+  (q : Gasket.Machine.layer j k y) (hk : h ≤ k) : Gasket.Machine.layer j h (Gasket.Machine.addS x y)
+'Gasket.Odd.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Odd.shadow {n : Nat} (c : Gasket.Odd.Coeff n) (d : Gasket.Vec n) (x z : Gasket.Machine.State n) (h : Nat)
+  (p : Gasket.Machine.layer 0 h x) (q : Gasket.Machine.layer 0 (h + 1) z) (j : Nat) (hj : j ≤ n) :
+  ∃ t,
+    Gasket.Machine.layer j (h + 1) t ∧
+      Gasket.Odd.pre c d (Gasket.Machine.addS x z) j = Gasket.Machine.addS (Gasket.Machine.before d x j) t
+'Gasket.Odd.shadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Odd.playShadow {n : Nat} (c : Gasket.Odd.Coeff n) (w : Gasket.Settlement.Word n) (x : Gasket.Machine.State n)
+  (h : Nat) (p : Gasket.Machine.layer 0 h x) :
+  ∃ t, Gasket.Machine.layer 0 (h + 1) t ∧ Gasket.Odd.act c w x = Gasket.Machine.addS (Gasket.Machine.play w x) t
+'Gasket.Odd.playShadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Odd.forceW {n : Nat} (c : Gasket.Odd.Coeff n) (hn : 2 ≤ n) (h : Nat) (le : h ≤ n) :
+  ∃ w, ∀ (x : Gasket.Machine.State n), Gasket.Machine.layer 0 h (Gasket.Odd.act c w x)
+'Gasket.Odd.forceW' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Odd.preRead {n : Nat} (c : Gasket.Odd.Coeff n) (d : Gasket.Vec n) (x y : Gasket.Machine.State n)
+  (eq : Gasket.Machine.read x = Gasket.Machine.read y) (j : Nat) (hj : j ≤ n) :
+  Gasket.Machine.read (Gasket.Odd.pre c d x j) = Gasket.Machine.read (Gasket.Machine.before d y j)
+'Gasket.Odd.preRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Odd.parity {n : Nat} (c : Gasket.Odd.Coeff n) (w : Gasket.Settlement.Word n) (x : Gasket.Machine.State n) :
+  Gasket.Machine.read (Gasket.Odd.act c w x) = Gasket.Machine.read (Gasket.Machine.play w x)
+'Gasket.Odd.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Odd.same {n : Nat} (c : Gasket.Odd.Coeff n) (h : Nat) (x : Gasket.Machine.State n)
+  (p : Gasket.Machine.layer 0 h x) : Gasket.Odd.quietW c (h + 1) x ↔ Gasket.Machine.bubble (h + 1) x
+'Gasket.Odd.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Odd.stableW {n : Nat} (c : Gasket.Odd.Coeff n) (w : Gasket.Settlement.Word n) (x : Gasket.Machine.State n)
+  (h : Nat) (p : Gasket.Machine.layer 0 h x) : Gasket.Machine.layer 0 h (Gasket.Odd.act c w x)
+'Gasket.Odd.stableW' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Odd.silentW {n : Nat} (c : Gasket.Odd.Coeff n) {h : Nat} {x : Gasket.Machine.State n}
+  (p : Gasket.Machine.layer 0 h x) : Gasket.Odd.quietW c h x
+'Gasket.Odd.silentW' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Odd.block {n : Nat} (hn : 2 ≤ n) :
+  ∃ w,
+    ∀ (c : Gasket.Odd.Coeff n) (x : Gasket.Machine.State n) (u : Gasket.Settlement.Word n),
+      Gasket.Odd.quietW c (n + 1) (Gasket.Odd.act c (w ++ u) x) ↔
+        Gasket.Machine.read (Gasket.Machine.play w x) = Gasket.Settlement.nilv
+'Gasket.Odd.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Odd.sync {n : Nat} (hn : 2 ≤ n) :
+  ∃ w,
+    ∀ (c b : Gasket.Odd.Coeff n) (x y : Gasket.Machine.State n),
+      Gasket.Machine.read x = Gasket.Machine.read y →
+        ∀ (a u v : Gasket.Settlement.Word n),
+          Gasket.Odd.quietW c (n + 1) (Gasket.Odd.act c (a ++ w ++ u) x) ↔
+            Gasket.Odd.quietW b (n + 1) (Gasket.Odd.act b (a ++ w ++ v) y)
+'Gasket.Odd.sync' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Odd.bound {n : Nat} (hn : 2 ≤ n) :
+  ∃ L,
+    ∀ (c b : Gasket.Odd.Coeff n) (k r : Nat) (x y : Gasket.Machine.State n),
+      Gasket.Machine.read x = Gasket.Machine.read y →
+        Gasket.Odd.errors c b (L * k + r) x y ≤ ((2 ^ n) ^ L - 1) ^ k * (2 ^ n) ^ r
+'Gasket.Odd.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Odd.both {n : Nat} (c : Gasket.Odd.Coeff n) (hn : 2 ≤ n) :
+  ∃ a b,
+    List.length a = List.length b ∧
+      (∀ (u : Gasket.Settlement.Word n),
+          Gasket.Odd.quietW c (n + 1) (Gasket.Odd.act c (a ++ u) (Gasket.Machine.frame n))) ∧
+        ∀ (u : Gasket.Settlement.Word n),
+          ¬Gasket.Odd.quietW c (n + 1) (Gasket.Odd.act c (b ++ u) (Gasket.Machine.frame n))
+'Gasket.Odd.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Inverse.beforePulse (a r : Nat) (hr : r ≤ a) (j : Nat) :
+  Gasket.Sheet.moment (Gasket.Inverse.pulse a) (j + 1) r = 0
+'Gasket.Inverse.beforePulse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Inverse.beyond (a r : Nat) (hr : a + 4 ≤ r) (j : Nat) :
+  j ≤ 3 → 16 ∣ Gasket.Sheet.moment (Gasket.Inverse.pulse a) j r
+'Gasket.Inverse.beyond' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Inverse.stripJet (f : Gasket.Sheet.Jet) (r : Nat) (l : Fin 3) (y : Gasket.Machine.Orders 3) :
+  Gasket.Grid.observe (Gasket.Inverse.strip f r) l y = if y 1 = 0 ∧ y 2 = 0 then Gasket.Sheet.moment f (y 0) r else 0
+'Gasket.Inverse.stripJet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Inverse.invisible (a r : Nat) (hr : a + 4 ≤ r) :
+  Gasket.Machine.layer 0 4 (Gasket.Grid.observe (Gasket.Inverse.strip (Gasket.Inverse.pulse a) r))
+'Gasket.Inverse.invisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Inverse.shield (a r : Nat) (hr : a + 4 ≤ r) (f : Gasket.Sheet.Jet) (w : Gasket.Settlement.Word 3)
+  (d : Gasket.Vec 3) (j : Fin 3) :
+  Gasket.Grid.color
+        (Gasket.Grid.prefixAt d
+          (Gasket.Grid.runGrid w (Gasket.Inverse.strip (Gasket.Sheet.plus f (Gasket.Inverse.pulse a)) r)) ↑j)
+        j %
+      16 =
+    Gasket.Grid.color (Gasket.Grid.prefixAt d (Gasket.Grid.runGrid w (Gasket.Inverse.strip f r)) ↑j) j % 16
+'Gasket.Inverse.shield' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Inverse.decks :
+  (∀ (k : Fin 12) (x y : Bool),
+      Gasket.Inverse.pairs Gasket.Inverse.A (↑k) x y = Gasket.Inverse.pairs Gasket.Inverse.B (↑k) x y) ∧
+    Gasket.Inverse.triples Gasket.Inverse.A = 1 ∧ Gasket.Inverse.triples Gasket.Inverse.B = 0
+'Gasket.Inverse.decks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Inverse.different : ¬Gasket.Inverse.A 3 = Gasket.Inverse.B 3 ∧ ¬Gasket.Inverse.A 4 = Gasket.Inverse.B 4
+'Gasket.Inverse.different' depends on axioms: [propext, Classical.choice, Quot.sound]
+Export SHA256 f39695f2cfaddf33200ff3b5687c571ae248266496b5f7093fccbd64b9282dcb
+25 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Gasket.Inverse.beforePulse
+Gasket.Inverse.beyond
+Gasket.Inverse.decks
+Gasket.Inverse.different
+Gasket.Inverse.invisible
+Gasket.Inverse.shield
+Gasket.Inverse.stripJet
+Gasket.Odd.block
+Gasket.Odd.both
+Gasket.Odd.bound
+Gasket.Odd.catW
+Gasket.Odd.forceW
+Gasket.Odd.join
+Gasket.Odd.liftExtra
+Gasket.Odd.parity
+Gasket.Odd.playShadow
+Gasket.Odd.preRead
+Gasket.Odd.same
+Gasket.Odd.shadow
+Gasket.Odd.silentW
+Gasket.Odd.stableW
+Gasket.Odd.sync
+Gasket.Predict.accessible
+Gasket.Predict.memory
+Gasket.Predict.separate
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+[anonymous]:thmDecl Gasket.Pulses.triple_clean: lean4lean took 3553
+checked 5819 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: stats: phases: parse 0.5s (index 0.0s), check 15.7s
+con-leche: stats: check (one worker): 15.795s wall, 1 worker, 5823 records, busy 15.778s (99.8%)
+con-leche: accepted 5822 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: accepted 5822 declarations (--verified)
+con-ron exit 0

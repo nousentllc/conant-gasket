@@ -1,0 +1,37 @@
+A  for each flip exactly one nonzero linear map commutes with subdivision; no constant shift does
+A  closed classes of defects along a vertical axis: [['000000'], ['101000', '101101'], ['010010', '010111', '111000', '111101'], ['010000', '010101', '111010', '111111']]
+A  along a horizontal axis: [['000000'], ['100100', '111111'], ['101101', '110110'], ['010010']]
+A  McIlroy's train at 6 (half turn): defects at the start in the closed set, and drawn as stated for 7 sizes: True
+A  mirror train at 8, rows 16-31: defects at the start in the closed set, and drawn as stated for 5 sizes: True
+A  mirror train at 12, rows 32-47: defects at the start in the closed set, and drawn as stated for 4 sizes: True
+A  horizontal train at 16, columns 16-31: defects at the start in the closed set, and drawn as stated for 5 sizes: True
+A  horizontal train at 8, columns 0-7: defects at the start in the closed set, and drawn as stated for 6 sizes: True
+B  ten rules: at every point where a line is drawn some line runs straight through; with two colours no crossings; T + 2X = 2(regions) - 2
+C  the functional equation holds up to degree 39 in x and y for seven pairs (b, l)
+C  blank page, b = 2, l = 3: independent colour functions at depth k = 1..7: [4, 8, 14, 22, 32, 44, 58]
+C  blank page, b = 2, l = 5: independent colour functions at depth k = 1..7: [4, 8, 14, 22, 32, 44, 58]
+C  blank page, b = 3, l = 5: independent colour functions at depth k = 1..4: [4, 8, 14, 22]
+C  blank page, b = 4, l = 5: independent colour functions at depth k = 1..3: [4, 8, 14]
+C  blank page, b = 3, l = 7: independent colour functions at depth k = 1..4: [4, 8, 14, 22]
+D  the valuation lemma holds for all sums of order <= 5, b = 2, 6, ..., 22
+D  b = 2: alpha_0..alpha_3 modulo 8 = [3, 3, 4, 0]
+D  b = 6: alpha_0..alpha_3 modulo 8 = [5, 7, 4, 0]
+D  b = 10: alpha_0..alpha_3 modulo 8 = [3, 7, 4, 0]
+D  b = 14: alpha_0..alpha_3 modulo 8 = [1, 7, 4, 0]
+D  b = 18: alpha_0..alpha_3 modulo 8 = [7, 7, 4, 0]
+D  alpha_1 odd, alpha_2 and alpha_3 divisible by 4 for b = 2 and b = 6, 10, ..., 70 (one full period is 16)
+D  b = 2: a bubble for 2^k colours on the blank page, (k, start column p, digits after it): [(3, 1, 25), (4, 3, 41), (5, 3, 49), (6, 3, 49), (7, 19, 65), (8, 51, 73), (9, 115, 81), (10, 243, 89), (11, 243, 97), (12, 243, 105)]
+D  b = 6: a bubble for 2^k colours on the blank page, (k, start column p, digits after it): [(3, 1, 29), (4, 1, 35), (5, 5, 35), (6, 5, 41), (7, 21, 47), (8, 53, 53)]
+D  b = 10: a bubble for 2^k colours on the blank page, (k, start column p, digits after it): [(3, 1, 29), (4, 3, 35), (5, 7, 41), (6, 7, 47)]
+E  b = 2, K up to 16 (67 sums): Phi_K is conserved by every digit pair and is the only such parity; after K levels it is the parity of z / 2^(K-3)
+E  b = 6, K up to 12 (54 sums): Phi_K is conserved by every digit pair and is the only such parity; after K levels it is the parity of z / 2^(K-3)
+E  b = 10, K up to 8 (39 sums): Phi_K is conserved by every digit pair and is the only such parity; after K levels it is the parity of z / 2^(K-3)
+E  b = 14, K up to 6 (26 sums): Phi_K is conserved by every digit pair and is the only such parity; after K levels it is the parity of z / 2^(K-3)
+E  b = 34, K up to 4 (22 sums): Phi_K is conserved by every digit pair and is the only such parity; after K levels it is the parity of z / 2^(K-3)
+E  b = 66, K up to 4 (22 sums): Phi_K is conserved by every digit pair and is the only such parity; after K levels it is the parity of z / 2^(K-3)
+F  b = 2: dimension one level inside a bubble: 7; functions met: 4; size of the final class: [1]
+F  b = 6: dimension one level inside a bubble: 8; functions met: 9; size of the final class: [9]
+F  b = 10: dimension one level inside a bubble: 8; functions met: 9; size of the final class: [9]
+F  b = 14: dimension one level inside a bubble: 8; functions met: 9; size of the final class: [9]
+G  a 4x4 doodle: two cells of one white block; cells of size 1/32 of theirs that stay blank with 8 colours for two levels: [11, 3] | final parity of z: {np.int64(0)} {np.int64(1)}
+ALL CHECKS PASSED

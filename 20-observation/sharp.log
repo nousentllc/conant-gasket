@@ -1,0 +1,10 @@
+{"full":false,"d":4,"admissible":13,"extra":8,"late":3,"pairSupport":6,"low":-3,"high":0,"S":13,"identity":true}
+{"full":true,"d":4,"admissible":13,"extra":8,"late":3,"pairSupport":6,"low":-3,"high":0,"S":13,"identity":true}
+{"full":false,"d":5,"admissible":27,"extra":18,"late":4,"pairSupport":15,"low":-3,"high":0,"S":13,"identity":true}
+{"full":true,"d":5,"admissible":27,"extra":18,"late":4,"pairSupport":15,"low":-3,"high":0,"S":13,"identity":true}
+{"full":false,"d":6,"admissible":55,"extra":38,"late":5,"pairSupport":34,"low":-3,"high":0,"S":13,"identity":true}
+{"full":true,"d":6,"admissible":55,"extra":38,"late":5,"pairSupport":34,"low":-3,"high":0,"S":13,"identity":true}
+{"full":false,"d":7,"admissible":111,"extra":78,"late":6,"pairSupport":73,"low":-3,"high":0,"S":13,"identity":true}
+{"full":true,"d":7,"admissible":111,"extra":78,"late":6,"pairSupport":73,"low":-3,"high":0,"S":13,"identity":true}
+{"full":false,"d":8,"admissible":223,"extra":158,"late":7,"pairSupport":152,"low":-3,"high":0,"S":13,"identity":true}
+{"full":true,"d":8,"admissible":223,"extra":158,"late":7,"pairSupport":152,"low":-3,"high":0,"S":13,"identity":true}

@@ -1,0 +1,38 @@
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e  lean-toolchain
+944089bbe85be5b76da6f844450a39aa1715c50e5bbc1db0e4088c18610c153f  finite/CyclicFinite.lean
+57addc96d668cec5557f2ddc569e3eaeda2e36b9c34cf3dff3b599993341556d  small.roots
+replaying CyclicFinite
+CyclicFinite.settles2 : CyclicFinite.Settles 2 CyclicFinite.word2 [0, 0] [0, 1]
+'CyclicFinite.settles2' depends on axioms: [propext, Classical.choice, Quot.sound]
+CyclicFinite.settles3 : CyclicFinite.Settles 3 CyclicFinite.word3 [1, 0, 1] [0, 0, 0]
+'CyclicFinite.settles3' depends on axioms: [propext, Classical.choice, Quot.sound]
+CyclicFinite.settles4 : CyclicFinite.Settles 4 CyclicFinite.word4 [0, 0, 0, 0] [0, 0, 1, 1]
+'CyclicFinite.settles4' depends on axioms: [propext, Classical.choice, Quot.sound]
+CyclicFinite.settles5 : CyclicFinite.Settles 5 CyclicFinite.word5 [0, 0, 1, 1, 0] [0, 0, 0, 0, 0]
+'CyclicFinite.settles5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Export SHA256 b05b6495cd083512982551f13e04bdef23fdff4a1969810b2f2d1eb5516f4f6d
+4 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+CyclicFinite.settles2
+CyclicFinite.settles3
+CyclicFinite.settles4
+CyclicFinite.settles5
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+[anonymous]:thmDecl CyclicFinite.settles5._proof_1_1: lean4lean took 1214
+checked 1796 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: stats: phases: parse 0.0s (index 0.0s), check 1.3s
+con-leche: stats: check (one worker): 1.375s wall, 1 worker, 1800 records, busy 1.375s (99.9%)
+con-leche: accepted 1799 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: accepted 1799 declarations (--verified)
+con-ron exit 0

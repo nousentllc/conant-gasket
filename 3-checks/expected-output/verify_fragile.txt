@@ -1,0 +1,11 @@
+states 1452 kinds 164
+eps=0.5: 0.488750000000  claimed 0.48875
+eps=1.0: 0.550000000000  claimed 0.55
+eps=0.01: 0.16990374458104768
+digit 1 flipped alone: 0.3666666667
+digit 2 flipped alone: 0.4333333333
+digit 3 flipped alone: 0.4375000000
+digit 4 flipped alone: 0.4333333333
+digit 5 flipped alone: 0.4333333333
+digit 6 flipped alone: 0.4583333333
+sum over all digits (slope at 0): 24.5958333333  claimed 24.5958333333

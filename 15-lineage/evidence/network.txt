@@ -1,0 +1,218 @@
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e  lean-toolchain
+c6f0d94127a815b08fbfcb2015af6bae7ac53b1613675f99915ebd639b3f8021  ../11-cyclic-lean/Control.lean
+6c21e011518992d23347d3a1c484ce076532ade9121ac0975a384f0dcf37a893  ../11-cyclic-lean/Drop.lean
+19b7e78593d8765fc854784420c483548b2880e34748b4a80ede6c476639abaf  ../11-cyclic-lean/High.lean
+4fe9a146507216391bb69cd429fd418bee298fe8b5ade6bbbd7d8618748bf49d  ../11-cyclic-lean/Settlement.lean
+feb3e292e3f55d33d3680f9ff776dcb26a26dbaac11328ed4b3922a2d499aa6a  ../11-cyclic-lean/Bands.lean
+d76d94d856ec6ff90b53390c913b728599ada72a6a1a81b3e7e6e1faf4dda59f  ../11-cyclic-lean/Pulses.lean
+30da040b169cd365f7b71df37622b7aea37dd1d0bb43c0ba824c9fb431016cde  ../11-cyclic-lean/Reach.lean
+fb40a65c2b29d56f601c0aa0f95a3ddbbe08d24d6363b6ce0562e9b18ada76d4  ../11-cyclic-lean/Lift.lean
+8f0dbaebeac2be335b7d19c0e0394778134a89af090eb8caea3ffc210f29086c  ../11-cyclic-lean/Seed.lean
+85c2a494ea0d5ad5ac89524e62349a0d8c3c8f2e52d348e1b0687aee52cf3bd3  ../11-cyclic-lean/Project.lean
+996b5d9cba38d65b3d96b9a15d71bdaf7c4f571d04940274f8ccf0cb94a00e67  ../11-cyclic-lean/Align.lean
+46bef31f59b113ff64b65c3c976f4868321127a09ff70848387f335754843107  ../11-cyclic-lean/Canonical.lean
+b813dc59a8a1f6b70f270f11c2b1ae6a3ac07bdba667a0e95916f7a4b5790a55  ../11-cyclic-lean/Synth.lean
+1f7ea2580c7bf78c0034c1e8388ba0db15b6994adec1b1c890b6d860b178b401  ../11-cyclic-lean/Direct.lean
+6fe57419c83f91d9b23206a18ed9b496e7c55e0bb641ab8cdc103026f068ddda  ../11-cyclic-lean/Kernel.lean
+d4959a70bfeba4cea146a13cfa68c5e319d595af2539c9202986df20447f56ff  ../11-cyclic-lean/Interval.lean
+72c5f34d3bf144fc2349d64409ec2d211d7ade7e7ae435d6da38806d3fce37af  ../11-cyclic-lean/Dual.lean
+536b02f2a1e6a85efe7dc96d6298af024bdb4029b18921c4ed307d22bd5a23a3  ../11-cyclic-lean/Realize.lean
+a0cadcfd386c3a0af22481a56bb2ec02ad560886a495384295ac04a35be46eeb  ../11-cyclic-lean/Two.lean
+5b2af4ca59f847627996fb171ef8a8c9125312961d04bcb1633572fd26102387  ../11-cyclic-lean/Cyclic.lean
+b5973c58d6667d0315438f9b880cb76adf7e43bf4ebe3dda4c4c6697cf59415f  ../11-cyclic-lean/Cylinders.lean
+e3324dbdd0ffa0f9c1ba8d41822a0b5f6de3c6c205752408e9a8ac75bba50ee9  ../12-grid-threshold/Sheet.lean
+180e49a8d4521e748d0d45a2ed7807f63813d9b62b881c283644ec0f9ddc4b78  ../12-grid-threshold/Machine.lean
+53f19627db08eb3310933816ee140da4dc4b64d5ff1487ef017bfa4a8837127e  ../12-grid-threshold/Weight.lean
+82a09e8e094c51f32043f8ad97ac54b822db2ff5c7ee5ea68bc49d8a786416bb  ../12-grid-threshold/Clear.lean
+c3b48c9a13d3126eebc56b8b466d85cbd0694086d635ae11b82855bc6ce5ed15  ../12-grid-threshold/Promote.lean
+ad6bc3231042c7cf6ffae369abe6f03015567f878b2b3f4caffd0cac157cb3bb  ../12-grid-threshold/Silence.lean
+18f913f6982282271231c26d82a312c6985cfb462ae991b0086b95ba77ed5bf9  ../12-grid-threshold/Expose.lean
+19a7177e83bc70c65f71d643b02d79f739e8bfbdda10eac566d2478c38569b32  ../12-grid-threshold/Threshold.lean
+6d29d70f42260f7d951ab6cd2f0a2a676be53eb16d0a626dbf19953a8cdf07b8  ../12-grid-threshold/Volume.lean
+a02b78543d5b86f7060371d0666691de817cd21841db40763316c36ac2ca3485  ../12-grid-threshold/Grid.lean
+80e2adcd7954c8d51be63eaeca8d1b4bfead33f9780a4da0c73a61b7a2c23ba6  ../14-query-geometry/Network.lean
+622d372a33d4df43f9d2fde7fd75049af242623b41184668d60a81c424b719dc  ../14-query-geometry/Cover.lean
+1c8d17a25c7441fbda80e4b5c2474a29823962ae875d60fd317c9a389543a10d  ../14-query-geometry/Criterion.lean
+08e1afb36fc747c244b8addea189a16c72e666554cdf80f72e49979beac0eb2d  ../14-query-geometry/Physical.lean
+7a937d066663a0050c698418b83d20ac49793557e49d864353c009afbfe51d3e  Commitment.lean
+fdbff5e67a16fcdcf35e8d9d33e54d3fdc1656dc5907409be17b50a233c43146  Bridge.lean
+3286ab3a96e0b164e28711f12c45f6fd2c3149f5fd652ab0d648eb9e1479e752  Phase.lean
+b706075996f6a95a62a7b4538a551e789fc509f38d5a3ae478477c7316f47be7  network.roots
+replaying Control
+replaying Drop
+replaying High
+replaying Settlement
+replaying Bands
+replaying Pulses
+replaying Reach
+replaying Lift
+replaying Seed
+replaying Project
+replaying Align
+replaying Canonical
+replaying Synth
+replaying Direct
+replaying Kernel
+replaying Interval
+replaying Dual
+replaying Realize
+replaying Two
+replaying Cyclic
+replaying Cylinders
+replaying Sheet
+replaying Machine
+replaying Weight
+replaying Clear
+replaying Promote
+replaying Silence
+replaying Expose
+replaying Threshold
+replaying Volume
+replaying Grid
+replaying Network
+replaying Cover
+replaying Criterion
+replaying Physical
+replaying Commitment
+replaying Bridge
+replaying Phase
+Gasket.Commitment.sandwich {n : Nat} {Y : Type} (f : Gasket.Settlement.Word n → Y) (z : Y)
+  (P : Gasket.Settlement.Word n → Prop) (spec : ∀ (x : Gasket.Settlement.Word n), P x ↔ f x = z) (r : Nat) :
+  have M := Gasket.Network.failures P r [];
+  have N := (2 ^ n) ^ r;
+  (N - M) * M ≤ Gasket.Commitment.disagreements f r ∧ Gasket.Commitment.disagreements f r ≤ 2 * N * M
+'Gasket.Commitment.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Commitment.vanishes {n : Nat} {Y : Type} (f : Gasket.Settlement.Word n → Y) (z : Y)
+  (P : Gasket.Settlement.Word n → Prop) (spec : ∀ (x : Gasket.Settlement.Word n), P x ↔ f x = z)
+  (p : Gasket.Network.full P) : Gasket.Commitment.collapse f
+'Gasket.Commitment.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Commitment.positive {n : Nat} (P : Gasket.Settlement.Word n → Prop) (a : Gasket.Settlement.Word n)
+  (p : ∀ (u : Gasket.Settlement.Word n), P (a ++ u)) (k : Nat) :
+  (2 ^ n) ^ k ≤ (2 ^ n) ^ (List.length a + k) - Gasket.Network.failures P (List.length a + k) []
+'Gasket.Commitment.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Commitment.iff_full {n : Nat} {Y : Type} (f : Gasket.Settlement.Word n → Y) (z : Y)
+  (P : Gasket.Settlement.Word n → Prop) (spec : ∀ (x : Gasket.Settlement.Word n), P x ↔ f x = z)
+  (a : Gasket.Settlement.Word n) (p : ∀ (u : Gasket.Settlement.Word n), P (a ++ u)) :
+  Gasket.Commitment.collapse f ↔ Gasket.Network.full P
+'Gasket.Commitment.iff_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Commitment.commitment {n : Nat} (g : Gasket.Network.Graph n) (h : Nat) (s : Gasket.Grid.Cell n)
+  (reach : ∃ a, Gasket.Network.silent g h (Gasket.Network.grid g a s)) :
+  Gasket.Commitment.collapse (Gasket.Commitment.futureColor g h s) ↔
+    ∃ b, ∀ (a : Gasket.Settlement.Word n), Gasket.Network.silent g h (Gasket.Network.grid g (a ++ b) s)
+'Gasket.Commitment.commitment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Lineage.productBit (x y : Nat) : Gasket.Machine.bit (x * y) = (Gasket.Machine.bit x && Gasket.Machine.bit y)
+'Gasket.Lineage.productBit' depends on axioms: [propext]
+Gasket.Lineage.lowRow (b e r : Bool) (f : Gasket.Sheet.Jet) :
+  Gasket.Machine.bit (Gasket.Sheet.row b r.toNat e f) =
+    if b = true then
+      if r = true then !e && Gasket.Machine.bit (f 1) else e && Gasket.Machine.bit (f 0) ^^ Gasket.Machine.bit (f 1)
+    else if r = true then e && Gasket.Machine.bit (f 0) else Gasket.Machine.bit (f 0)
+'Gasket.Lineage.lowRow' depends on axioms: [propext]
+Gasket.Lineage.physicalCut {n : Nat} (g : Gasket.Network.Graph n) (j : Fin n) (e : Bool) (s : Gasket.Grid.Cell n) :
+  Gasket.Lineage.low (Gasket.Network.visitG g j e s) = Gasket.Lineage.update g j e (Gasket.Lineage.low s)
+'Gasket.Lineage.physicalCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Lineage.sweepPrefix {n : Nat} (g : Gasket.Network.Graph n) (d : Gasket.Vec n) (s : Gasket.Grid.Cell n)
+  (k : Nat) : Gasket.Lineage.low (Gasket.Network.prefixG g d s k) = Gasket.Lineage.sub g d (Gasket.Lineage.low s) k
+'Gasket.Lineage.sweepPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Lineage.path {n : Nat} (g : Gasket.Network.Graph n) (w : Gasket.Settlement.Word n) (s : Gasket.Grid.Cell n) :
+  Gasket.Lineage.low (Gasket.Network.grid g w s) = Gasket.Lineage.follow g w (Gasket.Lineage.low s)
+'Gasket.Lineage.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Lineage.start {n : Nat} (l : Fin n) (y : Gasket.Vec n) :
+  Gasket.Lineage.low (Gasket.Grid.blank n) l y = decide (∀ (i : Fin n), y i = false)
+'Gasket.Lineage.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Lineage.readColor {n : Nat} (g : Gasket.Network.Graph n) (w : Gasket.Settlement.Word n) (s : Gasket.Grid.Cell n)
+  (d : Gasket.Vec n) (j : Fin n) :
+  Gasket.Machine.bit (Gasket.Grid.color (Gasket.Network.prefixG g d (Gasket.Network.grid g w s) ↑j) j) =
+    Gasket.Lineage.sub g d (Gasket.Lineage.follow g w (Gasket.Lineage.low s)) (↑j) j Gasket.Settlement.nilv
+'Gasket.Lineage.readColor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Lineage.permanence {n : Nat} (g : Gasket.Network.Graph n) (s : Gasket.Grid.Cell n) :
+  Gasket.Network.silent g 1 s ↔
+    ∀ (w : Gasket.Settlement.Word n) (d : Gasket.Vec n) (j : Fin n),
+      Gasket.Lineage.sub g d (Gasket.Lineage.follow g w (Gasket.Lineage.low s)) (↑j) j Gasket.Settlement.nilv = false
+'Gasket.Lineage.permanence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Commitment.zeroRecord {n : Nat} (h : Nat) (a : Gasket.Settlement.Word n) :
+  Gasket.Commitment.dark n h a ↔ Gasket.Commitment.record n h a = fun x x_1 x_2 => 0
+'Gasket.Commitment.zeroRecord' depends on axioms: [propext, Quot.sound]
+Gasket.Commitment.badCount (n h r : Nat) :
+  Gasket.Network.failures (Gasket.Commitment.dark n h) r [] = Gasket.Grid.countGrid h n r false
+'Gasket.Commitment.badCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Commitment.goodCount (n h r : Nat) :
+  Gasket.Grid.countGrid h n r true = (2 ^ n) ^ r - Gasket.Network.failures (Gasket.Commitment.dark n h) r []
+'Gasket.Commitment.goodCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Commitment.comparison {n : Nat} {X Y : Type} (f : Gasket.Settlement.Word n → X)
+  (g : Gasket.Settlement.Word n → Y) (factor : ∀ (a b : Gasket.Settlement.Word n), f a = f b → g a = g b) (r : Nat) :
+  Gasket.Commitment.disagreements g r ≤ Gasket.Commitment.disagreements f r
+'Gasket.Commitment.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Commitment.separated {n : Nat} {X : Type} (hn : 2 ≤ n) (f : Gasket.Settlement.Word n → X)
+  (sep :
+    ∀ (a b : Gasket.Settlement.Word n),
+      f a = f b → (Gasket.Commitment.dark n (n + 1) a ↔ Gasket.Commitment.dark n (n + 1) b)) :
+  ∃ l, ∀ (k : Nat), ((2 ^ n) ^ k) ^ 2 ≤ Gasket.Commitment.disagreements f (l + k)
+'Gasket.Commitment.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Commitment.persists {n : Nat} {X : Type} (hn : 2 ≤ n) (f : Gasket.Settlement.Word n → X)
+  (sep :
+    ∀ (a b : Gasket.Settlement.Word n),
+      f a = f b → (Gasket.Commitment.dark n (n + 1) a ↔ Gasket.Commitment.dark n (n + 1) b)) :
+  ¬Gasket.Commitment.collapse f
+'Gasket.Commitment.persists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Commitment.transition {n : Nat} {X : Type} (hn : 2 ≤ n) (h : Nat) (f : Gasket.Settlement.Word n → X) (z : X)
+  (zero : ∀ (a : Gasket.Settlement.Word n), Gasket.Commitment.dark n h a ↔ f a = z)
+  (sep :
+    n < h →
+      ∀ (a b : Gasket.Settlement.Word n),
+        f a = f b → (Gasket.Commitment.dark n (n + 1) a ↔ Gasket.Commitment.dark n (n + 1) b)) :
+  Gasket.Commitment.collapse f ↔ h ≤ n
+'Gasket.Commitment.transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Commitment.cycle {n : Nat} (hn : 2 ≤ n) (h : Nat) :
+  Gasket.Commitment.collapse (Gasket.Commitment.record n h) ↔ h ≤ n
+'Gasket.Commitment.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.Commitment.observable {n : Nat} {X : Type} (hn : 2 ≤ n) (h : Nat) (f : Gasket.Settlement.Word n → X)
+  (less :
+    ∀ (a b : Gasket.Settlement.Word n), Gasket.Commitment.record n h a = Gasket.Commitment.record n h b → f a = f b)
+  (keeps :
+    n < h →
+      ∀ (a b : Gasket.Settlement.Word n),
+        f a = f b → (Gasket.Commitment.dark n (n + 1) a ↔ Gasket.Commitment.dark n (n + 1) b)) :
+  Gasket.Commitment.collapse f ↔ h ≤ n
+'Gasket.Commitment.observable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Export SHA256 1f2a35f2456f65c0467877fc79474c17e4110edbe6ce070b0e522e9a36056e60
+22 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Gasket.Commitment.badCount
+Gasket.Commitment.commitment
+Gasket.Commitment.comparison
+Gasket.Commitment.cycle
+Gasket.Commitment.goodCount
+Gasket.Commitment.iff_full
+Gasket.Commitment.observable
+Gasket.Commitment.persists
+Gasket.Commitment.positive
+Gasket.Commitment.sandwich
+Gasket.Commitment.separated
+Gasket.Commitment.transition
+Gasket.Commitment.vanishes
+Gasket.Commitment.zeroRecord
+Gasket.Lineage.lowRow
+Gasket.Lineage.path
+Gasket.Lineage.permanence
+Gasket.Lineage.physicalCut
+Gasket.Lineage.productBit
+Gasket.Lineage.readColor
+Gasket.Lineage.start
+Gasket.Lineage.sweepPrefix
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+checked 5891 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.1s (index 0.0s), check 3.4s
+con-leche: stats: check (one worker): 3.493s wall, 1 worker, 5895 records, busy 3.491s (99.9%)
+con-leche: accepted 5894 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 5894 declarations (--verified)
+con-ron exit 0

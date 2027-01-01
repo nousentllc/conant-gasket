@@ -1,0 +1,38 @@
+dimension, routing: states, silent states, ordered types, free types
+2 forward 63 3 35 10
+3 forward 961 21 367 45
+3 reversed 232 0 20 5
+4 forward 10913 145 3243 196
+4 reversed 1424 0 62 11
+
+entropy of the type of a random cell, dimension 3, two colours
+forward  ordered largest after 6 sweeps: 7.082758 bits; after 300: 0.208706; live share 0.014135; growth 7.886073862
+forward  free    largest after 3 sweeps: 4.539039 bits; after 300: 0.169688; live share 0.014135; growth 7.886073862
+reversed ordered largest after 91 sweeps: 4.235926 bits; after 300: 4.235926; live share 1.000000; growth 8.000000000
+reversed free    largest after 4 sweeps: 2.264180 bits; after 300: 2.235926; live share 1.000000; growth 8.000000000
+
+ranks: cuts, different laws, one path, two, three, opposite daughters; * = silent share determined
+D=2 L=1 2 2 2 2
+D=2 L=2 3 3 3 3 3
+D=2 L=3 6 5 6* 6* 6*
+D=2 L=4 10 9 10* 10* 10*
+D=2 L=5 10 9 10* 10* 10*
+D=3 L=1 2 2 2 2
+D=3 L=2 3 3 3 3 3
+D=3 L=3 6 5 6 6 6
+D=3 L=4 19 9 16 19* 15*
+D=3 L=5 36 17 34 36* 31*
+D=3 L=6 44 33 44* 44* 42*
+D=3 L=7 45 40 45* 45* 43*
+D=3 L=8 45 41 45* 45* 43*
+   opposite daughters: the four-event score is 1 on the silent type and 0 on the other 44
+D=4 L=1 2 2 2 2
+D=4 L=2 3 3 3 3 3
+D=4 L=3 6 5 6 6 6
+D=4 L=4 20 9 16 19 15
+D=4 L=5 85 17 52 82 45
+D=4 L=6 146 33 125 145 102
+D=4 L=7 176 65 170 176* 168
+D=4 L=8 193 125 192 193* 189*
+D=4 L=9 196 159 195 196* 192*
+D=4 L=10 196 175 195 196* 192*

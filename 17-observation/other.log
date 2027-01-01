@@ -1,0 +1,63 @@
+source https://cdn.elifesciences.org/articles/51002/elife-51002-fig4-data1-v2.xlsx 0065797f9d1cb12dc695bf9baa516f68afea1d6c6077b75c2a9830389806a6f3 numpy 2.3.5 openpyxl 3.1.5
+-myc1
+1 492 pairs 40 lineages
+1 gen 2 cycle death loss 54 0 26
+1 gen 3 cycle death loss 71 1 36
+1 gen 4 cycle death loss 93 0 49
+1 gen 5 cycle death loss 88 5 93
+1 gen 6 cycle death loss 86 2 88
+1 gen 7 cycle death loss 51 3 118
+1 gen 8 cycle death loss 9 0 93
+1 gen 9 cycle death loss 0 0 18
+-myc2
+2 600 pairs 28 lineages
+2 gen 2 cycle death loss 48 1 7
+2 gen 3 cycle death loss 73 1 22
+2 gen 4 cycle death loss 108 1 37
+2 gen 5 cycle death loss 156 0 60
+2 gen 6 cycle death loss 139 3 170
+2 gen 7 cycle death loss 48 0 230
+2 gen 8 cycle death loss 0 0 96
+rap1
+3 482 pairs 19 lineages
+3 gen 2 cycle death loss 36 0 2
+3 gen 3 cycle death loss 70 0 2
+3 gen 4 cycle death loss 123 1 16
+3 gen 5 cycle death loss 195 2 49
+3 gen 6 cycle death loss 39 0 351
+3 gen 7 cycle death loss 0 0 78
+rap2
+4 502 pairs 16 lineages
+4 gen 2 cycle death loss 31 0 1
+4 gen 3 cycle death loss 53 0 9
+4 gen 4 cycle death loss 94 0 12
+4 gen 5 cycle death loss 147 1 40
+4 gen 6 cycle death loss 144 0 150
+4 gen 7 cycle death loss 17 0 271
+4 gen 8 cycle death loss 0 0 34
+cap (5, 5, 5, 5) held tree cousin subset False targets 812 families 72
+rep / targets / trees [(1, 124, 19), (2, 190, 19), (3, 292, 18), (4, 206, 16)]
+RMSE [0.18901 0.17051 0.13988 0.13995 0.14059]
+rep 1 relative MSE gains [ 0.2766  0.2723 -0.0014 -0.0253]
+rep 2 relative MSE gains [ 0.0998  0.3821  0.0015 -0.001 ]
+rep 3 relative MSE gains [ 0.2331  0.3926 -0.0023  0.004 ]
+rep 4 relative MSE gains [ 0.1655  0.2587 -0.0025 -0.0119]
+family-equal gains [ 0.2482  0.3054 -0.0038 -0.0356]
+pooled gains [ 0.18624  0.32694 -0.001   -0.0091 ]
+fixed predictions 95% bootstrap [[ 0.11895  0.23136 -0.00469 -0.01943]
+ [ 0.251    0.41434  0.00208 -0.00132]]
+refit 95% bootstrap [[ 0.10875  0.22985 -0.00597 -0.03886]
+ [ 0.27756  0.439    0.00266  0.0019 ]]
+cap (5, 5, 5, 5) held tree cousin subset True targets 648 families 56
+rep / targets / trees [(1, 72, 9), (2, 148, 17), (3, 248, 16), (4, 180, 14)]
+RMSE [0.17757 0.16255 0.13007 0.13022 0.12922 0.12923]
+rep 1 relative MSE gains [ 0.1535  0.2826 -0.002   0.0521 -0.0035]
+rep 2 relative MSE gains [ 0.1526  0.3642 -0.0028 -0.016   0.0023]
+rep 3 relative MSE gains [ 0.1815  0.403  -0.0013  0.0299 -0.0026]
+rep 4 relative MSE gains [ 0.164   0.3681 -0.0029  0.0207  0.0013]
+family-equal gains [ 0.1924  0.4027 -0.0039  0.0372 -0.0194]
+pooled gains [ 1.6207e-01  3.5970e-01 -2.3500e-03  1.5260e-02 -3.0000e-05]
+fixed predictions 95% bootstrap [[ 8.8670e-02  2.7153e-01 -5.2200e-03 -5.3900e-03 -2.0010e-02]
+ [ 2.3484e-01  4.4882e-01  9.0000e-05  4.0380e-02  1.5000e-02]]
+refit 95% bootstrap [[ 0.06719  0.27404 -0.00982 -0.01097 -0.03631]
+ [ 0.26832  0.48193  0.00125  0.05611  0.01733]]

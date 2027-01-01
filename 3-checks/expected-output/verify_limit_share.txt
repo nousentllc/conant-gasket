@@ -1,0 +1,7 @@
+b = 6 with digits uniform modulo 4: share 12639196911909413324611/24216712099596835563872 = 0.5219204349
+b = 10 with digits uniform modulo 4: share 12639196911909413324611/24216712099596835563872 = 0.5219204349
+b = 18: share 0.5210194133
+b = 22: share 0.5212435228
+b = 2, m = 8, never-white part: final class of [151] states
+long-run probabilities of (P, R): {(0, 0): 0.2336177749, (0, 4): 0.2554607417, (4, 0): 0.2554607417, (4, 4): 0.2554607417}
+ALL CHECKS PASSED

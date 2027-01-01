@@ -1,0 +1,47 @@
+cuts (2,3), 4 colours: share 133393/1158626 = 0.115130335415   as claimed   (1584 states, 132 after merging)
+cuts (3,2), 4 colours: share 150893/1158626 = 0.130234432854   as claimed   (1872 states, 213 after merging)
+cuts (2,7), 4 colours: share 714237/5996719 = 0.119104630382   as claimed   (1584 states, 132 after merging)
+cuts (7,2), 4 colours: share 5287319/41977033 = 0.125957425338   as claimed   (1872 states, 229 after merging)
+cuts (6,3), 4 colours: share 17879219/159298222 = 0.112237404633   as claimed   (1584 states, 132 after merging)
+cuts (3,6), 4 colours: share 20845783/159298222 = 0.130860110918   as claimed   (1872 states, 213 after merging)
+cuts (3,4), 9 colours: share 256111/1514376 = 0.169119822290   as claimed   (22113 states, 375 after merging)
+cuts (9,4), 9 colours: share 256111/1514376 = 0.169119822290   as claimed   (7207 states, 24 after merging)
+cuts (4,9), 9 colours: share 926773/6057504 = 0.152995854398   as claimed   (6073 states, 62 after merging)
+cuts (4,5), 8 colours: share 3/10 = 0.300000000000   as claimed   (4992 states, 94 after merging)
+conserved quantities (dimension of common left fixed vectors), k = 2, 3, ...
+(2, 3) p = 2 [0, 1, 1, 1, 1, 1, 1, 1]  last: [{('P', 2, 7): 1, ('R', 1, 7): 1}]
+(3, 2) p = 2 [0, 1, 1, 1, 1, 1, 1, 1]  last: [{('P', 7, 2): 1, ('R', 7, 2): 1}]
+(6, 7) p = 2 [0, 1, 1, 1, 1]  last: [{('P', 2, 4): 1, ('R', 1, 4): 1}]
+(3, 4) p = 3 [2, 2, 2, 2, 2]  last: [{('P', 0, 5): 1}, {('P', 1, 5): 2, ('R', 0, 5): 1}]
+(9, 4) p = 3 [2, 2, 2, 2, 2]  last: [{('P', 0, 5): 1}, {('P', 1, 5): 2, ('R', 0, 5): 1}]
+(4, 3) p = 3 [2, 2, 2, 2, 2]  last: [{('R', 5, 0): 1}, {('P', 5, 0): 2, ('R', 5, 1): 1}]
+(2, 5) p = 2 [0, 2, 2, 2, 2, 2, 2]  last: [{('P', 0, 3): 1}, {('P', 1, 3): 1, ('R', 0, 3): 1}]
+(4, 5) p = 2 [0, 2, 2, 2, 2, 2, 2]  last: [{('P', 0, 3): 1}, {('P', 1, 3): 1, ('R', 0, 3): 1}]
+(5, 2) p = 2 [0, 2, 2, 2, 2, 2, 2]  last: [{('R', 3, 0): 1}, {('P', 3, 0): 1, ('R', 3, 1): 1}]
+(5, 11) p = 5 [2, 2, 2]  last: [{('P', 0, 3): 1}, {('P', 1, 3): 4, ('R', 0, 3): 1}]
+full-area thresholds (folder 21-unequal): area 1 for k <= r = v_p(uni-1), below 1 from k = r+1 on; never below 1 if p = 2, r = 1 and 4 divides the other cut
+   (2, 5) p = 2 colours [2, 4, 8] ['1', '1', '<1']
+   (4, 5) p = 2 colours [2, 4, 8] ['1', '1', '<1']
+   (5, 4) p = 2 colours [2, 4, 8] ['1', '1', '<1']
+   (2, 9) p = 2 colours [2, 4, 8, 16] ['1', '1', '1', '<1']
+   (4, 3) p = 2 colours [2, 4, 8] ['1', '1', '1']
+   (3, 4) p = 2 colours [2, 4, 8] ['1', '1', '1']
+   (8, 3) p = 2 colours [2, 4] ['1', '1']
+   (4, 7) p = 2 colours [2, 4] ['1', '1']
+   (6, 3) p = 2 colours [2, 4] ['1', '<1']
+   (3, 4) p = 3 colours [3, 9] ['1', '<1']
+   (3, 10) p = 3 colours [3, 9] ['1', '1']
+   (10, 3) p = 3 colours [3, 9] ['1', '1']
+   (6, 7) p = 3 colours [3, 9] ['1', '<1']
+why the two-step fate law fails for (2,3): a cell with the single colour 2 above it is white in two colours; with 4 and 8 colours its share is
+(2, 3) 4 colours: 1
+(2, 3) 8 colours = the page with one line above it in 4 colours: 100703/1158626
+(3, 2) 4 colours: 1
+(3, 2) 8 colours = the page with one line above it in 4 colours: 159643/1158626
+(2, 3) states white in two colours: 256  both fates possible: 0  sure to turn white in four: 32
+(3, 2) states white in two colours: 1024  both fates possible: 0  sure to turn white in four: 128
+cuts (2,3), 8 colours: at least 0.000935 +- 0.000048 of the page is white after 400 levels
+cuts (3,2), 8 colours: at least 0.001068 +- 0.000052 of the page is white after 400 levels
+cuts (4,5), 16 colours: at least 0.072805 +- 0.000581 of the page is white after 400 levels
+cuts (9,4), 27 colours: at least 0.002380 +- 0.000109 of the page is white after 400 levels
+cuts (3,4), 27 colours: at least 0.002395 +- 0.000109 of the page is white after 400 levels

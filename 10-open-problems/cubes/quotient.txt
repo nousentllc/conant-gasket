@@ -1,0 +1,9 @@
+D 2 rank reduction and all L_r identities on 8 basis inputs
+D 3 rank reduction and all L_r identities on 24 basis inputs
+D 4 rank reduction and all L_r identities on 64 basis inputs
+D 5 rank reduction and all L_r identities on 160 basis inputs
+D 6 rank reduction and all L_r identities on 384 basis inputs
+D 7 rank reduction and all L_r identities on 896 basis inputs
+D 8 rank reduction and all L_r identities on 2048 basis inputs
+D 9 rank reduction and all L_r identities on 4608 basis inputs
+D 10 rank reduction and all L_r identities on 10240 basis inputs

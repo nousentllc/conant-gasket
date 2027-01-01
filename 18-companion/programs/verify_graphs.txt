@@ -1,0 +1,11 @@
+without loops
+   no circuit in visiting order   never silent 26
+   some circuit in visiting order never silent 16
+   some circuit in visiting order silence everywhere 22
+with loops allowed
+   no circuit in visiting order   never silent 26
+   some circuit in visiting order both 27
+   some circuit in visiting order never silent 335
+   some circuit in visiting order silence everywhere 124
+all 27 with both outcomes have the described shape, and no other wiring has it
+their silent shares run from 0.213369 to 0.281443

@@ -1,0 +1,125 @@
+dimension 2 raw 63 free False types 35 depth 4
+dimension 2 raw 63 free True types 10 depth 4
+2 h 1 distinct 2 single 2
+2 h 2 distinct 3 single 3
+2 h 3 distinct 6 single 5
+2 h 4 distinct 10 single 9
+2 h 5 distinct 10 single 9
+top-down rank losses [1]
+stable ranks single pair triple opposite joint 9 10 10 10 10
+silent 9 recoverable 0 1 1 1 1
+dimension 3 raw 961 free False types 367 depth 6
+dimension 3 raw 961 free True types 45 depth 7
+3 h 1 distinct 2 single 2
+3 h 2 distinct 3 single 3
+3 h 3 distinct 6 single 5
+3 h 4 distinct 19 single 9
+3 h 5 distinct 36 single 17
+3 h 6 distinct 44 single 33
+3 h 7 distinct 45 single 40
+3 h 8 distinct 45 single 41
+3 h 9 distinct 45 single 41
+top-down rank losses [2, 2]
+stable ranks single pair triple opposite joint 41 45 45 43 45
+silent 36 recoverable 0 1 1 1 1
+dimension 4 raw 10913 free False types 3243 depth 8
+dimension 4 raw 10913 free True types 196 depth 9
+4 h 1 distinct 2 single 2
+4 h 2 distinct 3 single 3
+4 h 3 distinct 6 single 5
+4 h 4 distinct 20 single 9
+4 h 5 distinct 85 single 17
+4 h 6 distinct 146 single 33
+4 h 7 distinct 176 single 65
+4 h 8 distinct 193 single 125
+depth bound from unordered truncations 193
+at 8 iid2 iid3 opposite joint 192 193 189 193
+4 h 9 distinct 196 single 159
+at 9 iid2 iid3 opposite joint 195 196 192 196
+4 h 10 distinct 196 single 175
+4 h 11 distinct 196 single 180
+4 h 12 distinct 196 single 180
+top-down rank losses [8, 4, 4]
+stable ranks single pair triple opposite joint 180 195 196 192 196
+silent 103 recoverable 0 0 1 1 1
+groups 4 1 [[77, 81, 91, 103, 112, 122]]
+circuits 1 Counter({6: 1})
+basis from six 1
+max silent gap 3/16 circuits attaining 1
+maximizer ((77, 12), (81, 1), (91, -6), (103, 3), (112, -4), (122, -6))
+support at most 6 spans 1
+A S B C D E [81, 103, 112, 77, 91, 122] R T 44 56
+triple difference 3/128
+dual certificate checked, support 3
+dimension 5 raw 116689 free False types 30043 depth 10
+dimension 5 raw 116689 free True types 913 depth 11
+5 h 1 distinct 2 single 2
+5 h 2 distinct 3 single 3
+5 h 3 distinct 6 single 5
+5 h 4 distinct 20 single 9
+5 h 5 distinct 126 single 17
+5 h 6 distinct 411 single 33
+5 h 7 distinct 639 single 65
+5 h 8 distinct 768 single 129
+5 h 9 distinct 857 single 257
+5 h 10 distinct 902 single 513
+depth bound from unordered truncations 902
+at 10 iid2 iid3 opposite joint 899 902 894 902
+5 h 11 distinct 913 single 677
+at 11 iid2 iid3 opposite joint 910 913 905 913
+5 h 12 distinct 913 single 769
+5 h 13 distinct 913 single 832
+5 h 14 distinct 913 single 859
+5 h 15 distinct 913 single 865
+5 h 16 distinct 913 single 865
+top-down rank losses [16, 16, 8, 8]
+stable ranks single pair triple opposite joint 865 910 913 905 913
+silent 228 recoverable 0 0 1 1 1
+groups 5 8 [[190, 623, 906, 912], [191], [202, 229, 230, 766, 830], [228], [260], [261], [289], [773]]
+circuits 20 Counter({13: 7, 10: 6, 12: 2, 8: 2, 9: 2, 6: 1})
+basis from six 1
+max silent gap 3/16 circuits attaining 2
+maximizer ((190, 1), (228, 3), (260, -3), (261, 9), (289, -6), (623, 3), (773, -3), (906, -1), (912, -3))
+support at most 6 spans 1
+support at most 8 spans 2
+support at most 9 spans 2
+support at most 10 spans 3
+A S B C D E [191, 228, 260, 261, 289, 773] R T 146 142
+triple difference 3/128
+dual certificate checked, support 8
+6 h 1 distinct 2 single 2
+6 h 2 distinct 3 single 3
+6 h 3 distinct 6 single 5
+6 h 4 distinct 20 single 9
+6 h 5 distinct 126 single 17
+6 h 6 distinct 771 single 33
+6 h 7 distinct 1825 single 65
+6 h 8 distinct 2671 single 129
+6 h 9 distinct 3159 single 257
+6 h 10 distinct 3521 single 513
+6 h 11 distinct 3722 single 1025
+6 h 12 distinct 3815 single 2049
+depth bound from unordered truncations 3815
+6 h 13 distinct 3841 single 2753
+6 h 14 distinct 3841 single 3157
+6 h 15 distinct 3841 single 3461
+6 h 16 distinct 3841 single 3624
+6 h 17 distinct 3841 single 3694
+6 h 18 distinct 3841 single 3713
+6 h 19 distinct 3841 single 3713
+top-down rank losses [32, 32, 32, 16, 16]
+stable ranks single pair triple opposite joint 3713 3834 3841 3825 3841
+silent 464 recoverable 0 0 1 1 1
+groups 6 15 [[439], [458, 465, 546, 1418, 2590, 3461], [463, 2980, 3089, 3576], [464], [467], [468, 1543, 2577, 3363, 3627], [529], [531, 1587, 3375, 3632], [592], [608, 2620], [653], [669], [1044, 1098, 2626, 3220], [3470], [3479]]
+circuits 515 Counter({18: 88, 17: 87, 22: 84, 21: 63, 15: 44, 19: 29, 14: 25, 13: 21, 16: 20, 20: 18, 12: 13, 8: 9, 10: 7, 9: 6, 6: 1})
+basis from six 1
+max silent gap 3/16 circuits attaining 4
+maximizer ((439, 1), (464, 3), (592, -4), (653, -6), (669, 12), (3479, -6))
+support at most 6 spans 1
+support at most 8 spans 4
+support at most 9 spans 4
+support at most 10 spans 6
+support at most 12 spans 7
+A S B C D E [439, 464, 592, 669, 653, 3479] R T 276 329
+triple difference 3/128
+dual certificate checked, support 18

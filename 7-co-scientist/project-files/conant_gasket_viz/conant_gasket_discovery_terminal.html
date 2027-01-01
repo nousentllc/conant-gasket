@@ -1,0 +1,1997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conant's Gasket (OEIS A328078) — Modular Fractal &amp; 2-Adic Discovery Terminal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Mono:wght@400;500&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+  <script>
+    function __renderVizError(err) {
+      var target = document.getElementById('app-root') || document.body;
+      if (target && !target.dataset.hasError) {
+        target.dataset.hasError = 'true';
+        var msg = (err && (err.message || err.reason || err)) || 'Script error';
+        var safeMsg = String(msg).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        var banner = document.createElement('div');
+        banner.style.cssText = 'color:#dc2626;background:#fee2e2;border:1px solid #f87171;padding:16px;margin:16px;border-radius:10px;font-family:sans-serif;font-size:13px;';
+        banner.innerHTML = '<strong style="display:block;margin-bottom:4px;">Visualization Error</strong>' + safeMsg;
+        target.prepend(banner);
+      }
+    }
+    window.addEventListener('error', function(e) { __renderVizError(e.error || e.message); });
+    window.addEventListener('unhandledrejection', function(e) { __renderVizError(e.reason); });
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --color-bg: light-dark(#f6f7fb, #0c0d16);
+      --color-surface: light-dark(#ffffff, #141624);
+      --color-surface-subtle: light-dark(#f1f3f9, #1a1d2e);
+      --color-surface-hover: light-dark(#e9ecf5, #23273d);
+      --font-family: "Google Sans", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: "Google Sans Mono", "Roboto Mono", Consolas, monospace;
+      --color-text-primary: light-dark(#1a1c28, #e8ecf8);
+      --color-text-secondary: light-dark(#424659, #b2b8cf);
+      --color-text-muted: light-dark(#5f657c, #8188a6);
+      --color-primary: light-dark(#4f44e1, #8b82ff);
+      --color-primary-hover: light-dark(#4338ca, #a39bff);
+      --color-primary-text: light-dark(#ffffff, #0b0c14);
+      --color-primary-container: light-dark(#e8e5ff, #27225c);
+      --color-secondary: light-dark(#edf0f7, #1e2134);
+      --color-secondary-hover: light-dark(#e0e4f0, #282c45);
+      --color-outline: light-dark(#c5cadb, #313652);
+      --color-border: light-dark(#dce0ed, #23273f);
+      --color-border-subtle: light-dark(#eceff7, #1c2036);
+      --radius-button: 100px;
+      --radius-chip: 8px;
+      --radius-card: 12px;
+
+      /* Modular Fractal Spectral Palette */
+      --spec-indigo: #3730a3;
+      --spec-violet: #a855f7;
+      --spec-amber: #f59e0b;
+      --spec-cyan: #22d3ee;
+      --spec-void: #05060e;
+      --spec-emerald: #10b981;
+      --spec-rose: #f43f5e;
+      --viewport-bg: #070914;
+      --viewport-border: light-dark(#2a2f4d, #2c3254);
+    }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+      font-family: var(--font-family);
+      background: var(--color-bg);
+      color: var(--color-text-primary);
+    }
+
+    .terminal-shell {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 20px 22px 28px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Header */
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .header-title {
+      font-size: 22px;
+      font-weight: 500;
+      margin: 0 0 4px 0;
+      letter-spacing: -0.01em;
+    }
+    .header-sub {
+      font-size: 13px;
+      color: var(--color-text-secondary);
+      margin: 0;
+    }
+    .badge-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .status-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 5px 11px;
+      border-radius: 100px;
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      color: var(--color-text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* KPI Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-card);
+      background: var(--color-surface);
+      overflow: hidden;
+    }
+    .kpi-item {
+      padding: 13px 16px;
+      border-right: 1px solid var(--color-border);
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+    .kpi-item:last-child { border-right: none; }
+    .kpi-item:hover { background: var(--color-surface-hover); }
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--color-primary);
+      line-height: 1.2;
+      margin-bottom: 3px;
+    }
+    .kpi-label {
+      font-size: 11.5px;
+      color: var(--color-text-muted);
+      line-height: 1.3;
+    }
+
+    /* Main 3-Column Research Terminal Grid */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(300px, 1.05fr) minmax(440px, 1.7fr) minmax(300px, 1.05fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+    .lower-grid {
+      display: grid;
+      grid-template-columns: minmax(340px, 1.15fr) minmax(360px, 1.2fr) minmax(320px, 1.05fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-card);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .card-title {
+      font-size: 14px;
+      font-weight: 500;
+      margin: 0;
+      color: var(--color-text-primary);
+    }
+    .card-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--color-text-muted);
+    }
+
+    /* Controls & Chips */
+    .chip-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-chip);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      border: 1px solid var(--color-outline);
+      background: transparent;
+      color: var(--color-text-primary);
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+    .chip:hover { background: var(--color-surface-hover); }
+    .chip.selected {
+      background: var(--color-primary-container);
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+    }
+
+    .controls-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      background: var(--color-surface-subtle);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: 10px;
+      font-size: 12px;
+    }
+    .slider-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--color-text-secondary);
+    }
+    .slider-group input[type="range"] {
+      accent-color: var(--color-primary);
+      cursor: pointer;
+      width: 110px;
+    }
+    .toggle-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 100px;
+      border: 1px solid var(--color-outline);
+      background: var(--color-surface);
+      color: var(--color-text-secondary);
+      cursor: pointer;
+    }
+    .toggle-btn.active {
+      background: var(--color-primary);
+      color: var(--color-primary-text);
+      border-color: var(--color-primary);
+    }
+
+    /* Central Glowing Fractal Viewport */
+    .fractal-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-height: 540px;
+      margin: 0 auto;
+      background: radial-gradient(circle at 50% 45%, #11152c 0%, #070914 75%, #04050c 100%);
+      border: 1px solid var(--viewport-border);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: crosshair;
+    }
+    #gasket-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .hud-overlay-top {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+      gap: 8px;
+    }
+    .hud-tag {
+      background: rgba(8, 10, 22, 0.80);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(139, 130, 255, 0.35);
+      color: #e8ecf8;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+    .hud-tag .eq { color: #22d3ee; }
+    .hud-tag .hi { color: #f59e0b; }
+
+    .inspector-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--color-surface-subtle);
+      border: 1px solid var(--color-border-subtle);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+    }
+    .insp-cell span.k {
+      display: block;
+      font-size: 10px;
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .insp-cell span.v {
+      color: var(--color-text-primary);
+      font-weight: 500;
+    }
+
+    /* Color Swatch Legend */
+    .swatch-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--color-text-muted);
+      align-items: center;
+    }
+    .sw-item { display: inline-flex; align-items: center; gap: 5px; }
+    .sw-box {
+      width: 11px; height: 11px; border-radius: 3px;
+      border: 1px solid rgba(255,255,255,0.2);
+      display: inline-block;
+    }
+
+    /* Matrix Display */
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: 36px repeat(6, 1fr);
+      gap: 3px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      align-items: center;
+      text-align: center;
+    }
+    .mat-hdr {
+      font-size: 10.5px;
+      color: var(--color-text-muted);
+      padding: 3px 0;
+    }
+    .mat-cell {
+      padding: 6px 2px;
+      border-radius: 5px;
+      border: 1px solid var(--color-border-subtle);
+      background: var(--color-surface-subtle);
+      color: var(--color-text-muted);
+      transition: all 0.15s ease;
+    }
+    .mat-cell.one {
+      background: rgba(139, 92, 246, 0.22);
+      border-color: rgba(168, 85, 247, 0.65);
+      color: light-dark(#4c1d95, #e9d5ff);
+      font-weight: 700;
+    }
+
+    /* Trajectory Table */
+    .traj-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+    .traj-table th {
+      text-align: left;
+      padding: 5px 6px;
+      color: var(--color-text-muted);
+      border-bottom: 1px solid var(--color-border);
+      font-weight: 500;
+    }
+    .traj-table td {
+      padding: 5px 6px;
+      border-bottom: 1px solid var(--color-border-subtle);
+    }
+    .traj-zero td {
+      color: #22d3ee;
+      background: rgba(34, 211, 238, 0.08);
+      font-weight: 600;
+    }
+
+    /* Classification (b,m) Mini Matrix */
+    .cls-grid {
+      display: grid;
+      grid-template-columns: 24px repeat(11, 1fr);
+      gap: 2px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      text-align: center;
+    }
+    .cls-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: 1px solid transparent;
+      font-size: 9px;
+      font-weight: 600;
+    }
+    .cls-cell:hover { border-color: var(--color-text-primary); transform: scale(1.1); z-index: 2; }
+    .cls-full { background: rgba(34, 211, 238, 0.25); color: light-dark(#0e7490, #67e8f9); }
+    .cls-none { background: rgba(99, 102, 241, 0.14); color: var(--color-text-muted); }
+    .cls-divb1 { background: rgba(168, 85, 247, 0.22); color: light-dark(#6b21a8, #d8b4fe); }
+    .cls-exc { background: rgba(245, 158, 11, 0.34); color: light-dark(#92400e, #fcd34d); border-color: rgba(245, 158, 11, 0.7); }
+
+    /* 3D Operator Wireframe Canvas */
+    .wireframe-stage {
+      position: relative;
+      width: 100%;
+      height: 330px;
+      background: radial-gradient(circle at 50% 42%, #11152c 0%, #070914 78%, #04050c 100%);
+      border: 1px solid var(--viewport-border);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: grab;
+    }
+    .wireframe-stage:active { cursor: grabbing; }
+    #wireframe-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .wf-caption {
+      font-size: 11.5px;
+      color: var(--color-text-secondary);
+      line-height: 1.45;
+    }
+
+    /* Markov SVG Panel */
+    .markov-stage {
+      width: 100%;
+      height: 300px;
+      background: var(--color-surface-subtle);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+    .markov-stage svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .mk-node { cursor: pointer; }
+    .mk-node:hover rect, .mk-node:hover circle { stroke-width: 2.4; }
+    .mk-info {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--color-text-secondary);
+      padding: 6px 10px;
+      border-radius: 7px;
+      background: var(--color-surface-subtle);
+      border: 1px solid var(--color-border-subtle);
+      min-height: 34px;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Plotly Container */
+    #bubble-share-chart {
+      width: 100%;
+      height: 310px;
+      position: relative;
+    }
+
+    /* Lean 4 Code Block */
+    .lean-code {
+      margin: 0;
+      padding: 12px 13px;
+      background: #0a0c18;
+      color: #dce2f7;
+      border: 1px solid var(--viewport-border);
+      border-radius: 9px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.5;
+      overflow: auto;
+      max-height: 295px;
+      white-space: pre;
+    }
+    .lk { color: #c084fc; font-weight: 500; }
+    .lt { color: #22d3ee; }
+    .lc { color: #717a9c; font-style: italic; }
+    .lf { color: #f59e0b; }
+    .ln { color: #34d399; }
+
+    .axiom-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(16, 185, 129, 0.10);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: light-dark(#065f46, #6ee7b7);
+    }
+
+    /* Bottom Verified Summary Table */
+    table.csw-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    table.csw-table thead th {
+      background: var(--color-surface-subtle);
+      color: var(--color-text-muted);
+      font-weight: 500;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--color-border);
+      text-align: left;
+    }
+    table.csw-table tbody tr {
+      border-bottom: 1px solid var(--color-border-subtle);
+      cursor: pointer;
+      transition: background 0.1s ease;
+    }
+    table.csw-table tbody tr:hover { background: var(--color-surface-hover); }
+    table.csw-table td {
+      padding: 8px 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+    table.csw-table td.prose { font-family: var(--font-family); }
+
+    @media (max-width: 1180px) {
+      .hero-grid, .lower-grid { grid-template-columns: 1fr; }
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+<script type="application/json" id="asw-segments">{"version":1,"segments":[{"id":"b2_m2","label":"Original Conant Gasket (b\u003d2, m\u003d2): Area 1, dim_H\u003d1.944625","kind":"regime","data_ref":{"path":"conant_gasket_viz/conant_gasket_metrics.csv","match":{"id":"b2_m2"}}},{"id":"b2_m4","label":"4-Color Gasket (b\u003d2, m\u003d4): 3,444 states, Bubble Share 1.0","kind":"regime","data_ref":{"path":"conant_gasket_viz/conant_gasket_metrics.csv","match":{"id":"b2_m4"}}},{"id":"b2_m8","label":"Exceptional Gasket (b\u003d2, m\u003d8): Exact Bubble Share 17/40 (0.425)","kind":"regime","data_ref":{"path":"conant_gasket_viz/conant_gasket_metrics.csv","match":{"id":"b2_m8"}}},{"id":"b2_m16","label":"16-Color 2-Adic Gasket (b\u003d2, m\u003d16): Bubble Share ~0.213879","kind":"regime","data_ref":{"path":"conant_gasket_viz/conant_gasket_metrics.csv","match":{"id":"b2_m16"}}},{"id":"b3_m2","label":"Thirds No-Bubble Gasket (b\u003d3, m\u003d2): Lean 4 Verified","kind":"regime","data_ref":{"path":"conant_gasket_viz/conant_gasket_metrics.csv","match":{"id":"b3_m2"}}},{"id":"b2_m3","label":"Prime-Coprime Gasket (b\u003d2, m\u003d3): No Bubbles Red-Team Target","kind":"regime","data_ref":{"path":"conant_gasket_viz/conant_gasket_metrics.csv","match":{"id":"b2_m3"}}},{"id":"b3_m3","label":"3-Color Forced Bubbles (b\u003d3, m\u003d3): dim_H\u003d1.9307","kind":"regime","data_ref":{"path":"conant_gasket_viz/conant_gasket_metrics.csv","match":{"id":"b3_m3"}}},{"id":"b4_m8","label":"4-Subdivision 8-Color Gasket (b\u003d4, m\u003d8): Bubble Share 1.0","kind":"regime","data_ref":{"path":"conant_gasket_viz/conant_gasket_metrics.csv","match":{"id":"b4_m8"}}},{"id":"b3_m9","label":"Odd Prime Power Gasket (b\u003d3, m\u003d9): Bubble Share 1.0","kind":"regime","data_ref":{"path":"conant_gasket_viz/conant_gasket_metrics.csv","match":{"id":"b3_m9"}}},{"id":"b6_m4","label":"Composite Base Gasket (b\u003d6, m\u003d4): Bubble Share 1.0","kind":"regime","data_ref":{"path":"conant_gasket_viz/conant_gasket_metrics.csv","match":{"id":"b6_m4"}}},{"id":"automaton_81","label":"81-State F2 Automaton (77 SCC + 4 Absorbing Bubbles)","kind":"automaton","data":{"total_states":81,"nonbubble_scc":77,"absorbing_bubbles":4,"perron_root":3.84937692,"hausdorff_dim":1.94462494}},{"id":"markov_m8","label":"726-State 2-Adic Markov Chain (b\u003d2, m\u003d8)","kind":"markov_chain","data":{"total_states":726,"transient":724,"settled_z0":1,"settled_z1":1,"exact_bubble_share":"17/40","expected_settle_levels":30.7362}},{"id":"matrix_f2","label":"6x6 F2 Tally Update Matrices M_(e,f)","kind":"operator","data":{"basis":["P","R","Q","W","A","B"],"B1_cell":[5,3],"B2_cell":[6,7]}},{"id":"prefix_operators_3d","label":"3D Prefix-Sum Operators X, Y, and X^2 Y^2 P","kind":"operator","data":{"X":"strict_row_prefix_sum","Y":"strict_col_prefix_sum","surviving_invariant":"X^2 Y^2 P mod 2"}},{"id":"lean4_axioms","label":"Lean 4.15 Formal Verification (Conant.lean)","kind":"proof","data":{"toolchain":"leanprover/lean4:v4.15.0","axioms":["propext","Quot.sound"],"theorems":["B1_persists","B2_persists","Thirds.every_cell_crossed"]}}]}</script>
+</head>
+<body>
+  <div id="app-root" class="terminal-shell">
+    <!-- HEADER -->
+    <div class="header-bar">
+      <div>
+        <h1 class="header-title">Conant's Gasket (OEIS A328078) — Modular Fractal &amp; 2-Adic Discovery Terminal</h1>
+        <p class="header-sub">Live $b^n \times b^n$ modular ray-crossing engine over $\mathbb{Z}/m\mathbb{Z}$, zero-color bubble voids ($P = 0,\; T_e = 0 \bmod m$), $\mathbb{F}_2$ tally operators, 3D prefix-sum wireframes ($X, Y$), 726-state 2-adic Markov absorption, and Lean 4.15 proofs.</p>
+      </div>
+      <div class="badge-row">
+        <span class="status-pill"><span class="dot" style="background:#22d3ee"></span>OEIS A328078</span>
+        <span class="status-pill"><span class="dot" style="background:#f59e0b"></span>b=2, m=8: 17/40 Exact</span>
+        <span class="status-pill"><span class="dot" style="background:#10b981"></span>Lean 4.15: propext, Quot.sound</span>
+      </div>
+    </div>
+
+    <!-- KPI STRIP -->
+    <div class="kpi-strip">
+      <div class="kpi-item" data-asw-segment="b2_m8" onclick="selectPreset(2,8)">
+        <div class="kpi-val">17/40 (0.425)</div>
+        <div class="kpi-label">Exact Bubble Share (b=2, m=8)<br>726 mod-2 / 742,676 mod-8 states</div>
+      </div>
+      <div class="kpi-item" data-asw-segment="b2_m2" onclick="selectPreset(2,2)">
+        <div class="kpi-val">1.944625</div>
+        <div class="kpi-label">Hausdorff Dim log₂(λ), b=2, m=2<br>Perron Root λ = 3.849377</div>
+      </div>
+      <div class="kpi-item" data-asw-segment="automaton_81" onclick="setMarkovMode('f2')">
+        <div class="kpi-val">81 (77 + 4)</div>
+        <div class="kpi-label">F₂ Automaton Reachable States<br>77 SCC Non-Bubble + 4 Absorbing</div>
+      </div>
+      <div class="kpi-item" data-asw-segment="markov_m8" onclick="setMarkovMode('m8')">
+        <div class="kpi-val">30.74 lv</div>
+        <div class="kpi-label">Expected Settling Depth (b=2, m=8)<br>P(z=0)=0.425 | P(z=1)=0.575</div>
+      </div>
+      <div class="kpi-item" data-asw-segment="b2_m16" onclick="selectPreset(2,16)">
+        <div class="kpi-val">0.213879</div>
+        <div class="kpi-label">2-Adic Bubble Share (b=2, m=16)<br>113,760 states; z ≡ 0 (mod 4)</div>
+      </div>
+    </div>
+
+    <!-- UPPER 3-COLUMN TERMINAL: MATRICES | HERO FRACTAL | 3D X/Y OPERATORS -->
+    <div class="hero-grid">
+      <!-- LEFT: MATHEMATICAL MATRICES -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">Algebraic Operators &amp; Classification</h2>
+          <div class="chip-bar">
+            <button class="chip selected" id="btn-mat-f2" onclick="setMatrixView('f2')">6×6 F₂ Matrices</button>
+            <button class="chip" id="btn-mat-cls" onclick="setMatrixView('cls')">(b, m) Grid</button>
+          </div>
+        </div>
+
+        <!-- F2 6x6 Tally Matrices View -->
+        <div id="view-mat-f2">
+          <div class="chip-bar" style="margin-bottom:8px;">
+            <span class="card-meta">Quadrant (e, f):</span>
+            <button class="chip selected" id="ef-00" onclick="setEF('00')">(0,0)</button>
+            <button class="chip" id="ef-01" onclick="setEF('01')">(0,1)</button>
+            <button class="chip" id="ef-10" onclick="setEF('10')">(1,0)</button>
+            <button class="chip" id="ef-11" onclick="setEF('11')">(1,1)</button>
+          </div>
+          <div class="card-meta" style="margin-bottom:6px;">
+            v' = M<sub>(e,f)</sub> · [P, R, Q, W, A, B]ᵀ (mod 2) &nbsp;|&nbsp; T = R + Q + (1−e)P
+          </div>
+          <div id="matrix-grid-el" class="matrix-grid" data-asw-segment="matrix_f2"></div>
+
+          <div style="margin-top:12px;">
+            <div class="card-head" style="margin-bottom:4px;">
+              <span class="card-meta" style="color:var(--color-text-primary);font-weight:500;">Verified Zero-Tally Trajectories (Level 0 → 3)</span>
+              <div class="chip-bar">
+                <button class="chip selected" id="traj-b1" onclick="setTraj('B1')">B₁ (5,3)</button>
+                <button class="chip" id="traj-b2" onclick="setTraj('B2')">B₂ (6,7)</button>
+              </div>
+            </div>
+            <table class="traj-table" id="traj-table"></table>
+          </div>
+        </div>
+
+        <!-- (b, m) Classification Matrix View -->
+        <div id="view-mat-cls" style="display:none;">
+          <div class="card-meta" style="margin-bottom:6px;">
+            Rows: modulus m (2..12) &nbsp;|&nbsp; Columns: subdivision b (2..12)
+          </div>
+          <div id="cls-grid-el" class="cls-grid"></div>
+          <div class="swatch-legend" style="margin-top:8px;">
+            <span class="sw-item"><span class="sw-box" style="background:rgba(34,211,238,0.45)"></span>Full Bubbles (p|b)</span>
+            <span class="sw-item"><span class="sw-box" style="background:rgba(245,158,11,0.55)"></span>Exceptional (8|m, b≡2 mod 4)</span>
+            <span class="sw-item"><span class="sw-box" style="background:rgba(168,85,247,0.42)"></span>No Bubbles (ℓ|b−1)</span>
+            <span class="sw-item"><span class="sw-box" style="background:rgba(99,102,241,0.28)"></span>No Bubbles (ℓ∤b)</span>
+          </div>
+          <div class="card-meta" style="margin-top:6px;" id="cls-hover-note">Click any highlighted (b, m) cell to inspect its regime.</div>
+        </div>
+      </section>
+
+      <!-- CENTER: GLOWING 2D FRACTAL GASKET -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title" id="gasket-title">Modular Conant's Gasket — b = 2, m = 8 (17/40 Exceptional)</h2>
+          <span class="card-meta" id="gasket-stats-meta">64×64 cells | Level n=6</span>
+        </div>
+
+        <div class="chip-bar" id="preset-bar">
+          <button class="chip selected" data-bm="2,8" data-asw-segment="b2_m8" onclick="selectPreset(2,8)">b=2, m=8 (17/40)</button>
+          <button class="chip" data-bm="2,2" data-asw-segment="b2_m2" onclick="selectPreset(2,2)">b=2, m=2 (Classic)</button>
+          <button class="chip" data-bm="2,4" data-asw-segment="b2_m4" onclick="selectPreset(2,4)">b=2, m=4</button>
+          <button class="chip" data-bm="2,16" data-asw-segment="b2_m16" onclick="selectPreset(2,16)">b=2, m=16</button>
+          <button class="chip" data-bm="2,3" data-asw-segment="b2_m3" onclick="selectPreset(2,3)">b=2, m=3 (ℓ∤b)</button>
+          <button class="chip" data-bm="3,2" data-asw-segment="b3_m2" onclick="selectPreset(3,2)">b=3, m=2 (Thirds)</button>
+          <button class="chip" data-bm="3,3" data-asw-segment="b3_m3" onclick="selectPreset(3,3)">b=3, m=3</button>
+        </div>
+
+        <div class="controls-strip">
+          <label class="slider-group">
+            Level n=<strong id="level-val">6</strong>
+            <input type="range" id="level-slider" min="2" max="7" value="6" oninput="onLevelChange(this.value)">
+          </label>
+          <div class="chip-bar">
+            <button class="toggle-btn active" id="btn-voids" onclick="toggleOpt('voids')">Void Callouts</button>
+            <button class="toggle-btn active" id="btn-glow" onclick="toggleOpt('glow')">Spectral Glow</button>
+            <button class="toggle-btn active" id="btn-fill" onclick="toggleOpt('fill')">P=0 / T_e=0 Shading</button>
+          </div>
+        </div>
+
+        <div class="fractal-stage" id="fractal-stage">
+          <canvas id="gasket-canvas"></canvas>
+          <div class="hud-overlay-top">
+            <div class="hud-tag">Bubble Condition: <span class="eq">P = 0, T<sub>e</sub> = 0 (mod <span id="hud-m">8</span>)</span></div>
+            <div class="hud-tag" id="hud-zero-pct">Zero-Cell Void Area: <span class="hi">--%</span></div>
+          </div>
+        </div>
+
+        <div class="swatch-legend" id="color-legend"></div>
+
+        <div class="inspector-bar" id="cell-inspector">
+          <div class="insp-cell"><span class="k">Cell (p, q)</span><span class="v" id="insp-pq">Hover grid</span></div>
+          <div class="insp-cell"><span class="k">Edges (v, h) mod m</span><span class="v" id="insp-vh">—</span></div>
+          <div class="insp-cell"><span class="k">Tallies (P, R, T₀, T₁)</span><span class="v" id="insp-prt">—</span></div>
+          <div class="insp-cell"><span class="k">Prefix (XP, YP, z=X²Y²P)</span><span class="v" id="insp-xyz">—</span></div>
+        </div>
+      </section>
+
+      <!-- RIGHT: 3D WIREFRAME PROJECTION OF PREFIX SUM OPERATORS X AND Y -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">3D Prefix-Sum Operators X &amp; Y</h2>
+          <button class="toggle-btn active" id="btn-orbit" onclick="toggleOrbit()">Auto-Orbit</button>
+        </div>
+        <div class="chip-bar">
+          <button class="chip selected" id="op-XP" onclick="setOp('XP')">(X·P)(p,q)</button>
+          <button class="chip" id="op-YP" onclick="setOp('YP')">(Y·P)(p,q)</button>
+          <button class="chip" id="op-X2Y2P" onclick="setOp('X2Y2P')">X²Y²P (z)</button>
+          <button class="chip" id="op-Te" onclick="setOp('Te')">T_e = R+B·XP+eP</button>
+        </div>
+        <div class="wireframe-stage" id="wireframe-stage" data-asw-segment="prefix_operators_3d">
+          <canvas id="wireframe-canvas"></canvas>
+          <div class="hud-overlay-top">
+            <div class="hud-tag" id="wf-hud-eq">(XF)(p,q) = Σ<sub>l&lt;p</sub> F(l,q) mod m</div>
+            <div class="hud-tag">Drag to Rotate</div>
+          </div>
+        </div>
+        <div class="wf-caption" id="wf-caption">
+          Strict row-prefix sum <strong>X</strong> (cyan fibers) and column-prefix sum <strong>Y</strong> (electric violet fibers) computed directly on the active $b^n \times b^n$ grid. For $b=2, m=8$, all order $\le 2$ sums decay mod 2 except the self-reproducing invariant <strong>$z = X^2 Y^2 P \bmod 2$</strong>.
+        </div>
+        <div class="swatch-legend">
+          <span class="sw-item"><span class="sw-box" style="background:#22d3ee"></span>X-prefix fibers</span>
+          <span class="sw-item"><span class="sw-box" style="background:#a855f7"></span>Y-prefix fibers</span>
+          <span class="sw-item"><span class="sw-box" style="background:#f59e0b"></span>Nonzero peaks</span>
+          <span class="sw-item"><span class="sw-box" style="background:#1e1b4b"></span>Zero-void plane</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- LOWER 3-COLUMN TERMINAL: 2-ADIC MARKOV CHAIN | BUBBLE SHARE PLOT | LEAN 4 PROOFS -->
+    <div class="lower-grid">
+      <!-- LEFT: STATE-TRANSITION GRAPH & 2-ADIC MARKOV CHAIN -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">2-Adic Markov Chain &amp; State Automaton</h2>
+          <div class="chip-bar">
+            <button class="chip selected" id="mk-m8" onclick="setMarkovMode('m8')">m=8 (726 States)</button>
+            <button class="chip" id="mk-f2" onclick="setMarkovMode('f2')">m=2 (81 States)</button>
+          </div>
+        </div>
+        <div class="markov-stage" id="markov-stage"></div>
+        <div class="mk-info" id="mk-info">
+          Hover or click a state cluster to inspect exact visit-weighted transition probabilities from N = (I − Q)⁻¹.
+        </div>
+      </section>
+
+      <!-- CENTER: BUBBLE SHARE & CONVERGENCE PLOTLY CHART -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title" id="chart-title">Bubble Share Across 2-Adic Tower (b = 2, m = 2ᵏ)</h2>
+          <div class="chip-bar">
+            <button class="chip selected" id="ch-tower" onclick="setChartMode('tower')">m = 2ᵏ Share</button>
+            <button class="chip" id="ch-conv" onclick="setChartMode('conv')">Level Convergence</button>
+          </div>
+        </div>
+        <div id="bubble-share-chart"></div>
+      </section>
+
+      <!-- RIGHT: VERBATIM LEAN 4.15 PROOF SNIPPETS -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">Lean 4.15 Machine-Checked Proofs</h2>
+          <span class="card-meta">Conant.lean (No Mathlib)</span>
+        </div>
+        <div class="chip-bar">
+          <button class="chip selected" id="ln-zero" onclick="setLeanTab('zero')">Zero &amp; zero_step</button>
+          <button class="chip" id="ln-never" onclick="setLeanTab('never')">never_crossed</button>
+          <button class="chip" id="ln-b1b2" onclick="setLeanTab('b1b2')">B1 / B2_persists</button>
+        </div>
+        <pre class="lean-code" id="lean-code-el"></pre>
+        <div class="axiom-strip" data-asw-segment="lean4_axioms">
+          <span>Verified Axioms: [propext, Quot.sound]</span>
+          <span>0 sorry | leanprover/lean4:v4.15.0</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- VERIFIED REGIME TABLE -->
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">Verified Modular Regimes &amp; Automaton Metrics (Click Row to Load Gasket)</h2>
+        <span class="card-meta">Grounded to conant_gasket_viz/conant_gasket_metrics.csv</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="csw-table">
+          <thead>
+            <tr>
+              <th>(b, m)</th>
+              <th>Classification Regime</th>
+              <th>Automaton States</th>
+              <th>Bubble Share (Area Fraction)</th>
+              <th>Hausdorff Dim / Perron λ</th>
+              <th>Verification Status</th>
+            </tr>
+          </thead>
+          <tbody id="regime-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. VERIFIED MATHEMATICAL CONSTANTS (COMPUTED & CROSS-CHECKED IN THREAD)
+    // =========================================================================
+    const M6_F2 = {
+      '00': [[0,1,1,1,1,1],[1,1,1,0,0,0],[1,1,0,1,0,0],[1,1,1,0,0,0],[1,0,0,0,0,0],[1,0,0,0,0,0]],
+      '01': [[1,0,0,1,1,1],[1,1,1,0,0,0],[1,0,0,1,0,0],[0,0,0,0,0,0],[0,0,0,1,1,1],[0,0,0,1,0,0]],
+      '10': [[1,1,1,1,0,1],[0,1,1,0,0,0],[0,0,1,0,0,1],[0,1,1,0,0,0],[1,0,0,0,0,0],[0,0,0,0,0,0]],
+      '11': [[1,0,0,1,0,1],[0,1,1,0,0,0],[0,0,0,0,0,1],[0,0,0,0,0,0],[0,0,0,1,0,1],[0,0,0,0,0,1]]
+    };
+
+    const TRAJECTORIES = {
+      B1: {
+        name: 'B₁ = [5/8, 6/8] × [3/8, 4/8] (cell 5,3)',
+        steps: [
+          { ef: 'start', vec: [1,1,1,1,1,1] },
+          { ef: '(1, 0)', vec: [1,0,0,0,1,0] },
+          { ef: '(0, 1)', vec: [0,1,1,0,1,0] },
+          { ef: '(1, 1)', vec: [0,0,0,0,0,0] }
+        ]
+      },
+      B2: {
+        name: 'B₂ = [6/8, 7/8] × [7/8, 1] (cell 6,7)',
+        steps: [
+          { ef: 'start', vec: [1,1,1,1,1,1] },
+          { ef: '(1, 1)', vec: [1,0,1,0,0,1] },
+          { ef: '(1, 1)', vec: [0,1,1,0,1,1] },
+          { ef: '(0, 1)', vec: [0,0,0,0,0,0] }
+        ]
+      }
+    };
+
+    const REGIME_ROWS = [
+      { id: 'b2_m2', b: 2, m: 2, regime: 'Full Bubbles (m | b)', states: '81 (77 + 4)', share: '1 (1.000)', dim: '1.944625 (λ=3.849377)', status: 'Lean 4 + Computed' },
+      { id: 'b2_m4', b: 2, m: 4, regime: 'Full Bubbles (p|b, 8∤m)', states: '3,444', share: '1 (1.000)', dim: '—', status: 'Archive Theorem 4' },
+      { id: 'b2_m8', b: 2, m: 8, regime: 'Exceptional (8|m, b≡2 mod 4)', states: '742,676 (726 mod-2)', share: '17/40 (0.425)', dim: 'z = X²Y²P mod 2', status: 'Verified Exact (mod 2⁶¹−1)' },
+      { id: 'b2_m16', b: 2, m: 16, regime: 'Exceptional (8|m, b≡2 mod 4)', states: '113,760 (mod-4)', share: '≈ 0.213879', dim: 'z ≡ 0 mod 4', status: 'Archive Numerical' },
+      { id: 'b3_m2', b: 3, m: 2, regime: 'No Bubbles (ℓ | b−1)', states: '4', share: '0 (0.000)', dim: '2.000000 (λ=9.0)', status: 'Lean 4 Verified' },
+      { id: 'b2_m3', b: 2, m: 3, regime: 'No Bubbles (ℓ ∤ b)', states: 'Infinite', share: '0 (0.000)', dim: '—', status: 'Hand Proof (Red-Team Target)' },
+      { id: 'b3_m3', b: 3, m: 3, regime: 'Full Bubbles (m | b)', states: 'Finite', share: '1 (1.000)', dim: '1.9307 (λ=8.34004)', status: 'Archive Theorem 2' },
+      { id: 'b4_m8', b: 4, m: 8, regime: 'Full Bubbles (4 | b)', states: '21,054', share: '1 (1.000)', dim: '—', status: 'Archive Theorem 4' },
+      { id: 'b3_m9', b: 3, m: 9, regime: 'Full Bubbles (odd p | b)', states: '25,909', share: '1 (1.000)', dim: '—', status: 'Archive Theorem 4' },
+      { id: 'b6_m4', b: 6, m: 4, regime: 'Full Bubbles (p|b, 8∤m)', states: '30,720', share: '1 (1.000)', dim: '—', status: 'Archive Theorem 4' }
+    ];
+
+    const M8_CURVE = [
+      [0,0.0,0.0,1.0],[1,0.0,0.0,1.0],[2,0.0,0.0,1.0],[3,0.0,0.0,1.0],
+      [6,0.004883,0.063477,0.931641],[9,0.029083,0.139359,0.831558],
+      [12,0.062495,0.196314,0.741192],[15,0.097938,0.241477,0.660585],
+      [20,0.153074,0.301693,0.545233],[30,0.239312,0.38925,0.371438],
+      [40,0.298481,0.448478,0.253041]
+    ];
+
+    const B2M2_CURVE = [
+      [0,0],[1,0],[2,0],[3,0.03125],[4,0.0625],[5,0.09765625],[6,0.13183594],
+      [7,0.16430664],[8,0.19586182],[9,0.22608948],[10,0.25525284],[11,0.283288],
+      [12,0.31028008],[13,0.33625084],[14,0.36124541],[15,0.38529811],[16,0.40844527]
+    ];
+
+    const LEAN_SNIPPETS = {
+      zero: `<span class="lc">-- Conant.lean lines 168–179, 208–218 (Lean 4.15.0, zero Mathlib)</span>
+<span class="lc">/-- All six parities of a cell are even. -/</span>
+<span class="lk">def</span> <span class="lf">Zero</span> (s : <span class="lt">Pic</span>) (x y : <span class="lt">Nat</span>) : <span class="lt">Prop</span> :=
+  P s x y = false ∧ R s x y = false ∧ Q s x y = false ∧
+  W s x y = false ∧ A s x y = false ∧ B s x y = false
+
+<span class="lk">theorem</span> <span class="lf">T_zero</span> {s : <span class="lt">Pic</span>} {p q : <span class="lt">Nat</span>} (z : Zero s p q) (x : <span class="lt">Nat</span>) (hx : x/2 = p) :
+    T s x q = false := <span class="lk">by</span>
+  obtain ⟨hP, hR, hQ, _, _, _⟩ := z
+  rcases Nat.mod_two_eq_zero_or_one x <span class="lk">with</span> h | h
+  · <span class="lk">have</span> e : x = 2*p := <span class="lk">by</span> omega
+    rw [e, T_even, hP, hR, hQ]; rfl
+  · <span class="lk">have</span> e : x = 2*p+1 := <span class="lk">by</span> omega
+    rw [e, T_odd, hR, hQ]; rfl
+
+<span class="lc">/-- Persistence step: six even parities pass to all four children. -/</span>
+<span class="lk">theorem</span> <span class="lf">zero_step</span> {s : <span class="lt">Pic</span>} {p q : <span class="lt">Nat</span>} (z : Zero s p q)
+    (x y : <span class="lt">Nat</span>) (hx : x/2 = p) (hy : y/2 = q) : Zero (step s) x y`,
+      never: `<span class="lc">-- Conant.lean lines 265–292</span>
+<span class="lk">theorem</span> <span class="lf">zero_forever</span> {n p q : <span class="lt">Nat</span>} (z : Zero (pic n) p q) :
+    ∀ m x y, x / 2^m = p → y / 2^m = q → Zero (pic (n+m)) x y := <span class="lk">by</span>
+  intro m; induction m <span class="lk">with</span>
+  | zero => intro x y hx hy; simp at hx hy; subst hx; subst hy; exact z
+  | succ m ih =>
+    intro x y hx hy
+    refine zero_step (ih (x/2) (y/2) ?_ ?_) x y rfl rfl
+    · rw [Nat.div_div_eq_div_mul, Nat.mul_comm, ← Nat.pow_succ]; exact hx
+    · rw [Nat.div_div_eq_div_mul, Nat.mul_comm, ← Nat.pow_succ]; exact hy
+
+<span class="lc">/-- Persistence: no line is ever drawn strictly inside a zero-tally cell. -/</span>
+<span class="lk">theorem</span> <span class="lf">never_crossed</span> {n p q : <span class="lt">Nat</span>} (z : Zero (pic n) p q) :
+    ∀ m x y, x / 2^m = p → y / 2^m = q →
+      (x % 2^m ≠ 0 → (pic (n+m)).v x y = false) ∧
+      (y % 2^m ≠ 0 → (pic (n+m)).h x y = false)`,
+      b1b2: `<span class="lc">-- Conant.lean lines 314–337</span>
+<span class="lk">theorem</span> <span class="lf">zero_B1</span> : Zero (pic <span class="ln">3</span>) <span class="ln">5</span> <span class="ln">3</span> := <span class="lk">by</span> unfold Zero; decide +kernel
+<span class="lk">theorem</span> <span class="lf">zero_B2</span> : Zero (pic <span class="ln">3</span>) <span class="ln">6</span> <span class="ln">7</span> := <span class="lk">by</span> unfold Zero; decide +kernel
+
+<span class="lc">/-- B₁ = [5/8, 6/8] × [3/8, 4/8]: never entered by any segment. -/</span>
+<span class="lk">theorem</span> <span class="lf">B1_persists</span> (m x y : <span class="lt">Nat</span>) :
+    (<span class="ln">5</span>*2^m &lt; x → x &lt; <span class="ln">6</span>*2^m → <span class="ln">3</span>*2^m ≤ y → y &lt; <span class="ln">4</span>*2^m → (pic (<span class="ln">3</span>+m)).v x y = false) ∧
+    (<span class="ln">5</span>*2^m ≤ x → x &lt; <span class="ln">6</span>*2^m → <span class="ln">3</span>*2^m &lt; y → y &lt; <span class="ln">4</span>*2^m → (pic (<span class="ln">3</span>+m)).h x y = false)
+
+<span class="lc">/-- B₂ = [6/8, 7/8] × [7/8, 1]: never entered by any segment. -/</span>
+<span class="lk">theorem</span> <span class="lf">B2_persists</span> (m x y : <span class="lt">Nat</span>) :
+    (<span class="ln">6</span>*2^m &lt; x → x &lt; <span class="ln">7</span>*2^m → <span class="ln">7</span>*2^m ≤ y → y &lt; <span class="ln">8</span>*2^m → (pic (<span class="ln">3</span>+m)).v x y = false) ∧
+    (<span class="ln">6</span>*2^m ≤ x → x &lt; <span class="ln">7</span>*2^m → <span class="ln">7</span>*2^m &lt; y → y &lt; <span class="ln">8</span>*2^m → (pic (<span class="ln">3</span>+m)).h x y = false)
+
+<span class="lc">-- #print axioms Conant.B1_persists Conant.B2_persists Conant.Thirds.every_cell_crossed</span>
+<span class="lc">-- => [propext, Quot.sound]</span>`
+    };
+
+    // =========================================================================
+    // 2. APPLICATION STATE & LIVE MODULAR PEN-RULE ENGINE
+    // =========================================================================
+    const state = {
+      b: 2,
+      m: 8,
+      n: 6,
+      showVoids: true,
+      showGlow: true,
+      showFill: true,
+      ef: '00',
+      traj: 'B1',
+      matView: 'f2',
+      op3d: 'XP',
+      markovMode: 'm8',
+      chartMode: 'tower',
+      leanTab: 'zero',
+      orbit: true,
+      yaw: 0.68,
+      pitch: 0.56,
+      dragging: false,
+      lastX: 0,
+      lastY: 0,
+      sim: null,
+      hoverCell: null
+    };
+
+    // Spectral modular color palette (deep indigo, electric violet, amber, cyan, etc.)
+    function modularColor(c, m) {
+      if (c === 0) return 'rgba(5, 6, 14, 0)';
+      const base = [
+        null,
+        '#22d3ee', // 1: luminous cyan
+        '#818cf8', // 2: electric indigo
+        '#a855f7', // 3: electric violet
+        '#f59e0b', // 4: amber gold
+        '#38bdf8', // 5: sky cyan
+        '#c084fc', // 6: orchid violet
+        '#fb923c', // 7: warm amber
+        '#4f46e5', // 8: deep indigo
+        '#e879f9', // 9: neon magenta-violet
+        '#fbbf24', // 10: bright amber
+        '#06b6d4', // 11: deep cyan
+        '#6366f1', // 12: indigo
+        '#d946ef', // 13: fuchsia
+        '#f97316', // 14: orange
+        '#67e8f9'  // 15: ice cyan
+      ];
+      if (m === 2) return '#22d3ee';
+      if (m === 3) return c === 1 ? '#22d3ee' : '#f59e0b';
+      if (m === 4) return [null, '#22d3ee', '#6366f1', '#f59e0b'][c];
+      return base[((c - 1) % 15) + 1];
+    }
+
+    // Exact simulation matching verify_classification.py simulate(b, m, n)
+    function simulateConant(b, m, n) {
+      let N = 1;
+      let V = new Uint8Array([1]);
+      let H = new Uint8Array([1]);
+
+      for (let step = 0; step < n; step++) {
+        const N2 = N * b;
+        const P = new Uint8Array(N * N);
+        // P[p, q] = sum_{k<=q} H[p, k] mod m
+        for (let p = 0; p < N; p++) {
+          let acc = 0;
+          for (let q = 0; q < N; q++) {
+            acc = (acc + H[p * N + q]) % m;
+            P[p * N + q] = acc;
+          }
+        }
+        const V2 = new Uint8Array(N2 * N2);
+        for (let p = 0; p < N; p++) {
+          for (let q = 0; q < N; q++) {
+            const v0 = V[p * N + q];
+            const p0 = P[p * N + q];
+            for (let e = 0; e < b; e++) {
+              const val = (e === 0) ? v0 : p0;
+              const col = p * b + e;
+              for (let f = 0; f < b; f++) {
+                V2[col * N2 + (q * b + f)] = val;
+              }
+            }
+          }
+        }
+        const R2 = new Uint8Array(N2 * N2);
+        // R2[x, y] = sum_{k<=x} V2[k, y] mod m
+        for (let y = 0; y < N2; y++) {
+          let acc = 0;
+          for (let x = 0; x < N2; x++) {
+            acc = (acc + V2[x * N2 + y]) % m;
+            R2[x * N2 + y] = acc;
+          }
+        }
+        const H2 = new Uint8Array(N2 * N2);
+        for (let p = 0; p < N; p++) {
+          for (let q = 0; q < N; q++) {
+            const h0 = H[p * N + q];
+            for (let e = 0; e < b; e++) {
+              const x = p * b + e;
+              for (let f = 0; f < b; f++) {
+                const y = q * b + f;
+                H2[x * N2 + y] = (f === 0) ? h0 : R2[x * N2 + y];
+              }
+            }
+          }
+        }
+        N = N2; V = V2; H = H2;
+      }
+
+      // Compute P, R, XP, YP, X2P, X2Y2P, and Bubble-Immediate mask (P=0 & T_e=0 for all e)
+      const P = new Uint8Array(N * N);
+      const R = new Uint8Array(N * N);
+      for (let p = 0; p < N; p++) {
+        let acc = 0;
+        for (let q = 0; q < N; q++) {
+          acc = (acc + H[p * N + q]) % m;
+          P[p * N + q] = acc;
+        }
+      }
+      for (let q = 0; q < N; q++) {
+        let acc = 0;
+        for (let p = 0; p < N; p++) {
+          acc = (acc + V[p * N + q]) % m;
+          R[p * N + q] = acc;
+        }
+      }
+
+      function strictX(arr, mod) {
+        const out = new Uint8Array(N * N);
+        for (let q = 0; q < N; q++) {
+          let acc = 0;
+          for (let p = 0; p < N; p++) {
+            out[p * N + q] = acc;
+            acc = (acc + arr[p * N + q]) % mod;
+          }
+        }
+        return out;
+      }
+      function strictY(arr, mod) {
+        const out = new Uint8Array(N * N);
+        for (let p = 0; p < N; p++) {
+          let acc = 0;
+          for (let q = 0; q < N; q++) {
+            out[p * N + q] = acc;
+            acc = (acc + arr[p * N + q]) % mod;
+          }
+        }
+        return out;
+      }
+
+      const XP = strictX(P, m);
+      const YP = strictY(P, m);
+      const X2P = strictX(XP, m);
+      const X2YP = strictY(X2P, m);
+      const X2Y2P = strictY(X2YP, m);
+
+      const B = b - 1;
+      const Te0 = new Uint8Array(N * N);
+      const Te1 = new Uint8Array(N * N);
+      const zeroMask = new Uint8Array(N * N);
+      let zeroCount = 0;
+      for (let idx = 0; idx < N * N; idx++) {
+        const t0 = (R[idx] + B * XP[idx]) % m;
+        const t1 = (t0 + P[idx]) % m;
+        Te0[idx] = t0;
+        Te1[idx] = t1;
+        if (P[idx] === 0 && t0 === 0) {
+          zeroMask[idx] = 1;
+          zeroCount++;
+        }
+      }
+
+      return { b, m, n, N, V, H, P, R, XP, YP, X2Y2P, Te0, Te1, zeroMask, zeroCount };
+    }
+
+    // =========================================================================
+    // 3. RENDER HERO MODULAR GASKET CANVAS
+    // =========================================================================
+    function renderGasket() {
+      const sim = state.sim;
+      if (!sim) return;
+      const stage = document.getElementById('fractal-stage');
+      const canvas = document.getElementById('gasket-canvas');
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = stage.getBoundingClientRect();
+      const size = Math.max(300, Math.floor(Math.min(rect.width, rect.height)));
+      canvas.width = size * dpr;
+      canvas.height = size * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      // Deep ambient dark backdrop
+      const grad = ctx.createRadialGradient(size * 0.5, size * 0.45, size * 0.05, size * 0.5, size * 0.5, size * 0.72);
+      grad.addColorStop(0, '#121632');
+      grad.addColorStop(0.65, '#080a18');
+      grad.addColorStop(1, '#04050c');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, size, size);
+
+      const pad = 26;
+      const drawSize = size - 2 * pad;
+      const N = sim.N;
+      const cell = drawSize / N;
+
+      // Subtle background cell shading for zero-color bubble voids (P=0, T_e=0 mod m)
+      if (state.showFill) {
+        for (let p = 0; p < N; p++) {
+          for (let q = 0; q < N; q++) {
+            const idx = p * N + q;
+            const x = pad + p * cell;
+            const y = pad + q * cell;
+            if (sim.zeroMask[idx]) {
+              ctx.fillStyle = 'rgba(3, 4, 10, 0.88)';
+              ctx.fillRect(x, y, cell + 0.4, cell + 0.4);
+              // faint indigo inner void sheen
+              if (cell >= 4) {
+                ctx.strokeStyle = 'rgba(55, 48, 163, 0.22)';
+                ctx.lineWidth = 0.5;
+                ctx.strokeRect(x + 0.5, y + 0.5, cell - 1, cell - 1);
+              }
+            } else {
+              // Subtle modular color aura inside active cells
+              const cVal = (sim.P[idx] + sim.Te0[idx]) % sim.m;
+              if (cVal !== 0) {
+                ctx.fillStyle = modularColor(cVal, sim.m) + '14';
+                ctx.fillRect(x, y, cell, cell);
+              }
+            }
+          }
+        }
+      }
+
+      // Draw faint grid guide
+      ctx.strokeStyle = 'rgba(99, 102, 241, 0.12)';
+      ctx.lineWidth = 0.6;
+      ctx.strokeRect(pad, pad, drawSize, drawSize);
+
+      // Draw modular vertical & horizontal segments grouped by color for crispness + optional glow
+      const lw = Math.max(0.75, Math.min(2.4, drawSize / (N * 2.4)));
+      for (let c = 1; c < sim.m; c++) {
+        const col = modularColor(c, sim.m);
+        ctx.beginPath();
+        for (let p = 0; p < N; p++) {
+          const x = pad + p * cell;
+          for (let q = 0; q < N; q++) {
+            const idx = p * N + q;
+            const y = pad + q * cell;
+            if (sim.V[idx] === c) {
+              ctx.moveTo(x, y);
+              ctx.lineTo(x, y + cell);
+            }
+            if (sim.H[idx] === c) {
+              ctx.moveTo(x, y);
+              ctx.lineTo(x + cell, y);
+            }
+          }
+        }
+        if (state.showGlow) {
+          ctx.save();
+          ctx.shadowColor = col;
+          ctx.shadowBlur = Math.max(3, Math.min(9, 140 / N));
+          ctx.strokeStyle = col;
+          ctx.lineWidth = lw;
+          ctx.stroke();
+          ctx.restore();
+        } else {
+          ctx.strokeStyle = col;
+          ctx.lineWidth = lw;
+          ctx.stroke();
+        }
+      }
+
+      // Outer frame right/bottom closing line
+      ctx.strokeStyle = 'rgba(34, 211, 238, 0.45)';
+      ctx.lineWidth = 1.2;
+      ctx.strokeRect(pad, pad, drawSize, drawSize);
+
+      // Void callout annotations (P = 0, T_e = 0 mod m)
+      if (state.showVoids) {
+        if (sim.b === 2 && sim.m === 2 && sim.n >= 3) {
+          drawVoidCallout(ctx, pad + (5 / 8) * drawSize, pad + (3 / 8) * drawSize, drawSize / 8, drawSize / 8, 'B₁ (5,3)', 'P=0, T_e=0 mod 2');
+          drawVoidCallout(ctx, pad + (6 / 8) * drawSize, pad + (7 / 8) * drawSize, drawSize / 8, drawSize / 8, 'B₂ (6,7)', 'P=0, T_e=0 mod 2');
+        } else if (sim.zeroCount > 0) {
+          // Find largest contiguous square void block in zeroMask to annotate truthfully
+          const best = findLargestZeroSquare(sim.zeroMask, N);
+          if (best && best.side >= 2) {
+            drawVoidCallout(
+              ctx,
+              pad + best.p * cell,
+              pad + best.q * cell,
+              best.side * cell,
+              best.side * cell,
+              `Void ${best.side}×${best.side}`,
+              `P=0, T_e=0 mod ${sim.m}`
+            );
+          }
+        }
+      }
+
+      // Hover cell reticle
+      if (state.hoverCell) {
+        const { p, q } = state.hoverCell;
+        if (p >= 0 && p < N && q >= 0 && q < N) {
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 1.6;
+          ctx.strokeRect(pad + p * cell, pad + q * cell, cell, cell);
+        }
+      }
+
+      // Update HUD
+      document.getElementById('hud-m').textContent = String(sim.m);
+      const pct = ((sim.zeroCount / (N * N)) * 100).toFixed(1);
+      document.getElementById('hud-zero-pct').innerHTML =
+        `Zero-Cell Void Area: <span class="hi">${pct}%</span> (${sim.zeroCount}/${N * N})`;
+      document.getElementById('gasket-stats-meta').textContent = `${N}×${N} cells | Level n=${sim.n}`;
+    }
+
+    function drawVoidCallout(ctx, x, y, w, h, title, eq) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(34, 211, 238, 0.85)';
+      ctx.setLineDash([4, 3]);
+      ctx.lineWidth = 1.3;
+      ctx.strokeRect(x + 1, y + 1, w - 2, h - 2);
+      ctx.setLineDash([]);
+
+      const cx = x + w / 2;
+      const cy = y + h / 2;
+      const boxW = Math.max(108, eq.length * 6.4);
+      const boxH = 30;
+      const bx = Math.max(8, Math.min(ctx.canvas.width / Math.min(window.devicePixelRatio || 1, 2) - boxW - 8, cx - boxW / 2));
+      const by = Math.max(38, cy - boxH / 2);
+
+      ctx.fillStyle = 'rgba(7, 9, 20, 0.86)';
+      ctx.strokeStyle = 'rgba(34, 211, 238, 0.65)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(bx, by, boxW, boxH, 5);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#f59e0b';
+      ctx.font = '600 10px "Google Sans Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(title, bx + boxW / 2, by + 12);
+      ctx.fillStyle = '#22d3ee';
+      ctx.font = '500 9.5px "Google Sans Mono", monospace';
+      ctx.fillText(eq, bx + boxW / 2, by + 24);
+      ctx.restore();
+    }
+
+    function findLargestZeroSquare(mask, N) {
+      const dp = new Int16Array(N * N);
+      let bestSide = 0, bestP = 0, bestQ = 0;
+      for (let p = 0; p < N; p++) {
+        for (let q = 0; q < N; q++) {
+          const idx = p * N + q;
+          if (mask[idx]) {
+            if (p === 0 || q === 0) dp[idx] = 1;
+            else dp[idx] = 1 + Math.min(dp[(p - 1) * N + q], dp[p * N + (q - 1)], dp[(p - 1) * N + (q - 1)]);
+            if (dp[idx] > bestSide) {
+              bestSide = dp[idx];
+              bestP = p - bestSide + 1;
+              bestQ = q - bestSide + 1;
+            }
+          }
+        }
+      }
+      return bestSide > 0 ? { p: bestP, q: bestQ, side: bestSide } : null;
+    }
+
+    function renderColorLegend() {
+      const el = document.getElementById('color-legend');
+      const m = state.m;
+      let html = `<span class="sw-item"><span class="sw-box" style="background:#05060e;border-color:#3730a3"></span>0 (void)</span>`;
+      const maxShow = Math.min(m - 1, 8);
+      for (let c = 1; c <= maxShow; c++) {
+        html += `<span class="sw-item"><span class="sw-box" style="background:${modularColor(c, m)}"></span>${c} mod ${m}</span>`;
+      }
+      if (m - 1 > maxShow) html += `<span class="sw-item">… ${m - 1} mod ${m}</span>`;
+      el.innerHTML = html;
+    }
+
+    // =========================================================================
+    // 4. 3D WIREFRAME PROJECTION OF PREFIX-SUM OPERATORS X & Y
+    // =========================================================================
+    function renderWireframe3D() {
+      const sim = state.sim;
+      if (!sim) return;
+      const stage = document.getElementById('wireframe-stage');
+      const canvas = document.getElementById('wireframe-canvas');
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = stage.getBoundingClientRect();
+      const W = Math.max(260, Math.floor(rect.width));
+      const H = Math.max(240, Math.floor(rect.height));
+      if (canvas.width !== W * dpr || canvas.height !== H * dpr) {
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      ctx.fillStyle = '#070914';
+      ctx.fillRect(0, 0, W, H);
+
+      // Extract active field sampled cleanly to G x G grid (G <= 18)
+      const G = Math.min(sim.N, 16);
+      const stride = Math.max(1, Math.floor(sim.N / G));
+      const field = state.op3d === 'XP' ? sim.XP
+                  : state.op3d === 'YP' ? sim.YP
+                  : state.op3d === 'X2Y2P' ? sim.X2Y2P
+                  : sim.Te0;
+      const denom = Math.max(1, sim.m - 1);
+
+      const cosY = Math.cos(state.yaw), sinY = Math.sin(state.yaw);
+      const cosP = Math.cos(state.pitch), sinP = Math.sin(state.pitch);
+      const scale = Math.min(W, H) * 0.42;
+      const cx = W * 0.5, cy = H * 0.56;
+
+      function proj(u, v, z) {
+        // u, v in [-1, 1], z in [-0.45, 0.55]
+        const x1 = u * cosY - v * sinY;
+        const y1 = u * sinY + v * cosY;
+        const z2 = z * cosP - y1 * sinP;
+        const y2 = z * sinP + y1 * cosP;
+        const persp = 2.6 / (2.6 - y2 * 0.65);
+        return [cx + x1 * scale * persp, cy - z2 * scale * persp, y2];
+      }
+
+      // Draw base z=0 reference frame
+      ctx.strokeStyle = 'rgba(99, 102, 241, 0.25)';
+      ctx.lineWidth = 1;
+      const c0 = proj(-1, -1, -0.35), c1 = proj(1, -1, -0.35), c2 = proj(1, 1, -0.35), c3 = proj(-1, 1, -0.35);
+      ctx.beginPath();
+      ctx.moveTo(c0[0], c0[1]); ctx.lineTo(c1[0], c1[1]); ctx.lineTo(c2[0], c2[1]); ctx.lineTo(c3[0], c3[1]);
+      ctx.closePath();
+      ctx.stroke();
+
+      // Precompute 2D projected vertices
+      const pts = [];
+      const vals = [];
+      for (let i = 0; i < G; i++) {
+        pts[i] = [];
+        vals[i] = [];
+        const u = (i / Math.max(1, G - 1)) * 2 - 1;
+        for (let j = 0; j < G; j++) {
+          const v = (j / Math.max(1, G - 1)) * 2 - 1;
+          const raw = field[(i * stride) * sim.N + (j * stride)];
+          const zn = (raw / denom) * 0.85 - 0.35;
+          pts[i][j] = proj(u, v, zn);
+          vals[i][j] = raw;
+        }
+      }
+
+      // X-direction wireframe fibers (cyan)
+      ctx.lineWidth = 1.05;
+      for (let j = 0; j < G; j++) {
+        ctx.beginPath();
+        for (let i = 0; i < G; i++) {
+          const [px, py] = pts[i][j];
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.strokeStyle = 'rgba(34, 211, 238, 0.52)';
+        ctx.stroke();
+      }
+
+      // Y-direction wireframe fibers (electric violet)
+      for (let i = 0; i < G; i++) {
+        ctx.beginPath();
+        for (let j = 0; j < G; j++) {
+          const [px, py] = pts[i][j];
+          if (j === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.strokeStyle = 'rgba(168, 85, 247, 0.52)';
+        ctx.stroke();
+      }
+
+      // Glowing node highlights (amber for peaks, dark indigo for zeros)
+      for (let i = 0; i < G; i++) {
+        for (let j = 0; j < G; j++) {
+          const [px, py] = pts[i][j];
+          const val = vals[i][j];
+          if (val === 0) {
+            ctx.fillStyle = 'rgba(55, 48, 163, 0.55)';
+            ctx.fillRect(px - 1.2, py - 1.2, 2.4, 2.4);
+          } else {
+            ctx.fillStyle = val >= sim.m / 2 ? '#f59e0b' : '#22d3ee';
+            ctx.beginPath();
+            ctx.arc(px, py, 1.9, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+
+      // Axis labels
+      const axX = proj(1.18, -1, -0.35);
+      const axY = proj(-1, 1.18, -0.35);
+      const axZ = proj(-1, -1, 0.65);
+      ctx.font = '600 10.5px "Google Sans Mono", monospace';
+      ctx.fillStyle = '#22d3ee'; ctx.fillText('p (X)', axX[0] - 12, axX[1]);
+      ctx.fillStyle = '#c084fc'; ctx.fillText('q (Y)', axY[0] - 12, axY[1]);
+      ctx.fillStyle = '#f59e0b'; ctx.fillText('mod ' + sim.m, axZ[0] - 14, axZ[1]);
+    }
+
+    // =========================================================================
+    // 5. MATRICES & (b, m) CLASSIFICATION GRID
+    // =========================================================================
+    function renderF2Matrix() {
+      const mat = M6_F2[state.ef];
+      const labels = ['P', 'R', 'Q', 'W', 'A', 'B'];
+      const el = document.getElementById('matrix-grid-el');
+      let html = `<div class="mat-hdr"></div>` + labels.map(l => `<div class="mat-hdr">${l}</div>`).join('');
+      for (let r = 0; r < 6; r++) {
+        html += `<div class="mat-hdr" style="font-weight:600;color:var(--color-text-secondary)">${labels[r]}'</div>`;
+        for (let c = 0; c < 6; c++) {
+          const v = mat[r][c];
+          html += `<div class="mat-cell ${v ? 'one' : ''}">${v}</div>`;
+        }
+      }
+      el.innerHTML = html;
+    }
+
+    function renderTrajectory() {
+      const tr = TRAJECTORIES[state.traj];
+      const el = document.getElementById('traj-table');
+      let html = `<thead><tr><th>Step (e,f)</th><th>P</th><th>R</th><th>Q</th><th>W</th><th>A</th><th>B</th></tr></thead><tbody>`;
+      tr.steps.forEach((s, idx) => {
+        const isZero = s.vec.every(x => x === 0);
+        html += `<tr class="${isZero ? 'traj-zero' : ''}"><td>${s.ef}</td>` +
+          s.vec.map(v => `<td>${v}</td>`).join('') + `</tr>`;
+      });
+      html += `</tbody>`;
+      el.innerHTML = html;
+    }
+
+    function primeFactors(n) {
+      const pf = [];
+      let x = n;
+      for (let d = 2; d * d <= x; d++) {
+        if (x % d === 0) {
+          pf.push(d);
+          while (x % d === 0) x /= d;
+        }
+      }
+      if (x > 1) pf.push(x);
+      return pf;
+    }
+
+    function classifyBM(b, m) {
+      const pf = primeFactors(m);
+      const allDivideB = pf.every(p => b % p === 0);
+      if (allDivideB) {
+        if (m % 8 === 0 && b % 4 === 2) return { cls: 'cls-exc', tag: 'Ex', label: 'Exceptional (8|m, b≡2 mod 4)' };
+        return { cls: 'cls-full', tag: '1', label: 'Full Bubbles (every prime of m divides b)' };
+      }
+      const anyDivB1 = pf.some(p => (b - 1) % p === 0 && b % p !== 0);
+      if (anyDivB1) return { cls: 'cls-divb1', tag: '0*', label: 'No Bubbles from blank page (ℓ | b−1)' };
+      return { cls: 'cls-none', tag: '0', label: 'No Bubbles (ℓ ∤ b(b−1), Red-Team Target)' };
+    }
+
+    function renderClassificationGrid() {
+      const el = document.getElementById('cls-grid-el');
+      let html = `<div class="mat-hdr">m\\b</div>`;
+      for (let b = 2; b <= 12; b++) html += `<div class="mat-hdr">${b}</div>`;
+      for (let m = 2; m <= 12; m++) {
+        html += `<div class="mat-hdr">${m}</div>`;
+        for (let b = 2; b <= 12; b++) {
+          const info = classifyBM(b, m);
+          const star = (b === 2 && m === 2) ? '★' : (b === 2 && m === 8 ? '17/40' : info.tag);
+          html += `<div class="cls-cell ${info.cls}" title="b=${b}, m=${m}: ${info.label}" onclick="inspectBM(${b},${m},'${info.label}')">${star === '17/40' ? 'EX' : star}</div>`;
+        }
+      }
+      el.innerHTML = html;
+    }
+
+    function inspectBM(b, m, label) {
+      document.getElementById('cls-hover-note').textContent = `(b=${b}, m=${m}) → ${label}`;
+      if ((b === 2 && [2,3,4,8,16].includes(m)) || (b === 3 && [2,3].includes(m))) {
+        selectPreset(b, m);
+      }
+    }
+
+    // =========================================================================
+    // 6. 2-ADIC MARKOV CHAIN & 81-STATE AUTOMATON SVG
+    // =========================================================================
+    function renderMarkovSVG() {
+      const container = document.getElementById('markov-stage');
+      if (state.markovMode === 'm8') {
+        container.innerHTML = `
+        <svg viewBox="0 0 480 290" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee"/>
+            </marker>
+            <marker id="arr-v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#a855f7"/>
+            </marker>
+            <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+            </marker>
+          </defs>
+          <!-- Edges (Exact visit-weighted transition probabilities from N=(I-Q)^-1) -->
+          <path d="M 78 145 L 132 145" stroke="#22d3ee" stroke-width="2.2" fill="none" marker-end="url(#arr-c)"/>
+          <text x="105" y="137" fill="#22d3ee" font-family="Google Sans Mono" font-size="9.5" text-anchor="middle">0.750</text>
+          <path d="M 35 123 C 20 88, 70 88, 56 123" stroke="#818cf8" stroke-width="1.3" fill="none" marker-end="url(#arr-v)"/>
+          <text x="45" y="94" fill="#818cf8" font-family="Google Sans Mono" font-size="9" text-anchor="middle">0.250</text>
+
+          <!-- T_early -> T_even_bias / T_odd_bias -->
+          <path d="M 192 126 Q 222 86, 250 86" stroke="#22d3ee" stroke-width="1.7" fill="none" marker-end="url(#arr-c)"/>
+          <text x="214" y="92" fill="#22d3ee" font-family="Google Sans Mono" font-size="9" text-anchor="middle">0.080</text>
+          <path d="M 192 164 Q 222 204, 250 204" stroke="#a855f7" stroke-width="2.1" fill="none" marker-end="url(#arr-v)"/>
+          <text x="214" y="206" fill="#c084fc" font-family="Google Sans Mono" font-size="9" text-anchor="middle">0.262</text>
+
+          <!-- Coupling between T_even_bias and T_odd_bias -->
+          <path d="M 288 109 Q 272 145, 288 180" stroke="#a855f7" stroke-width="1.5" fill="none" marker-end="url(#arr-v)"/>
+          <text x="266" y="148" fill="#c084fc" font-family="Google Sans Mono" font-size="8.5" text-anchor="end">0.161</text>
+          <path d="M 308 180 Q 324 145, 308 109" stroke="#22d3ee" stroke-width="1.5" fill="none" marker-end="url(#arr-c)"/>
+          <text x="328" y="148" fill="#22d3ee" font-family="Google Sans Mono" font-size="8.5" text-anchor="start">0.125</text>
+
+          <!-- Absorption edges -->
+          <path d="M 346 84 L 382 84" stroke="#22d3ee" stroke-width="2.5" fill="none" marker-end="url(#arr-c)"/>
+          <text x="364" y="75" fill="#22d3ee" font-family="Google Sans Mono" font-size="9" text-anchor="middle">0.0424</text>
+          <path d="M 346 206 L 382 206" stroke="#f59e0b" stroke-width="2.5" fill="none" marker-end="url(#arr-a)"/>
+          <text x="364" y="197" fill="#f59e0b" font-family="Google Sans Mono" font-size="9" text-anchor="middle">0.0423</text>
+
+          <!-- Nodes -->
+          <g class="mk-node" data-asw-segment="markov_m8" onclick="setMkInfo('Start s₀ (1 state): P=R=1, all higher sums 0. Self-loop p=0.250; exits to Early Transient p=0.750. E[settle]=30.74 levels.')">
+            <rect x="14" y="123" width="64" height="44" rx="8" fill="#1b1f3b" stroke="#818cf8" stroke-width="1.6"/>
+            <text x="46" y="141" fill="#e8ecf8" font-family="Google Sans Mono" font-size="10.5" font-weight="600" text-anchor="middle">Start s₀</text>
+            <text x="46" y="156" fill="#94a3b8" font-family="Google Sans Mono" font-size="9" text-anchor="middle">1 state</text>
+          </g>
+
+          <g class="mk-node" onclick="setMkInfo('Early Transient (51 states, depth ≤ 3): self-loop p=0.636, feeds Even-Bias (0.080), Odd-Bias (0.262), and direct Z₁ (0.0053).')">
+            <rect x="132" y="119" width="66" height="52" rx="8" fill="#1e2240" stroke="#a855f7" stroke-width="1.5"/>
+            <text x="165" y="139" fill="#e8ecf8" font-family="Google Sans Mono" font-size="10" font-weight="600" text-anchor="middle">Early T</text>
+            <text x="165" y="153" fill="#c084fc" font-family="Google Sans Mono" font-size="9" text-anchor="middle">51 states</text>
+            <text x="165" y="165" fill="#94a3b8" font-family="Google Sans Mono" font-size="8" text-anchor="middle">loop 0.636</text>
+          </g>
+
+          <g class="mk-node" onclick="setMkInfo('Even-Bias Transient (266 states, P(z=0) ≥ 0.5): self-loop p=0.790; absorbs into Bubble Basin Z₀ at rate 0.0424 (total flux = 0.4250).')">
+            <rect x="250" y="58" width="96" height="50" rx="8" fill="#12273c" stroke="#22d3ee" stroke-width="1.5"/>
+            <text x="298" y="77" fill="#e8ecf8" font-family="Google Sans Mono" font-size="9.5" font-weight="600" text-anchor="middle">Even-Bias T</text>
+            <text x="298" y="91" fill="#22d3ee" font-family="Google Sans Mono" font-size="9" text-anchor="middle">266 states</text>
+            <text x="298" y="102" fill="#94a3b8" font-family="Google Sans Mono" font-size="8" text-anchor="middle">loop 0.790</text>
+          </g>
+
+          <g class="mk-node" onclick="setMkInfo('Odd-Bias Transient (406 states, P(z=0) < 0.5): self-loop p=0.744; absorbs into Never-Blank Basin Z₁ at rate 0.0423 (flux 0.5409 + 0.0341 = 0.5750).')">
+            <rect x="250" y="180" width="96" height="50" rx="8" fill="#2c1c2e" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="298" y="199" fill="#e8ecf8" font-family="Google Sans Mono" font-size="9.5" font-weight="600" text-anchor="middle">Odd-Bias T</text>
+            <text x="298" y="213" fill="#f59e0b" font-family="Google Sans Mono" font-size="9" text-anchor="middle">406 states</text>
+            <text x="298" y="224" fill="#94a3b8" font-family="Google Sans Mono" font-size="8" text-anchor="middle">loop 0.744</text>
+          </g>
+
+          <!-- Absorbing Z0: 17/40 -->
+          <g class="mk-node" data-asw-segment="b2_m8" onclick="setMkInfo('Absorbing Settled z=0 (X²Y²P ≡ 0 mod 2): Bubble Basin! Exact absorption probability = 17/40 = 0.425 (verified mod 2⁶¹−1 and 10⁹+7).')">
+            <rect x="382" y="48" width="88" height="72" rx="10" fill="#062835" stroke="#22d3ee" stroke-width="2.2"/>
+            <text x="426" y="68" fill="#67e8f9" font-family="Google Sans Mono" font-size="10" font-weight="700" text-anchor="middle">Bubble Z₀</text>
+            <text x="426" y="84" fill="#ffffff" font-family="Google Sans Mono" font-size="12" font-weight="700" text-anchor="middle">17 / 40</text>
+            <text x="426" y="99" fill="#22d3ee" font-family="Google Sans Mono" font-size="9.5" text-anchor="middle">0.425 exact</text>
+            <text x="426" y="112" fill="#94a3b8" font-family="Google Sans Mono" font-size="8" text-anchor="middle">z = 0 mod 2</text>
+          </g>
+
+          <!-- Absorbing Z1: 23/40 -->
+          <g class="mk-node" onclick="setMkInfo('Absorbing Settled z=1 (X²Y²P ≡ 1 mod 2): Never-Blank Basin! Exact absorption probability = 23/40 = 0.575. No descendant ever forms a bubble.')">
+            <rect x="382" y="170" width="88" height="72" rx="10" fill="#321d09" stroke="#f59e0b" stroke-width="2.2"/>
+            <text x="426" y="190" fill="#fcd34d" font-family="Google Sans Mono" font-size="10" font-weight="700" text-anchor="middle">Active Z₁</text>
+            <text x="426" y="206" fill="#ffffff" font-family="Google Sans Mono" font-size="12" font-weight="700" text-anchor="middle">23 / 40</text>
+            <text x="426" y="221" fill="#f59e0b" font-family="Google Sans Mono" font-size="9.5" text-anchor="middle">0.575 exact</text>
+            <text x="426" y="234" fill="#94a3b8" font-family="Google Sans Mono" font-size="8" text-anchor="middle">z = 1 mod 2</text>
+          </g>
+
+          <text x="240" y="274" fill="#8188a6" font-family="Google Sans Mono" font-size="9.5" text-anchor="middle">726 mod-2 states = 724 transient + 2 absorbing | E[settle] = 30.74 levels</text>
+        </svg>`;
+      } else {
+        container.innerHTML = `
+        <svg viewBox="0 0 480 290" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arr-c2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee"/>
+            </marker>
+            <marker id="arr-v2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#a855f7"/>
+            </marker>
+          </defs>
+          <path d="M 102 140 L 166 140" stroke="#a855f7" stroke-width="2.2" fill="none" marker-end="url(#arr-v2)"/>
+          <text x="134" y="131" fill="#c084fc" font-family="Google Sans Mono" font-size="9.5" text-anchor="middle">(e,f)∈{0,1}²</text>
+
+          <path d="M 218 90 C 195 45, 285 45, 262 90" stroke="#a855f7" stroke-width="2" fill="none" marker-end="url(#arr-v2)"/>
+          <text x="240" y="48" fill="#c084fc" font-family="Google Sans Mono" font-size="10" text-anchor="middle">Perron λ = 3.849377 (of 4)</text>
+
+          <path d="M 306 140 L 364 140" stroke="#22d3ee" stroke-width="2.4" fill="none" marker-end="url(#arr-c2)"/>
+          <text x="335" y="130" fill="#22d3ee" font-family="Google Sans Mono" font-size="9.5" text-anchor="middle">≤ 3 levels</text>
+
+          <path d="M 398 95 C 385 55, 445 55, 432 95" stroke="#22d3ee" stroke-width="1.8" fill="none" marker-end="url(#arr-c2)"/>
+          <text x="415" y="57" fill="#22d3ee" font-family="Google Sans Mono" font-size="9.5" text-anchor="middle">all 4 children</text>
+
+          <g class="mk-node" onclick="setMkInfo('Start cell (1,1,1,1,1,1,1,1) at level 0: all 8 bits (v,h,P,R,Q,W,A,B) equal 1.')">
+            <rect x="18" y="114" width="84" height="52" rx="8" fill="#1b1f3b" stroke="#818cf8" stroke-width="1.8"/>
+            <text x="60" y="136" fill="#e8ecf8" font-family="Google Sans Mono" font-size="10.5" font-weight="600" text-anchor="middle">Frame (0,0)</text>
+            <text x="60" y="152" fill="#94a3b8" font-family="Google Sans Mono" font-size="9" text-anchor="middle">all bits = 1</text>
+          </g>
+
+          <g class="mk-node" data-asw-segment="automaton_81" onclick="setMkInfo('77 Non-Bubble SCC (b=2, m=2): strongly connected; spectral radius λ=3.849377 root of y⁷−5y⁶+20y⁴−8y³−16y²+16y−16; Hausdorff dim = log₂(λ) = 1.944625.')">
+            <rect x="166" y="92" width="140" height="96" rx="12" fill="#231942" stroke="#a855f7" stroke-width="2.2"/>
+            <text x="236" y="118" fill="#e9d5ff" font-family="Google Sans Mono" font-size="11" font-weight="700" text-anchor="middle">77 Non-Bubble SCC</text>
+            <text x="236" y="138" fill="#ffffff" font-family="Google Sans Mono" font-size="11" text-anchor="middle">dim_H = 1.944625</text>
+            <text x="236" y="156" fill="#f59e0b" font-family="Google Sans Mono" font-size="9.5" text-anchor="middle">crossed within ≤ 2 lv</text>
+            <text x="236" y="173" fill="#94a3b8" font-family="Google Sans Mono" font-size="8.5" text-anchor="middle">residual ≤ (63/64)^⌊n/3⌋</text>
+          </g>
+
+          <g class="mk-node" data-asw-segment="b2_m2" onclick="setMkInfo('4 Absorbing Bubble States (tally = 000000, differing only in old boundary bits v,h): total asymptotic bubble area = 1.000; B₁=(5,3) & B₂=(6,7) enter at level 3.')">
+            <rect x="364" y="96" width="102" height="88" rx="12" fill="#062835" stroke="#22d3ee" stroke-width="2.2"/>
+            <text x="415" y="120" fill="#67e8f9" font-family="Google Sans Mono" font-size="10.5" font-weight="700" text-anchor="middle">4 Bubble States</text>
+            <text x="415" y="139" fill="#ffffff" font-family="Google Sans Mono" font-size="11.5" font-weight="700" text-anchor="middle">Area → 1.000</text>
+            <text x="415" y="157" fill="#22d3ee" font-family="Google Sans Mono" font-size="9" text-anchor="middle">Zero(P,R,Q,W,A,B)</text>
+            <text x="415" y="172" fill="#94a3b8" font-family="Google Sans Mono" font-size="8.5" text-anchor="middle">B₁, B₂ at n=3</text>
+          </g>
+
+          <text x="240" y="256" fill="#8188a6" font-family="Google Sans Mono" font-size="9.5" text-anchor="middle">q(y) = y⁷ − 5y⁶ + 20y⁴ − 8y³ − 16y² + 16y − 16 | −p(x)p(−x) = q(x²)</text>
+        </svg>`;
+      }
+    }
+
+    function setMkInfo(msg) {
+      document.getElementById('mk-info').textContent = msg;
+    }
+
+    // =========================================================================
+    // 7. PLOTLY CHART: BUBBLE SHARE ACROSS m=2^k & LEVEL CONVERGENCE
+    // =========================================================================
+    function getCswTheme() {
+      const probe = document.createElement('span');
+      probe.style.display = 'none';
+      document.documentElement.appendChild(probe);
+      const v = (name) => {
+        probe.style.color = `var(${name})`;
+        return getComputedStyle(probe).color;
+      };
+      try {
+        return {
+          surface: v('--color-surface'),
+          textPrimary: v('--color-text-primary'),
+          textSecondary: v('--color-text-secondary'),
+          textMuted: v('--color-text-muted'),
+          primary: v('--color-primary'),
+          border: v('--color-border'),
+          borderSubtle: v('--color-border-subtle'),
+          outline: v('--color-outline')
+        };
+      } finally {
+        probe.remove();
+      }
+    }
+
+    function renderBubbleChart() {
+      const t = getCswTheme();
+      const baseLayout = {
+        font: { family: '"Google Sans", Roboto, sans-serif', color: t.textPrimary, size: 11.5 },
+        paper_bgcolor: 'rgba(0,0,0,0)',
+        plot_bgcolor: 'rgba(0,0,0,0)',
+        margin: { t: 28, r: 18, b: 44, l: 52 },
+        autosize: true,
+        hoverlabel: { bgcolor: t.surface, bordercolor: t.border, font: { color: t.textPrimary, size: 11.5 } },
+        xaxis: {
+          automargin: true,
+          gridcolor: t.borderSubtle,
+          zerolinecolor: t.border,
+          tickfont: { family: '"Google Sans Mono", monospace', size: 10.5, color: t.textMuted },
+          title: { font: { size: 11.5, color: t.textSecondary } }
+        },
+        yaxis: {
+          automargin: true,
+          gridcolor: t.borderSubtle,
+          zerolinecolor: t.border,
+          tickfont: { family: '"Google Sans Mono", monospace', size: 10.5, color: t.textMuted },
+          title: { font: { size: 11.5, color: t.textSecondary } }
+        }
+      };
+
+      const config = {
+        responsive: true,
+        displayModeBar: 'hover',
+        displaylogo: false,
+        toImageButtonOptions: { format: 'png', scale: 2 }
+      };
+
+      if (state.chartMode === 'tower') {
+        document.getElementById('chart-title').textContent = 'Bubble Share Across 2-Adic Tower (b = 2, m = 2ᵏ)';
+        const trace = {
+          type: 'bar',
+          x: ['m = 2', 'm = 4', 'm = 8', 'm = 16'],
+          y: [1.0, 1.0, 0.425, 0.213879],
+          customdata: ['b2_m2', 'b2_m4', 'b2_m8', 'b2_m16'],
+          text: ['1.000', '1.000', '17/40 (0.425)', '0.2139'],
+          textposition: 'outside',
+          textfont: { family: '"Google Sans Mono", monospace', size: 11, color: t.textPrimary },
+          marker: {
+            color: ['#22d3ee', '#818cf8', '#f59e0b', '#a855f7'],
+            line: { color: t.border, width: 1 }
+          },
+          hovertemplate: '<b>b=2, %{x}</b><br>Asymptotic Bubble Share: %{y:.6f}<extra></extra>'
+        };
+        const layout = {
+          ...baseLayout,
+          showlegend: false,
+          xaxis: { ...baseLayout.xaxis, title: { text: 'Modulus m = 2ᵏ (b = 2)', font: { size: 11.5, color: t.textSecondary } } },
+          yaxis: { ...baseLayout.yaxis, range: [0, 1.18], title: { text: 'Bubble Area Share (fraction of unit square)', font: { size: 11.5, color: t.textSecondary } } },
+          shapes: [{
+            type: 'line', x0: -0.5, x1: 3.5, y0: 0.425, y1: 0.425,
+            line: { color: '#f59e0b', width: 1.5, dash: 'dash' }
+          }],
+          annotations: [{
+            x: 2.55, y: 0.465, text: 'Upper bound ≤ 17/40 (0.425) for all 8 | m',
+            showarrow: false, font: { family: '"Google Sans Mono", monospace', size: 10, color: '#f59e0b' }
+          }]
+        };
+        Plotly.newPlot('bubble-share-chart', [trace], layout, config);
+      } else {
+        document.getElementById('chart-title').textContent = 'Exact Markov Basin Convergence vs. Level n';
+        const trZ0 = {
+          type: 'scatter', mode: 'lines+markers',
+          name: 'm=8 Settled z=0 (→ 17/40)',
+          x: M8_CURVE.map(r => r[0]),
+          y: M8_CURVE.map(r => r[1]),
+          line: { color: '#22d3ee', width: 2.4 },
+          marker: { size: 5.5 }
+        };
+        const trZ1 = {
+          type: 'scatter', mode: 'lines+markers',
+          name: 'm=8 Settled z=1 (→ 23/40)',
+          x: M8_CURVE.map(r => r[0]),
+          y: M8_CURVE.map(r => r[2]),
+          line: { color: '#f59e0b', width: 2.2 },
+          marker: { size: 5.5 }
+        };
+        const trM2 = {
+          type: 'scatter', mode: 'lines+markers',
+          name: 'm=2 Bubble Area (→ 1.0)',
+          x: B2M2_CURVE.map(r => r[0]),
+          y: B2M2_CURVE.map(r => r[1]),
+          line: { color: '#a855f7', width: 2.2, dash: 'dot' },
+          marker: { size: 5 }
+        };
+        const layout = {
+          ...baseLayout,
+          legend: { orientation: 'h', y: 1.13, x: 0, font: { size: 10.5 } },
+          xaxis: { ...baseLayout.xaxis, title: { text: 'Subdivision Level n', font: { size: 11.5, color: t.textSecondary } } },
+          yaxis: { ...baseLayout.yaxis, range: [0, 0.65], title: { text: 'Area Fraction (unit square)', font: { size: 11.5, color: t.textSecondary } } },
+          shapes: [{
+            type: 'line', x0: 0, x1: 40, y0: 0.425, y1: 0.425,
+            line: { color: '#22d3ee', width: 1.2, dash: 'dash' }
+          }]
+        };
+        Plotly.newPlot('bubble-share-chart', [trZ0, trZ1, trM2], layout, config);
+      }
+    }
+
+    // =========================================================================
+    // 8. INTERACTIVE CONTROLS & EVENT HANDLERS
+    // =========================================================================
+    function selectPreset(b, m) {
+      state.b = b;
+      state.m = m;
+      const slider = document.getElementById('level-slider');
+      if (b === 3) {
+        slider.min = 1; slider.max = 4;
+        if (state.n > 4) state.n = 4;
+      } else {
+        slider.min = 2; slider.max = 7;
+        if (state.n > 7) state.n = 6;
+        if (state.n < 4) state.n = 5;
+      }
+      slider.value = state.n;
+      document.getElementById('level-val').textContent = String(state.n);
+
+      document.querySelectorAll('#preset-bar .chip').forEach(btn => {
+        btn.classList.toggle('selected', btn.dataset.bm === `${b},${m}`);
+      });
+
+      const info = classifyBM(b, m);
+      const extra = (b === 2 && m === 8) ? '17/40 Exceptional' : (b === 2 && m === 2) ? 'Classic Conant' : info.label;
+      document.getElementById('gasket-title').textContent = `Modular Conant's Gasket — b = ${b}, m = ${m} (${extra})`;
+
+      recomputeAll();
+      window.aswSegments?.select([`b${b}_m${m}`]);
+    }
+
+    function onLevelChange(val) {
+      state.n = Number(val);
+      document.getElementById('level-val').textContent = String(state.n);
+      recomputeAll();
+    }
+
+    function toggleOpt(key) {
+      if (key === 'voids') state.showVoids = !state.showVoids;
+      if (key === 'glow') state.showGlow = !state.showGlow;
+      if (key === 'fill') state.showFill = !state.showFill;
+      document.getElementById('btn-' + key).classList.toggle('active');
+      renderGasket();
+    }
+
+    function setMatrixView(v) {
+      state.matView = v;
+      document.getElementById('btn-mat-f2').classList.toggle('selected', v === 'f2');
+      document.getElementById('btn-mat-cls').classList.toggle('selected', v === 'cls');
+      document.getElementById('view-mat-f2').style.display = v === 'f2' ? '' : 'none';
+      document.getElementById('view-mat-cls').style.display = v === 'cls' ? '' : 'none';
+    }
+
+    function setEF(ef) {
+      state.ef = ef;
+      ['00','01','10','11'].forEach(k => document.getElementById('ef-' + k).classList.toggle('selected', k === ef));
+      renderF2Matrix();
+    }
+
+    function setTraj(t) {
+      state.traj = t;
+      document.getElementById('traj-b1').classList.toggle('selected', t === 'B1');
+      document.getElementById('traj-b2').classList.toggle('selected', t === 'B2');
+      renderTrajectory();
+    }
+
+    function setOp(op) {
+      state.op3d = op;
+      ['XP','YP','X2Y2P','Te'].forEach(k => document.getElementById('op-' + k).classList.toggle('selected', k === op));
+      const eqMap = {
+        XP: '(X·P)(p,q) = Σ<sub>l&lt;p</sub> P(l,q) mod m',
+        YP: '(Y·P)(p,q) = Σ<sub>k&lt;q</sub> P(p,k) mod m',
+        X2Y2P: 'z = (X²Y²P)(p,q) mod m  [surviving 2-adic invariant]',
+        Te: 'T₀(p,q) = R + (b−1)·X·P mod m'
+      };
+      document.getElementById('wf-hud-eq').innerHTML = eqMap[op];
+      renderWireframe3D();
+    }
+
+    function toggleOrbit() {
+      state.orbit = !state.orbit;
+      document.getElementById('btn-orbit').classList.toggle('active', state.orbit);
+    }
+
+    function setMarkovMode(mode) {
+      state.markovMode = mode;
+      document.getElementById('mk-m8').classList.toggle('selected', mode === 'm8');
+      document.getElementById('mk-f2').classList.toggle('selected', mode === 'f2');
+      renderMarkovSVG();
+    }
+
+    function setChartMode(mode) {
+      state.chartMode = mode;
+      document.getElementById('ch-tower').classList.toggle('selected', mode === 'tower');
+      document.getElementById('ch-conv').classList.toggle('selected', mode === 'conv');
+      renderBubbleChart();
+    }
+
+    function setLeanTab(tab) {
+      state.leanTab = tab;
+      ['zero','never','b1b2'].forEach(k => document.getElementById('ln-' + k).classList.toggle('selected', k === tab));
+      document.getElementById('lean-code-el').innerHTML = LEAN_SNIPPETS[tab];
+    }
+
+    function renderRegimeTable() {
+      const tbody = document.getElementById('regime-tbody');
+      tbody.innerHTML = REGIME_ROWS.map(r => `
+        <tr data-asw-segment="${r.id}" onclick="if([2,3].includes(${r.b}) && [2,3,4,8,16].includes(${r.m})) selectPreset(${r.b},${r.m})">
+          <td><strong>(${r.b}, ${r.m})</strong></td>
+          <td class="prose">${r.regime}</td>
+          <td>${r.states}</td>
+          <td style="color:var(--color-primary);font-weight:600">${r.share}</td>
+          <td>${r.dim}</td>
+          <td class="prose">${r.status}</td>
+        </tr>`).join('');
+    }
+
+    function recomputeAll() {
+      state.sim = simulateConant(state.b, state.m, state.n);
+      renderColorLegend();
+      renderGasket();
+      renderWireframe3D();
+    }
+
+    // =========================================================================
+    // 9. BOOTSTRAP & ANIMATION / INTERACTION BINDINGS
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderF2Matrix();
+      renderTrajectory();
+      renderClassificationGrid();
+      renderMarkovSVG();
+      renderRegimeTable();
+      setLeanTab('zero');
+      recomputeAll();
+      renderBubbleChart();
+
+      // Canvas hover inspector for live cell (p, q)
+      const gCanvas = document.getElementById('gasket-canvas');
+      gCanvas.addEventListener('mousemove', (e) => {
+        const sim = state.sim;
+        if (!sim) return;
+        const rect = gCanvas.getBoundingClientRect();
+        const pad = 26;
+        const drawSize = rect.width - 2 * pad;
+        const mx = e.clientX - rect.left - pad;
+        const my = e.clientY - rect.top - pad;
+        const p = Math.floor((mx / drawSize) * sim.N);
+        const q = Math.floor((my / drawSize) * sim.N);
+        if (p >= 0 && p < sim.N && q >= 0 && q < sim.N) {
+          state.hoverCell = { p, q };
+          const idx = p * sim.N + q;
+          const isZero = sim.zeroMask[idx] === 1;
+          document.getElementById('insp-pq').textContent = `(${p}, ${q}) ${isZero ? '[VOID]' : '[ACT]'}`;
+          document.getElementById('insp-vh').textContent = `v=${sim.V[idx]}, h=${sim.H[idx]}`;
+          document.getElementById('insp-prt').textContent = `P=${sim.P[idx]}, R=${sim.R[idx]}, T₀=${sim.Te0[idx]}, T₁=${sim.Te1[idx]}`;
+          document.getElementById('insp-xyz').textContent = `XP=${sim.XP[idx]}, YP=${sim.YP[idx]}, z=${sim.X2Y2P[idx] % 2}`;
+          renderGasket();
+        }
+      });
+      gCanvas.addEventListener('mouseleave', () => {
+        state.hoverCell = null;
+        renderGasket();
+      });
+
+      // 3D Wireframe drag-to-orbit
+      const wfStage = document.getElementById('wireframe-stage');
+      wfStage.addEventListener('mousedown', (e) => {
+        state.dragging = true;
+        state.orbit = false;
+        document.getElementById('btn-orbit').classList.remove('active');
+        state.lastX = e.clientX; state.lastY = e.clientY;
+      });
+      window.addEventListener('mouseup', () => { state.dragging = false; });
+      window.addEventListener('mousemove', (e) => {
+        if (!state.dragging) return;
+        const dx = e.clientX - state.lastX;
+        const dy = e.clientY - state.lastY;
+        state.lastX = e.clientX; state.lastY = e.clientY;
+        state.yaw += dx * 0.01;
+        state.pitch = Math.max(0.15, Math.min(1.35, state.pitch + dy * 0.01));
+        renderWireframe3D();
+      });
+
+      // Smooth gentle auto-orbit loop
+      function tick() {
+        if (state.orbit && !state.dragging) {
+          state.yaw += 0.0055;
+          renderWireframe3D();
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+
+      // Workbench Light/Dark theme live sync
+      window.addEventListener('asw:theme_change', () => {
+        renderBubbleChart();
+      });
+
+      // Resize observer
+      window.addEventListener('resize', () => {
+        renderGasket();
+        renderWireframe3D();
+      });
+
+      // Segment control bridge
+      window.aswSegments?.onControl(({ action, ids }) => {
+        if (action === 'reset') { selectPreset(2, 8); return true; }
+        if (ids && ids.length) {
+          const m = ids[0].match(/^b(\d+)_m(\d+)$/);
+          if (m) { selectPreset(Number(m[1]), Number(m[2])); return true; }
+        }
+        return false;
+      });
+    });
+  </script>
+</body>
+</html>

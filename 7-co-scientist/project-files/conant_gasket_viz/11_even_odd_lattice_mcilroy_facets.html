@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Even/Odd Conant Lattice Duality, Boundary Barcode &amp; McIlroy Facet-Lineage Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Google+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+window.onerror = function(msg, src, line) {
+  var b = document.getElementById('err-banner');
+  if (!b) { b = document.createElement('div'); b.id = 'err-banner'; b.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:9999;padding:10px 14px;background:#b3261e;color:#fff;font:13px/1.4 monospace;'; document.body && document.body.prepend(b); }
+  b.textContent = 'Runtime error: ' + msg + ' (line ' + line + ')';
+  return false;
+};
+</script>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f8f9fb, #0e1015);
+  --surface: light-dark(#ffffff, #151821);
+  --surface-2: light-dark(#f1f3f8, #1c202c);
+  --border: light-dark(#dde1ea, #2a3040);
+  --text: light-dark(#181c24, #eceff6);
+  --muted: light-dark(#5a6375, #9aa4b8);
+  --accent: light-dark(#6750a4, #b69df8);
+  --accent-soft: light-dark(rgba(103,80,164,0.12), rgba(182,157,248,0.16));
+  --amber: light-dark(#c77700, #f6b73c);
+  --cyan: light-dark(#007b8f, #4ad8eb);
+  --emerald: light-dark(#1b7f4c, #4fd18b);
+  --rose: light-dark(#b3261e, #f28b82);
+  --mono: 'Google Sans Mono', ui-monospace, monospace;
+  --sans: 'Google Sans', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 20px 24px 28px; font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.45; }
+.header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+.header h1 { margin: 0; font-size: 21px; font-weight: 600; }
+.header p { margin: 4px 0 0; font-size: 13px; color: var(--muted); max-width: 860px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; cursor: pointer; }
+.kpi:hover { border-color: var(--accent); }
+.kpi-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.kpi-val { font-family: var(--mono); font-size: 19px; font-weight: 600; margin: 4px 0 2px; }
+.kpi-sub { font-size: 12px; color: var(--muted); }
+.grid-2 { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 16px; margin-bottom: 16px; }
+@media (max-width: 1000px) { .grid-2 { grid-template-columns: 1fr; } }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; }
+.card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+.card-title { margin: 0; font-size: 15px; font-weight: 600; }
+.card-sub { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+.controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.btn { font-family: var(--sans); font-size: 12px; font-weight: 500; padding: 5px 10px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; }
+.btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+canvas { width: 100%; border-radius: 8px; border: 1px solid var(--border); display: block; image-rendering: pixelated; }
+canvas#cv-lat { max-width: 480px; aspect-ratio: 1 / 1; margin: 0 auto; }
+canvas#cv-bar { height: 76px; margin-top: 6px; }
+.plot-box { width: 100%; height: 270px; }
+.statbar { margin-top: 10px; padding: 9px 12px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border); font-family: var(--mono); font-size: 11.5px; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th, td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+td.num { font-family: var(--mono); text-align: right; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: var(--surface-2); }
+tbody tr.sel { background: var(--accent-soft); }
+</style>
+<script type="application/json" id="asw-segments">{"version":1,"segments":[{"id":"L4","label":"Level 4 (G8, 16x16): 91 even regions, 169 next-odd, 7 bottom facets","kind":"lattice_stage","data_ref":{"path":"conant_gasket_viz/data/lattice_boundary_facets.csv","match":{"level_id":"L4"}}},{"id":"L5","label":"Level 5 (G10, 32x32): 325 even regions, 618 next-odd, 12 bottom facets","kind":"lattice_stage","data_ref":{"path":"conant_gasket_viz/data/lattice_boundary_facets.csv","match":{"level_id":"L5"}}},{"id":"L6","label":"Level 6 (G12, 64x64): 1,201 even regions, 2,319 next-odd, 23 bottom facets","kind":"lattice_stage","data_ref":{"path":"conant_gasket_viz/data/lattice_boundary_facets.csv","match":{"level_id":"L6"}}},{"id":"L7","label":"Level 7 (G14, 128x128): 4,527 even regions, 8,804 next-odd, 44 bottom facets","kind":"lattice_stage","data_ref":{"path":"conant_gasket_viz/data/lattice_boundary_facets.csv","match":{"level_id":"L7"}}},{"id":"L8","label":"Level 8 (G16, 256x256): 17,227 even regions, 33,649 next-odd, 87 bottom facets","kind":"lattice_stage","data_ref":{"path":"conant_gasket_viz/data/lattice_boundary_facets.csv","match":{"level_id":"L8"}}},{"id":"bottom_law","label":"Exact bottom-edge width law 2^k+1 with alternating multiplicities 1,2,1,2...","kind":"finding","data":{"level_10_total_facets":343,"width_dist_L10":{"1":330,"2":1,"3":2,"5":1,"9":2,"17":1,"33":2,"65":1,"129":2,"257":1},"right_edge_L8_heights":{"1":82,"3":1,"9":1,"33":1,"129":1}}}]}</script>
+</head>
+<body>
+<div class="header">
+  <div>
+    <h1>Even/Odd Conant Lattice Duality, Boundary Barcode &amp; McIlroy Facet-Lineage Atlas</h1>
+    <p>Bridging Conant's unit-square Gasket G<sub>n</sub> to Sloane's nested Even &amp; Odd Conant Lattices on &Zopf;<sub>&ge;0</sub>&sup2; (<em>notes-on-the-conant-gasket.txt</em>), unveiling the exact 2<sup>k</sup>+1 bottom-edge barcode law and corner-count region identity &Sigma; v&middot;h = a(2n).</p>
+  </div>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi" data-asw-segment="L6" onclick="setLevel(6)">
+    <div class="kpi-label">Exact Nesting G<sub>2n</sub> &sub; G<sub>2n+2</sub></div>
+    <div class="kpi-val">100% Exact Corner</div>
+    <div class="kpi-sub">Every G<sub>2k</sub> sits verbatim in the top-left 2<sup>k</sup>&times;2<sup>k</sup> of G<sub>2k+2</sub></div>
+  </div>
+  <div class="kpi" data-asw-segment="L8" onclick="setLevel(8)">
+    <div class="kpi-label">Even vs. Odd Lattice (L8)</div>
+    <div class="kpi-val">17,227 &rarr; 33,649</div>
+    <div class="kpi-sub">Exact corner identity &Sigma; v(p,q)&middot;h(p,q) = A328078(2n)</div>
+  </div>
+  <div class="kpi" data-asw-segment="bottom_law" onclick="setEdge('bottom')">
+    <div class="kpi-label">Bottom-Edge Width Law (L10)</div>
+    <div class="kpi-val">w = 2<sup>k</sup> + 1</div>
+    <div class="kpi-sub">Multiplicities strictly alternate 1, 2, 1, 2, 1, 2, 1, 2, 1!</div>
+  </div>
+  <div class="kpi" data-asw-segment="L7" onclick="setEdge('right')">
+    <div class="kpi-label">Right-Edge Height Law (L8)</div>
+    <div class="kpi-val">h = 2<sup>2k+1</sup> + 1</div>
+    <div class="kpi-sub">Heights {3, 9, 33, 129} each occur with multiplicity 1</div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Sloane's Nested Conant Lattice &amp; Corner Vertices (v&middot;h = 1)</h2>
+        <div class="card-sub">Colored nesting boxes show G<sub>0</sub> &sub; G<sub>2</sub> &sub; G<sub>4</sub> &sub; &cdots; &sub; G<sub>2n</sub> embedded in &Zopf;<sub>&ge;0</sub>&sup2;</div>
+      </div>
+      <div class="controls">
+        <button class="btn" id="lv-4" onclick="setLevel(4)">L4 (G8)</button>
+        <button class="btn active" id="lv-5" onclick="setLevel(5)">L5 (G10)</button>
+        <button class="btn" id="lv-6" onclick="setLevel(6)">L6 (G12)</button>
+        <button class="btn" id="lv-7" onclick="setLevel(7)">L7 (G14)</button>
+        <button class="btn" id="tog-odd" onclick="toggleOdd()">Show Odd G<sub>2n+1</sub></button>
+        <button class="btn active" id="tog-vh" onclick="toggleVH()">v&middot;h Corners</button>
+      </div>
+    </div>
+    <canvas id="cv-lat" width="448" height="448"></canvas>
+    <div class="statbar" id="lat-stat">Loading lattice...</div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">1D Boundary Barcode &amp; Exact Width Distribution</h2>
+        <div class="card-sub">Addressing Conant's G4G16 remark &amp; Sigrist's bottom-edge-sizes pattern</div>
+      </div>
+      <div class="controls">
+        <button class="btn active" id="ed-bot" onclick="setEdge('bottom')">Bottom Edge (y=1)</button>
+        <button class="btn" id="ed-rgt" onclick="setEdge('right')">Right Edge (x=1)</button>
+      </div>
+    </div>
+    <canvas id="cv-bar" width="520" height="76"></canvas>
+    <div id="plot-bar" class="plot-box"></div>
+    <div class="statbar" id="bar-stat">Loading barcode...</div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head">
+    <div>
+      <h2 class="card-title">Even/Odd Lattice &amp; Boundary Facet Growth Table (L0&ndash;L8)</h2>
+      <div class="card-sub">Click any level to sync the nested lattice view and bind its verified CSV row</div>
+    </div>
+  </div>
+  <table>
+    <thead>
+      <tr><th>Level</th><th>OEIS Stage</th><th style="text-align:right">Grid Side</th><th style="text-align:right">Even Regions (&Sigma;v&middot;h)</th><th style="text-align:right">Next Odd G<sub>2n+1</sub></th><th style="text-align:right">Bottom Facets</th><th style="text-align:right">Max Bottom Width</th><th style="text-align:right">Right Facets</th><th style="text-align:right">Max Right Height</th></tr>
+    </thead>
+    <tbody id="lat-tbody"></tbody>
+  </table>
+</div>
+
+<script>
+function sim2(n) {
+  let N = 1, v = new Uint8Array([1]), h = new Uint8Array([1]);
+  for (let s = 0; s < n; s++) {
+    const N2 = N * 2;
+    const P = new Uint8Array(N * N);
+    for (let p = 0; p < N; p++) { let a = 0; for (let q = 0; q < N; q++) { a ^= h[q*N+p]; P[q*N+p] = a; } }
+    const vM = new Uint8Array(N * N2), hM = new Uint8Array(N * N2);
+    for (let q = 0; q < N; q++) for (let p = 0; p < N; p++) {
+      vM[q*N2+2*p] = v[q*N+p]; vM[q*N2+2*p+1] = P[q*N+p];
+      hM[q*N2+2*p] = h[q*N+p]; hM[q*N2+2*p+1] = h[q*N+p];
+    }
+    const vN = new Uint8Array(N2 * N2), hN = new Uint8Array(N2 * N2);
+    for (let q = 0; q < N; q++) {
+      let a = 0;
+      for (let p2 = 0; p2 < N2; p2++) {
+        a ^= vM[q*N2+p2];
+        vN[(2*q)*N2+p2] = vM[q*N2+p2]; vN[(2*q+1)*N2+p2] = vM[q*N2+p2];
+        hN[(2*q)*N2+p2] = hM[q*N2+p2]; hN[(2*q+1)*N2+p2] = a;
+      }
+    }
+    v = vN; h = hN; N = N2;
+  }
+  return { v, h, N };
+}
+
+const g8 = sim2(8); // 256x256 contains L0..L8 verbatim in top-left corners!
+const TABLE_ROWS = [
+  ["L0",0,0,1,1,2,1,1,1,1],
+  ["L1",1,2,2,3,5,2,1,1,2],
+  ["L2",2,4,4,9,15,3,2,2,3],
+  ["L3",3,6,8,27,48,4,3,3,5],
+  ["L4",4,8,16,91,169,7,5,6,9],
+  ["L5",5,10,32,325,618,12,9,11,17],
+  ["L6",6,12,64,1201,2319,23,17,22,33],
+  ["L7",7,14,128,4527,8804,44,33,43,65],
+  ["L8",8,16,256,17227,33649,87,65,86,129]
+];
+
+let activeLevel = 5;
+let showOdd = false;
+let showVH = true;
+let activeEdge = 'bottom';
+
+function runLengths(cuts) {
+  const runs = [];
+  let start = 0;
+  for (let i = 1; i < cuts.length; i++) {
+    if (cuts[i] === 1) { runs.push({ start, len: i - start }); start = i; }
+  }
+  runs.push({ start, len: cuts.length - start });
+  return runs;
+}
+
+function renderLattice() {
+  const cv = document.getElementById('cv-lat');
+  const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  const dark = document.documentElement.dataset.theme === 'dark' || (!document.documentElement.dataset.theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  ctx.fillStyle = dark ? '#0b0d12' : '#fafbfd';
+  ctx.fillRect(0, 0, W, H);
+
+  const N = 1 << activeLevel;
+  const cell = W / N;
+  // Draw segments of G_{2*activeLevel} directly from top-left NxN of g8!
+  ctx.strokeStyle = dark ? '#d4d9e6' : '#1e293b';
+  ctx.lineWidth = Math.max(1, cell * 0.11);
+  let vhCount = 0;
+  for (let q = 0; q < N; q++) {
+    for (let p = 0; p < N; p++) {
+      const vv = g8.v[q * 256 + p], hh = g8.h[q * 256 + p];
+      if (vv) { ctx.beginPath(); ctx.moveTo(p*cell, q*cell); ctx.lineTo(p*cell, (q+1)*cell); ctx.stroke(); }
+      if (hh) { ctx.beginPath(); ctx.moveTo(p*cell, q*cell); ctx.lineTo((p+1)*cell, q*cell); ctx.stroke(); }
+      if (vv && hh) vhCount++;
+    }
+  }
+  // Optional odd vertical rays (G_{2n+1})
+  let oddAdded = 0;
+  if (showOdd) {
+    ctx.strokeStyle = dark ? '#4ad8eb' : '#007b8f';
+    ctx.lineWidth = Math.max(1, cell * 0.09);
+    for (let p = 0; p < N; p++) {
+      let acc = 0;
+      for (let q = 0; q < N; q++) {
+        acc ^= g8.h[q * 256 + p];
+        if (acc) {
+          ctx.beginPath(); ctx.moveTo((p + 0.5)*cell, q*cell); ctx.lineTo((p + 0.5)*cell, (q+1)*cell); ctx.stroke();
+          if (g8.h[q * 256 + p]) oddAdded++;
+        }
+      }
+    }
+  }
+  // Optional v*h region-counting corners
+  if (showVH && activeLevel <= 6) {
+    ctx.fillStyle = dark ? '#b69df8' : '#6750a4';
+    const r = Math.max(1.5, cell * 0.16);
+    for (let q = 0; q < N; q++) for (let p = 0; p < N; p++) {
+      if (g8.v[q * 256 + p] && g8.h[q * 256 + p]) {
+        ctx.beginPath(); ctx.arc(p * cell, q * cell, r, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+  }
+  // Draw Sloane nesting boxes G_{2k} inside G_{2n}
+  const nestCols = ['#f59e0b', '#10b981', '#ec4899'];
+  for (let k = 1; k <= 3; k++) {
+    const subN = N >> k;
+    if (subN >= 2) {
+      ctx.strokeStyle = nestCols[k - 1];
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([4, 3]);
+      ctx.strokeRect(0, 0, subN * cell, subN * cell);
+    }
+  }
+  ctx.setLineDash([]);
+  document.getElementById('lat-stat').innerHTML =
+    `<strong>G<sub>${2*activeLevel}</sub></strong> (${N}&times;${N}): &Sigma; v&middot;h = <strong>${vhCount.toLocaleString()}</strong> regions` +
+    (showOdd ? ` | + Odd vertical pass <strong>G<sub>${2*activeLevel+1}</sub></strong> = <strong>${(vhCount + oddAdded).toLocaleString()}</strong> regions` : ` | Dashed boxes: nested G<sub>${2*(activeLevel-1)}</sub>, G<sub>${2*(activeLevel-2)}</sub>, G<sub>${2*(activeLevel-3)}</sub>`);
+}
+
+function renderBarcode() {
+  const N = 1 << activeLevel;
+  const cuts = new Uint8Array(N);
+  if (activeEdge === 'bottom') {
+    for (let p = 0; p < N; p++) cuts[p] = g8.v[(N - 1) * 256 + p];
+  } else {
+    for (let q = 0; q < N; q++) cuts[q] = g8.h[q * 256 + (N - 1)];
+  }
+  const runs = runLengths(cuts);
+  const cv = document.getElementById('cv-bar');
+  const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  const dark = document.documentElement.dataset.theme === 'dark' || (!document.documentElement.dataset.theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  ctx.fillStyle = dark ? '#0b0d12' : '#fafbfd';
+  ctx.fillRect(0, 0, W, H);
+  const scale = W / N;
+  const colScale = len => {
+    if (len === 1) return dark ? '#2a3040' : '#cfd5e2';
+    const k = Math.round(Math.log2(len - 1));
+    const pal = ['#3b82f6','#10b981','#f59e0b','#a855f7','#ec4899','#4ad8eb','#ef4444'];
+    return pal[k % pal.length];
+  };
+  runs.forEach(r => {
+    ctx.fillStyle = colScale(r.len);
+    ctx.fillRect(r.start * scale, 10, Math.max(1, r.len * scale - 0.6), H - 20);
+    if (r.len * scale >= 18) {
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 11px Google Sans Mono, monospace';
+      ctx.fillText(String(r.len), r.start * scale + 4, H / 2 + 4);
+    }
+  });
+
+  // Distribution histogram for widths > 1
+  const dist = {};
+  runs.forEach(r => { dist[r.len] = (dist[r.len] || 0) + 1; });
+  const keys = Object.keys(dist).map(Number).sort((a, b) => a - b);
+  const bg = dark ? '#151821' : '#ffffff';
+  const grid = dark ? '#262c3b' : '#e6e9f0';
+  const text = dark ? '#eceff6' : '#181c24';
+  const trace = {
+    x: keys.map(k => 'w=' + k),
+    y: keys.map(k => dist[k]),
+    type: 'bar',
+    text: keys.map(k => dist[k]),
+    textposition: 'outside',
+    marker: { color: keys.map(k => k === 1 ? '#64748b' : (activeEdge === 'bottom' ? '#b69df8' : '#4ad8eb')) }
+  };
+  Plotly.react('plot-bar', [trace], {
+    paper_bgcolor: bg, plot_bgcolor: bg,
+    font: { family: 'Google Sans, sans-serif', color: text, size: 11 },
+    margin: { l: 46, r: 12, t: 16, b: 42 },
+    xaxis: { title: activeEdge === 'bottom' ? 'Bottom-edge facet width (2^k + 1)' : 'Right-edge facet height (2^(2k+1) + 1)', gridcolor: grid },
+    yaxis: { title: 'Count (multiplicity)', gridcolor: grid }
+  }, { responsive: true, displayModeBar: false });
+
+  const gt1 = keys.filter(k => k > 1).map(k => `${k}:&times;${dist[k]}`).join(', ');
+  document.getElementById('bar-stat').innerHTML =
+    `<strong>${activeEdge === 'bottom' ? 'Bottom Edge' : 'Right Edge'} at L${activeLevel} (${N} cells):</strong> ${runs.length} facets total; widths &gt; 1 &rarr; <strong>{${gt1 || 'none'}}</strong>`;
+}
+
+function setLevel(l) {
+  activeLevel = l;
+  [4,5,6,7].forEach(k => document.getElementById('lv-' + k).classList.toggle('active', k === l));
+  document.querySelectorAll('#lat-tbody tr').forEach(tr => tr.classList.toggle('sel', tr.dataset.lvl == l));
+  renderLattice();
+  renderBarcode();
+}
+function toggleOdd() { showOdd = !showOdd; document.getElementById('tog-odd').classList.toggle('active', showOdd); renderLattice(); }
+function toggleVH() { showVH = !showVH; document.getElementById('tog-vh').classList.toggle('active', showVH); renderLattice(); }
+function setEdge(e) {
+  activeEdge = e;
+  document.getElementById('ed-bot').classList.toggle('active', e === 'bottom');
+  document.getElementById('ed-rgt').classList.toggle('active', e === 'right');
+  renderBarcode();
+}
+
+function initTable() {
+  const tb = document.getElementById('lat-tbody');
+  TABLE_ROWS.forEach(r => {
+    const tr = document.createElement('tr');
+    tr.dataset.lvl = r[1];
+    tr.dataset.aswSegment = r[0];
+    if (r[1] === activeLevel) tr.classList.add('sel');
+    tr.innerHTML = `<td style="font-family:var(--mono)">${r[0]}</td><td style="font-family:var(--mono)">G<sub>${r[2]}</sub></td>` +
+      `<td class="num">${r[3]}</td><td class="num">${r[4].toLocaleString()}</td><td class="num">${r[5].toLocaleString()}</td>` +
+      `<td class="num">${r[6]}</td><td class="num">${r[7]}</td><td class="num">${r[8]}</td><td class="num">${r[9]}</td>`;
+    tr.onclick = () => {
+      if (r[1] >= 4 && r[1] <= 7) setLevel(r[1]);
+      else { activeLevel = Math.min(8, Math.max(1, r[1])); renderLattice(); renderBarcode(); }
+      if (window.aswSegments) window.aswSegments.select([r[0]]);
+    };
+    tb.appendChild(tr);
+  });
+}
+
+window.addEventListener('message', ev => {
+  if (ev.data && ev.data.type === 'asw:theme_change') {
+    document.documentElement.dataset.theme = ev.data.theme;
+    renderLattice(); renderBarcode();
+  }
+});
+initTable();
+renderLattice();
+renderBarcode();
+</script>
+</body>
+</html>

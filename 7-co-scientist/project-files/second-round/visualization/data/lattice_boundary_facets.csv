@@ -1,0 +1,10 @@
+level_id,level_n,oeis_even_stage,grid_side,even_regions,odd_next_regions,bottom_edge_facets,bottom_max_width,right_edge_facets,right_max_height
+L0,0,0,1,1,2,1,1,1,1
+L1,1,2,2,3,5,2,1,1,2
+L2,2,4,4,9,15,3,2,2,3
+L3,3,6,8,27,48,4,3,3,5
+L4,4,8,16,91,169,7,5,6,9
+L5,5,10,32,325,618,12,9,11,17
+L6,6,12,64,1201,2319,23,17,22,33
+L7,7,14,128,4527,8804,44,33,43,65
+L8,8,16,256,17227,33649,87,65,86,129

@@ -1,0 +1,1 @@
+{"raw":6873,"colors":[1812,3444,3444],"bubble":[10,52,225,473,1292,1812,1812],"silentRaw":5,"signOrbits":1812,"fixedColors":180}

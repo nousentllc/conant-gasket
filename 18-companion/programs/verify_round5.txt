@@ -1,0 +1,29 @@
+D=4: all anchors reachable; D turns and a reset give exactly the first words whose LAST TWO BITS DIFFER, not all those ending in 0: True
+D=4: joins by highest differing bit {3: 4, 1: 8, 2: 4} register pairs [(0, 1), (0, 2), (1, 2), (2, 4), (3, 5)]
+D=4: laws at a fixed first register are independent, for all 16 registers
+D=4: pair reduction: every deletion holds; 53 types with two leading zeros -> 13 = 7*2^(D-3)-1
+D=4: score is 13 at silence and in [-3,0] elsewhere on the true types; pair nullity 1 = 2^(D-3)-1
+D=5: all anchors reachable; D turns and a reset give exactly the first words whose LAST TWO BITS DIFFER, not all those ending in 0: True
+D=5: joins by highest differing bit {3: 8, 1: 16, 2: 8} register pairs [(0, 1), (0, 2), (1, 2), (2, 4), (3, 5)]
+D=5: laws at a fixed first register are independent, for all 32 registers
+D=5: pair reduction: every deletion holds; 233 types with two leading zeros -> 27 = 7*2^(D-3)-1
+D=5: score is 13 at silence and in [-3,0] elsewhere on the true types; pair nullity 3 = 2^(D-3)-1
+D=6: all anchors reachable; D turns and a reset give exactly the first words whose LAST TWO BITS DIFFER, not all those ending in 0: True
+D=6: joins by highest differing bit {3: 16, 1: 32, 2: 16} register pairs [(0, 1), (0, 2), (1, 2), (2, 4), (3, 5)]
+D=6: laws at a fixed first register are independent, for all 64 registers
+D=6: pair reduction: every deletion holds; 969 types with two leading zeros -> 55 = 7*2^(D-3)-1
+D=6: score is 13 at silence and in [-3,0] elsewhere on the true types; pair nullity 7 = 2^(D-3)-1
+D=7: all anchors reachable; D turns and a reset give exactly the first words whose LAST TWO BITS DIFFER, not all those ending in 0: True
+D=7: joins by highest differing bit {3: 32, 1: 64, 2: 32} register pairs [(0, 1), (0, 2), (1, 2), (2, 4), (3, 5)]
+D=7: laws at a fixed first register are independent, for all 128 registers
+D=7: pair reduction: every deletion holds; 1810 types with two leading zeros -> 111 = 7*2^(D-3)-1
+D=7: score is 13 at silence and in [-3,0] elsewhere on the true types; pair nullity 15 = 2^(D-3)-1
+D=8: all anchors reachable; D turns and a reset give exactly the first words whose LAST TWO BITS DIFFER, not all those ending in 0: True
+D=8: joins by highest differing bit {3: 64, 1: 128, 2: 64} register pairs [(0, 1), (0, 2), (1, 2), (2, 4), (3, 5)]
+D=8: laws at a fixed first register are independent, for all 256 registers
+D=8: pair reduction: every deletion holds; 13933 types with two leading zeros -> 223 = 7*2^(D-3)-1
+D=8: score is 13 at silence and in [-3,0] elsewhere on the true types; pair nullity 31 = 2^(D-3)-1
+D=9: all anchors reachable; D turns and a reset give exactly the first words whose LAST TWO BITS DIFFER, not all those ending in 0: True
+D=9: joins by highest differing bit {3: 128, 1: 256, 2: 128} register pairs [(0, 1), (0, 2), (1, 2), (2, 4), (3, 5)]
+D=10: all anchors reachable; D turns and a reset give exactly the first words whose LAST TWO BITS DIFFER, not all those ending in 0: True
+D=10: joins by highest differing bit {3: 256, 1: 512, 2: 256} register pairs [(0, 1), (0, 2), (1, 2), (2, 4), (3, 5)]

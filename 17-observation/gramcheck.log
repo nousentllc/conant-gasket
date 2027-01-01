@@ -1,0 +1,9 @@
+flint 0.9.0 numpy 2.3.5 mod 65537
+D 5 h 10 combined rank lower bound 902
+D 5 h 11 combined rank lower bound 913
+D 5 h 11 triple rank 913
+D 5 single pair triple opposite [865, 910, 913, 905]
+D 6 h 12 combined rank lower bound 3815
+D 6 h 13 combined rank lower bound 3841
+D 6 h 13 triple rank 3841
+D 6 single pair triple opposite [3713, 3834, 3841, 3825]

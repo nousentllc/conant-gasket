@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The 2-Adic Tower: (b=2, m=2^k) &amp; (b=6, m=8) Bubble-Collapse Observatory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Google+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+window.onerror = function(msg, src, line) {
+  var b = document.getElementById('err-banner');
+  if (!b) { b = document.createElement('div'); b.id = 'err-banner'; b.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:9999;padding:10px 14px;background:#b3261e;color:#fff;font:13px/1.4 monospace;'; document.body && document.body.prepend(b); }
+  b.textContent = 'Runtime error: ' + msg + ' (line ' + line + ')';
+  return false;
+};
+</script>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f8f9fb, #0e1015);
+  --surface: light-dark(#ffffff, #151821);
+  --surface-2: light-dark(#f1f3f8, #1c202c);
+  --border: light-dark(#dde1ea, #2a3040);
+  --text: light-dark(#181c24, #eceff6);
+  --muted: light-dark(#5a6375, #9aa4b8);
+  --accent: light-dark(#6750a4, #b69df8);
+  --accent-soft: light-dark(rgba(103,80,164,0.12), rgba(182,157,248,0.16));
+  --amber: light-dark(#c77700, #f6b73c);
+  --cyan: light-dark(#007b8f, #4ad8eb);
+  --emerald: light-dark(#1b7f4c, #4fd18b);
+  --rose: light-dark(#b3261e, #f28b82);
+  --mono: 'Google Sans Mono', ui-monospace, monospace;
+  --sans: 'Google Sans', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 20px 24px 28px; font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.45; }
+.header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+.header h1 { margin: 0; font-size: 21px; font-weight: 600; }
+.header p { margin: 4px 0 0; font-size: 13px; color: var(--muted); max-width: 840px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; cursor: pointer; }
+.kpi:hover { border-color: var(--accent); }
+.kpi-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.kpi-val { font-family: var(--mono); font-size: 19px; font-weight: 600; margin: 4px 0 2px; }
+.kpi-sub { font-size: 12px; color: var(--muted); }
+.grid-2 { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 16px; margin-bottom: 16px; }
+@media (max-width: 1000px) { .grid-2 { grid-template-columns: 1fr; } }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; }
+.card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+.card-title { margin: 0; font-size: 15px; font-weight: 600; }
+.card-sub { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+.controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.btn { font-family: var(--sans); font-size: 12px; font-weight: 500; padding: 5px 10px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; }
+.btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+canvas { width: 100%; max-width: 480px; aspect-ratio: 1 / 1; margin: 0 auto; border-radius: 8px; border: 1px solid var(--border); display: block; image-rendering: pixelated; }
+.plot-box { width: 100%; height: 340px; }
+.legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; font-family: var(--mono); font-size: 11px; color: var(--muted); justify-content: center; }
+.sw { display: inline-block; width: 11px; height: 11px; border-radius: 3px; vertical-align: middle; margin-right: 4px; }
+.statbar { margin-top: 10px; padding: 9px 12px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border); font-family: var(--mono); font-size: 11.5px; }
+</style>
+<script type="application/json" id="asw-segments">{"version":1,"segments":[{"id":"b2_m2_L7","label":"(b\u003d2, m\u003d2) L7 blank-thru-L8 share \u003d 0.275208","kind":"tower_point","data_ref":{"path":"conant_gasket_viz/data/twoadic_tower_shares.csv","match":{"case_id":"b2_m2_L7"}}},{"id":"b2_m4_L7","label":"(b\u003d2, m\u003d4) L7 blank-thru-L8 share \u003d 0.069580","kind":"tower_point","data_ref":{"path":"conant_gasket_viz/data/twoadic_tower_shares.csv","match":{"case_id":"b2_m4_L7"}}},{"id":"b2_m8_L7","label":"(b\u003d2, m\u003d8) L7 blank-thru-L8 share \u003d 0.015930 (limit 17/40)","kind":"tower_point","data_ref":{"path":"conant_gasket_viz/data/twoadic_tower_shares.csv","match":{"case_id":"b2_m8_L7"}}},{"id":"b2_m16_L7","label":"(b\u003d2, m\u003d16) L7 blank-thru-L8 share \u003d 0.003418 (limit ~0.213879)","kind":"tower_point","data_ref":{"path":"conant_gasket_viz/data/twoadic_tower_shares.csv","match":{"case_id":"b2_m16_L7"}}},{"id":"b2_m32_L7","label":"(b\u003d2, m\u003d32) L7 blank-thru-L8 share \u003d 0.001038 (drawn 97.24%)","kind":"tower_point","data_ref":{"path":"conant_gasket_viz/data/twoadic_tower_shares.csv","match":{"case_id":"b2_m32_L7"}}},{"id":"b6_m2_L2","label":"(b\u003d6, m\u003d2) L2 blank-thru-L3 share \u003d 0.203704","kind":"tower_point","data_ref":{"path":"conant_gasket_viz/data/twoadic_tower_shares.csv","match":{"case_id":"b6_m2_L2"}}},{"id":"b6_m4_L2","label":"(b\u003d6, m\u003d4) L2 blank-thru-L3 share \u003d 0.051698","kind":"tower_point","data_ref":{"path":"conant_gasket_viz/data/twoadic_tower_shares.csv","match":{"case_id":"b6_m4_L2"}}},{"id":"b6_m8_L2","label":"(b\u003d6, m\u003d8) L2 blank-thru-L3 share \u003d 0.013117 (first empirical check)","kind":"tower_point","data_ref":{"path":"conant_gasket_viz/data/twoadic_tower_shares.csv","match":{"case_id":"b6_m8_L2"}}}]}</script>
+</head>
+<body>
+<div class="header">
+  <div>
+    <h1>The 2-Adic Tower: (b=2, m=2<sup>k</sup>) &amp; (b=6, m=8) Bubble-Collapse Observatory</h1>
+    <p>Tracking how bubbles survive or shatter as the modulus lifts along m = 2 &rarr; 4 &rarr; 8 &rarr; 16 &rarr; 32 at b = 2, plus empirical verification of the previously uncomputed b &equiv; 2 (mod 4) case (b = 6, m = 8).</p>
+  </div>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi" data-asw-segment="b2_m8_L7" onclick="setMod(8)">
+    <div class="kpi-label">Asymptotic Drop at m=8</div>
+    <div class="kpi-val">1.0 &rarr; 17/40 (0.425)</div>
+    <div class="kpi-sub">L7 blank-thru-L8 drops 0.0696 (m=4) &rarr; 0.0159 (m=8)</div>
+  </div>
+  <div class="kpi" data-asw-segment="b2_m16_L7" onclick="setMod(16)">
+    <div class="kpi-label">Next Lift m=16 (Halving?)</div>
+    <div class="kpi-val">0.213879 (Archive)</div>
+    <div class="kpi-sub">L7 blank-thru-L8: 0.003418 (~0.215&times; m=8)</div>
+  </div>
+  <div class="kpi" data-asw-segment="b2_m32_L7" onclick="setMod(32)">
+    <div class="kpi-label">Modulus m=32 Empirical</div>
+    <div class="kpi-val">0.001038 (L7&rarr;L8)</div>
+    <div class="kpi-sub">L8 drawn edge density reaches 97.24%</div>
+  </div>
+  <div class="kpi" data-asw-segment="b6_m8_L2" onclick="setBase(6)">
+    <div class="kpi-label">First Check: (b=6, m=8)</div>
+    <div class="kpi-val">0.013117 (L2&rarr;L3)</div>
+    <div class="kpi-sub">Mirrors (2,2)&rarr;(2,4)&rarr;(2,8) collapse (~1/4 per lift)</div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">2-Adic Survival Depth Map over [0,1]&sup2;</h2>
+        <div class="card-sub" id="map-sub">Base b=2 (L7 cells checked through L8 = 256&times;256): color = deepest m = 2^k survived</div>
+      </div>
+      <div class="controls">
+        <button class="btn active" id="base-2" onclick="setBase(2)">b = 2 Tower</button>
+        <button class="btn" id="base-6" onclick="setBase(6)">b = 6 Tower</button>
+      </div>
+    </div>
+    <div class="controls" style="margin-bottom:10px;" id="mod-bar">
+      <button class="btn active" id="m-all" onclick="setMod(0)">All Layers (Survival Depth)</button>
+      <button class="btn" id="m-2" onclick="setMod(2)">m=2</button>
+      <button class="btn" id="m-4" onclick="setMod(4)">m=4</button>
+      <button class="btn" id="m-8" onclick="setMod(8)">m=8</button>
+      <button class="btn" id="m-16" onclick="setMod(16)">m=16</button>
+      <button class="btn" id="m-32" onclick="setMod(32)">m=32</button>
+    </div>
+    <canvas id="cv-tower" width="448" height="448"></canvas>
+    <div class="legend" id="tower-legend">
+      <span><i class="sw" style="background:#1c202c"></i>Crossed at m=2</span>
+      <span><i class="sw" style="background:#4b5563"></i>Blank only m=2</span>
+      <span><i class="sw" style="background:#3b82f6"></i>Survives m=4</span>
+      <span><i class="sw" style="background:#a855f7"></i>Survives m=8</span>
+      <span><i class="sw" style="background:#f59e0b"></i>Survives m=16</span>
+      <span><i class="sw" style="background:#10b981"></i>Survives m=32</span>
+    </div>
+    <div class="statbar" id="tower-stat">Computing live 2-adic tower...</div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Bubble Collapse &amp; Edge Saturation Curves</h2>
+        <div class="card-sub">Comparing finite-level blank shares (b=2 L7&rarr;L8 &amp; b=6 L2&rarr;L3) vs. asymptotic shares</div>
+      </div>
+      <div class="controls">
+        <button class="btn active" id="ch-blank" onclick="setChart('blank')">Blank Share (log)</button>
+        <button class="btn" id="ch-edge" onclick="setChart('edge')">Drawn Edge Density</button>
+      </div>
+    </div>
+    <div id="plot-tower" class="plot-box"></div>
+    <div class="statbar" style="line-height:1.55;">
+      <strong>Empirical Scaling Signal:</strong><br>
+      &bull; At fixed finite resolution (L7&rarr;L8 for b=2; L2&rarr;L3 for b=6), doubling the modulus m &rarr; 2m cuts the finite-level blank share by roughly <strong>~4&times;</strong> per step (0.275 &rarr; 0.070 &rarr; 0.016 &rarr; 0.0034 &rarr; 0.0010 for b=2; 0.204 &rarr; 0.052 &rarr; 0.013 for b=6), while drawn edge density converges strictly as <strong>1 &minus; c/m</strong> (0.506 &rarr; 0.751 &rarr; 0.885 &rarr; 0.945 &rarr; 0.972).<br>
+      &bull; Asymptotically, m=2 and m=4 still recover bubble share 1 at deeper levels, whereas the <strong>8 | m</strong> threshold locks 23/40 into never-blank regions at m=8 and cuts the limit roughly in half again at m=16 (0.213879 &approx; 0.503 &times; 0.425).
+    </div>
+  </div>
+</div>
+
+<script>
+function simGrid(b, m, n) {
+  let N = 1;
+  let v = new Uint8Array([1 % m]);
+  let h = new Uint8Array([1 % m]);
+  for (let s = 0; s < n; s++) {
+    const Nb = N * b;
+    const P = new Uint8Array(N * N);
+    for (let p = 0; p < N; p++) {
+      let acc = 0;
+      for (let q = 0; q < N; q++) {
+        acc = (acc + h[q * N + p]) % m;
+        P[q * N + p] = acc;
+      }
+    }
+    const vMid = new Uint8Array(N * Nb);
+    const hMid = new Uint8Array(N * Nb);
+    for (let q = 0; q < N; q++) {
+      for (let p = 0; p < N; p++) {
+        const vv = v[q * N + p], pp = P[q * N + p], hh = h[q * N + p];
+        vMid[q * Nb + b * p] = vv;
+        for (let e = 1; e < b; e++) vMid[q * Nb + b * p + e] = pp;
+        for (let e = 0; e < b; e++) hMid[q * Nb + b * p + e] = hh;
+      }
+    }
+    const vNew = new Uint8Array(Nb * Nb);
+    const hNew = new Uint8Array(Nb * Nb);
+    for (let q = 0; q < N; q++) {
+      let acc = 0;
+      for (let p2 = 0; p2 < Nb; p2++) {
+        acc = (acc + vMid[q * Nb + p2]) % m;
+        const vm = vMid[q * Nb + p2], hm = hMid[q * Nb + p2];
+        for (let f = 0; f < b; f++) vNew[(b * q + f) * Nb + p2] = vm;
+        hNew[(b * q) * Nb + p2] = hm;
+        for (let f = 1; f < b; f++) hNew[(b * q + f) * Nb + p2] = acc;
+      }
+    }
+    v = vNew; h = hNew; N = Nb;
+  }
+  return { v, h, N };
+}
+
+function blankMask(g, cellLevel, b) {
+  const side = Math.round(Math.pow(b, cellLevel));
+  const step = g.N / side;
+  const mask = new Uint8Array(side * side);
+  let cnt = 0;
+  for (let q = 0; q < side; q++) {
+    for (let p = 0; p < side; p++) {
+      let ok = 1;
+      for (let dy = 0; dy < step && ok; dy++) {
+        for (let dx = 1; dx < step; dx++) {
+          if (g.v[(q * step + dy) * g.N + (p * step + dx)] !== 0) { ok = 0; break; }
+        }
+      }
+      for (let dy = 1; dy < step && ok; dy++) {
+        for (let dx = 0; dx < step; dx++) {
+          if (g.h[(q * step + dy) * g.N + (p * step + dx)] !== 0) { ok = 0; break; }
+        }
+      }
+      mask[q * side + p] = ok;
+      cnt += ok;
+    }
+  }
+  return { mask, side, cnt };
+}
+
+// Precompute b=2 tower at L7 checked through L8 (128x128 cells) and b=6 at L2 checked through L3 (36x36 cells)
+const B2_MODS = [2, 4, 8, 16, 32];
+const B6_MODS = [2, 4, 8];
+const b2Masks = {};
+B2_MODS.forEach(m => { b2Masks[m] = blankMask(simGrid(2, m, 8), 7, 2); });
+const b6Masks = {};
+B6_MODS.forEach(m => { b6Masks[m] = blankMask(simGrid(6, m, 3), 2, 6); });
+
+let activeBase = 2;
+let activeMod = 0;
+let activeChart = 'blank';
+
+function renderCanvas() {
+  const cv = document.getElementById('cv-tower');
+  const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  const dark = document.documentElement.dataset.theme === 'dark' || (!document.documentElement.dataset.theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  const masks = activeBase === 2 ? b2Masks : b6Masks;
+  const mods = activeBase === 2 ? B2_MODS : B6_MODS;
+  const side = masks[2].side;
+  const cell = W / side;
+  const palette = [dark ? '#141720' : '#edf0f6', '#64748b', '#3b82f6', '#a855f7', '#f59e0b', '#10b981'];
+
+  ctx.fillStyle = palette[0];
+  ctx.fillRect(0, 0, W, H);
+
+  let shown = 0;
+  for (let q = 0; q < side; q++) {
+    for (let p = 0; p < side; p++) {
+      const idx = q * side + p;
+      let col = palette[0];
+      if (activeMod === 0) {
+        let depth = 0;
+        for (let k = 0; k < mods.length; k++) {
+          if (masks[mods[k]].mask[idx]) depth = k + 1;
+        }
+        col = palette[depth];
+        if (depth > 0) shown++;
+      } else {
+        if (masks[activeMod] && masks[activeMod].mask[idx]) {
+          const k = mods.indexOf(activeMod) + 1;
+          col = palette[k];
+          shown++;
+        } else if (masks[2].mask[idx]) {
+          col = dark ? '#252a38' : '#d5dbe8'; // ghost of m=2 bubble that shattered
+        }
+      }
+      if (col !== palette[0]) {
+        ctx.fillStyle = col;
+        ctx.fillRect(p * cell, q * cell, Math.ceil(cell), Math.ceil(cell));
+      }
+    }
+  }
+  const tot = side * side;
+  const mLabel = activeMod === 0 ? 'any m in {' + mods.join(',') + '}' : 'm = ' + activeMod;
+  document.getElementById('map-sub').textContent = activeBase === 2
+    ? 'Base b=2 (L7 = 128x128 cells checked blank through L8 = 256x256); grey ghost = shattered m=2 bubble'
+    : 'Base b=6 (L2 = 36x36 cells checked blank through L3 = 216x216); first empirical look at (6, 8)';
+  document.getElementById('tower-stat').innerHTML =
+    `Base <strong>b = ${activeBase}</strong> | Filter: <strong>${mLabel}</strong> | Blank cells: <strong>${shown.toLocaleString()}</strong> / ${tot.toLocaleString()} (<strong>${(shown/tot*100).toFixed(3)}%</strong>)`;
+}
+
+function renderChart() {
+  const dark = document.documentElement.dataset.theme === 'dark' || (!document.documentElement.dataset.theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  const bg = dark ? '#151821' : '#ffffff';
+  const grid = dark ? '#262c3b' : '#e6e9f0';
+  const text = dark ? '#eceff6' : '#181c24';
+  const traces = [];
+  let layout = {
+    paper_bgcolor: bg, plot_bgcolor: bg,
+    font: { family: 'Google Sans, sans-serif', color: text, size: 11.5 },
+    margin: { l: 56, r: 16, t: 16, b: 48 },
+    legend: { orientation: 'h', y: -0.22, x: 0, font: { size: 10.5 } },
+    xaxis: { title: 'Modulus m = 2^k', type: 'category', gridcolor: grid }
+  };
+  if (activeChart === 'blank') {
+    traces.push({
+      name: 'b=2 Asymptotic Share (Exact/Archive)',
+      x: ['m=2','m=4','m=8','m=16'],
+      y: [1.0, 1.0, 0.425, 0.213879],
+      mode: 'lines+markers',
+      line: { color: dark ? '#b69df8' : '#6750a4', width: 2.5 },
+      marker: { size: 9, symbol: 'diamond' }
+    });
+    traces.push({
+      name: 'b=2 Finite L7→L8 Blank Share',
+      x: ['m=2','m=4','m=8','m=16','m=32'],
+      y: [0.275208, 0.069580, 0.015930, 0.003418, 0.001038],
+      customdata: ['b2_m2_L7','b2_m4_L7','b2_m8_L7','b2_m16_L7','b2_m32_L7'],
+      mode: 'lines+markers',
+      line: { color: '#4ad8eb', width: 2 },
+      marker: { size: 7 }
+    });
+    traces.push({
+      name: 'b=6 Finite L2→L3 Blank Share',
+      x: ['m=2','m=4','m=8'],
+      y: [0.203704, 0.051698, 0.013117],
+      customdata: ['b6_m2_L2','b6_m4_L2','b6_m8_L2'],
+      mode: 'lines+markers',
+      line: { color: '#f6b73c', width: 2, dash: 'dash' },
+      marker: { size: 8, symbol: 'square' }
+    });
+    layout.yaxis = { title: 'Bubble / Blank Share (log scale)', type: 'log', gridcolor: grid };
+  } else {
+    traces.push({
+      name: 'b=2 Drawn Edge Density (L8)',
+      x: ['m=2','m=4','m=8','m=16','m=32'],
+      y: [0.506325, 0.750732, 0.884895, 0.944809, 0.972382],
+      mode: 'lines+markers', line: { color: '#4ad8eb', width: 2.5 }, marker: { size: 8 }
+    });
+    traces.push({
+      name: 'b=6 Drawn Edge Density (L3)',
+      x: ['m=2','m=4','m=8'],
+      y: [0.560667, 0.786469, 0.891547],
+      mode: 'lines+markers', line: { color: '#f6b73c', width: 2.5 }, marker: { size: 8, symbol: 'square' }
+    });
+    traces.push({
+      name: 'Uniform Random Baseline (1 - 1/m)',
+      x: ['m=2','m=4','m=8','m=16','m=32'],
+      y: [0.5, 0.75, 0.875, 0.9375, 0.96875],
+      mode: 'lines', line: { color: '#9aa4b8', width: 1.4, dash: 'dot' }
+    });
+    layout.yaxis = { title: 'Nonzero Segment Fraction', range: [0.45, 1.0], gridcolor: grid };
+  }
+  Plotly.react('plot-tower', traces, layout, { responsive: true, displayModeBar: false });
+  const el = document.getElementById('plot-tower');
+  el.removeAllListeners && el.removeAllListeners('plotly_click');
+  el.on('plotly_click', ev => {
+    const cd = ev.points && ev.points[0] && ev.points[0].customdata;
+    if (cd && window.aswSegments) window.aswSegments.select([cd]);
+  });
+}
+
+function setBase(b) {
+  activeBase = b;
+  if (b === 6 && activeMod > 8) activeMod = 0;
+  document.getElementById('base-2').classList.toggle('active', b === 2);
+  document.getElementById('base-6').classList.toggle('active', b === 6);
+  document.getElementById('m-16').style.display = b === 2 ? '' : 'none';
+  document.getElementById('m-32').style.display = b === 2 ? '' : 'none';
+  renderCanvas();
+}
+function setMod(m) {
+  activeMod = m;
+  [0,2,4,8,16,32].forEach(k => {
+    const el = document.getElementById(k === 0 ? 'm-all' : 'm-' + k);
+    if (el) el.classList.toggle('active', k === m);
+  });
+  renderCanvas();
+}
+function setChart(c) {
+  activeChart = c;
+  document.getElementById('ch-blank').classList.toggle('active', c === 'blank');
+  document.getElementById('ch-edge').classList.toggle('active', c === 'edge');
+  renderChart();
+}
+window.addEventListener('message', ev => {
+  if (ev.data && ev.data.type === 'asw:theme_change') {
+    document.documentElement.dataset.theme = ev.data.theme;
+    renderCanvas(); renderChart();
+  }
+});
+renderCanvas();
+renderChart();
+</script>
+</body>
+</html>

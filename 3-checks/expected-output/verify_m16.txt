@@ -1,0 +1,3 @@
+[1, 4, 16, 58, 221, 246, 246]
+frame ((1, 0), (0, 1)) identity holds; joint machine 246 bits [1, 4, 16, 58, 221, 246, 246]
+  white: M16 0.04579  Z8 0.40048  D8 0.0782  both 0.04579  M16 but not both: 0  both but not M16: 0  se 0.0006766830868286867

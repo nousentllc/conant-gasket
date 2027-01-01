@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>03 — Red-Team Proof Debugger for Theorem 2 (ℓ ∤ b ⇒ No Bubbles)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Mono:wght@400;500&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+  <script>
+    function __renderVizError(err) {
+      var target = document.getElementById('app-root') || document.body;
+      if (target && !target.dataset.hasError) {
+        target.dataset.hasError = 'true';
+        var msg = (err && (err.message || err.reason || err)) || 'Script error';
+        var safeMsg = String(msg).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        var d = document.createElement('div');
+        d.style.cssText = 'color:#dc2626;background:#fee2e2;border:1px solid #f87171;padding:16px;margin:16px;border-radius:10px;font-family:sans-serif;';
+        d.innerHTML = '<strong>Visualization Error</strong>: ' + safeMsg;
+        target.prepend(d);
+      }
+    }
+    window.addEventListener('error', function(e) { __renderVizError(e.error || e.message); });
+    window.addEventListener('unhandledrejection', function(e) { __renderVizError(e.reason); });
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --color-bg: light-dark(#f6f7fb, #0c0d16);
+      --color-surface: light-dark(#ffffff, #141624);
+      --color-surface-subtle: light-dark(#f1f3f9, #1a1d2e);
+      --color-surface-hover: light-dark(#e9ecf5, #23273d);
+      --font-family: "Google Sans", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: "Google Sans Mono", "Roboto Mono", monospace;
+      --color-text-primary: light-dark(#1a1c28, #e8ecf8);
+      --color-text-secondary: light-dark(#424659, #b2b8cf);
+      --color-text-muted: light-dark(#5f657c, #8188a6);
+      --color-primary: light-dark(#4f44e1, #8b82ff);
+      --color-primary-container: light-dark(#e8e5ff, #27225c);
+      --color-outline: light-dark(#c5cadb, #313652);
+      --color-border: light-dark(#dce0ed, #23273f);
+      --color-border-subtle: light-dark(#eceff7, #1c2036);
+      --radius-card: 12px;
+      --radius-chip: 8px;
+    }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; min-height: 100%;
+      font-family: var(--font-family); background: var(--color-bg); color: var(--color-text-primary);
+      overflow-x: hidden; overflow-y: auto;
+    }
+    .shell { max-width: 1480px; margin: 0 auto; padding: 20px 22px 28px; display: flex; flex-direction: column; gap: 16px; }
+    .header h1 { font-size: 22px; font-weight: 500; margin: 0 0 4px 0; }
+    .header p { font-size: 13px; color: var(--color-text-secondary); margin: 0; }
+    .kpi-strip {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      border: 1px solid var(--color-border); border-radius: var(--radius-card);
+      background: var(--color-surface); overflow: hidden;
+    }
+    .kpi-item { padding: 12px 16px; border-right: 1px solid var(--color-border); }
+    .kpi-item:last-child { border-right: none; }
+    .kpi-val { font-family: var(--font-mono); font-size: 19px; font-weight: 500; color: var(--color-primary); }
+    .kpi-lbl { font-size: 11.5px; color: var(--color-text-muted); margin-top: 2px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; }
+    .card {
+      background: var(--color-surface); border: 1px solid var(--color-border);
+      border-radius: var(--radius-card); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0;
+    }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .card-title { font-size: 14px; font-weight: 500; margin: 0; }
+    .card-meta { font-family: var(--font-mono); font-size: 11px; color: var(--color-text-muted); }
+    .chip-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .chip {
+      padding: 5px 10px; border-radius: var(--radius-chip); border: 1px solid var(--color-outline);
+      background: transparent; color: var(--color-text-primary); font-family: var(--font-mono);
+      font-size: 11px; font-weight: 500; cursor: pointer;
+    }
+    .chip.selected { background: var(--color-primary-container); border-color: var(--color-primary); color: var(--color-primary); }
+
+    table.mat { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 11.5px; text-align: center; }
+    table.mat th { padding: 6px 5px; background: var(--color-surface-subtle); color: var(--color-text-muted); border: 1px solid var(--color-border); }
+    table.mat td { padding: 6px 5px; border: 1px solid var(--color-border-subtle); }
+    td.diag-live { background: rgba(34, 211, 238, 0.22); color: light-dark(#0e7490, #67e8f9); font-weight: 700; }
+    td.diag-kill { background: rgba(244, 63, 94, 0.24); color: light-dark(#9f1239, #fda4af); font-weight: 700; }
+    td.tri-one { background: rgba(168, 85, 247, 0.22); color: light-dark(#581c87, #e9d5ff); font-weight: 700; }
+
+    .verdict-box {
+      padding: 11px 14px; border-radius: 9px; font-size: 12.5px; line-height: 1.5;
+      border: 1px solid var(--color-border); background: var(--color-surface-subtle);
+    }
+    .verdict-box.ok { border-color: rgba(34,211,238,0.5); }
+    .verdict-box.fail { border-color: rgba(245,158,11,0.55); }
+    .verdict-box code { font-family: var(--font-mono); font-size: 11.5px; color: var(--color-primary); }
+
+    .canvas-box { position: relative; width: 100%; height: 275px; background: #070914; border: 1px solid #2b3152; border-radius: 10px; overflow: hidden; }
+    .canvas-box canvas { display: block; width: 100%; height: 100%; }
+    #rank-chart { width: 100%; height: 275px; }
+    @media (max-width: 1040px) { .grid-2 { grid-template-columns: 1fr; } .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+<script type="application/json" id="asw-segments">{"version":1,"segments":[{"id":"b2_m3","label":"No Bubbles Prime-Coprime Regime (b\u003d2, m\u003d3): Red-Team Target","kind":"regime","data_ref":{"path":"conant_gasket_viz/conant_gasket_metrics.csv","match":{"id":"b2_m3"}}},{"id":"doodle_4_3","label":"Framed (b\u003d4, m\u003d3) Doodle Counterexample (l | b-1)","kind":"counterexample","data":{"b":4,"m":3,"uncrossed_by_level":[1,16,256,4096],"mechanism":"beta \u003d b-1 \u003d 3 \u003d 0 mod 3 decouples prefix sums"}}]}</script>
+</head>
+<body>
+  <div id="app-root" class="shell">
+    <div class="header">
+      <h1>Red-Team Proof Debugger — Theorem 2 (ℓ ∤ b ⇒ No Bubbles) &amp; Lemma 1 Transfer Operator</h1>
+      <p>Interactive stress-test of the hand proof in <code>co-scientist-brief.md</code>: inspect the exact transfer coefficients $c_i(j, s, f_0) \bmod \ell$, verify when $(b-1)b^j$ is invertible, trace the upper-triangular Newton cascade $(Y^j P)(p, q) = 0$ back to the top frame $h(p,0)$, and contrast with the framed $(4,3)$ doodle bubble counterexample.</p>
+    </div>
+
+    <div class="kpi-strip">
+      <div class="kpi-item" data-asw-segment="b2_m3"><div class="kpi-val" id="kpi-inv">Invertible</div><div class="kpi-lbl">Leading Pivot β·bʲ = (b−1)bʲ mod ℓ<br>Controls whether Y^(j+1)T_e = 0 follows</div></div>
+      <div class="kpi-item"><div class="kpi-val" id="kpi-regime">ℓ ∤ b(b−1)</div><div class="kpi-lbl">Active Modular Regime<br>Determines induction validity</div></div>
+      <div class="kpi-item" data-asw-segment="doodle_4_3"><div class="kpi-val">[1, 16, 256, 4096]</div><div class="kpi-lbl">Framed (4,3) Doodle Uncrossed Cells<br>Valid counterexample when ℓ | b−1</div></div>
+      <div class="kpi-item"><div class="kpi-val">2→4→8→14→22→32</div><div class="kpi-lbl">Decimated Drawing Rank (b=2, m=3,5)<br>Unbounded rank ⇒ non-finite automaton</div></div>
+    </div>
+
+    <div class="grid-2">
+      <!-- LEFT: TRANSFER OPERATOR MATRIX c_i(j, s, f0) MOD L -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">1. Lemma 1 Transfer Matrix cᵢ(j, s, f₀) mod ℓ</h2>
+          <span class="card-meta" id="lemma-meta">b = 2, ℓ = 3, s = 0, f₀ = 0</span>
+        </div>
+        <div class="chip-bar">
+          <button class="chip selected" id="case-2-3" onclick="setCase(2,3)">b=2, ℓ=3 (ℓ ∤ b(b−1))</button>
+          <button class="chip" id="case-2-5" onclick="setCase(2,5)">b=2, ℓ=5 (ℓ ∤ b(b−1))</button>
+          <button class="chip" id="case-4-3" onclick="setCase(4,3)">b=4, ℓ=3 (ℓ | b−1)</button>
+          <button class="chip" id="case-3-2" onclick="setCase(3,2)">b=3, ℓ=2 (ℓ | b−1)</button>
+          <button class="chip" id="case-2-2" onclick="setCase(2,2)">b=2, ℓ=2 (ℓ | b, Collapse)</button>
+        </div>
+        <div class="chip-bar">
+          <span class="card-meta">s ∈ {0,1}:</span>
+          <button class="chip selected" id="s-0" onclick="setSF(0, state.f0)">s = 0 (c_j = bʲ)</button>
+          <button class="chip" id="s-1" onclick="setSF(1, state.f0)">s = 1 (f·T_e term)</button>
+          <span class="card-meta" style="margin-left:8px;">f₀:</span>
+          <button class="chip selected" id="f0-0" onclick="setSF(state.s, 0)">f₀ = 0</button>
+          <button class="chip" id="f0-1" onclick="setSF(state.s, 1)">f₀ = 1</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="mat" id="transfer-table"></table>
+        </div>
+        <div class="verdict-box" id="induction-verdict"></div>
+      </section>
+
+      <!-- RIGHT: UPPER-TRIANGULAR NEWTON CASCADE TO TOP FRAME -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">2. Upper-Triangular Newton-Difference System (q × q)</h2>
+          <div class="chip-bar">
+            <span class="card-meta">Row q:</span>
+            <button class="chip" id="q-3" onclick="setQ(3)">q=3</button>
+            <button class="chip selected" id="q-5" onclick="setQ(5)">q=5</button>
+            <button class="chip" id="q-7" onclick="setQ(7)">q=7</button>
+          </div>
+        </div>
+        <div class="card-meta">System: 0 = (Yʲ P)(p, q) = Σ<sub>k&lt;q</sub> C(q−k−1, j−1) · P(p, k) for j = 1…q</div>
+        <div style="overflow-x:auto;">
+          <table class="mat" id="newton-table"></table>
+        </div>
+        <div class="verdict-box ok">
+          <strong>Diagonal Check:</strong> Entry <code>(j, k = q−j)</code> equals <code>C(j−1, j−1) = 1</code> over ℤ (invertible mod every prime ℓ). Back-substitution forces <code>P(p, q−1) = P(p, q−2) = … = P(p, 0) = h(p, 0) = 0 (mod ℓ)</code>, contradicting any nonzero top edge. Notice <code>q = 0</code> already has <code>P(p,0) = h(p,0) = 0</code> at <code>j = 0</code> with no system needed.
+        </div>
+      </section>
+    </div>
+
+    <div class="grid-2">
+      <!-- BOTTOM LEFT: (4,3) FRAMED DOODLE COUNTEREXAMPLE VISUALIZER -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">3. Boundary Stress Test: Framed (b=4, m=3) Doodle Counterexample</h2>
+          <span class="card-meta">ℓ = 3 | (b−1) = 3 ⇒ Permanent Bubble Allowed!</span>
+        </div>
+        <div class="canvas-box">
+          <canvas id="doodle43-canvas"></canvas>
+        </div>
+        <div class="verdict-box fail">
+          <strong>Why the extra condition ℓ ∤ b−1 is essential:</strong> Starting from the framed 2×2 doodle <code>V=[[1,1],[0,2]]</code>, <code>H=[[1,0],[1,2]]</code> at <code>(b,m)=(4,3)</code>, cell <code>(1,1)</code> has <code>P ≡ R ≡ 0 (mod 3)</code>. Because <code>b−1 ≡ 0 (mod 3)</code> kills the <code>β·Y(T_e)</code> coupling, <code>(0,0)</code> is a fixed point of the invertible shear and stays permanently uncrossed: <code>[1, 16, 256, 4096]</code> uncrossed cells across levels 0–3.
+        </div>
+      </section>
+
+      <!-- BOTTOM RIGHT: DECIMATED DRAWING RANK GROWTH (FINITE VS INFINITE AUTOMATON) -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">4. Decimated Drawing Rank by Depth (Finite vs. Non-Finite State Space)</h2>
+          <span class="card-meta">Verified in verify_odd.txt</span>
+        </div>
+        <div id="rank-chart"></div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    function comb(n, k) {
+      if (k < 0) return 0;
+      if (n < 0) return ((k % 2 ? -1 : 1) * comb(k - n - 1, k));
+      if (k > n) return 0;
+      let r = 1;
+      for (let i = 1; i <= k; i++) r = r * (n - i + 1) / i;
+      return Math.round(r);
+    }
+    function transfer(b, j, s, d0) {
+      if (j === 0) return [comb(d0, s)];
+      const out = [];
+      let c0 = 0;
+      for (let f = 0; f < d0; f++) c0 += comb(d0 - f - 1, j - 1) * comb(f, s);
+      out.push(c0);
+      let g = [];
+      for (let d = 1; d <= j + 2; d++) {
+        let ssum = 0;
+        for (let f = 0; f < b; f++) ssum += comb(b * d + d0 - f - 1, j - 1) * comb(f, s);
+        g.push(ssum);
+      }
+      while (g.length) {
+        out.push(g[0]);
+        const ng = [];
+        for (let t = 0; t < g.length - 1; t++) ng.push(g[t + 1] - g[t]);
+        g = ng;
+      }
+      return out;
+    }
+    function mod(a, m) { return ((a % m) + m) % m; }
+
+    const state = { b: 2, l: 3, s: 0, f0: 0, q: 5 };
+
+    function renderTransfer() {
+      const { b, l, s, f0 } = state;
+      const J = 5;
+      document.getElementById('lemma-meta').textContent = `b = ${b}, ℓ = ${l}, s = ${s}, f₀ = ${f0}`;
+
+      let html = `<thead><tr><th>j \\ i</th>`;
+      for (let i = 0; i <= J; i++) html += `<th>Y<sup>${i}</sup>F</th>`;
+      html += `<th>Pivot β·c<sub>j</sub> mod ${l}</th></tr></thead><tbody>`;
+
+      const beta = b - 1;
+      for (let j = 1; j <= J; j++) {
+        const coeffs = transfer(b, j, s, f0);
+        const lead = coeffs[j] || 0;
+        const pivot = mod(beta * lead, l);
+        const live = (s === 0 && pivot !== 0);
+        html += `<tr><th>j = ${j}</th>`;
+        for (let i = 0; i <= J; i++) {
+          const val = i < coeffs.length ? coeffs[i] : 0;
+          const vmod = mod(val, l);
+          const cls = (i === j && s === 0) ? (vmod !== 0 ? 'diag-live' : 'diag-kill') : '';
+          html += `<td class="${cls}" title="exact integer = ${val}">${vmod} <span style="opacity:0.45;font-size:9.5px">(${val})</span></td>`;
+        }
+        html += `<td class="${live ? 'diag-live' : 'diag-kill'}">${pivot}</td></tr>`;
+      }
+      html += `</tbody>`;
+      document.getElementById('transfer-table').innerHTML = html;
+
+      const vb = document.getElementById('induction-verdict');
+      const divB = (b % l === 0);
+      const divB1 = ((b - 1) % l === 0);
+      if (!divB && !divB1) {
+        document.getElementById('kpi-inv').textContent = `Invertible (≠0 mod ${l})`;
+        document.getElementById('kpi-regime').textContent = `ℓ ∤ b(b−1)`;
+        vb.className = 'verdict-box ok';
+        vb.innerHTML = `<strong>Induction Holds (No Bubbles for Any Framed Doodle):</strong> Both <code>β = ${beta}</code> and <code>bʲ = ${b}ʲ</code> are nonzero mod <code>${l}</code>. Therefore <code>YʲP' = 0</code> forces <code>β·bʲ · Y^(j+1)T_e ≡ 0 ⇒ Y^(j+1)T_e ≡ 0</code> for all <code>e</code>, and subtracting <code>e=0</code> from <code>e=1</code> yields <code>Y^(j+1)P ≡ 0</code>.`;
+      } else if (divB1) {
+        document.getElementById('kpi-inv').textContent = `0 (β ≡ 0 mod ${l})`;
+        document.getElementById('kpi-regime').textContent = `ℓ | b−1 (Shear)`;
+        vb.className = 'verdict-box fail';
+        vb.innerHTML = `<strong>Prefix-Sum Induction Vanishes (β = ${beta} ≡ 0 mod ${l}):</strong> Because <code>β·Y(T_e)</code> drops out completely, the recurrence collapses to the invertible 2×2 shear <code>R'=R+eP, P'=P+fR'</code>. Blank page still has no bubbles (starts at (1,1)), but a framed doodle with <code>(P,R)=(0,0)</code> creates permanent bubbles (see Panel 3).`;
+      } else {
+        document.getElementById('kpi-inv').textContent = `0 (bʲ ≡ 0 mod ${l})`;
+        document.getElementById('kpi-regime').textContent = `ℓ | b (Finite Auto.)`;
+        vb.className = 'verdict-box fail';
+        vb.innerHTML = `<strong>Diagonal Collapses (c_j = ${b}ʲ ≡ 0 mod ${l}):</strong> Higher-order prefix sums decouple cleanly mod <code>${l}</code>, closing a finite automaton (Lemma 3) and allowing permanent zero-tally bubbles to form!`;
+      }
+    }
+
+    function renderNewton() {
+      const q = state.q, l = state.l;
+      let html = `<thead><tr><th>Eq j \\ k</th>`;
+      for (let k = 0; k < q; k++) html += `<th>P(p, ${k})</th>`;
+      html += `<th>RHS</th></tr></thead><tbody>`;
+      for (let j = 1; j <= q; j++) {
+        html += `<tr><th>Y<sup>${j}</sup>P</th>`;
+        for (let k = 0; k < q; k++) {
+          const val = comb(q - k - 1, j - 1);
+          const isDiag = (k === q - j);
+          html += `<td class="${isDiag ? 'tri-one' : ''}" title="exact C(${q-k-1},${j-1})=${val}">${mod(val, l)}${val > 1 ? ` <span style="opacity:0.45;font-size:9px">(${val})</span>` : ''}</td>`;
+        }
+        html += `<td>= 0</td></tr>`;
+      }
+      html += `</tbody>`;
+      document.getElementById('newton-table').innerHTML = html;
+    }
+
+    function renderDoodle43() {
+      // Simulate (b=4, m=3) for 2 levels from framed 2x2 doodle V=[[1,1],[0,2]], H=[[1,0],[1,2]] -> 32x32 grid!
+      const b = 4, m = 3;
+      let N = 2;
+      let V = new Uint8Array([1, 1, 0, 2]); // p=0: [1,1], p=1: [0,2]
+      let H = new Uint8Array([1, 0, 1, 2]); // p=0: [1,0], p=1: [1,2]
+      for (let st = 0; st < 2; st++) {
+        const N2 = N * b;
+        const P = new Uint8Array(N * N);
+        for (let p = 0; p < N; p++) { let a = 0; for (let q = 0; q < N; q++) { a = (a + H[p*N+q]) % m; P[p*N+q] = a; } }
+        const V2 = new Uint8Array(N2 * N2);
+        for (let p = 0; p < N; p++) for (let q = 0; q < N; q++)
+          for (let e = 0; e < b; e++) { const val = e ? P[p*N+q] : V[p*N+q]; for (let f = 0; f < b; f++) V2[(p*b+e)*N2 + (q*b+f)] = val; }
+        const R2 = new Uint8Array(N2 * N2);
+        for (let y = 0; y < N2; y++) { let a = 0; for (let x = 0; x < N2; x++) { a = (a + V2[x*N2+y]) % m; R2[x*N2+y] = a; } }
+        const H2 = new Uint8Array(N2 * N2);
+        for (let p = 0; p < N; p++) for (let q = 0; q < N; q++)
+          for (let e = 0; e < b; e++) for (let f = 0; f < b; f++) { const x = p*b+e, y = q*b+f; H2[x*N2+y] = f ? R2[x*N2+y] : H[p*N+q]; }
+        N = N2; V = V2; H = H2;
+      }
+      const cv = document.getElementById('doodle43-canvas');
+      const box = cv.parentElement, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const W = Math.max(280, Math.floor(box.getBoundingClientRect().width)), Ht = Math.floor(box.getBoundingClientRect().height);
+      cv.width = W * dpr; cv.height = Ht * dpr;
+      const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = '#070914'; ctx.fillRect(0, 0, W, Ht);
+
+      const D = Math.min(W, Ht) - 28, ox = (W - D) / 2, oy = (Ht - D) / 2, cell = D / N;
+      // Highlight permanent bubble quadrant (bottom-right: p>=16, q>=16)
+      ctx.fillStyle = 'rgba(16, 185, 129, 0.14)';
+      ctx.fillRect(ox + D/2, oy + D/2, D/2, D/2);
+
+      for (let c = 1; c <= 2; c++) {
+        ctx.strokeStyle = c === 1 ? '#22d3ee' : '#f59e0b';
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        for (let p = 0; p < N; p++) {
+          const x = ox + p * cell;
+          for (let q = 0; q < N; q++) {
+            const idx = p * N + q, y = oy + q * cell;
+            if (V[idx] === c) { ctx.moveTo(x, y); ctx.lineTo(x, y + cell); }
+            if (H[idx] === c) { ctx.moveTo(x, y); ctx.lineTo(x + cell, y); }
+          }
+        }
+        ctx.stroke();
+      }
+      ctx.strokeStyle = '#10b981'; ctx.setLineDash([4, 3]); ctx.lineWidth = 1.5;
+      ctx.strokeRect(ox + D/2, oy + D/2, D/2, D/2);
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#6ee7b7'; ctx.font = '600 11px "Google Sans Mono", monospace'; ctx.textAlign = 'center';
+      ctx.fillText('Permanent Bubble Quadrant', ox + 0.75 * D, oy + 0.72 * D);
+      ctx.fillText('P = R = 0 (mod 3)', ox + 0.75 * D, oy + 0.78 * D);
+    }
+
+    function getTheme() {
+      const p = document.createElement('span'); p.style.display = 'none'; document.documentElement.appendChild(p);
+      const v = k => { p.style.color = `var(${k})`; return getComputedStyle(p).color; };
+      try { return { text: v('--color-text-primary'), sec: v('--color-text-secondary'), mut: v('--color-text-muted'), border: v('--color-border'), sub: v('--color-border-subtle'), surf: v('--color-surface') }; }
+      finally { p.remove(); }
+    }
+
+    function renderRankChart() {
+      const t = getTheme();
+      const traces = [
+        { name: '(b=2, m=3) & (2,5): ℓ ∤ b', x: [1,2,3,4,5,6], y: [2,4,8,14,22,32], mode: 'lines+markers', line: { color: '#f59e0b', width: 2.6 }, marker: { size: 7 } },
+        { name: '(b=2, m=2): Finite (saturates at 8)', x: [1,2,3,4,5,6], y: [2,4,8,8,8,8], mode: 'lines+markers', line: { color: '#22d3ee', width: 2.4 }, marker: { size: 7 } },
+        { name: '(b=3, m=2): Shear (saturates at 4)', x: [1,2,3,4], y: [2,4,4,4], mode: 'lines+markers', line: { color: '#a855f7', width: 2.2, dash: 'dot' }, marker: { size: 7 } }
+      ];
+      const layout = {
+        font: { family: '"Google Sans", Roboto, sans-serif', color: t.text, size: 11.5 },
+        paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
+        margin: { t: 30, r: 16, b: 44, l: 50 }, autosize: true,
+        legend: { orientation: 'h', y: 1.15, x: 0, font: { size: 10.5 } },
+        xaxis: { title: { text: 'Decimation Depth k', font: { size: 11.5, color: t.sec } }, dtick: 1, tickfont: { family: '"Google Sans Mono", monospace', size: 10.5, color: t.mut }, gridcolor: t.sub },
+        yaxis: { title: { text: 'Rank Over F_p (distinct decimated drawings)', font: { size: 11.5, color: t.sec } }, tickfont: { family: '"Google Sans Mono", monospace', size: 10.5, color: t.mut }, gridcolor: t.sub },
+        hoverlabel: { bgcolor: t.surf, bordercolor: t.border, font: { color: t.text } }
+      };
+      Plotly.newPlot('rank-chart', traces, layout, { responsive: true, displayModeBar: 'hover', displaylogo: false, toImageButtonOptions: { format: 'png', scale: 2 } });
+    }
+
+    function setCase(b, l) {
+      state.b = b; state.l = l;
+      ['2-3','2-5','4-3','3-2','2-2'].forEach(k => document.getElementById('case-' + k).classList.toggle('selected', k === `${b}-${l}`));
+      renderTransfer(); renderNewton();
+    }
+    function setSF(s, f0) {
+      state.s = s; state.f0 = f0;
+      document.getElementById('s-0').classList.toggle('selected', s === 0);
+      document.getElementById('s-1').classList.toggle('selected', s === 1);
+      document.getElementById('f0-0').classList.toggle('selected', f0 === 0);
+      document.getElementById('f0-1').classList.toggle('selected', f0 === 1);
+      renderTransfer();
+    }
+    function setQ(q) {
+      state.q = q;
+      [3,5,7].forEach(k => document.getElementById('q-' + k).classList.toggle('selected', k === q));
+      renderNewton();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderTransfer(); renderNewton(); renderDoodle43(); renderRankChart();
+      window.addEventListener('asw:theme_change', renderRankChart);
+      window.addEventListener('resize', renderDoodle43);
+    });
+  </script>
+</body>
+</html>

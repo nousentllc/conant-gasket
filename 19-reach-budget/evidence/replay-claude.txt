@@ -1,0 +1,24 @@
+'Reach.moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reach.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reach.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reach.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reach.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reach.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reach.sixLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.finiteLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.injectiveJet' depends on axioms: [propext, Classical.choice, Quot.sound]
+-rw-r--r-- 1 root root 75963145 Dec 31 17:32 Moving.jsonl
+e30ae9341fd2409bf69a1cf151b7e3429da1e76968c9afa27f7c440440aa982a  Moving.jsonl
+Moving | leanchecker-paranoid exit 0 12s | Lean default kernel accepts the solution
+Moving | lean4lean exit 0 15s | checked 16557 declarations
+Moving | nanoda_bin exit 0 8s | 
+Moving | con-leche exit 0 7s | con-leche: accepted 16560 declarations (--verified)
+Moving | con-ron exit 0 4s | con-ron: accepted 16560 declarations (--verified)
+-rw-r--r-- 1 root root 64298932 Dec 31 17:33 Sharp.jsonl
+76f3cef6d2b0c42f530ae04ee3d6876628696299eb292989c03c70193c785a04  Sharp.jsonl
+Sharp | leanchecker-paranoid exit 0 13s | Lean default kernel accepts the solution
+Sharp | lean4lean exit 0 13s | checked 14462 declarations
+Sharp | nanoda_bin exit 0 5s | 
+Sharp | con-leche exit 0 7s | con-leche: accepted 14465 declarations (--verified)
+Sharp | con-ron exit 0 3s | con-ron: accepted 14465 declarations (--verified)
+KDONE

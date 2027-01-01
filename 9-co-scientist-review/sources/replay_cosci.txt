@@ -1,0 +1,55 @@
+========================================================================
+VERIFICATION 0: Direct 2D Grid Subdivision vs M_row
+========================================================================
+  b=2: 0 mismatches across all e,f in [0,1], a,c<=3, P and R.
+  b=3: 0 mismatches across all e,f in [0,2], a,c<=3, P and R.
+
+========================================================================
+VERIFICATION 1: Problem 1 — All-k Uniqueness of Phi_k (b == 2 mod 4)
+========================================================================
+  [PASS] 1D valuation bounds verified across 3960 exact evaluations (b in {2,4,6,8,10,14}, j<=9).
+  [PASS] Block upper-triangularity of D_{e,f} = [[A, B], [0, N]] on K_k (b in {2,6,10,14}, w<=15): bottom-left (w_z>=3 <- w_y<=2) = 0, top-right B (w_z<=2 <- w_y>=3) = 280, min(w_y - w_z) on N_{e,f} = 3 >= 3 (strictly nilpotent!).
+  [PASS] A_{e,f} on {0,1}^2 identical for all b in {2,6,10,14,18,22}.
+  [PASS] Stacked 60x15 invariant equation (A_{e,f}^T - I) phi = 0 has exact F_2 rank 14/15.
+  [PASS] Unique 1D kernel invariant on K_3 is Phi_3 = P_{2,2} + R_{1,2}; by nilpotency of N_{e,f},
+         dim_{F_2} inv(K_k) = 1 unconditionally for ALL k >= 3 and ALL b == 2 (mod 4).
+
+========================================================================
+VERIFICATION 2: Problem 2 — All-k Positivity mu(b, 2^k) > 0 (b == 2 mod 4)
+========================================================================
+  Lambda_4 basis size (w_quad <= 3): 22 coordinates (15 with w<=2, 7 with w=3).
+  [PASS] Lambda_4 / 4*Lambda_4 = (Z/4Z)^15 + (Z/2Z)^7 is an exact quotient of Lambda_k / 4*Lambda_k
+         (0 external leaks, 0 odd w=3->S15 leaks) and depends ONLY on b mod 8 in {2, 6}.
+  |im(M_00^2)| = |im(M_00^3)| = 64 (4 in Z0, 4 in Z1, |P_{0,0}^G| = 56 transient core states).
+  [PASS] B_bad = (M_00^2)^{-1}(Z0 u Z1) is an exact 12D subspace (codim 3, size 4096); x0 not in B_bad.
+  [PASS] b == 2 (mod 8): M_00^4 idempotent (pre=3, per=4); ALL 56/56 states of P_{0,0}^G
+         escape B_bad under M_00^{N_k} W for ALL 2^22 lifts (max |W| = 6, max witness words = 3).
+  [PASS] b == 6 (mod 8): M_00^4 idempotent (pre=3, per=4); ALL 56/56 states of P_{0,0}^G
+         escape B_bad under M_00^{N_k} W for ALL 2^22 lifts (max |W| = 6, max witness words = 3).
+  [PASS] Explicit zeroing word in Lambda_10(b= 2): length = 94 (proves mu(2, 1024) >= 2^(-188) > 0).
+  [PASS] Explicit zeroing word in Lambda_10(b= 6): length = 98 (proves mu(6, 1024) >= 6^(-196) > 0).
+  [PASS] Explicit zeroing word in Lambda_10(b=10): length = 93 (proves mu(10, 1024) >= 10^(-186) > 0).
+  [PASS] Explicit zeroing word in Lambda_10(b=14): length = 97 (proves mu(14, 1024) >= 14^(-194) > 0).
+
+========================================================================
+VERIFICATION 3: Problem 3 — Linear/Tiered Filtrations, Q_3^lin & Case-1 Death
+========================================================================
+  [PASS] w_lin margins (b in {2,6,10}, a,c<=7): min_all=0, min(w_z>=3)=1, min(w_z<=2,w_y>=3)=1;
+         margin-1 coupling into S15 comes from EXACTLY S11 (11 coords); 0 margin-1 edges from w_y>=3 into S11.
+  [PASS] Tiered weight w_2 block-margin matrix = [[0, 2, 4], [0, 2, 3], [0, 0, 2]] for all b in {2,6,10}.
+  [PASS] Q_3^lin = (Z/8Z)^15 + (Z/2Z)^11 has exact closure (0 Tier-2 leaks mod 4) and exact mod-16 periodicity.
+  [PASS] |union_m im(A_m) cap ker(Phi_3) \ {0}| = 347; full span dim = 10 (1023 nonzero vectors).
+  [PASS] |cap_m ker(A_m)| = 8 (3D Case-2 subspace spanned by P20+R10, P21+R11, P22+R12).
+  [PASS] b ==  2 (mod 16): Phi_hat_{r+2}^lin exact inv on all 26 gens ({0,1}^2); defect & S11*={P23,P32,R13,R22}; zero-carry split = 1023/1023 (max |W|=5, total <= 7).
+  [PASS] b ==  6 (mod 16): Phi_hat_{r+2}^lin exact inv on all 26 gens ({0,1}^2); defect & S11*={P23,P32,R13,R22}; zero-carry split = 1023/1023 (max |W|=5, total <= 7).
+  [PASS] b == 10 (mod 16): Phi_hat_{r+2}^lin exact inv on all 26 gens ({0,1}^2); defect & S11*={P23,P32,R13,R22}; zero-carry split = 1023/1023 (max |W|=5, total <= 7).
+  [PASS] b == 14 (mod 16): Phi_hat_{r+2}^lin exact inv on all 26 gens ({0,1}^2); defect & S11*={P23,P32,R13,R22}; zero-carry split = 1023/1023 (max |W|=5, total <= 7).
+  [PASS] Exact Difference Lemma identities verified for all b in {2,6,10,14}.
+  [PASS] Exact 2-adic SNF of stacked 60x15 H_15 = [0^12, 2, 6, 6] and max individual H_m inv-factor = 6 for all b mod 16.
+  [PASS] Exact 64-class A_{2,8}/2A_{2,8} spectrum:
+         h(x0) = 17/40 = 0.425000; exact E[tau_Z0uZ1 | x0] = 1097/38 = 28.86842105;
+         rho(Q_sym) = 0.96234423, rho(Q_anti) = 0.73371965, ratio = 0.76242952.
+
+========================================================================
+ALL VERIFICATIONS PASSED WITH 0 ERRORS.
+========================================================================

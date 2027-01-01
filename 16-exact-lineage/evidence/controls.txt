@@ -1,0 +1,9 @@
+Rejected one altered bit of the frame
+Rejected wrong routing direction
+Rejected missing final row
+Rejected bad predecessor
+Rejected changed quotient label
+Rejected one switched output
+Rejected silent class assigned to the frame
+Rejected a growth lower bound of eight
+Rejected one missing descendant at sweep 17

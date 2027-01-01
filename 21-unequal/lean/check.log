@@ -1,0 +1,57 @@
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+fb466e3be73d35f3a95c0aa913df07294b0a068e73c5e25af2eb36c004f5a67d  Mixed.lean
+d22e0d00948fccca6cd31ec7f9ee8da3dea77f051af27a8e6b1643ed06cda4a0  kernels.py
+32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e  lean-toolchain
+3a56371ac82a4a27047a154b18b200822502676aa5556cdb0f1d7abae75d6c82  roots
+replaying Mixed
+Mixed.three (x : Mixed.Triple) : Mixed.reset false (Mixed.one false (Mixed.one false x)) = Mixed.zero
+'Mixed.three' does not depend on any axioms
+Mixed.positiveOrder (x : Mixed.Triple) :
+  Mixed.step false true false false (Mixed.one false (Mixed.one false x)) = Mixed.zero
+'Mixed.positiveOrder' does not depend on any axioms
+Mixed.five (x : Mixed.Triple) :
+  Mixed.reset true (Mixed.one true (Mixed.reset true (Mixed.one true (Mixed.reset true x)))) = Mixed.zero
+'Mixed.five' does not depend on any axioms
+Mixed.recover (e a : Bool) (x : Mixed.Triple) : Mixed.undo e a (Mixed.step true true e a x) = x
+'Mixed.recover' does not depend on any axioms
+Mixed.persistent (w : List (Bool × Bool)) (x : Mixed.Triple) (hx : x ≠ Mixed.zero) : Mixed.run w x ≠ Mixed.zero
+'Mixed.persistent' does not depend on any axioms
+Mixed.visible (w : List (Bool × Bool)) (x : Mixed.Triple) (hx : x ≠ Mixed.zero) (e a : Bool) :
+  ¬(Mixed.dark (Mixed.run w x) ∧ Mixed.dark (Mixed.step true true e a (Mixed.run w x)))
+'Mixed.visible' does not depend on any axioms
+Mixed.conserved (c e a : Bool) (x : Mixed.Triple) :
+  (Mixed.step c false e a x).p = x.p ∧ (Mixed.step c false e a x).h = x.h
+'Mixed.conserved' does not depend on any axioms
+Mixed.entry (c g : Bool) (regime : g = true → c = true) :
+  Mixed.witness c g = (Mixed.zero, { p := c && !g, h := true, l := false })
+'Mixed.entry' does not depend on any axioms
+Mixed.tailStep (c g e a f b : Bool) (x : Mixed.Triple) :
+  Mixed.full c g e a f b (Mixed.zero, x) = (Mixed.zero, Mixed.step c g e a x)
+'Mixed.tailStep' depends on axioms: [propext]
+Export SHA256 70f6c220e74f8207b6a3ec6a2b621c3800c306dbba68af508fc830e2e10b03ed
+9 theorem roots with proofs. Axioms ['propext']
+Mixed.conserved
+Mixed.entry
+Mixed.five
+Mixed.persistent
+Mixed.positiveOrder
+Mixed.recover
+Mixed.tailStep
+Mixed.three
+Mixed.visible
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+checked 128 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.0s (index 0.0s), check 0.0s
+con-leche: stats: check (one worker): 0.024s wall, 1 worker, 134 records, busy 0.024s (99.4%)
+con-leche: accepted 128 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 128 declarations (--verified)
+con-ron exit 0

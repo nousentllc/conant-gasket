@@ -1,0 +1,49 @@
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+c4a382da2daae744dbfa496418fac19459544c02b38a5702b4ea8ed0df9feff9  Frontier.lean
+aab25ace6296da4cbee7cb5d4dace5d0d8374892b2cf6cd339f86554e6a67311  Lineage.lean
+06f783fef04875ce164e42e773398baaada7e52298672dc36dc064762ca20664  Four.lean
+32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e  lean-toolchain
+e42007b009f5d44dfbec376b073cc1725660364f2109325da393fb0cf8fc957f  frontier.roots
+d22e0d00948fccca6cd31ec7f9ee8da3dea77f051af27a8e6b1643ed06cda4a0  kernels.py
+replaying Frontier
+Lineage.fourCuts (s : Nat) (h : s < 45) : Lineage.plus s = Lineage.minus s + Lineage.mass s
+'Lineage.fourCuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frontier.six : ((Frontier.words 6).all fun w => Lineage.paths 0 w == Lineage.paths 11 w) = true
+'Frontier.six' does not depend on any axioms
+Frontier.wordsComplete (w : List Nat) (h : ∀ (b : Nat), b ∈ w → b = 0 ∨ b = 1) : w ∈ Frontier.words w.length
+'Frontier.wordsComplete' depends on axioms: [propext, Quot.sound]
+Frontier.sixAgree (w : List Nat) (h : ∀ (b : Nat), b ∈ w → b = 0 ∨ b = 1) (k : w.length = 6) :
+  Lineage.paths 0 w = Lineage.paths 11 w
+'Frontier.sixAgree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frontier.forever : Frontier.silent 103
+'Frontier.forever' depends on axioms: [propext]
+Frontier.live :
+  ([77, 81, 91, 112, 122].all fun i => (List.range 9).any fun k => Four.p i (List.replicate k 0 ++ [1]) != 0) = true
+'Frontier.live' does not depend on any axioms
+Frontier.liveWitness (i : Nat) (h : i ∈ [77, 81, 91, 112, 122]) : ¬Frontier.silent i
+'Frontier.liveWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Export SHA256 d99bbfebf12aea53f22fdd578c21c5a0f9615e598af564449eba96affa805832
+7 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Frontier.forever
+Frontier.live
+Frontier.liveWitness
+Frontier.six
+Frontier.sixAgree
+Frontier.wordsComplete
+Lineage.fourCuts
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+checked 845 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.0s (index 0.0s), check 0.2s
+con-leche: stats: check (one worker): 0.256s wall, 1 worker, 849 records, busy 0.255s (99.8%)
+con-leche: accepted 848 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 848 declarations (--verified)
+con-ron exit 0

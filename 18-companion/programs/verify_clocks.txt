@@ -1,0 +1,8 @@
+D=2 costs (1, 2): after 36 ticks 528286396 cells, not silent 0.750 %; random line of descent not silent 70.839 %
+    silent share of the cells after 1000 ticks: 1.0000000000
+D=2 costs (2, 1): after 36 ticks 72518889 cells, not silent 94.782 %; random line of descent not silent 67.314 %
+    silent share of the cells after 1000 ticks: 0.0528985760
+D=3 costs (1, 2): after 36 ticks 58137812 cells, not silent 12.467 %; random line of descent not silent 93.501 %
+    silent share of the cells after 1000 ticks: 1.0000000000
+D=3 costs (2, 1): after 36 ticks 94823133 cells, not silent 99.172 %; random line of descent not silent 92.884 %
+    silent share of the cells after 1000 ticks: 0.0086247979

@@ -1,0 +1,4 @@
+b,m,k_exp,surviving_modulus_q,reachable_states,quotient_classes,P_zero_mod_q,ci99_halfwidth,rescaled_2_pow_k_minus_3_Phi,method
+2,8,3,2,726,50,0.425000000000000,0,0.425000000000,Exact rational (17/40)
+2,16,4,4,113760,4283,0.213878726279867,0,0.427757452560,Exact sparse LU on 4280-state quotient (trapped odd collapsed)
+2,32,5,8,Not enumerated,Not enumerated,0.106847,0.002055,0.427387,"Converged MC (N=150000 walks, 0 active at depth 499)"

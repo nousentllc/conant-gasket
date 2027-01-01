@@ -1,0 +1,11 @@
+D 2 folded 15 quotient 10 last [3, 6, 10] depth 4
+D 3 folded 61 quotient 45 last [36, 44, 45] depth 7
+D 4 folded 236 quotient 196 last [176, 193, 196] depth 9
+joint isomorphism 4 196
+D 5 folded 1009 quotient 913 last [857, 902, 913] depth 11
+joint isomorphism 5 913
+D 6 folded 4065 quotient 3841 last [3722, 3815, 3841] depth 13
+joint isomorphism 6 3841
+D 7 folded 6595 quotient 6083 last [6046, 6075, 6083] depth 15
+joint isomorphism 7 6083
+D 8 folded 56284 quotient 55132 last [54800, 55060, 55132] depth 17

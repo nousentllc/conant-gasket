@@ -1,2 +1,179 @@
-# conant-gasket
-Jim Conant's gasket: proofs, Lean files, programs and pictures
+# Conant gasket package
+
+By Justin Candler. Prepared with three AI systems, 31 December 2026: Claude, Gemini (in Google's AI Co-Scientist) and Uriel, an AI collaborator the author runs in separate sessions. Gemini and Uriel both red-teamed the work; Uriel built on Gemini's findings and extended them.
+
+At G4G16 (February 2026) Jim Conant showed a fractal drawn by weaving rays across a square, and asked for a convincing proof that its large empty blocks ("bubbles") survive for ever. This package holds a proof, a set of extensions, the checks, and the source material.
+
+**Start with `index.html`**, the landing page: a live drawing, the results in plain words, and links to everything. To download everything, use GitHub's Code button and choose Download ZIP. Folder names and commit numbers in older notes refer to the private working repository.
+
+**Weakest points:** attack these first. Theorem 8.10 of the paper (the share tends to 0) is the longest proof. Uriel found and repaired gaps in Lemmas 8.16 and 8.17, and Claude checked both repairs. Lemmas 8.14 and 8.15 have had one reader. Theorem 11.3 (cubes in every dimension) has been read by nobody but its author, though its two shares were computed twice. Theorem 5.2 of the paper (the list of facet shapes): the list has survived every test, but its written proof has now been repaired twice, and only Claude has checked the present text. Theorem 9.1 for j >= 3 (a white block decides its own future). And the newest proofs: Theorems 8.4, 8.5 and 10.3. All AI review rounds are summarized in `5-red-team/review-rounds.md`. `5-red-team/brief.md` is self-contained and can be pasted into any tool; it predates the second round.
+
+**New: the main theorems are now proved in Lean**, from the pen rule on: persistence, white area 1, the classification for every b and m, the exceptional family, 17/40, and cut and paste. See `2-lean/ConantGasket/COVERAGE.md` for exactly what is covered and what is not. Theorem 8.10 is not.
+
+## Read this
+
+**`0-paper/conant_gasket_complete.pdf` is the whole story in one document**: all results in one notation, with proofs, the support for each claim, and a visual appendix. The five notes below are the earlier write-ups it was made from. They are frozen. Where a note and the paper differ, the paper is right: in particular the proof of Theorem 2 in the facets note contains a false sentence that the paper corrects.
+
+**`18-companion/conant_gasket_memory.pdf`** is a second, shorter paper: what single cells remember, when their records become alike, and what sampled paths reveal. It draws on folders 13 to 17 and makes no claim about biology.
+
+1. `1-notes/conant_bubbles.pdf`: the answer to Conant's question.
+2. `1-notes/conant_odd.pdf`: more colours, arbitrary starting pictures, cut and paste.
+3. `1-notes/conant_classification.pdf`: which rules have bubbles at all.
+4. `1-notes/conant_facets.pdf`: a short note on the original gasket; answers two open questions in McIlroy's report (shapes and families) and gives a short proof of a third (counting), which others proved first.
+
+5. `1-notes/conant_fate.pdf`: what each white block of the original gasket decides about the pictures with more colours. Start with its figure.
+
+## What is claimed, and how well it is supported
+
+b = parts each gap is cut into. m = number of pen colours. Conant's gasket is b = m = 2.
+
+| Claim | Where | Support |
+|---|---|---|
+| A cell whose six parities are even is never crossed again; two squares of side 1/8 pass | bubbles, Thm 3-4 | **Lean**, from any starting picture and in both directions; proof by hand |
+| Same pen, gaps cut in thirds: every cell is crossed at the next level | odd, Thm 5 | Proof by hand; Lean |
+| Exact size of the two big blocks at each stage; bubbles have total area 1; dimension 1.9446; every bubble is a square or an upright 1x2 | bubbles, Thm 5-7 | Finite computer checks; **Lean** for the area |
+| Barker's 2019 recurrence for the number of regions (OEIS A328078) holds at every stage | facets, Thm 1 | **Not ours.** Proved in Lean by Open Math Agents, 9 and 12 December 2026. We have a short independent proof with the same 81-state machine |
+| In every member of the family the lines cut the page into rectangles; T + 2X = 2F - 2 | paper, Prop 2.5 | By hand; Co-Scientist and Claude; ten rules drawn |
+| McIlroy's symmetric patches and trains come from three linear maps; four new colour-symmetric trains | paper, Prop 5.4, Cor 5.5 | Co-Scientist's. Lean for the maps; trains drawn directly |
+| McIlroy's list of facet shapes is incomplete (4x3, 6x5, 10x9, ... and some thin ones are missing); the corrected list is complete; every facet with both sides at least 3 starts an infinite family | facets, Thm 2-3 | Proof plus a finite computation (260 types). A direct survey of all 213,148,903 facets of stage G15 finds no other shape. Co-Scientist confirmed it for all 820,441,299 facets of G16 and found errors in the written proof, since repaired. **Attack this first** |
+| When m divides b, some bubbles are forced whatever was drawn first | odd, Thm 2-3 | **Lean**; proof by hand |
+| Any pattern can be made permanently blank by changing lines within one cell of it | odd, Thm 7 | **Lean**; proof by hand, 600 random tests |
+| If some prime of m does not divide b, a blank page never makes a bubble | classification, Thm 2 | **Lean**; proof by hand; one hostile AI review found it correct |
+| In that setting, if that prime does not divide b-1 either, a cell in row q under a coloured top edge is crossed within q+1 levels, and no better bound holds | classification, Cor 3 | Proof by hand; exhaustive for small q |
+| If every prime of m divides b, bubbles fill the page, except when 8 divides m and b = 2 mod 4 | classification, Thm 5 | **Lean**; proof by hand plus finite checks |
+| In the exceptional case the double sum z = X^2Y^2P decides: with 2^k the power of 2 in m, bubbles are where z is eventually divisible by 2^(k-2). From a blank page they never fill the page, and they always occur | classification, Lemma 6 and Thm 7 | **Lean** for Lemma 6, for the dichotomy (bubble or never a bubble, at almost every point) and for never filling the page; not for "they always occur". By hand plus finite checks. The AI referee found both statements correct, proved b = 2 itself, and named four gaps in our outline of the theorem, now filled. Random tests for m = 8, 16, 32 |
+| A blank page has bubbles for every m whose primes divide b | paper, Thm 8.4 | **Co-Scientist's proof**, checked line by line; explicit bubbles up to 2^12 colours |
+| Once a cell is ready, one conserved parity Phi_K tells whether it fills when the number of colours doubles to 2^K | paper, Thm 8.5 | Invariance: Co-Scientist's, **proved in Lean** from the one-level rule. That it decides the fate: Claude's, by hand; computed for K up to 16 |
+| b=2, m=8: bubbles cover exactly 17/40 of the page | classification, Thm 8 | **Lean**, by a new proof that gives the share in any cell of any picture. Exact computation on a 54-state walk; two other computations agree, one of them by Co-Scientist |
+| b=2: the share covered by bubbles with 2^k colours tends to 0 as k grows | paper, Thm 8.10 | Proof by hand by Claude plus one finite certificate. Uriel repaired Lemmas 8.16 and 8.17 (the second partly in Lean, `19-reach-budget`); Lemmas 8.14 and 8.15 have had no second reader; `3-checks/verify_vanishing.py` checks the identities, bounds and certificate exactly |
+| For b = 2 mod 4, residues of z with the same power of 2 are equally likely, modulo every power of 2 | classification, Prop 9 | **Co-Scientist's proof.** We checked the argument and reran its finite part |
+| For b=2, a block left blank with 2^j colours already fixes what happens there with 2^(j+1) and 2^(j+2) colours. So each white block of Conant's own gasket is, with 8 colours, all blank (17/40 of the page) or never blank (23/40), and the gasket is the common boundary of the two | fate, Thm 1 and Cor 2 | By hand plus finite exact checks. Co-Scientist found and proved j = 1 on the blank page, and found no error in the rest when asked to break it |
+| A random point waits 1097/38 = 28.87 levels on average before it is in a white block; nine classes of cell suffice | fate, Thm 3 | Co-Scientist's; recomputed exactly |
+| White blocks never share an edge but some touch at corners, so the gasket is not a Sierpinski carpet | fate, Thm 4 | Co-Scientist's at level 8; finite check for all levels by us |
+| When a prime p does not divide b(b-1), k subdivisions give k^2+k+2 independent colour functions mod p | paper, Thm 10.1 | Pattern found by Co-Scientist. **Proof by hand** (a continued fraction of power series); Co-Scientist found no error; exact algebra in 12 cases. Co-Scientist's 60 functions, measured on drawings, agree in every coefficient. On the blank page the count is exact too, so no finite automaton reading base-b digits computes the picture: paper, Thm 10.3, **Co-Scientist's proof**, checked line by line |
+| Shares: b=2 with m=16, 32: 0.213879, 0.106913. m=8 with b=6, 10, 14: 0.516445, 0.519686, 0.520610 | classification, sec. 4; paper, Prop 8.8 | Numerical, by us and by Co-Scientist separately. Now also **exact fractions** for (2,16), (6,8), (10,8), (14,8), with denominators of 206, 51, 56 and 73 digits, confirmed modulo a new prime |
+| Unequal cuts: if a prime of m does not divide b1(b1-1), or does not divide b2(b2-1), a blank page has no bubbles | paper, Prop 6.5 | Half of it is Co-Scientist's theorem. Proof by hand; tested directly from the pen rule |
+| Unequal cuts, a prime number l of colours: bubbles fill the page if both cuts are 0 or 1 modulo l and not both 1; otherwise a blank page has none | paper, Thm 6.6 | Co-Scientist's; proof by hand, small check for l = 2 |
+| Unequal cuts, prime powers: exactly when bubbles fill the page; ten exact shares in between, such as 3/10 for cuts (4,5) with eight colours | paper, Thm 6.7; `21-unequal` | Uriel's proof, with the binary recurrences in **Lean**; shares by Gemini, recomputed by Claude |
+| Groups whose labels satisfy h^4 = v^4 = 1 with a central commutator of order 2 all have the same white area, and up to area 0 the same white points | paper, Thm 11.2 | Explained by Gemini; short proof by hand by Claude |
+| Labels in a group: the quaternion gasket and the dihedral gasket of order 8 have different drawings but the same white area, 0.0790686320..., an exact fraction, and up to area 0 the same white points | paper, Thm 11.1; `9-co-scientist-review/groups` | Uriel: exact finite computation. Claude, from drawings only: 0 of 400,000 random points differ, share 0.07896 +- 0.00043. **Lean** for six early white cells |
+| In dimension D white boxes first fail to fill the cube at 2^(D+1) colours; 294619023251/569055820288 = 51.7733% for D=3, 49.2503% for D=4 | paper, Thm 11.3; `10-open-problems/cubes`, `11-cyclic-lean`, `12-grid-threshold` | **Lean** (Uriel; rebuilt by Claude) for the threshold 2^(D+1), as counts of boxes. Passage to volumes by hand. The two fractions: exact computations, not in Lean |
+| In dimension D >= 3 any fixed order of the cuts other than the natural one leaves no white box, for every even number of colours. In space the orders 123 and 132 in turn fill the cube for every power of two. In the plane, taking turns is the rule with b = 4 | paper, Thm 11.5 | Found by Co-Scientist. Proof by hand by Claude, finite check of a 27-digit address; all orders for D = 3, 4 and three for D = 5 enumerated. Not in Lean |
+| Odd weights on the sheets do not change the threshold or, at 2^(D+1) colours, the white points | paper, Thm 11.4; `13-memory-and-weights` | **Lean** (Uriel; rebuilt by Claude), as counts of boxes |
+| b=2, m=8: on average 5903/240 = 24.6 binary digits of a point reverse its fate when flipped alone | paper, Prop 8.18 | Co-Scientist's exact computation; Claude agrees numerically from the rule |
+| Order of the gaps along the bottom and right edges, all levels | paper, Section 4; `8-independent-review` | Uriel: proof by induction. Claude checked it to level 18 |
+| The triangular formula for the depth in the fate law holds up to j=36 and **fails at j=37** | paper, Section 9; `8-independent-review/Depth.md` | Uriel; Claude confirmed D(37)=7 with a separate program |
+
+No person has reviewed any of this.
+
+## Reproduce it
+
+    cd 3-checks
+    python3 check_against_conant.py      # needs numpy; a few seconds
+    python3 verify_bubbles.py            # standard library only; a second or so
+    python3 verify_odd.py                # needs numpy; about half a minute
+    python3 verify_facets.py             # needs numpy; about two minutes
+    python3 verify_classification.py     # needs numpy; about two minutes
+    python3 verify_shares.py             # needs numpy; about a minute and a half (--m32 adds a minute and 2 GB)
+    python3 verify_attacks.py            # needs numpy; a few seconds. Tests of the facet proof, 17/40, Theorem 7 and Prop 9
+    python3 verify_fate.py               # needs numpy, scipy, sympy; about twenty seconds
+    python3 verify_independent.py        # needs numpy, scipy; two seconds. The k^2+k+2 theorem and its series
+    python3 compare_rectangle.py         # the same against Co-Scientist's data; a second or so
+    python3 verify_unequal.py            # needs numpy; a second
+    python3 exact_shares.py              # needs numpy, scipy; five seconds (--m16 adds two minutes)
+    python3 verify_wave2.py              # needs numpy, scipy; about fifteen seconds. Everything from the second round
+    python3 verify_unequal_fill.py       # needs numpy, scipy, sympy; a few seconds
+    python3 verify_limit_share.py        # the same; two seconds
+    python3 verify_referee.py            # needs numpy; about fifteen seconds. The last read-through
+    python3 verify_vanishing.py          # standard library only; about fifteen seconds. Theorem 8.10
+    python3 verify_reach.py              # standard library only; under a minute. Lemma 8.17, Steps 1 to 3
+    python3 verify_reach_flow.py         # the same; a few seconds. Many large lines at once
+    python3 verify_review.py             # needs numpy; the headline claims of Uriel
+    python3 verify_groups_independent.py # needs numpy; the quaternion and dihedral gaskets, from drawings only
+    python3 verify_fragile.py            # needs numpy; a few seconds. Proposition 8.18
+    python3 verify_orders.py             # standard library only; a second or so. Theorem 11.5
+    python3 make_order_plates.py .       # needs matplotlib; about five minutes. The figures for both
+    python3 make_extra_plates.py .       # needs matplotlib; about five minutes, seconds once plate_twins_map.csv is there. The twins and the name
+    python3 make_plates.py               # needs matplotlib; under two minutes. Draws the new plates
+    cc -O3 -march=native -o survey survey_g15.c && ./survey 15   # all facets of G15
+    python3 compare_lean_matrix.py path/to/lean   # the matrix in ConantExtensions.lean against our rule; a minute
+    cd ../2-lean && lean Conant.lean     # Lean 4.15.0, no Mathlib; a few seconds
+    lean ConantExtensions.lean           # about a minute
+    cd ConantGasket && lake exe cache get && lake build   # Lean 4.37.0 with Mathlib: 8 GB to fetch, then two minutes
+
+Expected output is in `3-checks/expected-output/`. `Conant.lean` should print only the axioms `propext` and `Quot.sound`. `ConantExtensions.lean` also uses `Classical.choice`. It starts from the one-level rule as a definition; the link from there to the pen rule is not proved in that file. `ConantGasket` starts from the pen rule and proves everything it uses.
+
+`check_against_conant.py` is the link to the real object. It ports Conant's own 2019 program and compares every segment with our model for stages 2 to 20. It also matches Sigrist's published region counts through stage 26.
+
+## Credit and earlier work
+
+- **The gasket** is Jim Conant's. Neil Sloane named it and opened OEIS A328078.
+- **Recurrences for the drawn segments** are Doug McIlroy's (2020, and his 2023 report). Our six parities extend them. His report also sketches how one large facet produces the next, and lists open questions. The facets note answers two (shapes, families); two more (counting, binary digits) were settled by Open Math Agents. Why symmetric patches arise and form trains is explained in the paper, Section 5.3.
+- **Other label groups are not our idea.** After G4G16 Conant posted that Art Terlep had recognized the gasket as one case of an infinite family given by other label sets and composition laws. We have seen only a search excerpt of that LinkedIn post. **Find out what they have proved before claiming any novelty for the colour results.**
+- **Region counts and the 81-state machine:** the GitHub project Open Math Agents (`lefttosolve2/open-math-agents`) proved Barker's conjectured formula in Lean: OEIS A328079, merged 9 December 2026, proof by `bufoproover`; and A328078, submitted 12 December, credited to `JamesSlash`. Discussion in issue 293822. Their machine and ours are identical, state for state. Their files are in `4-sources/open-math-agents`. The corner-counting idea is also in notes by `Eppie` (`Eppie/oeis-proofs`, July 2026). We found nothing there about shapes, families, bubbles or colours.
+- The search for earlier work on the colour results was not exhaustive.
+
+## Mistakes made on the way
+
+- The formula for the depth in the fate law fitted all 16 values we had and is false at j = 37.
+- The proof of Lemma 8.16 said an address has rank one modulo 2^14. True on the vectors that matter, false on the whole space, and the paper did not say why the high coefficients could be ignored. Repaired with a bound from Uriel.
+- One second-round brief misquoted the fate corollary; Co-Scientist refuted the misquotation, not the corollary.
+- Co-Scientist's atlas picture gives dimensions 1.9474 and 1.9138 for (2,4) and (4,4). They are 1.9446 and 1.9114.
+They are listed because the same traps are easy to fall into again.
+
+- The first proof of the facet list had a real gap: the record of a facet's type dropped its length when only one side had been shortened. A 10x17 facet and a 10x33 one would have looked alike, though their children differ. Co-Scientist and we found this independently. The repaired search still gives 260 types and the same list.
+- A test of the fate law seemed to refute it. The test was wrong: white blocks need not line up with the grid of their own size, and four runs had started outside their block.
+- We first claimed the region count as ours. Others had proved it weeks earlier.
+
+- The first model of the rule stopped each ray at the first line it met. It is kept in `6-history`, marked WRONG.
+- An early table said that all bubbles shrink to nothing. Its code had rows and columns swapped. The table in `6-history` is the corrected one.
+- The first red-team brief said that random pictures left no cell uncrossed for more than 3 levels. True of the tests, but misleading: there is no such bound (Cor 3).
+- A one-sentence version of Theorem 7 sent to the AI referee left out sums of order 3 and up, and was false for m >= 16. The note's proof handles them, and now quotes the referee's example.
+- We expected bubbles to fill the page whenever every prime of m divides b. The case b=2, m=8 refuted that.
+- The routine that builds the state space for m = 4, 8, 9 once skipped some rows. It was repaired and everything that used it was rerun.
+
+## Later work (folders 13 to 21)
+
+**Status (31 December 2026).** These folders were merged from `conant-gasket-cosci-review` and `codex/conant-observation-r3`. No Lean build or kernel check has been rerun on the merged tree. Each folder's README states its own evidence and limits. The two folders numbered 16 are separate projects. The main paper now uses folder 13 (Theorem 11.3), and the paper in `18-companion` uses folders 13 to 17.
+
+| Folder | Subject |
+|---|---|
+| [13-memory-and-weights](13-memory-and-weights/README.md) | Predictive memory, edge weights and cycle reversal |
+| [14-query-geometry](14-query-geometry/README.md) | Which histories future queries can distinguish |
+| [15-lineage](15-lineage/README.md) | Lineage diversity and the predictive collapse threshold |
+| [16-exact-lineage](16-exact-lineage/README.md) | Exact 3D lineage graphs, entropy limits and peaks |
+| [16-observation](16-observation/README.md) | Recovery of mixture weights from independent or opposite paths |
+| [17-observation](17-observation/README.md) | Two observation designs combined, dimensions 4 to 6 |
+| [18-observation](18-observation/README.md) | One and two paths in every dimension, ranks up to dimension 7 |
+| [19-reach-budget](19-reach-budget/README.md) | The repaired proof of Lemma 8.17, with partial Lean |
+| [20-observation](20-observation/README.md) | The ranks for one and two paths in every dimension, and why three paths always suffice |
+| [20-observation-recovered](20-observation-recovered/README.md) | The original Lean files of that round, and the smallest pair relation up to dimension 8 |
+| [21-unequal](21-unequal/README.md) | Unequal cuts with prime powers: thresholds, and rigorous bounds for 27 colours |
+| [18-companion](18-companion) | The companion paper, its LaTeX, figures and check programs |
+
+## Open questions
+
+1. For b=2 the share tends to 0 (paper, Thm 8.10, new). How fast? It roughly halves each time m doubles: 2^(k-2) times the share is 0.8500, 0.8555, 0.8553. The proof gives no rate, and b = 6, 10, ... is open.
+2. What is the depth in the fate law for every j? Known up to 70; it grows like the square root of j.
+3. Which aspect ratios can maximal symmetric patches have? With smaller concentric parts allowed, every positive rational ratio occurs.
+4. Unequal cuts for a prime power of colours: the thresholds are known (Theorem 6.7). In the exceptional cases, are there bubbles for every power, and does the share tend to 0?
+5. Does the gasket with labels in the symmetric group S3 have a white block? None down to level 13. For which groups is the white area positive?
+6. Lean proofs of what is still missing, above all Theorem 8.10, then 8.4, 9.1, 10.1, 10.3, Section 11 and the facets.
+
+Settled in the second round: bubbles for every m, the conserved parity, the count on the blank page, trains, and why the fate law is special to halves.
+
+## Folders
+
+- `index.html`: the landing page
+- `0-paper`: the complete paper, its LaTeX and all figures
+- `1-notes`: five PDFs with their LaTeX and figures
+- `2-lean`: `ConantGasket` (the main theorems, Lean with Mathlib), `Conant.lean` (the first short proof), and `ConantExtensions.lean` (by Co-Scientist, repaired by Claude)
+- `3-checks`: scripts and expected output
+- `4-sources`: material by Conant, Sloane, Sigrist, Fathauer and McIlroy. `SOURCES.md` there gives credit and terms
+- `5-red-team`: the briefs, and what each review round found
+- `7-co-scientist`: Co-Scientist's own files and chats, unedited
+- `6-history`: early models
+- `8-independent-review`, `9-co-scientist-review`, `10-open-problems`, `11-cyclic-lean`, `12-grid-threshold`: Uriel's review, with its programs and Lean files, unedited. `CLAUDE-HANDOFF.md` is its summary
+- `13-memory-and-weights` to `17-observation`, `18-observation`, `19-reach-budget`, `20-observation`, `20-observation-recovered`, `21-unequal`: later work, listed under "Later work" above
+- `18-companion`: the companion paper with its programs and their output
+- `SHA256SUMS.txt`: file hashes

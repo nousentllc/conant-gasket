@@ -1,0 +1,17 @@
+D 2 free False raw 63 classes 35
+D 2 free True raw 63 classes 10
+cuts,types,rank,extra,paired 4 10 9 1 10
+D 3 free False raw 961 classes 367
+D 3 free True raw 961 classes 45
+cuts,types,rank,extra,paired 6 44 33 11 44
+cuts,types,rank,extra,paired 7 45 40 5 45
+complement [25, 34, 36, 37, 38]
+reduced residual rows [[-1, 0, 0, 0, 0], [0, 1, 4, 1, 9], [0, 0, -2, -1, -3], [0, 0, 0, 1, 3], [0, 0, 0, 0, -1]]
+nontrivial coordinates [(12, [1, 0, 0, 0, 0], -1), (18, [-1, 0, 0, 0, 0], -1), (26, [0, -1, 2, 1, -3], 2), (29, [0, -1, 2, 1, -3], -2), (20, [0, -1, 0, -1, -1], -2), (19, [1, 0, 0, 0, 0], 1), (31, [0, 1, 2, 1, 1], 2)]
+cuts,types,rank,extra,paired 8 45 41 4 45
+D 4 free False raw 10913 classes 3243
+D 4 free True raw 10913 classes 196
+cuts,types,rank,extra,paired 8 193 125 67 192
+cuts,types,rank,extra,paired 9 196 159 36 195
+cuts,types,rank,extra,paired 10 196 175 20 195
+cuts,types,rank,extra,paired 11 196 180 15 195

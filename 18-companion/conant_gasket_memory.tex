@@ -1,0 +1,528 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,longtable,array,microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\makeatletter\@beginparpenalty=10000 \makeatother
+
+\title[What a cell of the Conant gasket remembers]{What a cell of the Conant gasket remembers}
+\author{Justin Candler}
+\address{Nous Enterprises LLC}
+\date{31 December 2026. Companion draft, not reviewed by a person}
+\thanks{This work was directed by the author and carried out with AI systems. Most of the results were found by Uriel, an AI collaborator that the author runs in separate sessions, building on first findings of Gemini in Google's AI Co-Scientist. Both also acted as hostile referees. Claude (Anthropic) checked the results, added some, and wrote the text. Section \ref{sec:how} says who did what.}
+
+\begin{document}
+\begin{abstract}
+In Conant's gasket and its relatives in higher dimensions every cell of the grid carries a little information about the lines drawn so far, and this information decides everything that will ever be drawn inside it. We ask what a cell remembers, how the memories are spread over the cells, and what an observer can learn about them. Silence, the state in which nothing coloured is drawn any more, fills the cube exactly when one fixed string of digits silences every cell. Some questions about the future cost $D$ bits of memory but $2^D-1$ real coordinates. The records of two random cells become equal with probability tending to $1$ exactly up to $2^D$ colours. The variety of the records rises for a few levels and then falls, although the number of active cells keeps growing exponentially. From random paths one can recover how often each type of cell occurs. In dimensions two and three two paths suffice, but from dimension four on they do not: different mixtures of types agree on every pair of paths, for a reason that comes down to six points on two parallel lines. Three paths always suffice, and so do two experiments with two paths each, if in one of them the paths are led into opposite halves. What two paths cannot see is very little: a label that is written into the type of a cell and leaves no trace on two paths carries at most one bit, in every dimension. Two boards can agree in all pair statistics at every level and still differ in where they fall silent; the example rests on a pair of four-note chords. All of this concerns one deterministic drawing rule. No claim about living cells is made.
+\end{abstract}
+\maketitle
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\section{Introduction}
+
+Jim Conant's gasket \cite{talk,oeis} is drawn by shooting rays across a square and toggling the pen at every line they cross. The paper \cite{main} studies its white blocks, the version with $m$ pen colours, and the version in a $D$-dimensional cube. This companion looks at the same rule from the side of a single cell. A cell knows some running sums of colours. Later cuts read them. When all of them are zero the cell is \emph{silent}: nothing coloured is ever drawn in it again.
+
+The questions are of three kinds.
+\begin{itemize}
+\item \emph{How does silence come about?} Section \ref{sec:silence} treats rules in which the fields of colours are wired together in any way.
+\item \emph{What is remembered, and how much of it survives?} Sections \ref{sec:memory} and \ref{sec:collapse}.
+\item \emph{What can be seen from outside?} An observer may follow random paths (Section \ref{sec:paths}), compare pairs of cells (Section \ref{sec:boards}) or count cells that divide at different speeds (Section \ref{sec:clocks}).
+\end{itemize}
+
+Table \ref{summary} lists the main results. The words cell, type, path and record are used because they are short. The objects are boxes in a grid, and Section \ref{sec:not} says what is not claimed.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Main results. Table \ref{ledger} lists the support for each.}
+\label{summary}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.74\textwidth}@{}}
+\toprule
+Theorem \ref{criterion} & Silence fills the cube if and only if one string of digits silences every cell.\\
+Theorem \ref{lock} & If no axis hears itself within one round of cuts, no cell is ever silent.\\
+Theorem \ref{memory} & At $2^{D+1}$ colours some questions need $D$ bits of memory, or $2^D-1$ real coordinates.\\
+Theorem \ref{collapse} & Two random cells end up with equal records exactly for $2^h$ colours with $h\le D$.\\
+Proposition \ref{ladder} & The weights of all types can be recovered from $2,2,3,3,3,3$ random paths in dimensions $2,\dots,7$, with $4,7,9,11,13,15$ cuts.\\
+Theorem \ref{four} & From dimension $4$ on two paths never suffice, not even for the share of silent cells.\\
+Theorem \ref{alld} & Three paths always suffice. For one and two paths the ranks are known in every dimension, and $\frac3{16}$ is the largest error in the silent share that two paths leave open.\\
+Theorem \ref{onebit} & A label that the type determines and two paths cannot see has at most two values.\\
+Proposition \ref{joint} & Two different experiments with two paths each replace the third path; $2D+1$ cuts are needed in dimensions $4$ to $7$.\\
+Theorem \ref{strips} & Two boards with the same pair statistics for ever and different silent regions.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The machine}\label{sec:machine}
+
+\subsection*{The rule}
+The cells of a $D$-dimensional grid carry $D$ fields $F_1,\dots,F_D$ with values modulo $m$. A level cuts the axes $1,2,\dots,D$ in this order. The cut across axis $j$ inserts a sheet in every cell. The sheet gets the colour $F_j$ of the cell, and we say that the cut \emph{reads} $F_j$. The two halves have the digit $e=0$ or $1$. All fields are copied to both halves, and then
+\begin{equation}\label{rule}
+F_{j+1}'=F_{j+1}+(X_j+e)F_j ,
+\end{equation}
+where $F_{D+1}$ means $F_1$ and $X_jF$ is the sum of $F$ over the cells that come before the given one along axis $j$. The blank cube is one cell with all fields equal to $1$. For $D=2$ this is Conant's rule with $m$ colours. (In \cite{main} the fields are numbered one step later, so that the cut across axis $i$ reads $F_{i-1}$.)
+
+A string of digits is an \emph{address}: it leads from a cell to one of the cells inside it. A cell is \emph{silent} if every sheet that will ever be inserted in it has colour $0$. In \cite{main} silent cells are called white for good.
+
+\subsection*{Records and types}
+The \emph{record} of a cell is the function that assigns to each address the colour that is read there. Two cells have the same \emph{type} if they have the same record. A coarser notion ignores which half is which: two cells have the same \emph{unordered type} if their records agree after the two halves have been interchanged at suitable cuts. The interchange may be chosen separately at every cut in the tree of descendants.
+
+For $m=2^h$ the record depends only on the running sums of the fields up to order $h+1$ along each axis, modulo $2^h$. So the number of types is finite. For $m=2$, orders $0$ and $1$ suffice. Then the state of a cell is a vector of $D\,2^D$ bits, a cut acts on it linearly, and everything can be enumerated.
+
+\begin{proposition}[Exact computation]\label{counts}
+For two colours, the cells that occur at the end of a level have the following numbers of states and types.
+\begin{center}
+\begin{tabular}{llrrrr}
+\toprule
+$D$ & order of the cuts & states & silent states & types & unordered types\\
+\midrule
+$2$ & natural & $63$ & $3$ & $35$ & $10$\\
+$3$ & natural & $961$ & $21$ & $367$ & $45$\\
+$4$ & natural & $10\,913$ & $145$ & $3243$ & $196$\\
+$5$ & natural & $116\,689$ & $865$ & $30\,043$ & $913$\\
+\midrule
+$3$ & $1,3,2$ & $232$ & $0$ & $20$ & $5$\\
+$4$ & $1,4,3,2$ & $1424$ & $0$ & $62$ & $11$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+
+All silent states have the same type. The last two rows use the rule \eqref{rule} with another order of the cuts. No cell is silent there, for a reason given in the next section.
+
+\section{How silence comes about}\label{sec:silence}
+
+\subsection*{One string silences everything or nothing does}
+We allow any wiring. Let $g_{jl}\ge0$ be integers. The cut across axis $j$ still reads $F_j$, but now it feeds every field:
+\begin{equation}\label{wired}
+F_l'=F_l+g_{jl}\,(X_j+e)\,F_j\qquad(l=1,\dots,D).
+\end{equation}
+Loops $g_{jj}>0$ are allowed. The rule \eqref{rule} is the ring $1\to2\to\dots\to D\to1$.
+
+\begin{theorem}[Lean]\label{criterion}
+Let $m=2^h$, take any wiring and any starting cell. These statements are equivalent.
+\begin{enumerate}
+\item[(a)] The share of silent cells tends to $1$.
+\item[(b)] Every cell that occurs contains a silent cell.
+\item[(c)] There is one address that leads from every cell that occurs to a silent cell.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+If (c) holds with an address of length $L$, then in every $L$ cuts the share of the cells that are not silent shrinks at least by the factor $1-2^{-L}$. If (b) fails, some cell contains no silent cell, and its share of the volume never decreases. Let (b) hold. The cells that occur have finitely many states $s_1,\dots,s_N$. Choose an address $w_1$ that silences $s_1$. Behind $w_1$ the state $s_2$ has become another state that occurs; choose $w_2$ that silences it, and so on. Silent cells stay silent, so $w_1w_2\cdots w_N$ silences all of them.
+\end{proof}
+
+This is the standard construction of a synchronizing word \cite{volkov}. What has to be proved is that finitely many states suffice for every wiring. This holds because a sum of order $j$ enters the later colours only with a factor $2^{j(j-1)/2}$.
+
+\subsection*{When silence is impossible}
+Say that axis $j$ \emph{hears itself} if $g_{jj}$ is odd, or if there are $a_1,\dots,a_r$ with $g_{ja_1},g_{a_1a_2},\dots,g_{a_rj}$ all odd such that the axes $a_1,\dots,a_r$ are cut in this order after one cut across $j$ and before the next.
+
+\begin{theorem}\label{lock}
+Let every level cut the axes in the same order, let $m$ be even, and start from the blank cube. If no axis hears itself, no cell is ever silent.
+\end{theorem}
+
+\begin{proof}
+Work modulo $2$. Call a field \emph{paired} along $j$ if it has equal values on the cells $2r$ and $2r+1$ of axis $j$. Right after a cut across $j$ all fields are paired along $j$ except perhaps those with $g_{jl}$ odd. A later cut across another axis $k$ can only spoil a field $l$ with $g_{kl}$ odd, and only if $F_k$ is not paired along $j$ at that time. So if $F_j$ is no longer paired along $j$ at the next cut across $j$, then $j$ hears itself. Otherwise the values of $F_j$ cancel in pairs in the running sum. At a cell whose last digit along $j$ was $e'$ this leaves $X_jF_j=e'F_j$, and \eqref{wired} becomes
+\[
+F_l'=F_l+g_{jl}(e'+e)F_j .
+\]
+As $g_{jj}$ is even, this is an invertible linear map of the vector $(F_1,\dots,F_D)\in\F_2^D$ of the cell. (For the first cut across $j$ put $e'=0$.) The vector starts as $(1,\dots,1)$, so it is never $0$. In a silent cell every $F_j$ is even when it is read, so nothing changes during a level and the vector would be $0$.
+\end{proof}
+
+The ring cut in the order $1,2,\dots,D$ hears itself. Cut in any order that is not a rotation of this one, it does not. This is Theorem 11.5(a) of \cite{main}, and it explains the last two rows in Proposition \ref{counts}.
+
+\begin{proposition}[Exact computation]\label{census}
+Let $D=3$, $m=2$ and all $g_{jl}\in\{0,1\}$, with the cuts in the order $1,2,3$ from the blank cube.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+& without loops & loops allowed\\
+\midrule
+no axis hears itself: never silent & $26$ & $26$\\
+some axis hears itself, but never silent & $16$ & $335$\\
+silence fills the cube & $22$ & $124$\\
+both outcomes with positive volume & $0$ & $27$\\
+\midrule
+wirings & $64$ & $512$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The $27$ wirings in the fourth row are exactly these: two fields feed each other, at most one of them also feeds itself, and the third field feeds itself, feeds no other field, and is fed by one or both of the two. In them the silent share lies between $0.2133$ and $0.2815$.
+\end{proposition}
+
+So hearing oneself is necessary for silence and not sufficient. The fourth row is a surprise, because for the ring both outcomes occur together only from $2^{D+1}=16$ colours on. The reason is simple. The two fields that feed each other do not notice the third. With at most one loop they fall silent at almost every point, and with two loops they never do. Call the third field $F_3$ and look at a cell in which the other two have just fallen silent. From then on $F_3$ hears only itself. Put $u=F_3$ and $v=X_3F_3$ modulo $2$. Cuts across the other axes do nothing, and a cut across axis $3$ acts by
+\[
+(u,v)\mapsto(u+v,\,v)\quad\text{for }e=0,\qquad (u,v)\mapsto(v,\,u)\quad\text{for }e=1 .
+\]
+Both maps are invertible. So the cell is silent if $(u,v)=(0,0)$ at this moment, and otherwise it never contains a silent cell. One of the four values of $(u,v)$ is $(0,0)$, which is why the shares are close to $\frac14$.
+
+One can read the outcome off the drawing of the wiring. Draw an arrow from $j$ to $l$ if $g_{jl}=1$.
+
+\begin{proposition}[Exact computation]\label{wiring}
+Let $D=3$ and $m=2$ as in Proposition \ref{census}. Call two fields a \emph{good pair} if they feed each other and at most one of them feeds itself.
+\begin{enumerate}
+\item[(a)] If there is a set of fields with an odd number of members such that every field feeds an even number of them, no cell is ever silent. This holds for $211$ wirings.
+\item[(b)] Otherwise, let every field be reachable from every other along arrows. Silence fills the cube if there is a good pair or the circuit $1\to2\to3\to1$, except when all nine arrows are present. If not, no cell is ever silent.
+\item[(c)] In the remaining wirings, suppose that two fields form a good pair, that the third feeds neither of them, and that it is fed by at least one of them. Then silence fills the cube if the third field does not feed itself, and both outcomes occur if it does. In all other cases no cell is ever silent.
+\end{enumerate}
+\end{proposition}
+
+The reason for (a) holds in every dimension. The cut across $j$ adds $(X_j+e)F_j$ to each field that $j$ feeds. The sum of the fields in the set therefore changes by an even number and stays odd for ever, since each field starts as $1$. In a silent cell all fields are even. Gemini found a criterion of this kind for a related rule, in which a cut draws the \emph{sum} of several fields and changes only one; there it is exact as well, with other numbers ($261$, $224$ and $27$ wirings). Reversing the arrows carries it over to our rule, except for the $100$ wirings that only (a) excludes.
+
+\section{What has to be remembered}\label{sec:memory}
+
+Take the ring in its natural order and $m=2^{D+1}$ colours, the first power of two for which silent cells do not fill the cube.
+
+\begin{theorem}[Lean]\label{memory}
+Let $D\ge3$ and $m=2^{D+1}$. There are addresses $H(x)$, one for each $x\in\F_2^D$ and all of the same length, and addresses $Q(a)$, one for each nonzero $a\in\F_2^D$ and all of the same length, with this property. Go from the blank cube to $H(x)$ and from there to $Q(a)$. The cell that is reached is silent if $x\cdot a=0$, and it contains no silent cell if $x\cdot a=1$.
+\end{theorem}
+
+We think of $H(x)$ as a history and of $Q(a)$ as a question about it. The idea of the proof is that modulo $2$ some cells keep nothing but their $D$ field values. On these the digits of the next levels act by elementary matrices, which lead from any nonzero vector to any other. Then a final address reads one linear form of the vector and turns the answer into silence or its opposite.
+
+\begin{corollary}\label{bits}
+Take the addresses of Theorem \ref{memory}.
+\begin{enumerate}
+\item[(a)] Any summary of the history from which all questions $Q(a)$ can be answered takes at least $2^D$ values on the histories $H(x)$, that is, $D$ bits. For these histories $D$ bits are enough.
+\item[(b)] The table $T(x,a)=x\cdot a$ has rank $D$ over $\F_2$ and rank $2^D-1$ over $\R$. So a linear model with real coordinates that computes all the answers, such as a weighted automaton or a real tensor train cut at this place, needs at least $2^D-1$ coordinates there.
+\item[(c)] If $x$ is uniform, the answers to questions $a$ that span a space of dimension $r$ leave exactly $D-r$ bits of uncertainty about $x$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) Different $x,y$ are separated by some $a$ with $a\cdot(x+y)=1$. (b) Over $\R$ each column of $T$ has $2^{D-1}$ ones, and two different columns have $2^{D-2}$ ones in common. So $T^{\mathsf T}T=2^{D-2}(I+J)$ with the all-ones matrix $J$, which is invertible. (c) The answers determine a coset of a subspace of dimension $D-r$.
+\end{proof}
+
+The table is the inner-product matrix, a standard example in communication complexity. What is new, as far as we know, is that it sits inside this drawing. Lean contains the bound in (a) and the linear independence of the columns in (b).
+
+\section{When the records become alike}\label{sec:collapse}
+
+\begin{theorem}[Lean]\label{collapse}
+Let $D\ge2$, take the ring in its natural order with $2^h$ colours, and choose two independent random cells of level $t$ of the blank cube. The probability that they have different types tends to $0$ as $t\to\infty$ if and only if $h\le D$. The same holds for unordered types.
+\end{theorem}
+
+\begin{proof}
+By Theorem 11.3 of \cite{main} silent cells fill the cube for $h\le D$. Then both cells are silent with probability tending to $1$, and all silent cells have the same type. For $h>D$ reduce the colours modulo $2^{D+1}$. By the same theorem there are a silent cell $C$ and a cell $C'$ that contains no silent cell. With a fixed positive probability one random cell lies in $C$ and the other in $C'$, and then their types differ, ordered or not.
+\end{proof}
+
+How the records become alike is less simple. Let $\mathcal H_t$ be the Shannon entropy of the type of a random cell of level $t$.
+
+\begin{proposition}[Partly Lean]\label{entropy}
+Let $D=3$ and $m=2$.
+\begin{enumerate}
+\item[(a)] In the natural order $\mathcal H_t$ rises to its largest value $7.0828$ bits at $t=6$ and then falls to $0$. For unordered types the largest value is $4.5390$ bits, at $t=3$.
+\item[(b)] The number of cells that are not silent grows by a factor that tends to $7.886073862\ldots$ per level, while the number of all cells grows by $8$. At $t=300$ only $1.41\,\%$ of the cells are not silent. The entropy is then $0.2087$ bits over all cells, but $7.1877$ bits among those that are not silent ($0.1697$ and $4.4274$ for unordered types).
+\item[(c)] In the order $1,3,2$ the entropies converge to $\log_228-\frac47=4.2359\ldots$ and $\log_27-\frac47=2.2359\ldots$ bits. The difference is exactly $2$ bits.
+\end{enumerate}
+\end{proposition}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.70\textwidth]{figures/fig_entropy.png}
+\caption{Entropy of the type of a random cell in dimension three with two colours. Dots mark the largest values. The falling curves tend to $0$ because almost every cell falls silent. In the order $1,3,2$ no cell is ever silent.}
+\label{fig:entropy}
+\end{figure}
+
+Figure \ref{fig:entropy} shows the four curves. The variety of the population disappears not because the active cells become alike, but because they become rare. For the limits in (c) one finds the stationary law of the $20$ types. Eight of them have the weight $\frac2{28}$ and twelve have $\frac1{28}$. The five unordered types have the weights $\frac27,\frac27,\frac17,\frac17,\frac17$. Uriel has proved the qualitative statements in Lean, from the rule on the grid to limits of real numbers: the enumeration of the states and types, the places $t=6$ and $t=3$ of the largest values and that they are the only ones, the growth law in (b), that the entropy over all cells tends to $0$ while the entropy among the cells that are not silent tends to a positive limit, and that the difference in (c) tends to exactly $2$ bits. It also shows that both entropies in (a) and (b) have the same leading term, $q_t\,t\log_2(8/\lambda)$, where $q_t$ is the share of the cells that are not silent and $\lambda$ the growth factor in (b). The heights of the maxima and the values at $t=300$ are numerical.
+
+\section{Reading the types from random paths}\label{sec:paths}
+
+\subsection*{The experiment}
+A hidden cell is chosen with unknown probabilities $\pi_1,\dots,\pi_n$ for its $n$ possible unordered types. We may follow $k$ independent random paths into it. On each of them we write down the first $L$ colours that are read. Then a new hidden cell is chosen, and so on, so that the joint law of the $k$ strings of colours becomes known. Does it determine the weights $\pi_i$? Halves are not told apart, so only unordered types can be expected.
+
+Every probability in the joint law is a linear function of $\pi$. So the weights are determined exactly when the matrix of these probabilities, one row for each type, has rank $n$. The silent share is determined exactly when the indicator of the silent type lies in the span of the columns.
+
+\begin{proposition}[Exact computation]\label{ladder}
+For two colours and the ring in its natural order:
+\begin{center}
+\begin{tabular}{crccc}
+\toprule
+$D$ & types & rank for one path, any $L$ & rank for two paths, any $L$ & least $(k,L)$ for all weights\\
+\midrule
+$2$ & $10$ & $9$ & $10$ & $(2,4)$\\
+$3$ & $45$ & $41$ & $45$ & $(2,7)$\\
+$4$ & $196$ & $180$ & $195$ & $(3,9)$\\
+$5$ & $913$ & $865$ & $910$ & $(3,11)$\\
+$6$ & $3841$ & $3713$ & $3834$ & $(3,13)$\\
+$7$ & $6083$ & $5763$ & $6068$ & $(3,15)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last column both entries are least possible: fewer paths fail for every length, and fewer cuts fail for every number of paths.
+\end{proposition}
+
+Fewer cuts fail because then two types have the same law on a single path. Figure \ref{fig:ranks} shows how the ranks grow. In these dimensions one path is never enough. The rows for $D=5,6,7$ are due to Uriel; we have recomputed those for $D=5$ and $D=6$ and, for $D=7$, the number of types.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig_ranks.png}
+\caption{(a), (b) How many independent weights remain undetermined after $L$ cuts on one, two or three random paths, and on two paths that are led into opposite halves. The vertical axis is linear up to $1$ and logarithmic above. (c) The six laws of Theorem \ref{four} in their plane, with the weights of the relation. Circles belong to one mixture, squares to the other; the lowest square on the left is the silent type.}
+\label{fig:ranks}
+\end{figure}
+
+\subsection*{Why two paths fail from dimension four on}
+
+\begin{theorem}\label{four}
+Let $D=4$ and $m=2$. There are two mixtures $A$ and $B$, each of three unordered types, that have the same joint law on two random paths of any lengths. The silent share is $\frac3{16}$ in $A$ and $0$ in $B$. Three paths tell them apart: nine zeros on each of three paths have the probability $\frac{51}{256}$ in $A$ and $\frac{39}{256}$ in $B$. Up to a factor this is the only relation that two paths cannot see.
+\end{theorem}
+
+\begin{proof}
+For a type let $p$ be the law of the colours on one path. The machine has six types whose laws lie in one plane, that is, all their probabilities are affine functions of two coordinates $(x,y)$. The positions and the weights are
+\begin{center}
+\begin{tabular}{lcccccc}
+\toprule
+$(x,y)$ & $(0,0)$ & $(0,\frac14)$ & $(0,1)$ & $(\frac12,0)$ & $(\frac12,\frac14)$ & $(\frac12,\frac12)$\\
+\midrule
+$16\,(B-A)$ & $-3$ & $4$ & $-1$ & $6$ & $-12$ & $6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+and the type at $(0,0)$ is the silent one. These identities follow by comparing the types two cuts further down. The probability of a pair of strings on two independent paths is a product of two affine functions, so it is a polynomial of degree at most $2$ in $(x,y)$. The weights annihilate $1,x,y,x^2,xy,y^2$, as one sees from the table. On three paths $y^3$ occurs, with the sum $4\cdot\frac1{64}-1-12\cdot\frac1{64}+6\cdot\frac18=-\frac38$. The probabilities for nine zeros and the rank $195$, which gives uniqueness, are exact computations.
+\end{proof}
+
+The picture behind this is classical. Six points of a plane impose six independent conditions on polynomials of degree $2$ unless they lie on a conic. Here they lie on the two parallel lines $x=0$ and $x=\frac12$, which form a degenerate conic.
+
+Uriel has shown that this obstruction exists in every dimension $D\ge4$, with the same silent shares $\frac3{16}$ and $0$, and that $\frac3{16}$ is the largest possible difference (Theorem \ref{alld}). For a single path the difference can be much larger.
+
+\begin{theorem}[Uriel]\label{single}
+Let $D\ge4$ and $m=2$. Among mixtures of the unordered types with the same law on one random path of every length, the silent shares can differ by
+\[
+\frac{2^{D-2}}{2^{D-2}+1}
+\]
+and by no more. The first $D+1$ colours already force this bound.
+\end{theorem}
+
+So one path says less and less: in dimension seven two populations can look the same on every single path and differ by $\frac{32}{33}$ in their silent shares. The proof uses a much smaller model of the types, found in the same round. A state consists of two words $x,y$ of $D$ bits. It reads the colour $x_1+y_1+\dots+y_D$. In both halves the first bit of $x$ is dropped and the colour is appended to $x$. In one half all of $y$ except its first bit is set to $0$; in the other the first bit of $y$ is dropped and the old first bit of $x$ is appended. This model has the same unordered types as the $D\,2^D$ bits of Section \ref{sec:machine}.
+
+\subsection*{A better question}
+Two paths can do more if they are not independent. Follow two random paths that are forced into \emph{different} halves at the first cut.
+
+\begin{proposition}[Exact computation]\label{opposite}
+Take two colours and the natural order.
+\begin{enumerate}
+\item[(a)] Let $D=3$. Let $P(u,v)$ be the probability that the first cut reads $0$ and that the next three colours are $u$ in one half and $v$ in the other. Then
+\[
+P(000,000)+P(001,001)-P(000,001)-P(001,000)
+\]
+equals the share of silent cells, for every mixture of the $45$ types.
+\item[(b)] Let $D=4$. Opposite halves determine the silent share from $8$ cuts on, which two independent paths never do. They do not determine all weights: the rank stays at $192$. The same holds for $D=5$ from $10$ cuts on, with the rank $905$ of $913$.
+\end{enumerate}
+\end{proposition}
+
+For $D=4,\dots,8$ the rank falls short of the number of types by $4,8,16,32,64$, that is by $2^{D-2}$ (Gemini up to $D=7$, Uriel up to $D=8$). We have no proof of this for all $D$.
+
+For a single type with first colour $0$ the expression in (a) is a product of two factors, one for each half, namely the probability of $000$ minus that of $001$. For the silent type both factors are $1$. For each of the other $44$ types either the first colour is $1$, or in at least one half $000$ and $001$ are equally likely. Four cuts are enough here, whereas two independent paths need six.
+
+One can also combine the two experiments. Suppose that some groups of two paths are independent, that others are led into opposite halves, that we know which is which, and that both kinds of groups come from the same mixture.
+
+\begin{proposition}[Exact computation]\label{joint}
+For $D=4,5,6,7$ the laws of the two experiments together determine all weights, from $2D+1$ cuts on. No smaller number of cuts is enough.
+\end{proposition}
+
+Without the numbers of cuts this holds in every dimension $D\ge4$ (Theorem \ref{alld}). These are the same numbers of cuts as for three independent paths. So a third path can be replaced by a second way of choosing two. The result is due to Uriel; we have recomputed it for $D\le6$. It concerns laws that are known exactly and says nothing about how many samples one would need.
+
+\subsection*{All dimensions}
+
+The numbers in Proposition \ref{ladder} follow a pattern, which Uriel first guessed, then used to predict the row $D=7$, and then proved.
+
+\begin{theorem}[Uriel]\label{alld}
+Let $D\ge4$ and $m=2$, and let $n$ be the number of unordered types.
+\begin{enumerate}
+\item[(a)] The laws on one path of any length span a space of dimension $n-(D-2)\,2^{D-1}$.
+\item[(b)] The laws on two independent paths span a space of dimension $n-(2^{D-3}-1)$. The silent shares of two mixtures with the same law on two paths differ by at most $\frac3{16}$, and this value occurs.
+\item[(c)] Three independent paths determine all weights. So do two experiments with two paths each, in which the paths enter the same half at the first cut with two different known probabilities.
+\end{enumerate}
+\end{theorem}
+
+The full proof is in the folder \texttt{20-observation} of the repository. We describe its course, because the next theorem uses it. Take the two-word model and number the bits from $0$.
+
+\emph{One path.} Fix the word $x$. The types that occur with this $x$ have linearly independent laws; one compares two words $y$ at the first bit where they differ. Now forget the bits of $x$ one at a time. Each of the $D$ steps loses exactly $2^{D-1}$ dimensions, one for each $x$ whose last bit is $1$, namely the function $(-1)^{y_0+\dots+y_{D-1}}$. Finally count the pairs $(x,\text{type})$. The same type can occur with two words $x$ only if both are among $0,1,2$, or they are $2$ and $4$, or $3$ and $5$ (read as binary numbers). This gives $n+2^D$ pairs, and $n+2^D-D\,2^{D-1}$ is the number in (a).
+
+\emph{Two paths.} Let $w$ be the difference of two mixtures with the same law on two paths, and let $p_s$ be the law of type $s$ on one path. Then for every linear function $f$ of laws
+\begin{equation}\label{drop}
+\sum_s w_s\,f(p_s)\,p_s=0 .
+\end{equation}
+So if the types with $f(p_s)\ne0$ have independent laws, then $w_s=0$ for all of them. Let $f$ be the probability that the first $1$ appears at a given time and that the cell then has a given type. This is a linear function of the law, because the types that show $1$ have independent laws. Used in the right order, these functions remove all but $7\cdot2^{D-3}-1$ types. What remains is the silent type and one group for each pair $(t,Z)$ of a time $2\le t\le D$ and a type $Z$ that is possible at that time. Put $q_t=2^{1-t}$, let $E_t$ be the unit vector for a first $1$ at time $t$ in the simplest type $U$, and let $E_{t,Z}$ be the same for $Z$. The laws in the group are
+\begin{equation}\label{group}
+\begin{gathered}
+R,\quad R+C_1,\ \dots,\ R+C_{t-1},\quad R+(1-q_t)E_t,\\
+R=\tfrac12q_t(E_t+E_{t,Z}),\qquad C_k=(1-q_k)E_k+q_{k+1}E_{k+1},
+\end{gathered}
+\end{equation}
+where the last one is missing for $t=D$ and repeats the one before for $t=2$. For the bound $\frac3{16}$ Uriel found an explicit polynomial of degree $2$ in the $E_t$ that is $13$ at the silent type and lies between $-3$ and $0$ at all others. The dimension in (b) is a count of the relations of degree $2$ in this list. The example of Theorem \ref{four} is the smallest: for $D=4,\dots,8$ every relation between the laws on two paths involves at least six types, and up to a factor only one involves exactly six (Gemini up to $D=7$, Uriel up to $D=8$). Gemini also has an independent proof that these six types are reachable in every dimension.
+
+\begin{theorem}\label{onebit}
+Let $D\ge4$ and $m=2$. Three mixtures of unordered types, no two of which have a type in common, never have the same law on two random paths. Hence a label that is determined by the type of a cell, and about which two paths say nothing, has at most two values. It carries at most one bit, and one bit is possible.
+\end{theorem}
+
+\begin{proof}
+Suppose that $\pi_1,\pi_2,\pi_3$ are such mixtures. Two of them agree at every type that was removed above, so all three are $0$ there. For a group $(t,Z)$ with $Z\ne U$ let $f$ be the coordinate $E_{t,Z}$. It is positive on the group and $0$ on all other remaining types. By \eqref{drop} the vectors $\sum_sf(p_s)\pi_i(s)\,p_s$, summed over the group, are the same for $i=1,2,3$. If they are not $0$, the differences for $i=1,2$ and for $i=2,3$ give two relations between the laws of the group. They are independent, because the three supports are disjoint and none is empty. But the laws in \eqref{group} satisfy at most one relation: $C_1,\dots,C_{t-1}$ are independent and span the space of $E_2,\dots,E_t$. So the $\pi_i$ vanish on the group. The groups with $Z=U$ follow in the same way with $f=E_t$, for $t=D,D-1,\dots,2$, since groups with smaller $t$ never show a first $1$ at time $t$. Only the silent type is left, and three disjoint mixtures cannot all live on it.
+
+If a label with values $a$ is determined by the type, the mixtures given $a$ are disjoint, so there are at most two values. Theorem \ref{four} and its extension to all $D\ge4$ give two disjoint mixtures with the same law; let a fair coin choose between them.
+\end{proof}
+
+A general bound of Uriel's says that a label hidden from an experiment of rank $r$ on $n$ types carries at most $\log_2(n-r+1)$ bits. For two paths this is $D-3$. Theorem \ref{onebit} is much stronger for labels that the type determines. For a noisy label, one that the type determines only in part, we have a numerical bound. If all mixtures $\pi$ with one given pair law satisfy $\sum_s\max_\pi\pi(s)\le c$, the information is at most $\log_2c$. A linear programme gives $c=2$, $2.235$, $2.271$, $2.273$ for $D=4,5,6,7$, so at most $1.19$ bits. We know no example with more than one bit.
+
+\subsection*{A general bound}
+
+\begin{proposition}\label{bound}
+Let $n$ types have different laws on one path of length $L$, and let these laws span a space of dimension $r$. Then $n-r+1$ independent paths of length $L$ determine all weights.
+\end{proposition}
+
+\begin{proof}
+Fix a type $i$. Choose $r-1$ other types whose laws together with $p_i$ form a basis of the span. Some linear combination $g_0$ of probabilities of strings is $1$ at $p_i$ and $0$ at the $r-1$ others. For each of the remaining $n-r$ types $j$ choose a string whose probability under $p_j$ differs from that under $p_i$, and let $g_j$ be its probability minus its value at $p_j$. The product of $g_0$ and all these $g_j$ is a polynomial of degree $n-r+1$ in the probabilities. It vanishes at all laws except $p_i$. Its mean over the mixture is $\pi_i$ times a known nonzero number, and it can be computed from the joint law of $n-r+1$ independent paths.
+\end{proof}
+
+The bound is far from sharp. With the ranks above it gives $5$, $17$ and $49$ paths in dimensions three, four and five, where $2$, $3$ and $3$ suffice. The general setting is well studied: the rank of the table of string probabilities is the classical invariant of a probabilistic automaton \cite{carlyle,tzeng}, and the recovery of mixtures from groups of repeated samples is treated in \cite{vandermeulen}.
+
+\section{Two boards with the same pair statistics}\label{sec:boards}
+
+Now let the start be a drawing, not a blank cube. Let $D=3$ and $m=16$. The board is a strip of $48$ cells along axis $1$ and one cell wide in the other directions. We divide it into $12$ blocks of four cells. For a set $S$ of blocks all three fields start with the values
+\[
+1,\;13,\;3,\;15
+\]
+in each block of $S$, and with $0$ in the other blocks. Let
+\[
+A=\{0,1,4,6\},\qquad B=\{0,1,3,7\}.
+\]
+
+\begin{theorem}\label{strips}
+Compare the boards of $A$ and $B$.
+\begin{enumerate}
+\item[(a)] At every later cut, and for every displacement, taken periodically in all directions, the boards of $A$ and $B$ have the same number of pairs of cells at this displacement with first colour $c$ and second colour $c'$, for all $c,c'$.
+\item[(b)] In the board of $A$ block $3$ is silent. In the board of $B$ block $3$ contains a cell that contains no silent cell.
+\item[(c)] The number of $i$ modulo $12$ for which the blocks $i,i+1,i+4$ are all occupied is $1$ for $A$ and $0$ for $B$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The strict running sums of $1,13,3,15$ of orders $1$, $2$ and $3$ have the values $32$, $32$ and $16$ at the end of the block. All of them are $0$ modulo $16$. Sums of order $j\ge4$ influence later colours only with the factor $2^{j(j-1)/2}$, a multiple of $16$. So no block ever notices the blocks before it, and the running sums do not look ahead. Hence every occupied block develops as if it were alone, always in the same way, and every empty block stays silent. At every later cut the colour at a place in block $i$ is $\Phi$ if $i\in S$ and $0$ otherwise, where $\Phi$ depends only on the place within the block. For a given displacement and a given place in the block, the pairs of colours are therefore decided by the number of $i$ for which $i$ and $i+d$ both lie in $S$. For $d=0,1,\dots,11$ this number is
+\[
+4,1,1,1,1,1,2,1,1,1,1,1
+\]
+for both sets, which proves (a). Block $3$ is empty in $A$ and occupied in $B$. That an occupied block contains a whole region without silent cells is proved in Lean, as is the independence of the blocks. Part (c) is a count.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig_strips.png}
+\caption{Two boards. (a), (b) The occupied blocks on a dial with twelve hours. (c) The number of ordered pairs of occupied blocks at each distance: first board solid, second board hatched. (d) The first field at the start and, after two levels, along one line of cells. White is $0$, darker colours are larger values. Block $3$ is silent in the first board only.}
+\label{fig:strips}
+\end{figure}
+
+We have drawn both boards cut by cut and compared all pairs through nine cuts at $3924$ displacements.
+
+\subsection*{Two old acquaintances}
+The sets $A$ and $B$ are well known in music theory. As chords in the twelve-tone scale they are the two all-interval tetrachords: each contains every interval, and neither can be turned into the other by transposition or inversion. Sets with the same differences are called homometric or $Z$-related \cite{jj}. Patterson met the same ambiguity in 1944, when he asked whether the distances between atoms determine a crystal \cite{patterson}. The theorem says that this ambiguity can be planted in the gasket and survives every cut.
+
+There is a variant without periodic boundaries. Take $18$ blocks and the sets
+\[
+\{0,1,4,10,12,17\},\qquad\{0,1,8,11,13,17\}.
+\]
+In both sets all fifteen differences are different, and the two sets have the same fifteen differences. The argument above shows that the sums of products of colours at any displacement agree at every cut. This pair is Bloom's counterexample to a theorem of Piccard \cite{bloom}, and Bekir and Golomb proved that there are no others \cite{bekir}. The full table of pairs of colours at an open boundary is a different matter. It contains the counts of single colours in every initial box, and these determine the board.
+
+\section{Cells with clocks}\label{sec:clocks}
+
+So far all cells were cut at the same time. Let a cell that reads $0$ be cut after $c_0$ ticks of a clock and a cell that reads $1$ after $c_1$ ticks. The drawing is the same, only the timing changes. There are now two ways to ask how many cells are not silent. One may count all cells present at a given tick, or one may follow a random path, choosing a half with a fair coin at each cut.
+
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+& & \multicolumn{2}{c}{not silent after 36 ticks} & silent share of all cells\\
+$D$ & $(c_0,c_1)$ & of all cells & on a random path & in the long run\\
+\midrule
+$2$ & $(1,2)$ & $0.750\,\%$ & $70.839\,\%$ & $1$\\
+$2$ & $(2,1)$ & $94.782\,\%$ & $67.314\,\%$ & $0.05290$\\
+$3$ & $(1,2)$ & $12.467\,\%$ & $93.501\,\%$ & $1$\\
+$3$ & $(2,1)$ & $99.172\,\%$ & $92.884\,\%$ & $0.00862$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These are exact computations with two colours, rounded; the last column was read off after $1000$ ticks. A random path ends in a silent cell with probability $1$ in all four cases. If silent cells are slow, they are nevertheless soon outnumbered by the others and make up less than one per cent of the cells in dimension three. If they are fast, they take over. That counts of a population and statistics along a line of descent differ is well known for growing populations \cite{genthon}. Here both can be computed exactly.
+
+\section{What is not claimed}\label{sec:not}
+
+\emph{Biology.} The words cell, half, type and line of descent invite comparisons with living tissue, and some of the questions were asked with that in mind. The results are statements about one deterministic rule. They are not evidence about differentiation, cell fate or memory in organisms. At most they are examples in which the answers are known exactly, so that methods for inferring lineages could be tried on them.
+
+\emph{Methods.} Synchronizing words, ranks of word-probability matrices, the inner-product matrix, homometric sets and the comparison of population and lineage are all known. New, as far as we know, is where they turn up. The search for earlier work on these particular questions was not exhaustive.
+
+\emph{The general case.} Propositions \ref{counts}, \ref{census}, \ref{entropy}, \ref{ladder}, \ref{opposite} and \ref{joint} are results for the dimensions named there, with two colours. Only the ranks for one, two and three paths are known in general (Theorem \ref{alld}); the numbers of cuts and the ranks for opposite halves are not.
+
+\section{Open questions}
+\begin{enumerate}
+\item Proposition \ref{wiring} reads the outcome off the wiring for $D=3$. Is there such a criterion for every $D$? Theorem \ref{lock} and part (a) of the proposition give two conditions under which no cell is ever silent. By Gemini's computations for the related rule, new mechanisms appear in dimension four.
+\item Three paths suffice in every dimension (Theorem \ref{alld}). Are $2D+1$ cuts always enough, as they are for $D=4,\dots,7$?
+\item Can a noisy label that is invisible on two paths carry more than one bit (after Theorem \ref{onebit})?
+\item Theorem \ref{memory} gives a lower bound for the memory. How much does a cell need for \emph{all} histories?
+\item At which level is the entropy of the types largest, as a function of $D$?
+\item Theorem \ref{strips} changes the start and keeps the rule. Are there two different rules that look the same from a blank cube in all pair statistics?
+\end{enumerate}
+
+\section{How this was done, and how far to trust it}\label{sec:how}
+
+Justin Candler directed the work and ran the sessions. Gemini, in Google's AI Co-Scientist, explored the ground first, and both Gemini and Uriel acted as hostile referees. Uriel, an AI collaborator that the author runs in separate sessions, built on Gemini's findings and extended them. It found and proved Theorems \ref{criterion}, \ref{memory}, \ref{collapse}, \ref{four}, \ref{single}, \ref{alld} and \ref{strips} and Propositions \ref{entropy}, \ref{joint} and \ref{bound}, and it computed the census without loops and the ranks, partly in exchange with Gemini. Gemini found that silence disappears in another order of the cuts, obtained the ranks in dimensions four to seven without having been told them, and contributed the clocks of Section \ref{sec:clocks}. Claude contributed Theorems \ref{lock} and \ref{onebit}, the wirings with loops in Proposition \ref{census} with their explanation, Proposition \ref{wiring} after a criterion of Gemini's for a related rule, the remark on conics, the checks listed below and the text.
+
+Table \ref{ledger} lists what each result rests on. No person has checked any of the mathematics. ``Lean'' means a proof in Lean~4 that starts from the rule on the grid and uses only the three standard axioms, unless the table says otherwise. The folders are those of the repository \url{https://github.com/nousentllc/conant-gasket}. This paper and its programs are in \texttt{18-companion}.
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.39\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}@{}}
+\caption{Support for each result.}\label{ledger}\\
+\toprule
+Result & Basis & Checked by Claude with \\
+\midrule
+\endfirsthead
+\toprule
+Result & Basis & Checked by Claude with \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Counts, \ref{counts} & Finite enumeration & \texttt{verify\_lineage.py}, \texttt{verify\_five.py} \\
+Criterion, \ref{criterion} & \textbf{Lean}: \texttt{Network.classification}, folder 14 & Rebuilt the project \\
+Lock, \ref{lock} & Proof by hand & \texttt{verify\_graphs.py}: all $512$ wirings \\
+Census, \ref{census} & Finite enumeration & \texttt{verify\_graphs.py}; the $64$ without loops agree with folder 14 \\
+Reading the wiring, \ref{wiring} & Finite enumeration; (a) by hand & \texttt{verify\_wirings.py}: all $512$ wirings \\
+Memory, \ref{memory}, \ref{bits} & \textbf{Lean}: \texttt{Query.table}, \texttt{Query.lower}, \texttt{Query.exponential}, folder 14; real rank and (c) by hand & Rebuilt the project \\
+Collapse, \ref{collapse} & \textbf{Lean}: \texttt{Phase.cycle}, folder 15; the step to unordered types by hand & Rebuilt the project \\
+Entropies, \ref{entropy} & \textbf{Lean}: \texttt{globalPeak}, \texttt{combined}, folder 16-exact-lineage; decimals numerical & \texttt{verify\_lineage.py}; the logs were read, not rerun \\
+Ranks, \ref{ladder}, \ref{opposite}, \ref{joint} & Exact linear algebra; $D\ge5$: folders 17- and 18-observation & \texttt{verify\_one\_path.py} in rational arithmetic for $D\le4$; \texttt{verify\_lineage.py}, \texttt{verify\_five.py} and \texttt{verify\_words.py} modulo primes for $D\le6$ \\
+All dimensions, \ref{alld} & Proof by hand, folder 20-observation; small parts in \textbf{Lean} & Read line by line; \texttt{verify\_round5.py}: every step for $D=4,\dots,8$, the counts for $D\le10$ \\
+One bit, \ref{onebit} & Proof by hand (Claude); the bounds $c$ in floating point & Claude only; \texttt{verify\_hidden.py} \\
+One path, \ref{single} & Proof by hand; \textbf{Lean} from the two-word model on, folder 18-observation & Read; the model gives the right types for $D\le5$; logs read, not rerun \\
+Dimension four, \ref{four} & Proof from the finite machine; \textbf{Lean} from the table of the machine on: \texttt{Four.pairNull}, folder 16-observation & \texttt{verify\_four.py}; the logs of that folder were read, not rerun \\
+Bound, \ref{bound} & Proof by hand; its core in Lean, folder 16-observation & Read \\
+Strips, \ref{strips} & \textbf{Lean}: \texttt{Inverse.homometry}, \texttt{Inverse.region}, folder 14; counting displacements by hand & Rebuilt the project; \texttt{verify\_strips.py} \\
+Clocks, Section \ref{sec:clocks} & Exact counts & \texttt{verify\_clocks.py} \\
+\end{longtable}}
+
+Ranks modulo a prime can only be too small. The full ranks in Proposition \ref{ladder} are therefore certain. The ranks $9$, $41$ and $180$ for one path were computed in rational arithmetic, and the rank $195$ is certain because Theorem \ref{four} gives one relation. For $D\ge5$ the full ranks are certain for the same reason. The upper bounds there, and those for opposite halves, are rational computations of Uriel.
+
+The programs need only Python and in some cases NumPy. They share the file \texttt{gasket.py}, which contains the rule for two colours one cut at a time. \texttt{make\_figures.py} draws the figures.
+
+\begin{thebibliography}{99}
+\bibitem{bekir} A. Bekir and S. W. Golomb, \emph{There are no further counterexamples to S. Piccard's theorem}, IEEE Trans. Inform. Theory \textbf{53} (2007), 2864--2867.
+\bibitem{bloom} G. S. Bloom, \emph{A counterexample to a theorem of S. Piccard}, J. Combin. Theory Ser. A \textbf{22} (1977), 378--379.
+\bibitem{main} J. Candler, \emph{White blocks in the Conant gasket: persistence, colours, and a visual appendix}, draft, 31 December 2026.
+\bibitem{carlyle} J. W. Carlyle and A. Paz, \emph{Realizations by stochastic finite automata}, J. Comput. System Sci. \textbf{5} (1971), 26--40.
+\bibitem{talk} J. Conant, \emph{A fractal gasket construction}, talk at G4G16, February 2026 (video, G4G Celebration).
+\bibitem{genthon} A. Genthon and D. Lacoste, \emph{Fluctuation relations and fitness landscapes of growing cell populations}, Sci. Rep. \textbf{10} (2020), 11889.
+\bibitem{jj} F. Jedrzejewski and T. Johnson, \emph{The structure of $Z$-related sets}, preprint (2013), arXiv:1304.6608.
+\bibitem{oeis} OEIS Foundation, \emph{Sequence A328078}, \url{https://oeis.org/A328078}.
+\bibitem{patterson} A. L. Patterson, \emph{Ambiguities in the X-ray analysis of crystal structures}, Phys. Rev. \textbf{65} (1944), 195--201.
+\bibitem{tzeng} W.-G. Tzeng, \emph{A polynomial-time algorithm for the equivalence of probabilistic automata}, SIAM J. Comput. \textbf{21} (1992), 216--227.
+\bibitem{vandermeulen} R. A. Vandermeulen and C. D. Scott, \emph{An operator theoretic approach to nonparametric mixture models}, preprint (2016), arXiv:1607.00071.
+\bibitem{volkov} M. V. Volkov, \emph{Synchronizing automata and the \v{C}ern\'y conjecture}, in: Language and Automata Theory and Applications (LATA 2008), Lecture Notes in Comput. Sci., Springer, 2008, 11--27.
+\end{thebibliography}
+
+\end{document}

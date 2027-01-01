@@ -1,0 +1,1 @@
+Lean's M_entry agrees with the rule in 9600 entries

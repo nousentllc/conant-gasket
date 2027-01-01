@@ -1,0 +1,191 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\dx}{\Delta_x}
+\newcommand{\dy}{\Delta_y}
+
+\title{Odd extensions of the Conant gasket}
+\author[Draft, December 2026]{Draft prepared for Justin Candler, with Claude}
+\date{30 December 2026}
+
+\begin{document}
+\begin{abstract}
+A companion note proves that the empty blocks in Conant's gasket persist, by attaching six parities to each cell. Here we push that argument in directions it was not built for. (1) The pen may carry any number $m$ of colours, if each stage cuts gaps into $b$ parts with $m\mid b$. (2) The page need not start blank: some bubbles appear at a fixed address in every cell whatever was drawn there first, and bubbles always fill the whole area. (3) If instead $b-1$ shares a factor with $m$, there are no bubbles at all, and when $m\mid b-1$ the colours are numerators of continued fractions. (4) Any pattern of cells can be made permanently blank, or replaced by a piece of any other drawing, by changing lines only within one cell of it.
+\end{abstract}
+\maketitle
+
+\section{Colours}
+
+Fix integers $b,m\ge2$. Each odd stage adds $b-1$ evenly spaced vertical rays in every gap, and each even stage does the same with horizontal rays. Lines have colours in $\mathbb Z/m$, colour $0$ is blank, and the frame has colour $1$. \emph{The colour of a ray at any moment is the sum of the colours it has crossed}, frame included. With $b=m=2$ this is Conant's rule: crossing a drawn segment toggles the pen.
+
+The idea of replacing the on/off pen by labels from a larger group is not ours. In a post after his G4G16 talk, Conant credits Art Terlep with recognizing the gasket as the $\pm1$ case of an infinite family obtained from other label sets and composition laws \cite{terlep}. We know that post only from a search-engine excerpt, so we cannot say how their family compares with the one here, or what they have proved.
+
+After $n$ stage pairs the square has $b^n\times b^n$ cells, column $p$ from the left and row $q$ from the top. Let $v(p,q)$ and $h(p,q)$ be the colours of the left and top sides of a cell. We allow any starting picture (a \emph{doodle}): arbitrary colours on the sides of a grid of cells. Define, modulo $m$,
+\[
+\begin{aligned}
+P&=\sum_{k\le q}h(p,k), & R&=\sum_{k\le p}v(k,q), & Q&=\sum_{l\le p}P(l,q),\\
+W&=\sum_{k\le q}R(p,k), & A&=\sum_{k\le q}P(p,k), & B&=\sum_{l\le p}A(l,q),
+\end{aligned}
+\]
+and call $(P,R,Q,W,A,B)$ the \emph{tally}. For $0\le k<b$ put
+\[
+T_k=R-(Q-P)+kP,\qquad S_k=W-(B-A)+kA .
+\]
+
+\begin{lemma}\label{rec}
+Let $m\mid b$, $c=b(b-1)/2$, $0\le e,f<b$ and $g=f(f+1)/2$. The child $(bp+e,bq+f)$ has $v'=v$ if $e=0$ and $v'=P$ otherwise; $h'=h$ if $f=0$ and $h'=T_e$ otherwise; and
+\[
+\begin{aligned}
+R'&=T_e, & W'&=(f+1)T_e,\\
+P'&=\pi_e, & \pi_k&=P-(S_k-T_k)+fT_k,\\
+A'&=\alpha_e, & \alpha_k&=(f+1)\bigl(P-(S_k-T_k)\bigr)+gT_k+c(S_k-T_k),\\
+Q'&=\textstyle\sum_{k\le e}\pi_k+c\,X, & X&=-(B-A-Q+P)+f(Q-P),\\
+B'&=\textstyle\sum_{k\le e}\alpha_k+c\,Y, & Y&=(c-f-1)(B-A-Q+P)+g(Q-P).
+\end{aligned}
+\]
+\end{lemma}
+
+\begin{proof}
+A new vertical in column $p$ has crossed the horizontals of that column down to row $q$, so its colour is $P$ in every row of the block. Along a row, a full block of $b$ columns over column $l<p$ adds $v+(b-1)P$, and the last block adds $v+eP$. Since $b\equiv0$, this gives $R'=T_e$, which is also the colour of a new horizontal. $R'$ is constant on blocks of $b$ rows, so full blocks vanish in $W'$. Down a column, full blocks add $h+(b-1)T_e$ and the last adds $h+fT_e$. As $\sum_{k\le q}T_e(p,k)=S_e$, this gives $P'$. Within a block of rows $P'$ is affine in the row digit with slope $T_e$, so a full block adds $cT_e$ to $A'$, and the last adds $(f+1)(P-S_e+T_e)+gT_e$. Finally $\pi_k$ and $\alpha_k$ are affine in $k$, with slopes $-(A-P)+fP$ and $(c-f-1)(A-P)+gP$. A full block of columns adds $c$ times the slope, and summing slopes over $l<p$ replaces $A,P$ by $B-A,\,Q-P$.
+\end{proof}
+
+Every term is a tally entry. So if a tally is zero, it is zero for all descendants, all new lines inside get colour $0$, and the cell is a \emph{permanent bubble}, exactly as in the case $b=m=2$ \cite{one}.
+
+\section{A bubble that nothing can prevent}
+
+\begin{theorem}\label{forced}
+Let $m\mid b$ and $b\ge3$, with $c=b(b-1)/2\equiv0\pmod m$; for instance, $m$ odd. Then in every cell of every doodle, the descendant with digits $(e,f)=(0,1),(2,1),(0,0)$ is a permanent bubble.
+\end{theorem}
+
+\begin{proof}
+Start from an arbitrary tally. Put $t=T_0$ and let $x=P'$ after the first digit. With $c=0$, Lemma \ref{rec} gives in turn
+\begin{center}
+\begin{tabular}{lcccccc}
+\toprule
+digit & $P$ & $R$ & $Q$ & $W$ & $A$ & $B$\\
+\midrule
+$(0,1)$ & $x$ & $t$ & $x$ & $2t$ & $2x-t$ & $2x-t$\\
+$(2,1)$ & $x+2t$ & $2x+t$ & $3x+3t$ & $4x+2t$ & $3t$ & $3x+3t$\\
+$(0,0)$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last step $T_0=R-(Q-P)=0$ and $S_0=W-(B-A)=x+2t=P$, so $\pi_0=P-S_0=0$, and every other entry is a multiple of these.
+\end{proof}
+
+The starting tally drops out completely. With three colours and thirds, the square with corner $(\frac{6}{27},\frac{12}{27})$ and side $\frac1{27}$ of any cell is blank for ever, whatever one scribbles first (Figure \ref{grafts}b).
+
+\begin{theorem}\label{all}
+For all $m\mid b$ there is a fixed address that is a permanent bubble in every cell of every doodle. Hence permanent bubbles fill the whole area.
+\end{theorem}
+
+\begin{proof}
+Write $w$ for the three digits above. The case left is $c\not\equiv0$, so $m$ is even. If $4\mid b$, the effect of $w$ on a tally is $c$ times an integer matrix, by the proof above. Here $c$ is even and $2c\equiv0$ modulo $m$, so $c^2\equiv0$, and $w$ applied twice gives zero. If $b\equiv2\pmod4$, use the seven digits read from $e=0001001$, $f=0101111$. Their product is zero modulo $2$ (a computer check for $b=2$; for digits $0,1$ the matrices modulo 2 depend only on $c$ modulo 2). Following with $w$ kills the odd part of $m$. Either way some address of length $L\le10$ is always blank, so in every $L$ levels each surviving cell loses at least the fraction $b^{-2L}$ of its area.
+\end{proof}
+
+For Conant's own rule there are exactly 16 such squares of side $\frac1{128}$, and none larger that are dyadic cells. One has corner $(\frac{9}{128},\frac{47}{128})$. The dimension $1.9446$ from the companion note is also independent of the doodle, unless the doodle leaves every tally zero: any nonzero tally leads into the same 77 states.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.74\textwidth]{colour_family.png}
+\caption{Four members of the family. Shaded cells have zero tally. Panels (a)--(c) have $m=b$. Panel (d) uses Conant's on/off pen with thirds instead of halves.}
+\label{family}
+\end{figure}
+
+\begin{corollary}
+For $m=b\le7$, the closure of the drawing from a blank page has dimension $\log_b\lambda$, where $\lambda$ is the largest of the growth rates $\lambda(b,p)$ over primes $p\mid m$:
+\begin{center}
+\begin{tabular}{lcccccc}
+\toprule
+$m=b$ & 2 & 3 & 4 & 5 & 6 & 7\\
+\midrule
+$\lambda$ & 3.84938 & 8.34004 & 14.15136 & 24.36950 & 34.77743 & 48.54253\\
+dimension & 1.9446 & 1.9307 & 1.9114 & 1.9841 & 1.9807 & 1.9952\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{corollary}
+
+\begin{proof}[Reason]
+Modulo a product of coprime factors, a cell survives if it survives modulo one of them. Modulo $p^k$, a tally divisible by $p$ is $p$ times a tally modulo $p^{k-1}$ that obeys the same recurrence. So survivors number at most $n^{k-1}\lambda^n$ up to a constant, where $\lambda$ is computed over all tallies modulo $p$. For each prime used here that rate equals the rate from the blank page (numerical check). For $m=4$ the computed counts do grow like $n\lambda^n$.
+\end{proof}
+
+\section{Thirds with an ordinary pen: no bubbles at all}
+
+\begin{theorem}\label{none}
+If $\gcd(b-1,m)>1$, then from a blank page every cell is crossed at the very next level. There are no permanent bubbles.
+\end{theorem}
+
+\begin{proof}
+Reduce colours modulo a prime $\ell$ dividing both $m$ and $b-1$; a line that is not blank modulo $\ell$ is not blank. Since $b-1\equiv0$, full blocks now contribute only their old line, and the sums in Lemma \ref{rec} collapse to
+\[
+R'=R+eP,\qquad P'=P+fR' .
+\]
+This is multiplication by $\left(\begin{smallmatrix}1&f\\0&1\end{smallmatrix}\right)\left(\begin{smallmatrix}1&0\\e&1\end{smallmatrix}\right)$, of determinant 1. The first cell has $(P,R)=(1,1)$, so $(P,R)$ is never $(0,0)$. If $P\ne0$, the new verticals are drawn. If $P=0$, the new horizontals have colour $R\neq0$.
+\end{proof}
+
+So Conant's bubbles depend on halving. Keep his pen and cut each gap into three, and they vanish (Figure \ref{family}d).
+
+\begin{corollary}[Continued fractions]
+Let $m\mid b-1$, and let a cell of a blank-page drawing have digits $(e_1,f_1),\dots,(e_n,f_n)$. The new vertical lines in it have colour $N\bmod m$, where $N$ is the numerator of
+\[
+f_n+\cfrac1{e_n+\cfrac1{f_{n-1}+\cdots+\cfrac1{f_1+\cfrac1{e_1+1}}}}
+\]
+in lowest terms.
+\end{corollary}
+
+\begin{proof}
+Run the recurrence over the integers from $(1,1)$. Then $R'/P=e+R/P$ and $P'/R'=f+P/R'$, and determinant 1 keeps $P,R$ coprime.
+\end{proof}
+
+For the on/off pen with thirds, a stretch of new line is therefore blank exactly when a numerator is even. The pair $(P,R)$ modulo 2 performs a random walk on the three nonzero vectors, so in the limit two thirds of the new line at each level is drawn.
+
+\section{Cut and paste}
+
+Write $\dx F(p,q)=F(p,q)-F(p-1,q)$ and $\dy F(p,q)=F(p,q)-F(p,q-1)$, with $F=0$ off the page.
+
+\begin{theorem}\label{graft}
+Let $X$ and $Y$ be any two drawings on the same grid, and $S$ any set of cells. There is a drawing $Z$ with the tally of $Y$ on $S$ and the tally of $X$ on every cell that is not in $S$ or next to it (diagonals included). If $m\mid b$, then under the pen rule the interior of each cell of $S$ develops for ever as in $Y$, and the interior of each cell away from $S$ as in $X$.
+\end{theorem}
+
+\begin{proof}
+From the definitions, $A=\dx B$, $Q=\dy B$, $P=\dx\dy B$, $R=\dy W$, $h=\dy P$, $v=\dx R$. So a drawing is the same thing as two \emph{arbitrary} arrays $B$ and $W$. Let $B_Z=B_Y$ on $S$ and on the left, upper and upper-left neighbours of its cells, and $B_Z=B_X$ elsewhere. Let $W_Z=W_Y$ on $S$ and the upper neighbours of its cells, and $W_Z=W_X$ elsewhere. The tally at a cell uses $B$ only at that cell and its left, upper and upper-left neighbours, and $W$ only at that cell and its upper neighbour. The claim about tallies follows. Lines added inside a cell depend only on its tally, by Lemma \ref{rec}.
+\end{proof}
+
+\begin{corollary}
+Any pattern of cells can be made permanently blank inside the Conant gasket by altering lines only within one cell of the pattern (take $Y$ with zero tally). See Figure \ref{grafts}a. The frame is untouched if the pattern stays two cells away from the top and left edges.
+\end{corollary}
+
+There is also a lazy version. On an $N\times N$ grid of blank cells, add to the frame one vertical at $x=1/N$ and one horizontal at $y=2/N$. Every tally with $p\ge1$, $q\ge2$ is then zero, so these two strokes keep the rest of the page blank for ever.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{grafts.png}
+\caption{(a) Conant's gasket altered at stage 12 near the letters only, then continued to stage 16. (b) Three colours from a random $3\times3$ doodle. The circled squares are the forced bubbles of Theorem \ref{forced}.}
+\label{grafts}
+\end{figure}
+
+\section{A machine for further questions}
+
+For $m\mid b$, a colour is computed by a finite automaton reading the base-$b$ digits of the position. For Conant's gasket this makes the set of drawn segments 2-recognizable, so every statement about it expressible in first-order logic with addition and the function $V_2$ (the largest power of 2 dividing $n$) can be decided by an algorithm \cite{bhmv}. Questions of the form ``does this local pattern ever occur'' or ``does it recur at every scale'' are of this kind.
+
+\section{The remaining pairs}
+
+This note covers $m\mid b$ and $\gcd(b-1,m)>1$. The other pairs are settled in a third note \cite{three}. If some prime of $m$ does not divide $b$, a blank page never produces a bubble. If every prime of $m$ divides $b$, bubbles again fill the page from any doodle, with one exceptional family: $8\mid m$ and $b\equiv2\pmod4$. For $b=2$, $m=8$ they cover only $\frac{17}{40}$ of it.
+
+\medskip
+\noindent\textbf{Checks.} The script \texttt{verify\_odd.py} compares Lemma \ref{rec} with direct simulation for 11 pairs $(b,m)$ from blank pages and random doodles, confirms the addresses of Theorem \ref{all} for all $m\mid b\le120$, tests 600 random grafts, and reproduces the growth rates.
+
+\begin{thebibliography}{9}
+\bibitem{bhmv} V. Bruy\`ere, G. Hansel, C. Michaux and R. Villemaire, \emph{Logic and $p$-recognizable sets of integers}, Bull. Belg. Math. Soc. \textbf{1} (1994), 191--238.
+\bibitem{one} \emph{The bubbles in the Conant gasket persist}, companion draft, December 2026.
+\bibitem{terlep} J. Conant, post on LinkedIn about work with Art Terlep, 2026 (after G4G16). Seen only in excerpt.
+\bibitem{three} \emph{Which Conant gaskets have bubbles?}, companion draft, December 2026.
+\end{thebibliography}
+\end{document}

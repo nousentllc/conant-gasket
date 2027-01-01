@@ -1,0 +1,15 @@
+D,sign,raw,ordered,unordered 3 1 961 367 45
+D 3 free False raw 961 classes 367
+D 3 free True raw 961 classes 45
+complete fair transition match 45
+all unordered classes present at sweep 4
+pair lower bound 45
+full lower bound 45
+D,sign,raw,ordered,unordered 4 1 10913 3243 196
+D 4 free False raw 10913 classes 3243
+D 4 free True raw 10913 classes 196
+complete fair transition match 196
+all unordered classes present at sweep 13
+all witness states present at sweep 4
+pair lower bound 195
+full lower bound 196

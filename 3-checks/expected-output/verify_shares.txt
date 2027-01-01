@@ -1,0 +1,33 @@
+1  b,m = (2, 3) : column P(k)=(-1)^k C(q-1,k), then 0; the cell in row q is first crossed at level [2, 3, 4, 5, 6, 7, 8] for q = 1, 2, ...
+1  b,m = (2, 5) : column P(k)=(-1)^k C(q-1,k), then 0; the cell in row q is first crossed at level [2, 3, 4, 5, 6, 7, 8] for q = 1, 2, ...
+1  b,m = (3, 5) : column P(k)=(-1)^k C(q-1,k), then 0; the cell in row q is first crossed at level [2, 3, 4, 5, 6] for q = 1, 2, ...
+1  b,m = (2, 3) row 0 : over all 6 pictures the latest first crossing is at level 1
+1  b,m = (2, 3) row 1 : over all 54 pictures the latest first crossing is at level 2
+1  b,m = (2, 3) row 2 : over all 486 pictures the latest first crossing is at level 3
+1  b,m = (2, 3) row 3 : over all 4374 pictures the latest first crossing is at level 4
+1  b,m = (2, 5) row 0 : over all 20 pictures the latest first crossing is at level 1
+1  b,m = (2, 5) row 1 : over all 500 pictures the latest first crossing is at level 2
+1  b,m = (3, 5) row 0 : over all 20 pictures the latest first crossing is at level 1
+1  b,m = (3, 5) row 1 : over all 500 pictures the latest first crossing is at level 2
+2  backward walk: 54 states, 48 recurrent; exact share with X^2Y^2P even: 17/40
+2  the long-run weights are all multiples of 1/480: True
+3  m = 16 : 7861 states; long-run shares of X^2Y^2P mod 4 : [0.213878726, 0.2875, 0.211121274, 0.2875]  bubble share 0.213878726
+4  b = 2 : in every child of a bubble modulo 64, 4 X^2Y^2P = 0: True
+4  b = 6 : in every child of a bubble modulo 64, 4 X^2Y^2P = 0: True
+4  b = 10 : in every child of a bubble modulo 64, 4 X^2Y^2P = 0: True
+5  z' = z + (other sums) modulo 2 and z enters no other sum: b = 2, 6, ..., 34; same matrices for equal b mod 8
+6  b = 2 , m = 8 : 54 states, bubble share 0.425
+6  b = 6 , m = 8 : 673 states, bubble share 0.516445
+6  b = 10 , m = 8 : 673 states, bubble share 0.519686
+6  b = 14 , m = 8 : 673 states, bubble share 0.52061
+6  b = 2 , m = 8, level 7 : 1674 settled cells, 1494 with z odd; of their 1486 states, those empty for 1, 2, ... levels: [105, 3, 0]
+6  b = 2 : 500 random descents from each kind, 12 conditions for a bubble; ended in a bubble: from z even 500 , from z odd 0
+6  b = 6 , m = 8, level 3 : 816 settled cells, 96 with z odd; of their 96 states, those empty for 1, 2, ... levels: [7, 0]
+6  b = 6 : 500 random descents from each kind, 12 conditions for a bubble; ended in a bubble: from z even 500 , from z odd 0
+7  b = 2 , m = 8 : 900 random descents; bubbles 576 = those with z = 0 mod 2 ; final power of 2 in z (capped): {0: 324, 1: 576}
+7  b = 2 , m = 16 : 900 random descents; bubbles 455 = those with z = 0 mod 4 ; final power of 2 in z (capped): {0: 280, 1: 165, 2: 455}
+7  b = 2 , m = 32 : 900 random descents; bubbles 174 = those with z = 0 mod 8 ; final power of 2 in z (capped): {0: 306, 1: 138, 2: 282, 3: 174}
+7  b = 6 , m = 8 : 900 random descents; bubbles 618 = those with z = 0 mod 2 ; final power of 2 in z (capped): {0: 282, 1: 618}
+7  b = 6 , m = 16 : 900 random descents; bubbles 434 = those with z = 0 mod 4 ; final power of 2 in z (capped): {0: 318, 1: 148, 2: 434}
+7  b = 10 , m = 16 : 900 random descents; bubbles 457 = those with z = 0 mod 4 ; final power of 2 in z (capped): {0: 303, 1: 140, 2: 457}
+ALL CHECKS PASSED

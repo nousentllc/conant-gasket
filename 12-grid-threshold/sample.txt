@@ -1,0 +1,5 @@
+D=2  sweeps=4  cells before cuts=255  matched inserted color and all 2 fields
+D=3  sweeps=3  cells before cuts=511  matched inserted color and all 3 fields
+D=4  sweeps=2  cells before cuts=255  matched inserted color and all 4 fields
+D=5  sweeps=2  cells before cuts=1023  matched inserted color and all 5 fields
+D=6  sweeps=2  cells before cuts=4095  matched inserted color and all 6 fields

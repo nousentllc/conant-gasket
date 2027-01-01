@@ -1,0 +1,17 @@
+region_id,level,p,q,m2_status,m4_status,m8_status,interior_nz_segments,color_set,exact_class_id,nz_mask_class_id
+L4_3_10,4,3,10,blank,revived,revived,391,0|2|4|6,E9,M9
+L4_3_11,4,3,11,blank,revived,revived,349,0|2|4|6,E10,M10
+L4_5_3,4,5,3,blank,revived,revived,384,0|2|4|6,E1,M1
+L4_6_7,4,6,7,blank,revived,revived,373,0|2|4|6,E6,M6
+L4_7_12,4,7,12,blank,revived,revived,350,0|2|4|6,E11,M11
+L4_7_13,4,7,13,blank,revived,revived,391,0|2|4|6,E12,M12
+L4_10_6,4,10,6,blank,revived,revived,383,0|2|4|6,E4,M4
+L4_10_7,4,10,7,blank,revived,revived,406,0|2|4|6,E7,M7
+L4_11_6,4,11,6,blank,revived,revived,355,0|2|4|6,E5,M5
+L4_11_7,4,11,7,blank,revived,revived,346,0|2|4|6,E8,M8
+L4_12_14,4,12,14,blank,revived,revived,327,0|2|4|6,E13,M13
+L4_12_15,4,12,15,blank,revived,revived,354,0|2|4|6,E15,M15
+L4_13_3,4,13,3,blank,revived,revived,362,0|2|4|6,E2,M2
+L4_13_4,4,13,4,blank,revived,revived,355,0|2|4|6,E3,M3
+L4_13_14,4,13,14,blank,revived,revived,391,0|2|4|6,E14,M14
+L4_13_15,4,13,15,blank,revived,revived,365,0|2|4|6,E16,M16

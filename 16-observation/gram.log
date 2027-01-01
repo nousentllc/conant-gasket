@@ -1,0 +1,44 @@
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+5cca30dca222a4112729c2807a294948580f814de60b9ba6b963144db4b02bce  Gram.lean
+32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e  lean-toolchain
+7265dd88de490dce1e4d15021fd12ee34af9af717a0126e7c06436af43c40fe0  gram.roots
+d22e0d00948fccca6cd31ec7f9ee8da3dea77f051af27a8e6b1643ed06cda4a0  kernels.py
+replaying Gram
+Gram.orbitA (a : Int) :
+  Gram.u0 (Gram.A a) = Gram.A (16 * a) ∧
+    Gram.u1 (Gram.A a) = Gram.C (16 * (a + 1)) ∧
+      Gram.u2 (Gram.A a) = Gram.scale 4 (Gram.B (4 * a)) ∧ Gram.u3 (Gram.A a) = Gram.C (16 * (a - 1))
+'Gram.orbitA' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gram.orbitB (a : Int) :
+  Gram.u0 (Gram.B a) = Gram.C (16 * (a - 1)) ∧
+    Gram.u1 (Gram.B a) = Gram.C (16 * (a + 1)) ∧
+      Gram.u2 (Gram.B a) = Gram.C (16 * (a - 1)) ∧ Gram.u3 (Gram.B a) = Gram.C (16 * (a + 1))
+'Gram.orbitB' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gram.orbitC (a : Int) :
+  Gram.u0 (Gram.C a) = Gram.C (16 * a) ∧
+    Gram.u1 (Gram.C a) = Gram.C (16 * a) ∧ Gram.u2 (Gram.C a) = Gram.C (16 * a) ∧ Gram.u3 (Gram.C a) = Gram.C (16 * a)
+'Gram.orbitC' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gram.conserved (v : Gram.R) : (Gram.u0 v).fst + (Gram.u1 v).fst + (Gram.u2 v).fst + (Gram.u3 v).fst = 64 * v.fst
+'Gram.conserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+Export SHA256 9239a30ce048f9d7f40f1b39bd876b6c82257508818e851f2c07d43ccedef200
+4 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Gram.conserved
+Gram.orbitA
+Gram.orbitB
+Gram.orbitC
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+checked 1314 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.0s (index 0.0s), check 0.1s
+con-leche: stats: check (one worker): 0.189s wall, 1 worker, 1318 records, busy 0.188s (99.7%)
+con-leche: accepted 1317 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 1317 declarations (--verified)
+con-ron exit 0

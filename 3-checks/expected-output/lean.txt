@@ -1,0 +1,3 @@
+'Conant.B1_persists' depends on axioms: [propext, Quot.sound]
+'Conant.B2_persists' depends on axioms: [propext, Quot.sound]
+'Conant.Thirds.every_cell_crossed' depends on axioms: [propext, Quot.sound]

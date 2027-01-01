@@ -1,0 +1,20 @@
+'ConantExtensions.step6_linear' does not depend on any axioms
+'ConantExtensions.unique_intertwiner_id' does not depend on any axioms
+'ConantExtensions.unique_intertwiner_X' does not depend on any axioms
+'ConantExtensions.unique_intertwiner_Y' does not depend on any axioms
+'ConantExtensions.unique_intertwiner_XY' does not depend on any axioms
+'ConantExtensions.vert_edge_P_invariant_complete' does not depend on any axioms
+'ConantExtensions.horiz_edge_fixed_complete' does not depend on any axioms
+'ConantExtensions.horiz_edge_reset2_complete' does not depend on any axioms
+'ConantExtensions.step18_b2_proj6' does not depend on any axioms
+'ConantExtensions.step18_b2_derives_stepBubble3' does not depend on any axioms
+'ConantExtensions.b2_Gprime_psi3_conserved' does not depend on any axioms
+'ConantExtensions.b6_blank_reaches_bubble' depends on axioms: [propext]
+'ConantExtensions.b6_blank_bubble_breaks_psi3_in_Gprime' depends on axioms: [propext]
+'ConantExtensions.b6_blank_bubble_splits_fates' depends on axioms: [propext]
+'ConantExtensions.step18_zero18_fixed' depends on axioms: [Quot.sound]
+'ConantExtensions.step18_eP22_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConantExtensions.deficit_val' depends on axioms: [propext, Quot.sound]
+'ConantExtensions.rescaledBit_R_eq_false' depends on axioms: [propext, Quot.sound]
+'ConantExtensions.rescaledBit_P_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConantExtensions.phiK_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]

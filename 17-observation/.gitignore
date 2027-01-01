@@ -1,0 +1,10 @@
+*.olean*
+*.ilean
+*.jsonl
+InspectPooled.lean
+__pycache__/
+.ruff_cache/
+trees*.xlsx
+t5
+t6
+direct

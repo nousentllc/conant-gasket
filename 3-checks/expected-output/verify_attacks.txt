@@ -1,0 +1,22 @@
+A  columns strip of 1 -> 3 : {'DIFFERENT': 816, 'nocut': 591, 'ok': 93}
+A  columns strip of 2 -> 4 : {'ok': 871, 'nocut': 629}
+A  columns strip of 3 -> 5 : {'ok': 1500}
+A  columns strip of 4 -> 6 : {'ok': 1500}
+A  columns strip of 8 -> 10 : {'ok': 1500}
+A  columns strip of 9 -> 11 : {'ok': 1500}
+A  rows strip of 1 -> 3 : {'nocut': 1121, 'DIFFERENT': 303, 'ok': 76}
+A  rows strip of 2 -> 4 : {'nocut': 1140, 'ok': 360}
+A  rows strip of 3 -> 5 : {'ok': 1500}
+A  rows strip of 4 -> 6 : {'ok': 1500}
+A  rows strip of 8 -> 10 : {'ok': 1500}
+A  rows strip of 9 -> 11 : {'ok': 1500}
+B  states apart from z: 363
+B  exact harmonic check: True | values of |h|: {Fraction(0, 1): 92, Fraction(1, 10): 12, Fraction(3, 20): 68, Fraction(1, 5): 124, Fraction(1, 4): 28, Fraction(1, 2): 24, Fraction(1, 1): 15} | blank page h = -3/20 -> share 17/40
+C  mod 2 the matrices for orders <= 2 are the same for b = 6, 10, 14, 18, 22 and depend only on the digits mod 4
+C  settling words: b=2 True | b=6,10,14,18: [np.True_, np.True_, np.True_, np.True_]
+C  bubble mod 4 from every state after the word; does z ever enter a colour mod 4: {(2, 'settling word twice'): (True, False), (6, 'settling word twice'): (True, False), (10, 'settling word twice'): (True, False), (6, '10 digits'): (True, False), (10, '10 digits'): (True, False)}
+C  states of the walk mod 2 for b >= 6: 673
+D  long repeats of the settling word have rank 1 mod 8; return factors: {((0, 0),): 1, ((0, 1),): 3, ((0, 1), (0, 1)): 5, ((1, 0),): 7}
+D  orders <= max(r,2) are closed mod 2^r for r <= 6; mod 2 every order above 2 drops: True
+D  b = 6, 10, ..., 34 (hence every b = 2 mod 4, b >= 6): rank 1, factor of the settling word 5, return factors 5, 7, 3, 1: True
+ALL CHECKS PASSED

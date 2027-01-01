@@ -1,0 +1,32 @@
+Roots
+Conant.Pic.map
+Conant.R_step
+Conant.P_step
+Conant.bubble_iff_quiet
+Conant.tally_step
+Conant.st_step
+Conant.pow_dvd_kap
+Conant.persistence
+Conant.bubble_iff_tally
+Conant.line_within_two
+Conant.B1_bubble
+Conant.B2_bubble
+Conant.conant_white_area
+Conant.no_bubble_of_prime
+Conant.no_bubble_int
+Conant.not_bubble_of_top
+Conant.forced_bubble
+Conant.exists_universal_all
+Conant.fill_page
+Conant.cut_and_paste
+Conant.same_inside
+Conant.bubble_z
+Conant.never_white
+Conant.share_le
+Conant.classification
+ 171708803
+4c4467e8c8e9976dcba1e51773fda830a57c6b56dcb5b24cd733ee43557e1c3e
+Lean default kernel accepts the solution
+[anonymous]:thmDecl Conant.exists_address_prime: lean4lean took 1874
+[anonymous]:thmDecl Conant.four_check._proof_1_1: lean4lean took 8668
+checked 27437 declarations

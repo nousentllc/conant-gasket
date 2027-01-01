@@ -1,0 +1,18 @@
+1  leading coefficient of the j-fold sum is b^j and nothing higher appears (b<=12, j<=8)
+1  framed random doodles, 8 pairs (b,m), some prime of m dividing neither b nor b-1: every cell more than 3 levels old is crossed
+1  prime dividing b-1: none from a blank page; but a framed doodle for (4,3) keeps [1, 16, 256, 4096] uncrossed cells by level
+2  finite system: closed and equal to simulation when every prime of m divides b; not closed for (2,3), (3,5), (5,3), (2,6)
+3  odd p, or p=2 with 4 | b: the address kills every sum mod p ( 50 pairs, b<=40 ), its k-th repeat mod p^k (8 cases)
+3  b = 2 mod 4: all sums of order <= 2 but X^2Y^2P die mod 2; that one feeds only itself; modulo 4 the first-order sums never see it
+4  states 726 ; share with the surviving parity even = 17/40 (mod 2^61-1)
+4  same share by floating-point iteration: 0.4249999999999995
+4b b,m = (2, 2) : states 35  all can become bubbles: True  bubble share 1.0
+4b b,m = (2, 4) : states 3444  all can become bubbles: True  bubble share 1.0
+4b b,m = (6, 4) : states 30720  all can become bubbles: True  bubble share 1.0
+4b b,m = (4, 8) : states 21054  all can become bubbles: True  bubble share 1.0
+4b b,m = (3, 9) : states 25909  all can become bubbles: True  bubble share 1.0
+4b b,m = (2, 8): states 742676  bubble share 0.42499999999999866 | settled cells: even 9988  odd 10012
+4b a settled cell can become a bubble exactly when its surviving parity is even: True
+5  b=2, m = 8 : long-run share with the surviving sum = 0 mod 2 -> (244, np.float64(0.42500000000000004))
+5  b=2, m = 16 : long-run share with the surviving sum = 0 mod 4 -> (113760, np.float64(0.2138787262798676))
+ALL CHECKS PASSED

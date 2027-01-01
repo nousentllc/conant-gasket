@@ -1,0 +1,8 @@
+coprime_2_5 : 20 different functions, all coefficients equal to those of -lambda
+coprime_2_3 : 20 different functions, all coefficients equal to those of -lambda
+coprime_3_5 : 20 different functions, all coefficients equal to those of -lambda
+div_b_2_2 : number of functions by depth {'1': 4, '2': 8, '3': 8, '4': 8}
+div_b_3_3 : number of functions by depth {'1': 4, '2': 6, '3': 6}
+div_b_4_2 : number of functions by depth {'1': 4, '2': 6, '3': 6}
+div_bm1_3_2 : number of functions by depth {'1': 4, '2': 4, '3': 4}
+ALL CHECKS PASSED: 60 functions

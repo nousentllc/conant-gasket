@@ -1,0 +1,35 @@
+# Research Plan: Abstract & Intersectional Structure of the Conant Gasket
+
+## 1. Research Challenge
+
+What abstract mathematical structures, cross-disciplinary correspondences, and parameter-regime anomalies govern the Conant gasket and its $(b, m)$ ray-crossing operator? Fixing integers $b \ge 2$ and $m \ge 2$, the baseline planar construction in `co-scientist-brief.md` subdivides a framed unit square into $b^n \times b^n$ cells whose cumulative top-edge and left-edge sums $(P, R)$ over $\mathbb{Z}/m\mathbb{Z}$ evolve across levels via $R' = T_e = R + (b-1)XP + eP$ and $P' = P + (b-1)Y(T_e) + f T_e$ for child indices $0 \le e, f < b$. Known baselines include the no-bubble regime when a prime $L \mid m$ satisfies $L \nmid b$ (with stronger arbitrary-boundary persistence when $L \nmid b(b-1)$) and non-coprime prime-power bubble-coverage regimes such as $17/40$ for $(b, m) = (2, 8)$ and $\approx 0.2138787$ for $(b, m) = (2, 16)$.
+
+The objective is to discover rigorous algebraic, dynamical, combinatorial, or geometric frameworks that illuminate this operator and uncover structural oddities, cracks, or intersectional bridges to other branches of mathematics—for example, multidimensional automatic sequences, linear cellular automata over finite rings, $p$-adic or profinite dynamics, fractal geometry, discrete cochain complexes, or higher-dimensional and non-abelian generalizations. Generalizing beyond $\mathbb{Z}/m\mathbb{Z}$ or two dimensions (for example, to finite rings, $\mathbb{Z}_p$, polynomial rings, or $d \ge 3$ cubical grids) is permitted whenever mathematically productive, without requiring any single generalization axis or formalism. Every proposed hypothesis must formulate an explicit algebraic, combinatorial, or dynamical correspondence rather than an informal analogy, and must specify concrete finite-level computable invariants, scaling laws, obstructions, or explicit parameter-regime anomalies that can be tested analytically or computationally against the baseline construction.
+
+## 2. Focus Areas
+
+### 1. Symbolic Dynamics, Automatic Sequences, and Linear Cellular Automata over Z/mZ
+This direction benchmarks the baseline $(b, m)$ ray-crossing operator $(R', P') = (T_e, P + (b-1)Y(T_e) + f T_e)$ against established discrete dynamical and combinatorial paradigms, including multidimensional $b$-automatic sequences, two-dimensional generalizations of Christol's theorem over $\mathbb{F}_p[[x, y]]$, Mahler functional equations, linear cellular automata over finite rings $\mathbb{Z}/m\mathbb{Z}$, and iterated binomial prefix-sum operators ($X$, $Y$, and the binomial weights $\binom{y-x-1}{j-1}$ arising in $Y^j$). Exploring this landscape clarifies which properties of the Conant gasket recurrence reduce to finite-state transducers, matrix substitutions, or additive cellular-automaton renormalization, and where the coupled directional prefix sums depart from standard local-rule automata.
+
+### 2. Profinite, p-adic, and Ring-Theoretic Generalizations of the Ray-Crossing Operator
+This direction investigates lifting the coefficient alphabet beyond $\mathbb{Z}/m\mathbb{Z}$ to inverse limits ($\mathbb{Z}_p$ across towers $m = p^k$), non-semisimple or non-commutative finite rings, finite groups, polynomial rings $\mathbb{F}_p[t]$, and Artinian local rings where nilpotent ideals and carry propagation govern vanishing versus persistence. Particular attention centers on non-coprime and prime-power regimes (such as $L \mid b$, or the $(b, m) = (2, 8)$ and $(2, 16)$ bubble-coverage phenomena), examining $p$-adic measure theory, Witt-vector or carry dynamics, and higher-order prefix-sum filtrations ($X^a Y^b P$) as settings where sharp structural transitions, rational versus irrational density regimes, and algebraic obstructions may occur.
+
+### 3. Higher-Dimensional, Geometric, and Intersectional Structural Correspondences
+This direction examines extensions of the planar $b^n \times b^n$ subdivision and sequential ray-crossing rule to higher-dimensional cubical grids ($d \ge 3$), non-rectangular or non-Euclidean tilings, and modified or non-commuting sweep orderings, alongside formal structural links to fractal and multifractal geometry of blank-cell sets, discrete exterior calculus and cochain complexes on subdivided cubical complexes, spectral and transfer-operator theory on self-similar spaces, and algebraic combinatorics (such as incidence algebras or chip-firing and tropical analogues). Investigating these spaces probes how geometric invariants, ordering asymmetries, and boundary-condition pathologies evolve beyond the planar framed-square setting.
+
+## 3. Preferences & Constraints
+
+* Every proposal should define its generalized operator, state space, or cross-domain correspondence in explicit algebraic, combinatorial, or dynamical notation rather than relying on informal or purely metaphorical analogies.
+* Each proposal should identify at least one finite-level computable invariant, scaling quantity, structural obstruction, or explicit parameter-regime anomaly (for example, small-level $(b, m)$ tests, transfer-matrix spectra, $p$-adic valuation thresholds, or asymptotic density behavior) that can be verified computationally or analytically.
+* Proposals should explicitly clarify how their framework specializes to or departs from the baseline 2D $(b, m)$ construction in `co-scientist-brief.md`, anchored to known regimes such as the coprime $L \nmid b$ no-bubble setting and prime-power bubble shares ($17/40$ for $b = 2, m = 8$; $\approx 0.2138787$ for $b = 2, m = 16$).
+* Proposals should clearly separate established theorems from primary literature, verified finite-level calculations, and new conjectures, stating exact hypotheses (including divisibility conditions on $b$, $b-1$, and $m$, and boundary assumptions) along with potential failure modes or edge cases.
+* Prioritize structural frameworks, hidden obstructions, and cross-field correspondences that go beyond restating the existing proof of the no-bubble theorem in `co-scientist-brief.md`, while remaining open to regimes or boundary relaxations where that argument breaks down.
+* Generalizing beyond $\mathbb{Z}/m\mathbb{Z}$ or two dimensions (for example, to finite rings, $p$-adic integers, or higher-dimensional grids) is encouraged where mathematically illuminating, without requiring every proposal to combine multiple generalization axes or adopt any single external formalism.
+* Ground connections to adjacent mathematical fields (such as automatic sequences, cellular automata, $p$-adic dynamics, fractal geometry, or algebraic topology) in primary literature and standard definitions so genuine novelty and overlap with existing theorems can be evaluated accurately.
+
+## 4. Run steps
+1. Build the literature knowledge base, then pause so you can read it and steer.
+2. Generate a first set of ideas.
+3. Review and rank them in a tournament, which drops the weakest ideas.
+4. Improve the best ideas and rank again (a quick run skips this unless asked).
+5. Write the report.

@@ -1,0 +1,5 @@
+D=3, pairs of orders: 36 schedules, 7 up to rotation and time shift; natural 1, locked 1, cleared by a random address 5 (longest 876 cuts), undecided 0 []   0s
+D=3, triples of orders: 216 schedules, 28 up to rotation and time shift; natural 1, locked 2, cleared by a random address 25 (longest 2646 cuts), undecided 0 []   0s
+D=3, quadruples of orders: 1296 schedules, 112 up to rotation and time shift; natural 1, locked 2, cleared by a random address 109 (longest 2160 cuts), undecided 0 []   1s
+D=3, six single cuts: 540 schedules, 33 up to rotation and time shift; natural 1, locked 5, cleared by a random address 27 (longest 1218 cuts), undecided 0 []   0s
+D=4, pairs of orders: 576 schedules, 78 up to rotation and time shift; natural 1, locked 28, cleared by a random address 49 (longest 33528 cuts), undecided 0 []   27s

@@ -1,0 +1,32 @@
+D 2 free False raw 63 classes 35
+D 2 free True raw 63 classes 10
+1 2 2
+2 3 3
+3 6 5
+4 10 9
+5 10 9
+D 3 free False raw 961 classes 367
+D 3 free True raw 961 classes 45
+1 2 2
+2 3 3
+3 6 5
+4 19 9
+5 36 17
+6 44 33
+7 45 40
+8 45 41
+9 45 41
+D 4 free False raw 10913 classes 3243
+D 4 free True raw 10913 classes 196
+1 2 2
+2 3 3
+3 6 5
+4 20 9
+5 85 17
+6 146 33
+7 176 65
+8 193 125
+9 196 159
+10 196 175
+11 196 180
+12 196 180

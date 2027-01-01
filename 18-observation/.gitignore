@@ -1,0 +1,8 @@
+__pycache__/
+.ruff_cache/
+*.olean
+*.olean.*
+*.ilean
+Inspect.lean
+proofs.jsonl
+t[4-7]

@@ -1,0 +1,11 @@
+id,b,m,regime,automaton_states,bubble_share_exact,bubble_share_float,hausdorff_dim,perron_root,status
+b2_m2,2,2,Full Bubbles (m | b),81,1,1.0,1.944625,3.849377,Lean 4 + Computed
+b2_m4,2,4,"Full Bubbles (p|b, 8∤m)",3444,1,1.0,,,Archive Theorem 4
+b2_m8,2,8,"Exceptional (8|m, b≡2 mod 4)",742676,17/40,0.425,,,Verified Exact (726 mod-2)
+b2_m16,2,16,"Exceptional (8|m, b≡2 mod 4)",113760,approx 0.213879,0.213879,,,Archive Numerical
+b3_m2,3,2,No Bubbles (ℓ | b-1),4,0,0.0,2.0,9.0,Lean 4 Verified
+b2_m3,2,3,No Bubbles (ℓ ∤ b),Infinite,0,0.0,,,Hand Proof (Red-Team Target)
+b3_m3,3,3,Full Bubbles (m | b),Finite,1,1.0,1.9307,8.34004,Archive Theorem 2
+b4_m8,4,8,Full Bubbles (4 | b),21054,1,1.0,,,Archive Theorem 4
+b3_m9,3,9,Full Bubbles (odd p | b),25909,1,1.0,,,Archive Theorem 4
+b6_m4,6,4,"Full Bubbles (p|b, 8∤m)",30720,1,1.0,,,Archive Theorem 4

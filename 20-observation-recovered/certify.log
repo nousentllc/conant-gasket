@@ -1,0 +1,36 @@
+D 4 folded 236 quotient 196 last [176, 193, 196] depth 9
+loss [8, 4, 4, 0]
+local depth 7 sum 209 unmatched 3
+local depth 8 sum 212 unmatched 0
+single, pair, opposite, same, joint, triple 180 195 192 188 196 196
+common support sizes for pair and opposite kernels 6 9
+D 5 folded 1009 quotient 913 last [857, 902, 913] depth 11
+loss [16, 16, 8, 8, 0]
+local depth 9 sum 934 unmatched 5
+local depth 10 sum 945 unmatched 0
+single, pair, opposite, same, joint, triple 865 910 905 895 913 913
+common support sizes for pair and opposite kernels 15 17
+D 6 folded 4065 quotient 3841 last [3722, 3815, 3841] depth 13
+loss [32, 32, 32, 16, 16, 0]
+local depth 11 sum 3879 unmatched 7
+local depth 12 sum 3905 unmatched 0
+single, pair, opposite, same, joint, triple 3713 3834 3825 3803 3841 3841
+common support sizes for pair and opposite kernels 34 33
+D 7 folded 6595 quotient 6083 last [6046, 6075, 6083] depth 15
+loss [64, 64, 64, 64, 32, 32, 0]
+local depth 13 sum 6203 unmatched 7
+local depth 14 sum 6211 unmatched 0
+single, pair, opposite, same, joint, triple 5763 6068 6051 6005 6083 6083
+common support sizes for pair and opposite kernels 73 65
+D 8 folded 56284 quotient 55132 last [54800, 55060, 55132] depth 17
+loss [128, 128, 128, 128, 128, 64, 64, 0]
+local depth 15 sum 55316 unmatched 11
+local depth 16 sum 55388 unmatched 0
+single, pair, opposite, same, joint, triple 54364 55101 55068 54974 55132 55132
+common support sizes for pair and opposite kernels 152 129
+residual 8 768 654 83 nullity 31
+invariant [83, 52, 37, 30, 27, 26] 26
+positive-axis nonvanishing minor -20670799857436030186266351621217295615417423625918373813896933167700869047285977456199847959855104000000000000000000000000000000*(t + 2)**8*(3*t + 4)**4*(5*t + 8)**4*(7*t + 8)**2*(15*t + 16)*(8*t**2 + 23*t + 16)**2*(463*t**3 + 1844*t**2 + 2400*t + 1024)
+positive-axis nonvanishing minor 148046620096094283581436544337603593971482263184273335925165231077841462386135887213343972502409223634486552870710195928432640*t**50*(t + 2)**5*(3*t + 4)*(5*t + 8)
+interior diameter 3p/8, dual support domain 152 polynomial vectors 129
+nullity opposite/interior/same 64 31 158 endpoint diameters 0 and 1/2

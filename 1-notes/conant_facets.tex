@@ -1,0 +1,100 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\title{The facets of the Conant gasket}
+\author[Draft, December 2026]{Draft prepared for Justin Candler, with Claude}
+\date{31 December 2026}
+
+\begin{document}
+\begin{abstract}
+McIlroy's 2023 report on the Conant gasket ends with open questions about its facets, the rectangles into which it divides the square. We answer two of them by a finite, computer-checked argument. His list of facet shapes is not complete: there are also facets of width $2^k+2$ and height $2^k+1$, such as $4\times3$, $6\times5$, $10\times9$. With these and some thin shapes the list is complete. Every facet with both sides at least $3$ starts an infinite family. Two further questions, on the number of facets and on the binary digits of the coordinates, were settled in December 2026 in the project \emph{Open Math Agents}. We found the same 81-state machine independently and include a short proof.
+\end{abstract}
+\maketitle
+
+\section{Setting}
+
+We follow McIlroy \cite{M}. $G_n$ is drawn on the grid $[0,2^n]^2$ with $G_0$ a unit square. To get $G_{n+1}$, double $G_n$, weave the odd verticals, then the odd horizontals; the pen toggles at every line it meets. A \emph{facet} is a region with no line inside. Facets are rectangles, given as width $\times$ height. Put $R_0,R_1,R_2,\dots=1,2,3,5,9,\dots$, so $R_k=2^{k-1}+1$ for $k\ge1$.
+
+For the cell in column $p$ and row $q$ let $v$ and $h$ be $1$ if its left side and its lower side are drawn. With sums modulo $2$ let $P=\sum_{k\le q}h(p,k)$, $R=\sum_{k\le p}v(k,q)$, and let $X$, $Y$ be the strict running sums over earlier columns and rows. The six parities
+\[
+s=(P,\;R,\;XP,\;YP,\;YR,\;XYP)
+\]
+of a cell determine those of its four children, and they determine what is drawn in the cell at the next level: the new vertical is drawn if $P=1$, and the new horizontal is drawn in its left half if $R+XP=1$ and in its right half if $R+XP+P=1$ \cite{one}.
+
+\section{Counting facets, and the digits of $i$ and $j$}
+
+\begin{theorem}[bufoproover; JamesSlash \cite{oma}]\label{count}
+Let $a(N)$ be the number of facets after $N$ steps of Conant's original sequence (verticals and horizontals counted as separate steps, OEIS A328078). For all $N>12$,
+\begin{multline*}
+a(N)=2a(N{-}1)+2a(N{-}2)-6a(N{-}3)+7a(N{-}4)-4a(N{-}5)-12a(N{-}6)\\
++20a(N{-}7)-12a(N{-}8)+12a(N{-}10)-16a(N{-}11)+8a(N{-}12),
+\end{multline*}
+as conjectured by Colin Barker in 2019.
+\end{theorem}
+
+\begin{proof}
+Each facet contains exactly one cell whose left side and lower side are both drawn, namely its corner cell. Conversely such a cell is the corner of its facet. So $a(2n)$ is the number of cells of $G_n$ with $v=h=1$. After the verticals of the next step the halves of a cell have left sides $v$ and $P$ and lower side $h$, so $a(2n+1)$ is the sum of $v+P$ over the cells with $h=1$. Both are read off the state $(v,h,s)$ of the cells. The state of a cell determines those of its children, and $81$ states occur. Hence $a(2n)$ and $a(2n+1)$ are linear functions of $M^nx_0$ for an $81\times81$ matrix $M$. The defect in the recurrence, for $N$ of a fixed parity, is then a sequence satisfying the linear recurrence of order $81$ given by the characteristic polynomial of $M$. So it vanishes identically if it vanishes $81$ times in a row. The script checks $391$ consecutive values of $N$. The numbers also agree with Sigrist's table for $N\le42$.
+\end{proof}
+
+The machine with $81$ states is also a formula for $v(i,j)$ and $h(i,j)$ in terms of binary digits, which McIlroy asked for: start in the state of $G_0$, read the digits of $i$ and $j$ in pairs, most significant first, and look at $v$ and $h$.
+
+\begin{remark}
+None of this section is new. The recurrence was proved in Lean in the project Open Math Agents \cite{oma}: first in the equivalent form for the differences of $a(N)$ (OEIS A328079, merged on 9 December 2026, proof by \texttt{bufoproover}), then directly (A328078, submitted on 12 December, credited to \texttt{JamesSlash}). The second proof uses the corner cells and an $81$-state machine. We compared the tables: it is the machine above, state for state. The corner lemma also appears in notes of July 2026 by \texttt{Eppie} \cite{eppie}. We knew that a proof had been announced, but read these sources only after writing ours.
+\end{remark}
+
+\section{The inventory of shapes}
+
+\begin{theorem}\label{shapes}
+Every facet of every $G_n$ with both sides at least $3$ has one of the shapes
+\[
+R_k\times R_k,\quad R_k\times R_{k+1},\quad R_k\times2R_k,\quad R_{k+1}\times2R_k,\quad 2R_k\times R_{k+2},\quad 2R_k\times R_{k+1}.
+\]
+The other facets are $1\times R_k$, $1\times2R_k$, $2\times R_k$, $R_k\times1$, $2R_k\times1$, $R_k\times2$, $2\times4$ and $4\times2$.
+\end{theorem}
+
+McIlroy's list, found by a survey up to $G_{15}$, has the first five classes. The sixth is missing, as are $1\times2R_k$, $2R_k\times1$ and $4\times2$. This is not a matter of conventions: his own Program~1 produces them, and they are common. A direct survey of all $213\,148\,903$ facets of $G_{15}$, with a separate program that uses only his recurrences, finds exactly the shapes of the theorem, and $2\,115\,744$ facets in the sixth class. So the omission is probably an oversight in writing the list. In $G_5$, his Figure~2, there is a $4\times3$ facet with lower left corner $(2,25)$, and $G_6$ has a $6\times5$ facet at $(5,51)$.
+
+\begin{proof}
+Lines are never erased, so each facet of $G_{n+1}$ lies in the double of one facet $F$ of $G_n$. What is drawn there, and the parities of all its cells, depend only on the array of parities of the cells of $F$. So we may follow single facets.
+
+\emph{New lines in a facet.} No line is drawn inside $F$, so in $F$ the value $P$ depends only on the column and $R$ only on the row. Hence a new vertical runs through the whole height of $F$ or is not drawn at all. Between two neighbouring verticals $R+XP+eP$ is constant along each row, so a new horizontal crosses the whole slab or is not drawn in it. In particular the new facets are rectangles.
+
+\emph{Strips.} Let $L\ge3$ consecutive columns of the array have period at most $2$. Comparing $XP$ in columns $p$ and $p+2$ gives $P(p)=P(p+1)$, so $P$ is constant on the strip. If $P=0$ there, no new vertical is drawn in the strip, and every new facet that meets the strip crosses it. If $P=1$, a new vertical is drawn in the middle of every column, and the strip is cut into slabs of width $2$ whose contents repeat with period two slabs. In both cases a strip longer by two columns gives only copies of facets that were there before, except that the facets crossing the strip become $4$ wider. The same holds for rows: comparing $YR$ and $XYP$ in rows $q$ and $q+2$ shows that $R$ and $XP$ are constant along the strip, so in each half column either all new horizontals of the strip are drawn or none.
+
+\emph{Types.} We shorten every strip of more than $9$ lines to $8$ or $9$, two lines at a time. The \emph{type} of a facet consists of the shortened array; for each side its exact length, or if it was shortened the form $2^i+1$ or $2^i+2$ of its true length; the difference of the two exponents if both sides were shortened; and the exponent itself if only one was and the other side is at least $3$. (If only one side was shortened and the other is $1$ or $2$, the new facets have length at most $4$ in that direction, so no exponent is needed.) Shortening columns does not change which rows are equal, so the order of the two shortenings does not matter.
+
+The types of the new facets depend only on the type of $F$, provided one more thing holds. In a new facet that crosses a strip, the lines of the strip repeat with period $4$, and we can shorten it only if they repeat with period at most $2$. (Period $4$ is possible for artificial arrays: take $P=0$ and $YP=1$ on the strip.) But such a facet has at least $16$ fine lines in the strip and at most $4$ outside. If its shortened side is at most $10$, a run of period $2$ was shortened, and it overlaps the strip in more than $6$ lines, which forces period $2$ on the whole strip. The bound $10$ is part of what the computer checks. Finally, a true side $2^i+a$ of $F$ becomes $2^{i+1}+2a-\delta$ in the crossing facet, with $\delta$ depending only on the type; the computer checks that $2a-\delta$ is again $1$ or $2$.
+
+\emph{Computation.} Starting with $G_0$ the computer finds $260$ types. The last new ones appear at level $10$, all children of the $260$ types are again among them, and no shortened side is longer than $10$. The sides are as stated for all $260$ types.
+\end{proof}
+
+\begin{theorem}\label{families}
+Let $F$ be a facet of $G_n$ of size $w\times h$ with $w,h\ge3$. Then exactly one facet of $G_{n+1}$ inside its double has size at least $(2w-2)\times(2h-2)$. It is in the same class as $F$ with $k$ increased by one, except that some $3\times3$ facets are followed by a $4\times5$ facet. So $F$ starts an infinite family.
+\end{theorem}
+
+\begin{proof}
+Inspection of the $68$ types with both sides at least $3$.
+\end{proof}
+
+A facet with a side of length $1$ or $2$ need not be followed by one that is larger in both directions. For example, no facet of width at least $3$ and height $2$ is. This answers McIlroy's question whether all facet families are infinite: yes, from the first member with both sides at least $3$ on. In the limit each family fills a blank block with sides in ratio $1:1$ or $1:2$, the longer side being vertical, in agreement with \cite{one}.
+
+\section{Status}
+The finite computations are in \texttt{verify\_facets.py}, which also compares the result with McIlroy's Program~1 on $G_7$; the survey of $G_{15}$ is \texttt{survey\_g15.c}. In the sources above, on the OEIS pages and in a web search on 31 December 2026 we found nothing on the inventory of shapes or on the families beyond McIlroy's report.
+
+On 31 December 2026 an earlier version of Theorems \ref{shapes} and \ref{families} was given to Google's AI Co-Scientist as a hostile referee. It confirmed both statements by its own enumeration through $G_{13}$ and found a gap in the proof: the types did not record the exponent when only one side was shortened. There are eight such types with the other side at least $3$, namely $9\times17$, $9\times18$ and $10\times17$ in various states, and without the exponent their children are not determined. With the exponent the search again gives $260$ types, in our program and in its own. It also asked for the remarks on period $4$, on the two directions and on the form of the sides. In a separate conversation it compared McIlroy's list with his own recurrences through $G_{11}$ and found the same four kinds of missing shapes, and no others. No person has reviewed this note.
+
+His questions about symmetric patches and trains are not treated here.
+
+\begin{thebibliography}{9}
+\bibitem{M} M. D. McIlroy, \emph{Reasoning about the Conant Gasket}, Dartmouth Computer Science Technical Report TR2023-1003, 2023.
+\bibitem{one} \emph{The bubbles in the Conant gasket persist}, companion draft, December 2026.
+\bibitem{oma} \emph{Open Math Agents}, \url{https://github.com/lefttosolve2/open-math-agents}, files \texttt{proofs/oeis-a328078.lean} and \texttt{proofs/oeis-a328079.lean}; discussion in issue 293822.
+\bibitem{eppie} \emph{oeis-proofs}, \url{https://github.com/Eppie/oeis-proofs}, file \texttt{proofs/A328078-notes.md}.
+\end{thebibliography}
+\end{document}

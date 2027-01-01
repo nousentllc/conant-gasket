@@ -1,0 +1,53 @@
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e  lean-toolchain
+c4006b403a4af6a0348a2c7ac426f34d64376866eb144a0b64ca7afd8f2ca779  Memory.lean
+132e8f5a80b9033e067e4e8d253c41a5ac5dc0dee5abd01820f3c050f94df9ac  Odd.lean
+3df9c6b74f241ae5f2a3e21db21d448eef3581339db79cc3a51e13d00eb38b55  Coupling.lean
+e3cf9e304d568aeed5d4b609a2480a0e5925667be087527777b30e04c7ad1bf4  Inverse.lean
+b7d688a24868b20949a33def3947d7a9a42de78ac8f9d389767197b4eeb317f6  wave.roots
+Export SHA256 f39695f2cfaddf33200ff3b5687c571ae248266496b5f7093fccbd64b9282dcb
+25 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Gasket.Inverse.beforePulse
+Gasket.Inverse.beyond
+Gasket.Inverse.decks
+Gasket.Inverse.different
+Gasket.Inverse.invisible
+Gasket.Inverse.shield
+Gasket.Inverse.stripJet
+Gasket.Odd.block
+Gasket.Odd.both
+Gasket.Odd.bound
+Gasket.Odd.catW
+Gasket.Odd.forceW
+Gasket.Odd.join
+Gasket.Odd.liftExtra
+Gasket.Odd.parity
+Gasket.Odd.playShadow
+Gasket.Odd.preRead
+Gasket.Odd.same
+Gasket.Odd.shadow
+Gasket.Odd.silentW
+Gasket.Odd.stableW
+Gasket.Odd.sync
+Gasket.Predict.accessible
+Gasket.Predict.memory
+Gasket.Predict.separate
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+[anonymous]:thmDecl Gasket.Pulses.triple_clean: lean4lean took 2460
+checked 5819 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: stats: phases: parse 0.5s (index 0.0s), check 15.2s
+con-leche: stats: check (one worker): 15.269s wall, 1 worker, 5823 records, busy 15.258s (99.9%)
+con-leche: accepted 5822 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: accepted 5822 declarations (--verified)
+con-ron exit 0

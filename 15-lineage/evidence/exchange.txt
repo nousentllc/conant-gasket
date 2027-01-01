@@ -1,0 +1,68 @@
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e  lean-toolchain
+07e92bd876749901169bb49f5f6750e322df24bd0b6007ee5642ce8fefd463cc  Entropy.lean
+480498af0eabb89f9b68ab586f46be4ec689597afaa2efeea106f50ae1e49557  Symmetry.lean
+7e573f24657e8efbb71b62404bffc3876b9776545d0a6825a4dcaaa9523c95f5  Exchange.lean
+949b7dd89866953a02583330d68eccadfe3acfd6ef5323664eaccaf8ab2b2422  exchange.roots
+replaying Entropy
+replaying Symmetry
+replaying Exchange
+Lineage.Machine.daughterLaw {X A : Type} (M : Lineage.Machine X A) (s : Bool) (test : X → Nat)
+  (ok : ∀ (x y : X), M.equivTree s x y → test x = test y) (k : Nat) (x y : X) (h : M.equivTree s x y) :
+  M.leaves test k x = M.leaves test k y
+'Lineage.Machine.daughterLaw' does not depend on any axioms
+Lineage.Machine.refine {X A : Type} (M : Lineage.Machine X A) (s : Bool) (k : Nat) (c : X → Nat)
+  (spec : ∀ (x y : X), c x = c y ↔ M.view s k x y) (x y : X) :
+  M.emit x = M.emit y ∧
+      Lineage.Machine.both s (c (M.child x false)) (c (M.child x true)) =
+        Lineage.Machine.both s (c (M.child y false)) (c (M.child y true)) ↔
+    M.view s (k + 1) x y
+'Lineage.Machine.refine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lineage.Reverse.valid :
+  Lineage.Reverse.edges.length = 20 ∧
+    Lineage.Reverse.weights.length = 20 ∧
+      Lineage.Reverse.projection.length = 20 ∧
+        ∀ (i : Fin 20),
+          Lineage.Reverse.edges[↑i]!.length = 8 ∧
+            Lineage.Reverse.projection[↑i]! < 5 ∧ ∀ (k : Fin 8), Lineage.Reverse.edges[↑i]![↑k]! < 20
+'Lineage.Reverse.valid' depends on axioms: [propext, Classical.choice]
+Lineage.Reverse.stationary :
+  Lineage.Reverse.weights.sum = 28 ∧
+    ∀ (j : Fin 20),
+      Lineage.Reverse.push Lineage.Reverse.edges Lineage.Reverse.weights ↑j = 8 * Lineage.Reverse.weights[↑j]!
+'Lineage.Reverse.stationary' depends on axioms: [propext, Classical.choice]
+Lineage.Reverse.projectionLaw :
+  Lineage.Reverse.grouped.sum = 28 ∧
+    ∀ (j : Fin 5),
+      Lineage.Reverse.push (List.map (fun i => [i]) Lineage.Reverse.projection) Lineage.Reverse.weights ↑j =
+        Lineage.Reverse.grouped[↑j]!
+'Lineage.Reverse.projectionLaw' depends on axioms: [propext, Classical.choice]
+Lineage.Reverse.twoBits :
+  Lineage.Entropy.prod Lineage.Reverse.grouped = 2 ^ (2 * 28) * Lineage.Entropy.prod Lineage.Reverse.weights
+'Lineage.Reverse.twoBits' does not depend on any axioms
+Export SHA256 d438bba8167ed5f69bf3c5a643686caa8b613bc9e3cbf89776be12b0a825701e
+6 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Lineage.Machine.daughterLaw
+Lineage.Machine.refine
+Lineage.Reverse.projectionLaw
+Lineage.Reverse.stationary
+Lineage.Reverse.twoBits
+Lineage.Reverse.valid
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+checked 1466 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: stats: phases: parse 0.0s (index 0.0s), check 0.3s
+con-leche: stats: check (one worker): 0.343s wall, 1 worker, 1470 records, busy 0.342s (99.8%)
+con-leche: accepted 1469 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: accepted 1469 declarations (--verified)
+con-ron exit 0

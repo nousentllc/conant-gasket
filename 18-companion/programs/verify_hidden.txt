@@ -1,0 +1,4 @@
+D=4: types 13, invisible directions 1, c = 2.000000, at most 1.0000 bits
+D=5: types 27, invisible directions 3, c = 2.234694, at most 1.1601 bits
+D=6: types 55, invisible directions 7, c = 2.271284, at most 1.1835 bits
+D=7: types 111, invisible directions 15, c = 2.272708, at most 1.1844 bits

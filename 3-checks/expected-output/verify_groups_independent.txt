@@ -1,0 +1,12 @@
+quaternion: top i, left j: 64 state bits (found after [1, 4, 15, 53, 64, 64]), 0 errors in 20000 tests; first permanent white cells, level 8: [[211, 143]]; earlier: 0
+dihedral: top reflection, left rotation: 64 state bits (found after [1, 4, 15, 52, 64, 64]), 0 errors in 20000 tests; first permanent white cells, level 8: [[70, 216], [211, 143]]; earlier: 0
+dihedral: top rotation, left reflection: 64 state bits (found after [1, 4, 15, 53, 64, 64]), 0 errors in 20000 tests; first permanent white cells, level 8: [[213, 135], [216, 140], [216, 141]]; earlier: 0
+white share of 400000 random points after so many levels:
+   20 [0.0030725, 0.00542, 0.0058475]
+   50 [0.031015, 0.042235, 0.04291]
+   100 [0.0660875, 0.071585, 0.071795]
+   200 [0.0784725, 0.0787075, 0.0787475]
+   400 [0.078955, 0.078955, 0.078955]
+   1200 [0.078955, 0.078955, 0.078955]
+exact value from the review 0.07906863201975031  standard error 0.0004266637535878682
+points that end white in one gasket but not in another: 0 of 400000 | white in all three: 31582
