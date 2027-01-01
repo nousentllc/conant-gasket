@@ -18,6 +18,7 @@ date = subprocess.run(["git", "log", "-1", "--format=%cd", "--date=format:%Y %m 
 
 def archive(name, items):
     items = {**items, "COMMIT.txt": f"{commit}\nhttps://github.com/nousentllc/conant-gasket\n".encode()}
+    items.pop("SHA256SUMS.txt", None)
     items["SHA256SUMS.txt"] = "".join(f"{hashlib.sha256(b).hexdigest()}  ./{p}\n" for p, b in sorted(items.items())).encode()
     with zipfile.ZipFile(OUT / f"{name}.zip", "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for p, b in sorted(items.items()):
