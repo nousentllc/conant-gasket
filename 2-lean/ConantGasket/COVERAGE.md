@@ -86,6 +86,7 @@ Folder `33-power-law` (Uriel; rebuilt by Claude). `Share.region (K-1)` is the re
 | Theorem 8.18 | the area for `2^K` colours is at most `2 K^-d` with `d = 137/10^44`, for every `K >= 1` | `Sprint.explicit818`; by the stopping time of the printed proof: `Sprint.stopArea` |
 | Lemma 8.19 | the half-step rule, its uniqueness, the denominators | `Sprint.lemma819`, `Sprint.uniqueHalf`, `R18.rawTau` |
 | Corollary 8.20 | `C exp(-a sqrt K)`, if no step raises `v` by more than `J` | `Sprint.paper820`, hypothesis `Sprint.Jump J` |
+| Theorem 8.21 | `v` never rises by more than 1 in one level; exponential decay | `UnitStep.unitJump`, `UnitStep.printed` in `38-unit-jump/UnitJump.lean` |
 | Theorem 8.21(b) from (a) | exponential decay, if no step raises `v` by more than 1 | `unitExponential` in `R18Rate.lean`, hypothesis `UnitJump` |
 
 Folder `35-power-law-second-proof` (Claude): the local facts again, by another route (`Local.localData`), and `3 K^-d` with `d = 7.5e-42` (`Printed.power818`).
@@ -125,7 +126,7 @@ rate that comes near the observed one.
 - Section 5 (facets, 260 types), apart from Proposition 5.4, Corollary 5.5 and the count of regions, Theorem 5.1,
   which others proved in Lean (Open Math Agents).
 - 6.5, 6.6 and 6.10; Theorem 6.7 apart from its binary recurrences (`21-unequal`).
-- 8.8 (the other exact shares), 8.9 and 8.22. Corollary 8.20 only under its assumption. Theorem 8.21(a), that `v` never rises by more than 1 (`UnitJump`), which is proved by hand with finite checks.
+- 8.8 (the other exact shares), 8.9 and 8.22. Corollary 8.20 only under its assumption.
 - Section 9 apart from the two statements in the old files.
 - The value of the area in Theorem 11.1 (six white cells are in `10-open-problems/lean`), and the two fractions of Theorem 11.3.
 

@@ -3,14 +3,14 @@
 On the blank page with `b = 2`, let `v` be the power of 2 in the scaled series of a cell. **Theorem 8.21 of the paper: `v` never rises by more than 1 in one
 level.** So the share of the bubbles for `2^k` colours decays exponentially in `k` (`R18.unitExponential` in `33-power-law`, Lean).
 
-The proof is Uriel's (OpenAI's ChatGPT through Uriel), 1 January 2027: a hand proof with finite checks by program, **not in Lean**. No person has checked it.
+The proof is Uriel's (OpenAI's ChatGPT through Uriel), 1 January 2027. This folder has the hand proof with finite checks by program. **The Lean proof is in `38-unit-jump`.** No person has checked either.
 
 - `uriel-r22/`: Uriel's note and certificate. `bash replay.sh` in a copy takes under a minute.
 - `claude-r22/`: a second check by Claude with no code of Uriel's. `table.py` computes the four operators from the definitions in Lean and tests the
   table of divisibility (radius up to 11 in full, 12 to 17 for the tail estimate). It writes `operator.txt`, which `closure.cpp` reads. That program takes all
   sets of states modulo 32 that the table allows after any level and a flat one, applies rises again and again, and closes after six rises with 159,260 sets.
   None allows a rise by 2. Modulo 16 the same search leaves exceptions. Both use Uriel's table; `table.py` checks it.
-- What rests on reading alone: the estimate for radius 12 and more (Step 1 in the paper), and the reduction to the finite checks.
+- The estimate for large radius and the reduction to the finite checks were first only read; `38-unit-jump` proves both, with a simpler estimate.
 
 The rest of this file is the road there, kept as written at the time, except for one corrected line.
 

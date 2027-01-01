@@ -1,0 +1,307 @@
+Val.two : 2 ≠ 0
+Val.big (n : ℕ) : 2 ^ n ≠ 0
+Val.root2 (n : ℕ) : Mult.root (n + 2) = (-Mult.D n fun i j => Mult.root (i + 1) * Mult.root (j + 1)) / 2
+Val.eps2 (n : ℕ) : Mult.eps (n + 2) = -Mult.D n fun i j => Mult.eps (i + 1) * Mult.root (j + 1)
+Val.castTotal (f : ℕ → ℤ) (n : ℕ) : ↑(Cal.total f n) = ∑ i ∈ Finset.range n, ↑(f i)
+Val.rootCheck (n : Fin 10) :
+  Val.rootZ (↑n + 2) * 2 * 2 ^ Val.E = -Cal.total (fun i => Val.rootZ (i + 1) * Val.rootZ (↑n - i + 1)) (↑n + 1)
+Val.rootIs (n : ℕ) (h : n < 12) : Val.Is (Mult.root n) (Val.rootZ n)
+Val.epsCheck (n : Fin 10) :
+  Val.epsZ (↑n + 2) * 2 ^ Val.E = -Cal.total (fun i => Val.epsZ (i + 1) * Val.rootZ (↑n - i + 1)) (↑n + 1)
+Val.epsIs (n : ℕ) (h : n < 12) : Val.Is (Mult.eps n) (Val.epsZ n)
+Val.hCheck0 (k : Fin 12) : Val.hZ 0 ↑k = if ↑k = 0 then 2 ^ Val.E else 0
+Val.hCheck (i : Fin 11) (k : Fin 12) :
+  Val.hZ (↑i + 1) ↑k * 2 ^ Val.E = Cal.total (fun a => Val.rootZ a * Val.hZ (↑i) (↑k - a)) (↑k + 1)
+Val.hIs (i k : ℕ) (hi : i < 12) (hk : k < 12) : Val.Is (Mult.H i k) (Val.hZ i k)
+Val.halfStep (a b : ℕ) :
+  Mult.coeff (a, b) =
+    (if b = 0 then Mult.eps a else 0) -
+      ∑ i ∈ Finset.range (a + 1),
+        Mult.eps i *
+          ∑ q ∈ Finset.range (a - i + 1) ×ˢ Finset.range (b + 1),
+            Mult.coeff q * Sprint.halfMap Mult.coeff (a - i - q.1, b - q.2)
+Val.halfAt (i j : ℕ) : Sprint.halfMap Mult.coeff (i, j) = ∑ l ∈ Finset.range (i + 1), Mult.coeff (j, l) * Mult.H l i
+Val.halfCheck (i j : Fin 12) :
+  Val.halfZ ↑i ↑j * 2 ^ Val.E = Cal.total (fun l => Val.coeffZ (↑j) l * Val.hZ l ↑i) (↑i + 1)
+Val.coeffCheck (a b : Fin 12) :
+  Val.coeffZ ↑a ↑b * 2 ^ Val.E * 2 ^ Val.E =
+    (if ↑b = 0 then Val.epsZ ↑a * 2 ^ Val.E * 2 ^ Val.E else 0) -
+      Cal.total
+        (fun i =>
+          if i = 0 then 0
+          else
+            Val.epsZ i *
+              Cal.total (fun q => Cal.total (fun r => Val.coeffZ q r * Val.halfZ (↑a - i - q) (↑b - r)) (↑b + 1))
+                (↑a - i + 1))
+        (↑a + 1)
+Val.coeffIs (n a b : ℕ) (hn : a + b = n) (ha : a < 12) (hb : b < 12) : Val.Is (Mult.coeff (a, b)) (Val.coeffZ a b)
+Val.tauCheck (a b : Fin 12) :
+  Val.coeffZ ↑a ↑b * 2 ^ (ReachBudget.tri ↑a + ReachBudget.tri ↑b) = Val.tauZ ↑a ↑b * 2 ^ Val.E
+Val.tauIs (a b : ℕ) (ha : a < 12) (hb : b < 12) : Mult.tau (a, b) = ↑(Val.tauZ a b)
+UnitStep.qHigh (k : Reach.Grid) (h : 7 ≤ Reach.rad k) : UnitStep.q k = Reach.rad k + 1
+UnitStep.qSix (k : Reach.Grid) (h : Reach.rad k = 6) : UnitStep.q k = 7
+UnitStep.qAxis (k : Reach.Grid) (i : ℕ) (h : i ≤ Reach.rad k) (hi : 6 ≤ i) : i + 1 ≤ UnitStep.q k
+UnitStep.triStep (a i : ℕ) (h : i < a) : ReachBudget.tri i + (a - 1) ≤ ReachBudget.tri a
+UnitStep.triTwo (a i : ℕ) (h : i + 2 ≤ a) : ReachBudget.tri i + (2 * a - 3) ≤ ReachBudget.tri a
+UnitStep.jGain (e : Bool) (k i : ℕ) (hk : 1 ≤ k) : ‖Reach.j e k i‖ ≤ Reach.dy (ReachBudget.tri k - ReachBudget.tri i)
+UnitStep.pGain (e : Bool) (k i : ℕ) : ‖Reach.pull e k i‖ ≤ Reach.dy (ReachBudget.tri k - ReachBudget.tri i)
+UnitStep.gains {A : Reach.Band} (drop : ∀ (k i r : ℕ), r + 2 ≤ k → i ≤ k → ‖A.coeff k i‖ ≤ Reach.dy r)
+  (gain : ∀ (k i : ℕ), 1 ≤ k → ‖A.coeff k i‖ ≤ Reach.dy (ReachBudget.tri k - ReachBudget.tri i)) : UnitStep.Gains A
+UnitStep.gainsJ (e : Bool) : UnitStep.Gains (Reach.J e)
+UnitStep.gainsP (e : Bool) : UnitStep.Gains (Reach.P e)
+UnitStep.tensorHigh {A B : Reach.Band} (ha : UnitStep.Gains A) (hb : UnitStep.Gains B) {x : Reach.F} {v : ℕ}
+  (h : UnitStep.Prof x v) (k : Reach.Grid) (hk : 6 ≤ Reach.rad k) :
+  ‖((Reach.tensor A B).op x) k‖ ≤ Reach.dy (v + 3) ∧
+    (7 ≤ Reach.rad k → ‖((Reach.tensor A B).op x) k‖ ≤ Reach.dy (v + (Reach.rad k + 2)))
+UnitStep.tauNear (a b : Fin 12) :
+  (6 ≤ max ↑a ↑b → 2 ^ 3 ∣ Val.tauZ ↑a ↑b) ∧ (7 ≤ max ↑a ↑b → 2 ^ (max ↑a ↑b + 2) ∣ Val.tauZ ↑a ↑b)
+UnitStep.tauFar (p : Reach.Grid) (h : 12 ≤ Reach.rad p) : ‖Mult.tau p‖ ≤ Reach.dy (Reach.rad p + 2)
+UnitStep.tauHigh (p : Reach.Grid) (h : 7 ≤ Reach.rad p) : ‖Mult.tau p‖ ≤ Reach.dy (Reach.rad p + 2)
+UnitStep.tauSix (p : Reach.Grid) (h : 6 ≤ Reach.rad p) : ‖Mult.tau p‖ ≤ Reach.dy 3
+UnitStep.middle (a i : ℕ) (ha : 7 ≤ a) (h : 2 ≤ i) (hi : i + 2 ≤ a) : a + 2 ≤ i * (a - i)
+UnitStep.convHigh {w : Reach.F} {v : ℕ} (all : ‖w‖ ≤ Reach.dy v)
+  (six : ∀ (i : Reach.Grid), 6 ≤ Reach.rad i → ‖w i‖ ≤ Reach.dy (v + 3))
+  (high : ∀ (i : Reach.Grid), 7 ≤ Reach.rad i → ‖w i‖ ≤ Reach.dy (v + (Reach.rad i + 2))) (k : Reach.Grid)
+  (hk : 7 ≤ Reach.rad k) : ‖((Reach.convolution Mult.tau Mult.unit).op w) k‖ ≤ Reach.dy (v + (Reach.rad k + 2))
+UnitStep.opHigh (e f : Bool) {x : Reach.F} {v : ℕ} (h : UnitStep.Prof x v) (k : Reach.Grid) (hk : 7 ≤ Reach.rad k) :
+  ‖((Escape.op e f) x) k‖ ≤ Reach.dy (v + (Reach.rad k + 2))
+UnitStep.coefEq (e f : Bool) (k i : Reach.Grid) : UnitStep.coefC e f k i = UnitStep.coef e f k i
+UnitStep.bandJ (e : Bool) (k : Fin 7) (i : Fin 8) : Cal.ji e ↑k ↑i = UnitStep.jT e ↑k ↑i
+UnitStep.bandP (e : Bool) (k : Fin 7) (i : Fin 8) : Cal.pi e ↑k ↑i = UnitStep.pT e ↑k ↑i
+UnitStep.offJ (e : Bool) (k : Fin 7) (i : Fin 8) : ↑k + 2 ≤ ↑i → UnitStep.jT e ↑k ↑i = 0
+UnitStep.offP (e : Bool) (k : Fin 7) (i : Fin 8) : ↑k + 2 ≤ ↑i → UnitStep.pT e ↑k ↑i = 0
+UnitStep.fitsAll (e f : Bool) : UnitStep.fits e f = true
+UnitStep.keepsAll (e f : Bool) : UnitStep.keeps e f = true
+UnitStep.pwSmall (c : Fin 49) : UnitStep.pw ↑c ≤ 7
+UnitStep.tensorSum {A B : Reach.Band} {a b : ℕ → ℕ → ℤ} (ha : ∀ (k i : ℕ), k < 7 → i < 8 → A.coeff k i = ↑(a k i))
+  (hb : ∀ (k i : ℕ), k < 7 → i < 8 → B.coeff k i = ↑(b k i)) (oa : ∀ (k i : ℕ), k < 7 → i < 8 → k + 2 ≤ i → a k i = 0)
+  (ob : ∀ (k i : ℕ), k < 7 → i < 8 → k + 2 ≤ i → b k i = 0) (x : Reach.F) (k : Reach.Grid) (h1 : k.1 < 7)
+  (h2 : k.2 < 7) : ((Reach.tensor A B).op x) k = ∑ i ∈ Finset.range 8 ×ˢ Finset.range 8, ↑(a k.1 i.1 * b k.2 i.2) * x i
+UnitStep.castJ (e : Bool) (k i : ℕ) (hk : k < 7) (hi : i < 8) : (Reach.J e).coeff k i = ↑(UnitStep.jT e k i)
+UnitStep.castP (e : Bool) (k i : ℕ) (hk : k < 7) (hi : i < 8) : (Reach.P e).coeff k i = ↑(UnitStep.pT e k i)
+UnitStep.opSum (e f : Bool) (x : Reach.F) (k : Reach.Grid) (h1 : k.1 < 7) (h2 : k.2 < 7) :
+  ((Escape.op e f) x) k = ∑ i ∈ Finset.range 8 ×ˢ Finset.range 8, ↑(UnitStep.coef e f k i) * x i
+UnitStep.nearInt (a : Six.K) (h : ‖a‖ ≤ 1) (m : ℕ) : ∃ n, ‖a - ↑n‖ ≤ Reach.dy m
+UnitStep.tracked (x : Reach.F) (h : ‖x‖ ≤ 1) : ∃ n, UnitStep.Tracks x n
+UnitStep.reindex (g : Reach.Grid → Six.K) :
+  ∑ i ∈ Finset.range 7 ×ˢ Finset.range 7, g i = ∑ c ∈ Finset.range 49, g (c / 7, c % 7)
+UnitStep.rowNear (e f : Bool) {x : Reach.F} (h : UnitStep.Prof x 0) {n : ℕ → ℤ} (t : UnitStep.Tracks x n) (k : ℕ)
+  (hk : k < 49) : ‖((Escape.op e f) x) (k / 7, k % 7) - ↑(UnitStep.row e f n k)‖ ≤ Reach.dy 8
+UnitStep.pwq (c : ℕ) (h : c < 49) : UnitStep.q (c / 7, c % 7) = UnitStep.pw c
+UnitStep.profInt {x : Reach.F} (h : UnitStep.Prof x 0) {n : ℕ → ℤ} (t : UnitStep.Tracks x n) (c : ℕ) (hc : c < 49) :
+  2 ^ UnitStep.pw c ∣ n c
+UnitStep.small_row {e f : Bool} {n : ℕ → ℤ} (h : ∀ c < 49, 2 ^ UnitStep.pw c ∣ n c) (k : ℕ) (hk : k < 49) :
+  2 ^ (UnitStep.pw k + 1) ∣
+      UnitStep.row e f n k - 2 ^ UnitStep.pw k * (List.map (UnitStep.row e f n) ((UnitStep.lam e f).getD k [])).sum ∧
+    ∀ o ∈ (UnitStep.lam e f).getD k [], o < 49
+UnitStep.profStep (e f : Bool) {x : Reach.F} (h : UnitStep.Prof x 0) {δ : ℕ} (hd : δ ≤ 1)
+  (hy : ‖(Escape.op e f) x‖ ≤ Reach.dy δ) : UnitStep.Prof ((Escape.op e f) x) δ
+UnitStep.seedCheck (a b : Fin 7) :
+  2 ^ (UnitStep.small.getD ↑a []).getD (↑b) 0 ∣ (if ↑a = 0 ∧ ↑b = 0 then 1 else 0) + Val.tauZ ↑a ↑b
+UnitStep.seed : UnitStep.Prof Page.blank 0
+UnitStep.Cong.rfl' (m a : ℤ) : UnitStep.Cong m a a
+UnitStep.Cong.tr {m a b c : ℤ} (h : UnitStep.Cong m a b) (k : UnitStep.Cong m b c) : UnitStep.Cong m a c
+UnitStep.Cong.sy {m a b : ℤ} (h : UnitStep.Cong m a b) : UnitStep.Cong m b a
+UnitStep.Cong.ad {m a b c d : ℤ} (h : UnitStep.Cong m a b) (k : UnitStep.Cong m c d) : UnitStep.Cong m (a + c) (b + d)
+UnitStep.Cong.mu {m a b : ℤ} (c : ℤ) (h : UnitStep.Cong m a b) : UnitStep.Cong m (c * a) (c * b)
+UnitStep.natmod (x : ℕ) (z : ℤ) : UnitStep.Cong 64 (↑(x % 64) * z) (↑x * z)
+UnitStep.dot_addm (a b : List ℕ) (v : List ℤ) :
+  UnitStep.Cong 64 (UnitStep.dot (UnitStep.addm a b) v) (UnitStep.dot a v + UnitStep.dot b v)
+UnitStep.dot_axpy (r : ℕ) (b a : List ℕ) (v : List ℤ) :
+  UnitStep.Cong 64 (UnitStep.dot (UnitStep.axpy r b a) v) (UnitStep.dot a v + ↑r * UnitStep.dot b v)
+UnitStep.dot_rm (k : ℕ) (r : List ℕ) (A : List (List ℕ)) (v : List ℤ) :
+  UnitStep.Cong 64 (UnitStep.dot (UnitStep.rm k r A) v) (↑k * UnitStep.dot r (List.map (fun a => UnitStep.dot a v) A))
+UnitStep.near_rfl (m : ℤ) (v : List ℤ) : UnitStep.Near m v v
+UnitStep.Near.tr {m : ℤ} {a b c : List ℤ} (h : UnitStep.Near m a b) (k : UnitStep.Near m b c) : UnitStep.Near m a c
+UnitStep.dot_near {m : ℤ} {v w : List ℤ} (h : UnitStep.Near m v w) (r : List ℕ) :
+  UnitStep.Cong m (UnitStep.dot r v) (UnitStep.dot r w)
+UnitStep.map_near {m : ℤ} {v w : List ℤ} (h : UnitStep.Near m v w) (A : List (List ℕ)) :
+  UnitStep.Near m (List.map (fun a => UnitStep.dot a v) A) (List.map (fun a => UnitStep.dot a w) A)
+UnitStep.prod_near (A B : List (List ℕ)) (v : List ℤ) :
+  UnitStep.Near 64 (List.map (fun a => UnitStep.dot a v) (List.map (fun r => UnitStep.rm 1 r B) A))
+    (List.map (fun a => UnitStep.dot a (List.map (fun b => UnitStep.dot b v) B)) A)
+UnitStep.get_near {m : ℤ} {v w : List ℤ} (h : UnitStep.Near m v w) (i : ℕ) : UnitStep.Cong m (v.getD i 0) (w.getD i 0)
+UnitStep.pick_near {m : ℤ} {v w : List ℤ} (h : UnitStep.Near m v w) (l : List ℕ) :
+  UnitStep.Near m (List.map (fun i => v.getD i 0) l) (List.map (fun i => w.getD i 0) l)
+UnitStep.pick_row (A : List (List ℕ)) (l : List ℕ) (v : List ℤ) :
+  List.map (fun a => UnitStep.dot a v) (List.map (fun i => A.getD i []) l) =
+    List.map (fun i => (List.map (fun a => UnitStep.dot a v) A).getD i 0) l
+UnitStep.kills_dot {W : List ℕ} {v : List ℤ} (h : List.Forall₂ (fun w x => ↑w ∣ x) W v) (u : List ℕ)
+  (k : UnitStep.kills u W = true) : 64 ∣ UnitStep.dot u v
+UnitStep.lab_dot {m k : ℤ} {l : List ℕ} {v : List ℤ} (h : UnitStep.Lab m k l v) (r : List ℕ) :
+  m ∣ UnitStep.dot r v - k * ↑(UnitStep.dotN r l)
+UnitStep.Near.sy {m : ℤ} {a b : List ℤ} (h : UnitStep.Near m a b) : UnitStep.Near m b a
+UnitStep.dot_dbl (r : List ℕ) (v : List ℤ) : UnitStep.dot r (UnitStep.dbl v) = 2 * UnitStep.dot r v
+UnitStep.get_dbl (v : List ℤ) (i : ℕ) : (UnitStep.dbl v).getD i 0 = 2 * v.getD i 0
+UnitStep.pick_dbl (v : List ℤ) : UnitStep.pick (UnitStep.dbl v) = UnitStep.dbl (UnitStep.pick v)
+UnitStep.act_dbl (A : List (List ℕ)) (v : List ℤ) :
+  List.map (fun a => UnitStep.dot a (UnitStep.dbl v)) A = UnitStep.dbl (List.map (fun a => UnitStep.dot a v) A)
+UnitStep.tablesOf (h : UnitStep.tablesOK = true) : UnitStep.Tables
+UnitStep.entryEq (T : UnitStep.Tables) {u t d : ℕ} (hu : u < 4) (ht : t < 4) (hd : d < 4) {z X1 X2 : List ℤ}
+  (p : UnitStep.Prof30 z) (h1 : UnitStep.Near 64 X1 (List.map (fun a => UnitStep.dot a z) (UnitStep.tt u)))
+  (h2 : UnitStep.Near 64 X2 (List.map (fun a => UnitStep.dot a X1) (UnitStep.tt t))) {g : List ℕ} {N : ℕ}
+  (k : UnitStep.entryTest u t d g N = true) :
+  64 ∣
+    UnitStep.dot g X2 + 8 * UnitStep.dot (UnitStep.rr N) (List.map (fun a => UnitStep.dot a X2) (UnitStep.tz d)) +
+      (16 * UnitStep.dot (UnitStep.ss N) (UnitStep.pick X2) + 32 * UnitStep.dot (UnitStep.ee N) (UnitStep.pick X1))
+UnitStep.consts {d : ℕ} {v : List ℤ} {a y : List ℕ} (pa : UnitStep.Par v a) (hy : UnitStep.Half d v y) (N : ℕ) :
+  64 ∣
+    8 * UnitStep.dot (UnitStep.rr N) (List.map (fun a => UnitStep.dot a (UnitStep.dbl v)) (UnitStep.tz d)) +
+        16 * UnitStep.dot (UnitStep.ss N) (UnitStep.pick (UnitStep.dbl v)) -
+      32 * ↑(UnitStep.conK a y N)
+UnitStep.entryUse (T : UnitStep.Tables) {u t d : ℕ} (hu : u < 4) (ht : t < 4) (hd : d < 4) {z v w : List ℤ}
+  (p : UnitStep.Prof30 z)
+  (h1 : UnitStep.Near 64 (UnitStep.dbl v) (List.map (fun a => UnitStep.dot a z) (UnitStep.tt u)))
+  (h2 : UnitStep.Near 64 (UnitStep.dbl w) (List.map (fun a => UnitStep.dot a (UnitStep.dbl v)) (UnitStep.tt t)))
+  {a y : List ℕ} (pa : UnitStep.Par w a) (hy : UnitStep.Half d w y) {g : List ℕ} {N : ℕ}
+  (k : UnitStep.entryTest u t d g N = true) : 64 ∣ 2 * UnitStep.dot g w + 32 * ↑(UnitStep.conK a y N)
+UnitStep.unitRows (n : ℕ → ℤ) :
+  List.map (fun a => UnitStep.dot a (List.map n UnitStep.posJ)) UnitStep.unitZ =
+    UnitStep.pick (List.map n UnitStep.posJ)
+UnitStep.stepUse (T : UnitStep.Tables) {d0 d : ℕ} (h0 : d0 < 4) (hd : d < 4) {n : ℕ → ℤ} {w : List ℤ}
+  (p : UnitStep.Prof30 (List.map n UnitStep.posJ))
+  (h2 :
+    UnitStep.Near 64 (UnitStep.dbl w) (List.map (fun a => UnitStep.dot a (List.map n UnitStep.posJ)) (UnitStep.tt d0)))
+  {a b y : List ℕ} (pa : UnitStep.Par (List.map n UnitStep.posJ) a) (pb : UnitStep.Par w b) (hy : UnitStep.Half d w y)
+  {R : List (List ℕ × ℕ)} (hR : ∀ r ∈ R, 32 ∣ UnitStep.dot r.1 (List.map n UnitStep.posJ) + ↑r.2) {g : List ℕ} {N : ℕ}
+  {l : List ℕ} (k : UnitStep.stepTest d0 d (List.map (fun x => x.1) R) g N l = true) :
+  64 ∣
+    2 * UnitStep.dot g w + 32 * (↑(UnitStep.conK b y N) + ↑(UnitStep.dotN (UnitStep.ee N) a)) -
+      2 * ↑(UnitStep.dotN l (List.map (fun x => x.2) R))
+UnitStep.zipAll {α β : Type} {l : List α} {m : List β} {p : α × β → Bool} (h : l.length = m.length)
+  (a : (l.zip m).all p = true) (x : α) (hx : x ∈ l) : ∃ y, p (x, y) = true
+UnitStep.entryGood (T : UnitStep.Tables) {u t : ℕ} (hu : u < 4) (ht : t < 4) (ok : UnitStep.entryOK u t = true)
+  {z v w : List ℤ} (p : UnitStep.Prof30 z)
+  (h1 : UnitStep.Near 64 (UnitStep.dbl v) (List.map (fun a => UnitStep.dot a z) (UnitStep.tt u)))
+  (h2 : UnitStep.Near 64 (UnitStep.dbl w) (List.map (fun a => UnitStep.dot a (UnitStep.dbl v)) (UnitStep.tt t))) :
+  UnitStep.Good w
+UnitStep.findKey (a d y : ℕ) (rows : List (List ℕ × ℕ)) (h : UnitStep.rule a d y = some rows) :
+  ((a, d, y), rows) ∈ UnitStep.rules
+UnitStep.stepGood (T : UnitStep.Tables) (ok : UnitStep.stepOK = true) {d0 : ℕ} (h0 : d0 < 4) {n : ℕ → ℤ} {w : List ℤ}
+  (p : UnitStep.Prof30 (List.map n UnitStep.posJ))
+  (h2 :
+    UnitStep.Near 64 (UnitStep.dbl w) (List.map (fun a => UnitStep.dot a (List.map n UnitStep.posJ)) (UnitStep.tt d0)))
+  (g : UnitStep.Good (List.map n UnitStep.posJ))
+  (from_ :
+    ∀ b < 8,
+      UnitStep.Par w (UnitStep.lab (b + 1)) →
+        ∃ a < 8,
+          UnitStep.Par (List.map n UnitStep.posJ) (UnitStep.lab (a + 1)) ∧
+            UnitStep.Half d0 (List.map n UnitStep.posJ) (UnitStep.lab (b + 1))) :
+  UnitStep.Good w
+UnitStep.allBitsUse (n : ℕ) (p : List ℕ → Bool) (h : UnitStep.allBits n p = true) (l : List ℕ) (hl : l.length = n)
+  (b : ∀ x ∈ l, x = 0 ∨ x = 1) : p l = true
+UnitStep.parities (v : List ℤ) : ∃ l, l.length = v.length ∧ (∀ x ∈ l, x = 0 ∨ x = 1) ∧ UnitStep.Lab 2 1 l v
+UnitStep.before (T : UnitStep.Tables) {u d : ℕ} (hu : u < 4) (hd : d < 4) (r1 : UnitStep.sepRows u d = true)
+  (r2 : UnitStep.sepBits u d = true) {z v : List ℤ} (p : UnitStep.Prof30 z)
+  (h1 : UnitStep.Near 64 (UnitStep.dbl v) (List.map (fun a => UnitStep.dot a z) (UnitStep.tt u))) {y : ℕ} (hy : y < 9)
+  (py : UnitStep.Half d v (UnitStep.lab y)) : ∃ a < 9, UnitStep.Par v (UnitStep.lab a)
+UnitStep.noZero (a : Fin 9) (d : Fin 4) : UnitStep.rule (↑a) (↑d) 0 = none
+UnitStep.tablesGood : UnitStep.tablesOK = true
+UnitStep.sepRowsGood : ((List.range 4).all fun u => (List.range 4).all fun d => UnitStep.sepRows u d) = true
+UnitStep.bits00 : UnitStep.sepBits 0 0 = true
+UnitStep.bits01 : UnitStep.sepBits 0 1 = true
+UnitStep.bits02 : UnitStep.sepBits 0 2 = true
+UnitStep.bits03 : UnitStep.sepBits 0 3 = true
+UnitStep.bits10 : UnitStep.sepBits 1 0 = true
+UnitStep.bits11 : UnitStep.sepBits 1 1 = true
+UnitStep.bits12 : UnitStep.sepBits 1 2 = true
+UnitStep.bits13 : UnitStep.sepBits 1 3 = true
+UnitStep.bits20 : UnitStep.sepBits 2 0 = true
+UnitStep.bits21 : UnitStep.sepBits 2 1 = true
+UnitStep.bits22 : UnitStep.sepBits 2 2 = true
+UnitStep.bits23 : UnitStep.sepBits 2 3 = true
+UnitStep.bits30 : UnitStep.sepBits 3 0 = true
+UnitStep.bits31 : UnitStep.sepBits 3 1 = true
+UnitStep.bits32 : UnitStep.sepBits 3 2 = true
+UnitStep.bits33 : UnitStep.sepBits 3 3 = true
+UnitStep.sepBitsGood (u d : Fin 4) : UnitStep.sepBits ↑u ↑d = true
+UnitStep.stepsGood : UnitStep.stepOK = true
+UnitStep.entry00 : UnitStep.entryOK 0 0 = true
+UnitStep.entry01 : UnitStep.entryOK 0 1 = true
+UnitStep.entry02 : UnitStep.entryOK 0 2 = true
+UnitStep.entry03 : UnitStep.entryOK 0 3 = true
+UnitStep.entry10 : UnitStep.entryOK 1 0 = true
+UnitStep.entry11 : UnitStep.entryOK 1 1 = true
+UnitStep.entry12 : UnitStep.entryOK 1 2 = true
+UnitStep.entry13 : UnitStep.entryOK 1 3 = true
+UnitStep.entry20 : UnitStep.entryOK 2 0 = true
+UnitStep.entry21 : UnitStep.entryOK 2 1 = true
+UnitStep.entry22 : UnitStep.entryOK 2 2 = true
+UnitStep.entry23 : UnitStep.entryOK 2 3 = true
+UnitStep.entry30 : UnitStep.entryOK 3 0 = true
+UnitStep.entry31 : UnitStep.entryOK 3 1 = true
+UnitStep.entry32 : UnitStep.entryOK 3 2 = true
+UnitStep.entry33 : UnitStep.entryOK 3 3 = true
+UnitStep.entriesGood (u t : Fin 4) : UnitStep.entryOK ↑u ↑t = true
+UnitStep.dnLt (d : Page.Digit) : UnitStep.dn d < 4
+UnitStep.shrink (e f : Bool) :
+  UnitStep.tt (UnitStep.dn (e, f)) =
+    List.map (fun k => List.map (fun c => (UnitStep.M e f k c).toNat % 64) UnitStep.posJ) UnitStep.posJ
+UnitStep.nonneg (e f : Bool) (k c : Fin 49) : 0 ≤ UnitStep.M e f ↑k ↑c
+UnitStep.rest (c : ℕ) : c ∈ UnitStep.posE → c < 49 ∧ 6 ≤ UnitStep.pw c
+UnitStep.inJ (c : ℕ) : c ∈ UnitStep.posJ → c < 49
+UnitStep.splitSum (g : ℕ → ℤ) :
+  ∑ c ∈ Finset.range 49, g c = (List.map g UnitStep.posJ).sum + (List.map g UnitStep.posE).sum
+UnitStep.dotMap (l : List ℕ) (f : ℕ → ℕ) (n : ℕ → ℤ) :
+  UnitStep.dot (List.map f l) (List.map n l) = (List.map (fun c => ↑(f c) * n c) l).sum
+UnitStep.rowDot (e f : Bool) {n : ℕ → ℤ} (h : ∀ c < 49, 2 ^ UnitStep.pw c ∣ n c) (k : ℕ) (hk : k < 49) :
+  UnitStep.Cong 64 (UnitStep.row e f n k)
+    (UnitStep.dot (List.map (fun c => (UnitStep.M e f k c).toNat % 64) UnitStep.posJ) (UnitStep.vec n))
+UnitStep.rowsNear (e f : Bool) {n m : ℕ → ℤ} (h : ∀ c < 49, 2 ^ UnitStep.pw c ∣ n c) (s : ℤ)
+  (r : ∀ k < 49, 256 ∣ s * m k - UnitStep.row e f n k) :
+  UnitStep.Near 64 (List.map (fun x => s * x) (UnitStep.vec m))
+    (List.map (fun a => UnitStep.dot a (UnitStep.vec n)) (UnitStep.tt (UnitStep.dn (e, f))))
+UnitStep.prof30 {n : ℕ → ℤ} (h : ∀ c < 49, 2 ^ UnitStep.pw c ∣ n c) : UnitStep.Prof30 (UnitStep.vec n)
+UnitStep.prof30dbl {v : List ℤ} (h : UnitStep.Prof30 v) : UnitStep.Prof30 (UnitStep.dbl v)
+UnitStep.two0 (n : ℕ) : 2 ^ n ≠ 0
+UnitStep.nrm (n : ℕ) : ‖2 ^ n‖ = Reach.dy n
+UnitStep.dyadd (a b : ℕ) : Reach.dy a * Reach.dy b = Reach.dy (a + b)
+UnitStep.atZ (u : Escape.Address) (k : Reach.Grid) : (UnitStep.Z u) k = (2 ^ R18.val u)⁻¹ * (R18.X u) k
+UnitStep.backX (u : Escape.Address) (k : Reach.Grid) : (R18.X u) k = 2 ^ R18.val u * (UnitStep.Z u) k
+UnitStep.normZ (u : Escape.Address) (k : Reach.Grid) (t : ℕ) :
+  ‖(UnitStep.Z u) k‖ ≤ Reach.dy t ↔ ‖(R18.X u) k‖ ≤ Reach.dy (R18.val u + t)
+UnitStep.sizeZ (u : Escape.Address) : ‖UnitStep.Z u‖ ≤ 1
+UnitStep.fullZ (u : Escape.Address) : ¬‖UnitStep.Z u‖ ≤ Reach.dy 1
+UnitStep.moveZ (u : Escape.Address) (d : Page.Digit) (k : Reach.Grid) :
+  ((Escape.op d.1 d.2) (UnitStep.Z u)) k = 2 ^ (R18.val (u ++ [d]) - R18.val u) * (UnitStep.Z (u ++ [d])) k
+UnitStep.numT (u : Escape.Address) : UnitStep.Tracks (UnitStep.Z u) (UnitStep.num u)
+UnitStep.link30 (u : Escape.Address) (d : Page.Digit) (p : UnitStep.Prof (UnitStep.Z u) 0) (k : ℕ) (hk : k < 49) :
+  256 ∣ 2 ^ (R18.val (u ++ [d]) - R18.val u) * UnitStep.num (u ++ [d]) k - UnitStep.row d.1 d.2 (UnitStep.num u) k
+UnitStep.flatNear {u : Escape.Address} {d : Page.Digit} (p : UnitStep.Prof (UnitStep.Z u) 0)
+  (h : R18.val (u ++ [d]) = R18.val u) :
+  UnitStep.Near 64 (UnitStep.dbl (UnitStep.V (u ++ [d])))
+    (List.map (fun a => UnitStep.dot a (UnitStep.dbl (UnitStep.V u))) (UnitStep.tt (UnitStep.dn d)))
+UnitStep.riseNear {u : Escape.Address} {d : Page.Digit} (p : UnitStep.Prof (UnitStep.Z u) 0)
+  (h : R18.val (u ++ [d]) = R18.val u + 1) :
+  UnitStep.Near 64 (UnitStep.dbl (UnitStep.V (u ++ [d])))
+    (List.map (fun a => UnitStep.dot a (UnitStep.V u)) (UnitStep.tt (UnitStep.dn d)))
+UnitStep.oddPlaces (k : Fin 49) : UnitStep.pw ↑k = 0 → ∃ i ∈ UnitStep.posZ, UnitStep.posJ.getD i 0 = ↑k ∧ i < 30
+UnitStep.labZero : UnitStep.lab 0 = List.replicate 11 0
+UnitStep.primitive {u : Escape.Address} (p : UnitStep.Prof (UnitStep.Z u) 0) :
+  ¬UnitStep.Par (UnitStep.V u) (UnitStep.lab 0)
+UnitStep.profNext {u : Escape.Address} {d : Page.Digit} (p : UnitStep.Prof (UnitStep.Z u) 0)
+  (h : R18.val (u ++ [d]) ≤ R18.val u + 1) : UnitStep.Prof (UnitStep.Z (u ++ [d])) 0
+UnitStep.sepGood (u d : ℕ) (hu : u < 4) (hd : d < 4) : UnitStep.sepRows u d = true ∧ UnitStep.sepBits u d = true
+UnitStep.jumpLate {u : Escape.Address} (s : UnitStep.S u) (h : 2 ≤ List.length u) (d : Page.Digit) :
+  R18.val (u ++ [d]) ≤ R18.val u + 1
+UnitStep.seedTracks : UnitStep.Tracks Page.blank UnitStep.seedN
+UnitStep.odd1 (e f : Bool) : UnitStep.w1 e f < 49 ∧ UnitStep.row e f UnitStep.seedN (UnitStep.w1 e f) % 2 = 1
+UnitStep.odd2 (a b e f : Bool) :
+  UnitStep.w2 a b e f < 49 ∧ UnitStep.row e f (UnitStep.row a b UnitStep.seedN) (UnitStep.w2 a b e f) % 2 = 1
+UnitStep.valZero {u : Escape.Address} {n : ℕ → ℤ} (t : UnitStep.Tracks (R18.X u) n) (k : ℕ) (hk : k < 49)
+  (o : n k % 2 = 1) : R18.val u = 0
+UnitStep.profTrack (e f : Bool) {x : Reach.F} {n : ℕ → ℤ} (p : UnitStep.Prof x 0) (t : UnitStep.Tracks x n) :
+  UnitStep.Tracks ((Escape.op e f) x) (UnitStep.row e f n)
+UnitStep.first (d : Page.Digit) : UnitStep.Tracks (R18.X [d]) (UnitStep.row d.1 d.2 UnitStep.seedN) ∧ R18.val [d] = 0
+UnitStep.zOfZero {u : Escape.Address} (h : R18.val u = 0) : UnitStep.Z u = R18.X u
+UnitStep.S0 : UnitStep.S []
+UnitStep.second (c d : Page.Digit) : R18.val ([c] ++ [d]) = 0
+UnitStep.jump {u : Escape.Address} (s : UnitStep.S u) (d : Page.Digit) : R18.val (u ++ [d]) ≤ R18.val u + 1
+UnitStep.next {u : Escape.Address} (s : UnitStep.S u) (d : Page.Digit) : UnitStep.S (u ++ [d])
+UnitStep.all (u : Escape.Address) : UnitStep.S u
+UnitStep.unitJump : R18.UnitJump
+UnitStep.decay (k j : ℕ) (h : R18.stride * j + 6 ≤ k) :
+  (MeasureTheory.volume (Share.region k)).toReal ≤ Ladder.factor ^ j
+UnitStep.printed (K : ℕ) (h : 7 ≤ K) :
+  (MeasureTheory.volume (Share.region (K - 1))).toReal ≤ (1 - 1 / (10 * 4 ^ 64)) ^ ((K - 7) / 178257920)

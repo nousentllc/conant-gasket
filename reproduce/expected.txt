@@ -16,6 +16,8 @@
 # R18.rawTau: Lemma 8.19, the denominators
 # Sprint.paper820: Corollary 8.20, conditional
 # R18.unitExponential: after Corollary 8.20, conditional
+# UnitStep.unitJump: Theorem 8.21(a): v never rises by more than 1
+# UnitStep.printed: Theorem 8.21(b): exponential decay, as printed
 # Printed.power818: Theorem 8.18 by the second proof
 # Conant.Doubling.area_strict: Corollary 8.6
 # Conant.Waiting.line_within: Corollary 6.3
@@ -125,6 +127,11 @@ R18.rawTau : ∀ (x y : ℕ), ‖Mult.coeff (x, y)‖ ≤ 2 ^ R18.price x y
 R18.unitExponential : R18.UnitJump →
   ∀ (k j : ℕ), R18.stride * j + 6 ≤ k → (MeasureTheory.volume (Share.region k)).toReal ≤ Ladder.factor ^ j
 'R18.unitExponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnitStep.unitJump : R18.UnitJump
+'UnitStep.unitJump' depends on axioms: [propext, Classical.choice, Quot.sound]
+UnitStep.printed : ∀ (K : ℕ),
+  7 ≤ K → (MeasureTheory.volume (Share.region (K - 1))).toReal ≤ (1 - 1 / (10 * 4 ^ 64)) ^ ((K - 7) / 178257920)
+'UnitStep.printed' depends on axioms: [propext, Classical.choice, Quot.sound]
 Printed.power818 : ∀ (k : ℕ), (MeasureTheory.volume (Share.region k)).toReal ≤ 3 * ↑(k + 1) ^ (-(7.5 * 10 ^ (-42)))
 'Printed.power818' depends on axioms: [propext, Classical.choice, Quot.sound]
 @Conant.Doubling.area_strict : ∀ {b k : ℕ},

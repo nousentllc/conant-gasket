@@ -1,0 +1,245 @@
+Export SHA256 2b65d46969bed90dee4c8854018cdc660875b06d0466a81946227aa15804afe2
+179 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+UnitStep.Cong.ad
+UnitStep.Cong.mu
+UnitStep.Cong.rfl'
+UnitStep.Cong.sy
+UnitStep.Cong.tr
+UnitStep.Near.sy
+UnitStep.Near.tr
+UnitStep.S0
+UnitStep.act_dbl
+UnitStep.all
+UnitStep.allBitsUse
+UnitStep.atZ
+UnitStep.backX
+UnitStep.bandJ
+UnitStep.bandP
+UnitStep.before
+UnitStep.bits00
+UnitStep.bits01
+UnitStep.bits02
+UnitStep.bits03
+UnitStep.bits10
+UnitStep.bits11
+UnitStep.bits12
+UnitStep.bits13
+UnitStep.bits20
+UnitStep.bits21
+UnitStep.bits22
+UnitStep.bits23
+UnitStep.bits30
+UnitStep.bits31
+UnitStep.bits32
+UnitStep.bits33
+UnitStep.castJ
+UnitStep.castP
+UnitStep.coefEq
+UnitStep.consts
+UnitStep.convHigh
+UnitStep.decay
+UnitStep.dnLt
+UnitStep.dotMap
+UnitStep.dot_addm
+UnitStep.dot_axpy
+UnitStep.dot_dbl
+UnitStep.dot_near
+UnitStep.dot_rm
+UnitStep.dyadd
+UnitStep.entriesGood
+UnitStep.entry00
+UnitStep.entry01
+UnitStep.entry02
+UnitStep.entry03
+UnitStep.entry10
+UnitStep.entry11
+UnitStep.entry12
+UnitStep.entry13
+UnitStep.entry20
+UnitStep.entry21
+UnitStep.entry22
+UnitStep.entry23
+UnitStep.entry30
+UnitStep.entry31
+UnitStep.entry32
+UnitStep.entry33
+UnitStep.entryEq
+UnitStep.entryGood
+UnitStep.entryUse
+UnitStep.findKey
+UnitStep.first
+UnitStep.fitsAll
+UnitStep.flatNear
+UnitStep.fullZ
+UnitStep.gains
+UnitStep.gainsJ
+UnitStep.gainsP
+UnitStep.get_dbl
+UnitStep.get_near
+UnitStep.inJ
+UnitStep.jGain
+UnitStep.jump
+UnitStep.jumpLate
+UnitStep.keepsAll
+UnitStep.kills_dot
+UnitStep.labZero
+UnitStep.lab_dot
+UnitStep.link30
+UnitStep.map_near
+UnitStep.middle
+UnitStep.moveZ
+UnitStep.natmod
+UnitStep.nearInt
+UnitStep.near_rfl
+UnitStep.next
+UnitStep.noZero
+UnitStep.nonneg
+UnitStep.normZ
+UnitStep.nrm
+UnitStep.numT
+UnitStep.odd1
+UnitStep.odd2
+UnitStep.oddPlaces
+UnitStep.offJ
+UnitStep.offP
+UnitStep.opHigh
+UnitStep.opSum
+UnitStep.pGain
+UnitStep.parities
+UnitStep.pick_dbl
+UnitStep.pick_near
+UnitStep.pick_row
+UnitStep.primitive
+UnitStep.printed
+UnitStep.prod_near
+UnitStep.prof30
+UnitStep.prof30dbl
+UnitStep.profInt
+UnitStep.profNext
+UnitStep.profStep
+UnitStep.profTrack
+UnitStep.pwSmall
+UnitStep.pwq
+UnitStep.qAxis
+UnitStep.qHigh
+UnitStep.qSix
+UnitStep.reindex
+UnitStep.rest
+UnitStep.riseNear
+UnitStep.rowDot
+UnitStep.rowNear
+UnitStep.rowsNear
+UnitStep.second
+UnitStep.seed
+UnitStep.seedCheck
+UnitStep.seedTracks
+UnitStep.sepBitsGood
+UnitStep.sepGood
+UnitStep.sepRowsGood
+UnitStep.shrink
+UnitStep.sizeZ
+UnitStep.small_row
+UnitStep.splitSum
+UnitStep.stepGood
+UnitStep.stepUse
+UnitStep.stepsGood
+UnitStep.tablesGood
+UnitStep.tablesOf
+UnitStep.tauFar
+UnitStep.tauHigh
+UnitStep.tauNear
+UnitStep.tauSix
+UnitStep.tensorHigh
+UnitStep.tensorSum
+UnitStep.tracked
+UnitStep.triStep
+UnitStep.triTwo
+UnitStep.two0
+UnitStep.unitJump
+UnitStep.unitRows
+UnitStep.valZero
+UnitStep.zOfZero
+UnitStep.zipAll
+Val.big
+Val.castTotal
+Val.coeffCheck
+Val.coeffIs
+Val.eps2
+Val.epsCheck
+Val.epsIs
+Val.hCheck
+Val.hCheck0
+Val.hIs
+Val.halfAt
+Val.halfCheck
+Val.halfStep
+Val.root2
+Val.rootCheck
+Val.rootIs
+Val.tauCheck
+Val.tauIs
+Val.two
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+[anonymous]:thmDecl UnitStep.entry12._proof_1_1: lean4lean took 15550
+[anonymous]:thmDecl UnitStep.entry13._proof_1_1: lean4lean took 11632
+[anonymous]:thmDecl UnitStep.entry21._proof_1_1: lean4lean took 12495
+[anonymous]:thmDecl UnitStep.bits22._proof_1_1: lean4lean took 6248
+[anonymous]:thmDecl UnitStep.entry01._proof_1_1: lean4lean took 12510
+[anonymous]:thmDecl UnitStep.bits21._proof_1_1: lean4lean took 5859
+[anonymous]:thmDecl UnitStep.bits30._proof_1_1: lean4lean took 5921
+[anonymous]:thmDecl UnitStep.entry30._proof_1_1: lean4lean took 12889
+[anonymous]:thmDecl UnitStep.entry00._proof_1_1: lean4lean took 10465
+[anonymous]:thmDecl Val.coeffCheck._proof_1_1: lean4lean took 30114
+[anonymous]:thmDecl Val.halfCheck._proof_1_1: lean4lean took 1308
+[anonymous]:thmDecl UnitStep.fitsAll._proof_1_1: lean4lean took 38183
+[anonymous]:thmDecl UnitStep.sepRowsGood._proof_1_1: lean4lean took 4866
+[anonymous]:thmDecl UnitStep.bits13._proof_1_1: lean4lean took 6835
+[anonymous]:thmDecl UnitStep.bits32._proof_1_1: lean4lean took 6866
+[anonymous]:thmDecl UnitStep.bits12._proof_1_1: lean4lean took 6274
+[anonymous]:thmDecl UnitStep.bits03._proof_1_1: lean4lean took 5706
+[anonymous]:thmDecl UnitStep.bits20._proof_1_1: lean4lean took 6234
+[anonymous]:thmDecl UnitStep.bits10._proof_1_1: lean4lean took 6206
+[anonymous]:thmDecl UnitStep.bits23._proof_1_1: lean4lean took 5861
+[anonymous]:thmDecl UnitStep.bits11._proof_1_1: lean4lean took 6421
+[anonymous]:thmDecl UnitStep.bits31._proof_1_1: lean4lean took 6211
+[anonymous]:thmDecl UnitStep.bits33._proof_1_1: lean4lean took 6244
+[anonymous]:thmDecl UnitStep.bits01._proof_1_1: lean4lean took 5953
+[anonymous]:thmDecl UnitStep.bits00._proof_1_1: lean4lean took 6195
+[anonymous]:thmDecl UnitStep.bits02._proof_1_1: lean4lean took 6309
+[anonymous]:thmDecl UnitStep.shrink._proof_1_1: lean4lean took 5626
+[anonymous]:thmDecl UnitStep.nonneg._proof_1_1: lean4lean took 15899
+[anonymous]:thmDecl UnitStep.tablesGood._proof_1_1: lean4lean took 21002
+[anonymous]:thmDecl UnitStep.odd2._proof_1_1: lean4lean took 15762
+[anonymous]:thmDecl UnitStep.keepsAll._proof_1_1: lean4lean took 19268
+[anonymous]:thmDecl UnitStep.stepsGood._proof_1_1: lean4lean took 30037
+[anonymous]:thmDecl UnitStep.entry31._proof_1_1: lean4lean took 11895
+[anonymous]:thmDecl UnitStep.entry32._proof_1_1: lean4lean took 12976
+[anonymous]:thmDecl UnitStep.entry22._proof_1_1: lean4lean took 10450
+[anonymous]:thmDecl UnitStep.entry20._proof_1_1: lean4lean took 11370
+[anonymous]:thmDecl UnitStep.entry10._proof_1_1: lean4lean took 12306
+[anonymous]:thmDecl UnitStep.entry02._proof_1_1: lean4lean took 11116
+[anonymous]:thmDecl UnitStep.entry11._proof_1_1: lean4lean took 9776
+[anonymous]:thmDecl UnitStep.entry23._proof_1_1: lean4lean took 13582
+[anonymous]:thmDecl UnitStep.entry33._proof_1_1: lean4lean took 11167
+[anonymous]:thmDecl UnitStep.entry03._proof_1_1: lean4lean took 14026
+[anonymous]:thmDecl Cal.check2._proof_1_1: lean4lean took 2795
+[anonymous]:thmDecl Cal.check5._proof_1_1: lean4lean took 1122
+[anonymous]:thmDecl Cal.check0._proof_1_1: lean4lean took 2606
+[anonymous]:thmDecl Cal.check1._proof_1_1: lean4lean took 2945
+checked 44545 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 1.6s (index 0.2s), check 318.7s
+con-leche: stats: check (one worker): 318.755s wall, 1 worker, 44548 records, busy 318.713s (99.9%)
+con-leche: stats: slowest checks: 23.438s theorem UnitStep.fitsAll._proof_1_1 (#21212); 16.295s theorem UnitStep.stepsGood._proof_1_1 (#23092); 14.964s theorem UnitStep.keepsAll._proof_1_1 (#21221); 12.120s theorem UnitStep.nonneg._proof_1_1 (#23133); 11.846s theorem UnitStep.odd2._proof_1_1 (#26036)
+con-leche: stats: peak RSS 2.79 GiB
+con-leche: accepted 44548 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 44548 declarations (--verified)
+con-ron exit 0
