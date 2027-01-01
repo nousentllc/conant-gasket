@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run the programs in 3-checks and compare what they print with 3-checks/expected-output.
 
-    python3 reproduce/run_checks.py            # about 20 minutes on two cores; needs numpy, scipy, sympy
+    python3 reproduce/run_checks.py            # about 40 minutes on two cores; needs numpy, scipy, sympy
     python3 reproduce/run_checks.py facets fate    # only programs whose name contains one of these words
 
 verify_grid_model needs a sample printed by Lean; it runs if reproduce/build_lean.py has built the cube files.  Not run here:
