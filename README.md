@@ -12,7 +12,7 @@ At G4G16 (February 2026) Jim Conant showed a fractal drawn by weaving rays acros
 
 ## Read this
 
-**`0-paper/conant_gasket_complete.pdf` is the whole story in one document**: all results in one notation, with proofs, a mark on every statement that says what it rests on (Lean, by hand or computed), and a visual appendix. The five notes below are the earlier write-ups it was made from. They are frozen. Where a note and the paper differ, the paper is right: in particular the proof of Theorem 2 in the facets note contains a false sentence that the paper corrects.
+**`0-paper/conant_gasket_complete.pdf` is the whole story in one document**: all results in one notation, with proofs, a mark on every statement that says what it rests on (Lean, by hand or computed), and a visual appendix. The 22 plates by Google's AI Co-Scientist are in `0-paper/conant_gasket_supplement.pdf`. The five notes below are the earlier write-ups it was made from. They are frozen. Where a note and the paper differ, the paper is right: in particular the proof of Theorem 2 in the facets note contains a false sentence that the paper corrects.
 
 **`18-companion/conant_gasket_memory.pdf`** is a second, shorter paper: what single cells remember, when their records become alike, and what sampled paths reveal. It draws on folders 13 to 17 and makes no claim about biology.
 
@@ -187,7 +187,7 @@ Settled in the second round: bubbles for every m, the conserved parity, the coun
 ## Folders
 
 - `index.html`: the landing page
-- `0-paper`: the complete paper, its LaTeX and all figures
+- `0-paper`: the complete paper, the supplement with Co-Scientist's plates, their LaTeX and all figures
 - `1-notes`: five PDFs with their LaTeX and figures
 - `2-lean`: `ConantGasket` (the main theorems, Lean with Mathlib), `Conant.lean` (the first short proof), and `ConantExtensions.lean` (by Co-Scientist, repaired by Claude)
 - `3-checks`: scripts and expected output
