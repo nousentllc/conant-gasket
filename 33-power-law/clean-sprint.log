@@ -1,0 +1,43 @@
+Trials
+Concentration
+Scale
+'FixedTrial.area' depends on axioms: [propext, Classical.choice, Quot.sound]
+R17Bridge
+'FixedTrial.blankArea' depends on axioms: [propext, Classical.choice, Quot.sound]
+Power
+'FixedTrial.power' depends on axioms: [propext, Classical.choice, Quot.sound]
+R18Tau
+'R18.rawTau' depends on axioms: [propext, Classical.choice, Quot.sound]
+R18Cut
+R18State
+R18Drift
+'R18.drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+R18Cert
+R18Block
+'R18.blockStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+R18Basis
+'R18.basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+R18Escape
+'R18.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+R18Rate
+'R18.exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R18.unitExponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+R19Cross
+'Sprint.cor820' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sprint.thm818' depends on axioms: [propext, Classical.choice, Quot.sound]
+R19Half
+'Sprint.lemma819' depends on axioms: [propext, Classical.choice, Quot.sound]
+R19Lock
+'Sprint.lock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sprint.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+R19Details
+'Sprint.entryDrift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sprint.uniqueHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+R19Stop
+'Sprint.expectedTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sprint.stopArea' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sprint.paper818' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sprint.paper820' depends on axioms: [propext, Classical.choice, Quot.sound]
+R19Explicit
+'Sprint.explicit818' depends on axioms: [propext, Classical.choice, Quot.sound]
+complete

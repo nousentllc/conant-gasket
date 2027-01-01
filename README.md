@@ -46,6 +46,7 @@ b = parts each gap is cut into. m = number of pen colours. Conant's gasket is b 
 | Once a cell is ready, one conserved parity Phi_K tells whether it fills when the number of colours doubles to 2^K | paper, Thm 8.5 | Invariance: Co-Scientist's, **proved in Lean** from the one-level rule. That it decides the fate: Claude's, by hand; computed for K up to 16 |
 | b=2, m=8: bubbles cover exactly 17/40 of the page | classification, Thm 8 | **Lean**, by a new proof that gives the share in any cell of any picture. Exact computation on a 54-state walk; two other computations agree, one of them by Co-Scientist |
 | b=2: the share covered by bubbles with 2^k colours tends to 0 as k grows | paper, Thm 8.10 | **Lean**, by Uriel's route without compactness (`Cutoff.theorem810` in `30-area-review`, `Share.vanish` in `29-page-area`). Proposition 8.13 and Lemma 8.16 are in Lean for every state (`31-escape`), and so is Lemma 8.17 (`32-unrestricted`). Also a proof by hand plus one finite check, with Lemmas 8.16 and 8.17 repaired by Uriel. `3-checks/verify_corner.py`, `verify_vanishing.py` and `verify_fixed_space.py` check the finite steps |
+| b=2, blank page, 2^k colours, k ≥ 1: bubble area ≤ 2 k^(−137/10^44) | power-law revision, draft Thm 8.18 | **Lean**, [Sprint.explicit818](33-power-law/R19Explicit.lean). The earlier Prop 8.18 below concerns digit flips. |
 | For b = 2 mod 4, residues of z with the same power of 2 are equally likely, modulo every power of 2 | classification, Prop 9 | **Co-Scientist's proof.** We checked the argument and reran its finite part |
 | For b=2, a block left blank with 2^j colours already fixes what happens there with 2^(j+1) and 2^(j+2) colours. So each white block of Conant's own gasket is, with 8 colours, all blank (17/40 of the page) or never blank (23/40), and the gasket is the common boundary of the two | fate, Thm 1 and Cor 2 | By hand plus finite exact checks. Co-Scientist found and proved j = 1 on the blank page, and found no error in the rest when asked to break it |
 | A random point waits 1097/38 = 28.87 levels on average before it is in a white block; nine classes of cell suffice | fate, Thm 3 | Co-Scientist's; recomputed exactly |
@@ -166,11 +167,12 @@ They are listed because the same traps are easy to fall into again.
 | [30-area-review](30-area-review/README.md) | Uriel: Theorem 8.10 as printed, a cutoff for almost every point, and a bound for all levels at once |
 | [31-escape](31-escape/README.md) | Claude: Proposition 8.13 and Lemma 8.16 in Lean for every state |
 | [32-unrestricted](32-unrestricted/README.md) | Uriel: Lemma 8.17 for every state, a better constant in Proposition 8.13, and an explicit but very weak rate of decay |
+| [33-power-law](33-power-law/CLAUDE-REVIEW.md) | Binary blank-page power law, the half-step identity and conditional stretched-exponential decay. Includes the companion rank and grid proofs. |
 | [18-companion](18-companion) | The companion paper, its LaTeX, figures and check programs |
 
 ## Open questions
 
-1. For b=2 the share tends to 0 (paper, Thm 8.10, new). How fast? It roughly halves each time m doubles: 2^(k-2) times the share is 0.8500, 0.8555, 0.8553. The rate proved in Lean is far weaker than any power of k (`32-unrestricted`), and b = 6, 10, ... is open.
+1. For b=2 the share tends to 0 (paper, Thm 8.10, new). How fast? It roughly halves each time m doubles: 2^(k-2) times the share is 0.8500, 0.8555, 0.8553. [The polynomial bound](33-power-law/R19Explicit.lean) gives area ≤ 2 k^(−137/10^44) for 2^k colours and k ≥ 1. The observed exponential scale and b = 6, 10, ... remain open.
 2. What is the depth in the fate law for every j? Known up to 70; it grows like the square root of j.
 3. Which aspect ratios can maximal symmetric patches have? With smaller concentric parts allowed, every positive rational ratio occurs.
 4. Unequal cuts for a prime power of colours: the thresholds are known (Theorem 6.7). In the exceptional cases, are there bubbles for every power, and does the share tend to 0?

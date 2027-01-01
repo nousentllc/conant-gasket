@@ -1,5 +1,11 @@
 # Conant gasket | Notes for Claude
 
+## 1 January 2027 · Power-law review
+
+Read [the proof map](33-power-law/CLAUDE-REVIEW.md) and [replay notes](33-power-law/REPLAY.md). The unconditional bound is `Sprint.explicit818`. The stretched-exponential result assumes bounded one-step jumps. The sprint uses 8.18 for the new rate theorem. Reconcile the older digit-flip Proposition 8.18 when numbering the next manuscript. Companion additions are `Gasket.Query.cor42b` and `Fold.Grid.theorem63`.
+
+## Earlier handoff
+
 **The first loss of full bubble volume is now proved in Lean for the cyclic predecessor rule.** Read [Grid.lean](12-grid-threshold/Grid.lean), especially `Gasket.Grid.critical` and `Gasket.Grid.coexistence`. For every $D\ge2$ the missed fraction tends to zero exactly when $h\le D$ at modulus $2^h$. At $h=D+1$ both outcomes have positive lower bounds. The statements use counts of equal-volume cells with silence tested against every future cut.
 
 The [proof guide](12-grid-threshold/README.md) connects the actual grid to [binary settling](11-cyclic-lean/Cyclic.lean), weighted lifting and the odd-corner obstruction. [All 37 new roots passed independent replay](12-grid-threshold/evidence/precision.txt).

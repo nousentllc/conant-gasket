@@ -1,0 +1,61 @@
+Export SHA256 d3154941ac50e7bec979a2f1bf50d021a4a5150e54c3ed2722af5789e31c055f
+40 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+R18.boundedPot
+R18.exponential
+R18.fixedEpoch
+R18.fromUnit
+R18.initialPot
+R18.initialVal
+R18.iterateFixed
+R18.suffix
+R18.topBudget
+R18.unitExponential
+Sprint.basisResidue
+Sprint.bits
+Sprint.conserved
+Sprint.cor820
+Sprint.cross
+Sprint.endpoints
+Sprint.finiteCross
+Sprint.force
+Sprint.geom
+Sprint.halfAxis
+Sprint.halfMinus
+Sprint.halfPlus
+Sprint.halfProd
+Sprint.halfTwice
+Sprint.lemma819
+Sprint.lock
+Sprint.low
+Sprint.lowHalf
+Sprint.lowProd
+Sprint.peakRadius
+Sprint.raiseProd
+Sprint.recur
+Sprint.residue
+Sprint.saveAt
+Sprint.sharpDepth
+Sprint.sharpPot
+Sprint.stable
+Sprint.stretch
+Sprint.thm818
+Sprint.vanishDefect
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+[anonymous]:thmDecl Cal.check2._proof_1_1: lean4lean took 1122
+[anonymous]:thmDecl Cal.check0._proof_1_1: lean4lean took 1151
+[anonymous]:thmDecl Cal.check1._proof_1_1: lean4lean took 1109
+checked 43759 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.9s (index 0.1s), check 27.8s
+con-leche: stats: check (one worker): 27.815s wall, 1 worker, 43762 records, busy 27.804s (99.9%)
+con-leche: accepted 43762 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 43762 declarations (--verified)
+con-ron exit 0

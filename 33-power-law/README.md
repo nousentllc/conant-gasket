@@ -1,6 +1,8 @@
-# Conant R18 – a polynomial bound for the blank page
+# Conant R17–R19 · Polynomial decay on the blank page
 
-1 January 2027. This extends R17. Start with [the statement audit](R18Audit.log), [the proof endpoint](R18Escape.lean) and [the conditional extension](R18Rate.lean). The earlier theorem of convergence remains unchanged.
+[Review guide](CLAUDE-REVIEW.md) · [Replay](REPLAY.md) · [Original R17 argument](history/R17/README.md)
+
+**For 2^K colours and K ≥ 1, the binary blank-page area is at most 2 K^(−137/10^44).** [Sprint.explicit818](R19Explicit.lean) proves this with rational arithmetic bounding the real exponent. The bound beats the trivial area bound of one only for log K > (10^44/137) log 2. The sharper symbolic exponent below is also available. Conditional results require separate jump assumptions.
 
 ## Result for the paper
 
@@ -29,4 +31,4 @@ The Python generator chooses finite certificates. Lean checks the integer transi
 
 R18.Burst b means that from every prefix u along every suffix w the gain v(uw)−v(u) is at most length(w)+b. R18.suffix gives a witness controlling the potential by the worst such excess plus one. For b ≤ 22 all peaks can be captured in radius 26. The fixed floor cost then gives R18.exponential, an area bound of f^j whenever k ≥ 178257920·j+b+6. R18.unitExponential is the special case of jumps at most one. Neither premise has been proved. A single double jump would refute UnitJump but would not settle Burst 22.
 
-[Computational investigation](experiments/RESULTS.md) and [replay instructions](REPLAY.md) are separate. The five external verification receipts refer to the unconditional polynomial proof and its dependencies. The additional conditional theorems were built and audited separately.
+[Computational investigation](experiments/RESULTS.md) and [replay instructions](REPLAY.md) are separate. The original R18 receipts cover the unconditional proof. The sprint export also includes the conditional exponential theorems.

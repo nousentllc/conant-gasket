@@ -1,0 +1,3 @@
+Sprint.lowerRate
+Sprint.smallScale
+Sprint.explicit818

@@ -58,6 +58,9 @@ Lebesgue measure on the plane, and there are no further hypotheses. `Share.vanis
 | Lemma 8.11, in part: the child rule and the integer counts | `Formal.intertwine`, `Formal.counts` | `27-identity` |
 | Lemma 8.17, for every nonzero state, with `R = 26`, `r = 70`, `c_0 = 4^-66` | `Rescue.lemma817` | `32-unrestricted` |
 | An explicit but extremely weak rate (Section 8.5) | `Ladder.geometric`, `Ladder.towerIndex` | `32-unrestricted` |
+| Power-law draft, Thm 8.18, binary blank page | `Sprint.explicit818`, `Sprint.stopArea` | `33-power-law` |
+| Half-step and coefficient bound, Lemma 8.19 | `Sprint.lemma819`, `Sprint.uniqueHalf`, `R18.rawTau` | `33-power-law` |
+| Corollary 8.20 under bounded jumps | `Sprint.paper820` | `33-power-law` |
 | The corner lemma and the case `M <= m` after it | in `Corner.lean`, `Soft.lean`; the finite check (F) is `Cal.calibration` | `23-decay`, `24-origin` |
 
 Two guards on the definition of the region: its area is positive for every `k` (`Share.positive`), and it is exactly 17/40 for eight colours
@@ -76,7 +79,7 @@ rate that comes near the observed one.
 - Section 5 (facets, 260 types), apart from Proposition 5.4(a) (old files) and the count of regions, Theorem 5.1,
   which others proved in Lean (Open Math Agents).
 - 6.3-6.6 and 6.10; Theorem 6.7 apart from its binary recurrences (`21-unequal`).
-- Theorem 8.5 apart from the invariance, 8.6, 8.8 (the other exact shares), 8.9 and 8.18.
+- Theorem 8.5 apart from the invariance, 8.6, 8.8 (the other exact shares), 8.9 and the earlier digit-flip Proposition 8.18.
 - Section 9 apart from the two statements in the old files, and Section 10.
 - Theorem 11.1 apart from six white cells (`10-open-problems/lean`), Theorem 11.2, and the two fractions of Theorem 11.3.
 
