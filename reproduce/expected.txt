@@ -1,0 +1,292 @@
+## plane
+# Conant.persistence: Lemma 2.4: six zeros mean white for ever
+# Conant.B1_bubble: Theorem 3.2, the first block
+# Conant.B2_bubble: Theorem 3.2, the second block
+# Conant.conant_white_area: Theorem 4.1, the area
+# Conant.classification: Theorem 6.1
+# Conant.fill_page: Theorem 6.9
+# Conant.cut_and_paste: Theorem 7.1
+# Conant.Eight.seventeen_fortieths: Theorem 8.7
+# Conant.dichotomy: Theorem 8.2
+# Cutoff.theorem810: Theorem 8.10
+# States.proposition813: Proposition 8.13
+# Rescue.lemma817: Lemma 8.17
+# Sprint.explicit818: Theorem 8.18
+# Sprint.lemma819: Lemma 8.19, the rule
+# R18.rawTau: Lemma 8.19, the denominators
+# Sprint.paper820: Corollary 8.20, conditional
+# R18.unitExponential: after Corollary 8.20, conditional
+# Printed.power818: Theorem 8.18 by the second proof
+# Conant.Doubling.area_strict: Corollary 8.6
+# Conant.Waiting.line_within: Corollary 6.3
+# Conant.Waiting.sharp: Corollary 6.3, sharpness
+# Conant.Waiting.continued_fraction: Corollary 6.4
+# Conant.Mirror.same_iff: Proposition 5.4(b)
+# Conant.Trains.trains: Corollary 5.5
+# Conant.Blanking.blanking_frame: Corollary 7.2
+# Conant.Twins.twins: Theorem 11.2
+# Conant.Twins.quaternion_dihedral: Theorem 11.1, the same points
+# Blank.not_automatic: Theorem 10.3, without the count
+# WiringLock.wiring_lock: companion, Theorem 3.2
+@Conant.persistence : ∀ {A : Type u_1} [inst : CommRing A] {b : ℕ},
+  2 ≤ b → ↑b = 0 → ∀ {s : Conant.Pic A} {p q : ℕ}, Conant.tally s p q = Conant.Tally.zero A → Conant.Bubble b s p q
+'Conant.persistence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Conant.B1_bubble : Conant.Bubble 2 (Conant.levels 2 (Conant.blank (ZMod 2)) 3) 5 3
+'Conant.B1_bubble' depends on axioms: [propext, Classical.choice, Quot.sound]
+Conant.B2_bubble : Conant.Bubble 2 (Conant.levels 2 (Conant.blank (ZMod 2)) 3) 6 7
+'Conant.B2_bubble' depends on axioms: [propext, Classical.choice, Quot.sound]
+Conant.conant_white_area : Filter.Tendsto (Conant.whiteShare 2 (Conant.blank (ZMod 2)) 0 0) Filter.atTop (nhds 1)
+'Conant.conant_white_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Conant.classification : ∀ {b m : ℕ},
+  2 ≤ b →
+    m ≠ 0 →
+      ((∃ ℓ, Nat.Prime ℓ ∧ ℓ ∣ m ∧ ¬ℓ ∣ b) →
+          ∀ (n x y : ℕ), ¬Conant.Bubble b (Conant.levels b (Conant.blank (ZMod m)) n) x y) ∧
+        ((∀ (ℓ : ℕ), Nat.Prime ℓ → ℓ ∣ m → ℓ ∣ b) →
+          (Filter.Tendsto (Conant.whiteShare b (Conant.blank (ZMod m)) 0 0) Filter.atTop (nhds 1) ↔
+            ¬(8 ∣ m ∧ b % 4 = 2)))
+'Conant.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Conant.fill_page : ∀ {b m : ℕ},
+  2 ≤ b →
+    m ≠ 0 →
+      (∀ (ℓ : ℕ), Nat.Prime ℓ → ℓ ∣ m → ℓ ∣ b) →
+        ¬(8 ∣ m ∧ b % 4 = 2) →
+          ∀ (s : Conant.Pic (ZMod m)) (p q : ℕ), Filter.Tendsto (Conant.whiteShare b s p q) Filter.atTop (nhds 1)
+'Conant.fill_page' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Conant.cut_and_paste : ∀ {A : Type u_1} [inst : CommRing A] (D₁ D₂ : Conant.Pic A) (S : Set (ℕ × ℕ)),
+  ∃ D,
+    (∀ (p q : ℕ), (p, q) ∈ S → Conant.tally D p q = Conant.tally D₂ p q) ∧
+      ∀ (p q : ℕ), (∀ (p' q' : ℕ), (p', q') ∈ S → ¬Conant.Touch p q p' q') → Conant.tally D p q = Conant.tally D₁ p q
+'Conant.cut_and_paste' depends on axioms: [propext, Classical.choice, Quot.sound]
+Conant.Eight.seventeen_fortieths : Filter.Tendsto (Conant.whiteShare 2 (Conant.blank (ZMod 8)) 0 0) Filter.atTop
+  (nhds (17 / 40))
+'Conant.Eight.seventeen_fortieths' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Conant.dichotomy : ∀ {b m : ℕ},
+  2 ≤ b →
+    m ≠ 0 →
+      (∀ (ℓ : ℕ), Nat.Prime ℓ → ℓ ∣ m → ℓ ∣ b) →
+        ∃ ds, Conant.Reaches b (fun s p q => Conant.Bubble b s p q ∨ Conant.NoBubbleInside b s p q) ds
+'Conant.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cutoff.theorem810 : MeasureTheory.volume (⋂ n, ⋂ (_ : 1 ≤ n), Cutoff.bubbles n) = 0 ∧
+  Filter.Tendsto (fun n => (MeasureTheory.volume (Cutoff.bubbles n)).toReal) Filter.atTop (nhds 0)
+'Cutoff.theorem810' depends on axioms: [propext, Classical.choice, Quot.sound]
+States.proposition813 : ∃ c,
+  0 < c ∧
+    ∀ (x : Reach.F),
+      x ≠ 0 →
+        c ≤
+          (Page.law
+              {w | ∃ l, 0 < l ∧ Filter.Tendsto (fun t => ‖Escape.walk x (Page.pre w t)‖) Filter.atTop (nhds l)}).toReal
+'States.proposition813' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rescue.lemma817 : ∀ (x : Reach.F),
+  x ≠ 0 →
+    1 / 4 ^ 66 ≤
+      (Page.law
+          {w |
+            ∃ t,
+              have y := Escape.walk x (Page.pre w t);
+              y ≠ 0 ∧ ∃ i j, i ≤ 26 ∧ j ≤ 26 ∧ ‖y‖ * Reach.dy 70 ≤ ‖y (i, j)‖}).toReal
+'Rescue.lemma817' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sprint.explicit818 : ∀ (K : ℕ), 1 ≤ K → (MeasureTheory.volume (Share.region (K - 1))).toReal ≤ 2 * ↑K ^ (-Sprint.rate)
+'Sprint.explicit818' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sprint.lemma819 : Formal.tau * (1 + Formal.embed (Formal.ax Formal.eps) * Formal.embed (Sprint.halfMap Mult.coeff)) =
+  Formal.embed (Formal.ax Formal.eps)
+'Sprint.lemma819' depends on axioms: [propext, Classical.choice, Quot.sound]
+R18.rawTau : ∀ (x y : ℕ), ‖Mult.coeff (x, y)‖ ≤ 2 ^ R18.price x y
+'R18.rawTau' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Sprint.paper820 : ∀ {J : ℕ},
+  Sprint.Jump J →
+    ∃ C α,
+      0 < C ∧ 0 < α ∧ ∀ (K : ℕ), 1 ≤ K → (MeasureTheory.volume (Share.region (K - 1))).toReal ≤ C * Real.exp (-α * √↑K)
+'Sprint.paper820' depends on axioms: [propext, Classical.choice, Quot.sound]
+R18.unitExponential : R18.UnitJump →
+  ∀ (k j : ℕ), R18.stride * j + 6 ≤ k → (MeasureTheory.volume (Share.region k)).toReal ≤ Ladder.factor ^ j
+'R18.unitExponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+Printed.power818 : ∀ (k : ℕ), (MeasureTheory.volume (Share.region k)).toReal ≤ 3 * ↑(k + 1) ^ (-(7.5 * 10 ^ (-42)))
+'Printed.power818' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Conant.Doubling.area_strict : ∀ {b k : ℕ},
+  b % 4 = 2 →
+    2 ≤ k →
+      ∃ l l',
+        Filter.Tendsto (Conant.whiteShare b (Conant.blank (ZMod (2 ^ k))) 0 0) Filter.atTop (nhds l) ∧
+          Filter.Tendsto (Conant.whiteShare b (Conant.blank (ZMod (2 ^ (k + 1)))) 0 0) Filter.atTop (nhds l') ∧ l' < l
+'Conant.Doubling.area_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Conant.Waiting.line_within : ∀ {b m ℓ : ℕ},
+  2 ≤ b →
+    Nat.Prime ℓ →
+      ∀ (hm : ℓ ∣ m),
+        ¬ℓ ∣ b * (b - 1) →
+          ∀ (s : Conant.Pic (ZMod m)) (p q : ℕ),
+            (ZMod.castHom hm (ZMod ℓ)) (s.h p 0) ≠ 0 →
+              ∃ n ≤ q + 1,
+                ∃ x y,
+                  Conant.Inside b n p q x y ∧
+                    (x % b ^ n ≠ 0 ∧ (Conant.levels b s n).v x y ≠ 0 ∨ y % b ^ n ≠ 0 ∧ (Conant.levels b s n).h x y ≠ 0)
+'Conant.Waiting.line_within' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Conant.Waiting.sharp : ∀ {b : ℕ} (A : Type u_1) [inst : CommRing A],
+  2 ≤ b → ∀ (q : ℕ), ∃ s, s.h 0 0 = 1 ∧ Conant.Waiting.Empty b s 0 q q
+'Conant.Waiting.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Conant.Waiting.continued_fraction : ∀ {b m : ℕ},
+  2 ≤ b →
+    m ∣ b - 1 →
+      ∀ (ds : List (ℕ × ℕ)),
+        Conant.Digits b ds →
+          ∀ (e f : ℕ),
+            0 < e →
+              e < b →
+                f < b →
+                  (Conant.levels b (Conant.blank (ZMod m)) (ds.length + 1)).v (b * Conant.goX b 0 ds + e)
+                      (b * Conant.goY b 0 ds + f) =
+                    ↑(Conant.Waiting.fraction ds).num
+'Conant.Waiting.continued_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Conant.Mirror.same_iff : ∀ (dx dy : Bool) (s s' : Conant.Pic (ZMod 2)) (p q p' q' : ℕ),
+  Conant.Mirror.Same dx dy s s' p q p' q' ↔ Conant.tally s' p' q' = Conant.Mirror.sig dx dy (Conant.tally s p q)
+'Conant.Mirror.same_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Conant.Trains.trains : ∀ (t : ℕ),
+  (∀ (y : ℕ),
+      0 < y →
+        y < 8 * 2 ^ t →
+          (Conant.Trains.page (3 + t)).h (6 * 2 ^ t - 1) y =
+            (Conant.Trains.page (3 + t)).h (6 * 2 ^ t) (8 * 2 ^ t - y)) ∧
+    (∀ k ≤ t,
+        ∀ y < 8 * 2 ^ t,
+          (Conant.Trains.page (3 + t)).v (6 * 2 ^ t - 2 ^ k) y +
+              (Conant.Trains.page (3 + t)).v (6 * 2 ^ t + 2 ^ k) (8 * 2 ^ t - 1 - y) =
+            1) ∧
+      (∀ (y : ℕ),
+          16 * 2 ^ t < y →
+            y < 32 * 2 ^ t →
+              (Conant.Trains.page (5 + t)).h (8 * 2 ^ t - 1) y = (Conant.Trains.page (5 + t)).h (8 * 2 ^ t) y) ∧
+        (∀ k ≤ t,
+            ∀ (y : ℕ),
+              16 * 2 ^ t ≤ y →
+                y < 32 * 2 ^ t →
+                  (Conant.Trains.page (5 + t)).v (8 * 2 ^ t - 2 ^ k) y +
+                      (Conant.Trains.page (5 + t)).v (8 * 2 ^ t + 2 ^ k) y =
+                    1) ∧
+          (∀ (y : ℕ),
+              32 * 2 ^ t < y →
+                y < 48 * 2 ^ t →
+                  (Conant.Trains.page (6 + t)).h (12 * 2 ^ t - 1) y = (Conant.Trains.page (6 + t)).h (12 * 2 ^ t) y) ∧
+            (∀ k ≤ t,
+                ∀ (y : ℕ),
+                  32 * 2 ^ t ≤ y →
+                    y < 48 * 2 ^ t →
+                      (Conant.Trains.page (6 + t)).v (12 * 2 ^ t - 2 ^ k) y +
+                          (Conant.Trains.page (6 + t)).v (12 * 2 ^ t + 2 ^ k) y =
+                        1) ∧
+              (∀ (x : ℕ),
+                  16 * 2 ^ t < x →
+                    x < 32 * 2 ^ t →
+                      (Conant.Trains.page (5 + t)).v x (16 * 2 ^ t - 1) =
+                        (Conant.Trains.page (5 + t)).v x (16 * 2 ^ t)) ∧
+                (∀ k ≤ t,
+                    ∀ (x : ℕ),
+                      16 * 2 ^ t ≤ x →
+                        x < 32 * 2 ^ t →
+                          (Conant.Trains.page (5 + t)).h x (16 * 2 ^ t - 2 ^ k) +
+                              (Conant.Trains.page (5 + t)).h x (16 * 2 ^ t + 2 ^ k) =
+                            1) ∧
+                  (∀ (x : ℕ),
+                      0 < x →
+                        x < 8 * 2 ^ t →
+                          (Conant.Trains.page (4 + t)).v x (8 * 2 ^ t - 1) +
+                              (Conant.Trains.page (4 + t)).v x (8 * 2 ^ t) =
+                            1) ∧
+                    ∀ x < 8 * 2 ^ t,
+                      (Conant.Trains.page (4 + t)).h x (8 * 2 ^ t - 1) +
+                          (Conant.Trains.page (4 + t)).h x (8 * 2 ^ t + 1) =
+                        ↑(x % 2)
+'Conant.Trains.trains' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Conant.Blanking.blanking_frame : ∀ {A : Type u_1} [inst : CommRing A] {b : ℕ},
+  2 ≤ b →
+    ↑b = 0 →
+      ∀ (D₁ : Conant.Pic A) (S : Set (ℕ × ℕ)),
+        (∀ (p q : ℕ), (p, q) ∈ S → 2 ≤ p ∧ 2 ≤ q) →
+          ∃ D,
+            (∀ (p q : ℕ), (p, q) ∈ S → Conant.Bubble b D p q) ∧
+              (∀ (p q : ℕ), Conant.Blanking.Away S p q → Conant.tally D p q = Conant.tally D₁ p q) ∧
+                (∀ (p : ℕ), D.h p 0 = D₁.h p 0) ∧ ∀ (q : ℕ), D.v 0 q = D₁.v 0 q
+'Conant.Blanking.blanking_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Conant.Twins.twins : ∀ {G : Type u_1} {G' : Type u_2} [inst : Monoid G] [inst_1 : Monoid G'] {h v : G} {h' v' : G'},
+  Conant.Twins.Agree h v h' v' → MeasureTheory.volume (symmDiff (Conant.Twins.white h v) (Conant.Twins.white h' v')) = 0
+'Conant.Twins.twins' depends on axioms: [propext, Classical.choice, Quot.sound]
+Conant.Twins.quaternion_dihedral : MeasureTheory.volume
+    (symmDiff (Conant.Twins.white (QuaternionGroup.a 1) (QuaternionGroup.xa 0))
+      (Conant.Twins.white (DihedralGroup.sr 0) (DihedralGroup.r 1))) =
+  0
+'Conant.Twins.quaternion_dihedral' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Blank.not_automatic : ∀ {b ℓ : ℕ},
+  Nat.Prime ℓ →
+    2 ≤ b →
+      ¬ℓ ∣ b * (b - 1) →
+        (Blank.kernel b fun p q => ((Conant.Quad.page b (ZMod ℓ)).v p q, (Conant.Quad.page b (ZMod ℓ)).h p q)).Infinite
+'Blank.not_automatic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@WiringLock.wiring_lock : ∀ {D : ℕ} (hD : 0 < D) (g : Fin D → Fin D → ℕ) (o : Equiv.Perm (Fin D)),
+  (∀ (j : Fin D), ¬WiringLock.Hears g o j) →
+    ∀ {m : ℕ},
+      Even m →
+        ∀ (b : WiringLock.Board D (ZMod m)),
+          (∀ (l : Fin D), b l 0 = 1) → ∀ (w : List Bool), ¬WiringLock.Silent hD g o b w
+'WiringLock.wiring_lock' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## cube
+# Gasket.Grid.critical: Theorem 11.3, the threshold
+# Gasket.Grid.coexistence: Theorem 11.3, at the threshold
+# Gasket.Odd.both: Theorem 11.4, odd weights
+# Gasket.CutOrder.part_a: Theorem 11.5(a)
+# Gasket.CutOrder.part_b: Theorem 11.5(b)
+# Gasket.Query.cor42b: companion, Corollary 4.2(b)
+@Gasket.Grid.critical : ∀ {n : ℕ},
+  2 ≤ n → ∀ (h : ℕ), (∀ (m : ℕ), ∃ N, ∀ j ≥ N, m * Gasket.Grid.countGrid h n j false ≤ (2 ^ n) ^ j) ↔ h ≤ n
+'Gasket.Grid.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Gasket.Grid.coexistence : ∀ {n : ℕ},
+  2 ≤ n →
+    ∃ l,
+      ∀ (k : ℕ),
+        (2 ^ n) ^ k ≤ Gasket.Grid.countGrid (n + 1) n (l + k) true ∧
+          (2 ^ n) ^ k ≤ Gasket.Grid.countGrid (n + 1) n (l + k) false
+'Gasket.Grid.coexistence' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Gasket.Odd.both : ∀ {n : ℕ} (c : Gasket.Odd.Coeff n),
+  2 ≤ n →
+    ∃ a b,
+      List.length a = List.length b ∧
+        (∀ (u : Gasket.Settlement.Word n),
+            Gasket.Odd.quietW c (n + 1) (Gasket.Odd.act c (a ++ u) (Gasket.Machine.frame n))) ∧
+          ∀ (u : Gasket.Settlement.Word n),
+            ¬Gasket.Odd.quietW c (n + 1) (Gasket.Odd.act c (b ++ u) (Gasket.Machine.frame n))
+'Gasket.Odd.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Gasket.CutOrder.part_a : ∀ {n : ℕ} (hn : 2 ≤ n) (o p : Fin n → Fin n),
+  (∀ (a : Fin n), o (p a) = a) →
+    (∀ (t : Fin n), p (o t) = t) →
+      (∀ (c : ℕ), ∃ t, ↑(o t) ≠ (c + ↑t) % n) →
+        ∀ (w u : List Bool) (len : u.length = n),
+          ∃ k < n,
+            Gasket.Grid.color
+                  (Gasket.CutOrder.follow (Gasket.CutOrder.periodic ⋯ o) 0 (w ++ List.take k u) (Gasket.Grid.blank n))
+                  (Gasket.CutOrder.periodic ⋯ o (w.length + k)) %
+                2 =
+              1
+'Gasket.CutOrder.part_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gasket.CutOrder.part_b : ∀ (h : ℕ),
+  (∃ V, 6 ∣ V.length ∧ ∀ (s : Gasket.Grid.Cell 3), Gasket.CutOrder.white Gasket.CutOrder.sched3 (2 ^ h) V s) ∧
+    ∀ (s : Gasket.Grid.Cell 3) (m : ℕ),
+      ∃ N, ∀ (j : ℕ), N ≤ j → m * Gasket.CutOrder.dirty Gasket.CutOrder.sched3 (2 ^ h) j s ≤ 2 ^ j
+'Gasket.CutOrder.part_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Gasket.Query.cor42b : ∀ {n : ℕ},
+  3 ≤ n →
+    ∃ H Q T,
+      Gasket.Query.Valid T ∧
+        (Gasket.Query.tableR T).rank = 2 ^ n - 1 ∧
+          ∀ (a : Gasket.Query.Col n) (x : Gasket.Vec n) (u : Gasket.Settlement.Word n),
+            ¬Gasket.Machine.bubble (n + 1) (Gasket.Machine.play (H x ++ Q ↑a ++ u) (Gasket.Machine.frame n)) ↔
+              T (↑a) x = true
+'Gasket.Query.cor42b' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+## companion
+# Fold.Grid.theorem63: companion, step to the two-word model of Theorem 6.3
+Fold.Grid.theorem63 : ∀ (D : Nat),
+  4 ≤ D →
+    (∀ (g : Fold.Grid.Full), Fold.Grid.Seen D g → ∃ s, Fold.Reach D s ∧ ∀ (n : Nat), Fold.Grid.Same D n g s) ∧
+      ∀ (s : Fold.State), Fold.Reach D s → ∃ g, Fold.Grid.Seen D g ∧ ∀ (n : Nat), Fold.Grid.Same D n g s
+'Fold.Grid.theorem63' depends on axioms: [propext, Classical.choice, Quot.sound]

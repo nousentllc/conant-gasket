@@ -1,0 +1,12 @@
+tau fixed after 18 iterations
+tau satisfies equation (tau) and vanishes at x=1
+tau scaled coefficients are 2-integral; tau mod 2 vanishes beyond 3
+(F) holds: the 36 coefficients of sigma modulo 8 are
+     [4, 0, 4, 0, 0, 0]
+     [4, 0, 4, 0, 0, 0]
+     [0, 0, 4, 0, 0, 0]
+     [4, 4, 0, 0, 0, 0]
+     [0, 0, 0, 0, 0, 0]
+     [0, 0, 0, 0, 0, 0]
+400 random continuations keep it
+the one-variable facts hold for k < 58

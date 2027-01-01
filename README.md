@@ -106,6 +106,8 @@ No person has reviewed any of this.
     lean ConantExtensions.lean           # about a minute
     cd ConantGasket && lake exe cache get && lake build   # Lean 4.37.0 with Mathlib: 8 GB to fetch, then two minutes
 
+**In two commands:** `python3 reproduce/build_lean.py` and `python3 reproduce/run_checks.py` (see [reproduce](reproduce/README.md)).
+
 Expected output is in `3-checks/expected-output/`. `Conant.lean` should print only the axioms `propext` and `Quot.sound`. `ConantExtensions.lean` also uses `Classical.choice`. It starts from the one-level rule as a definition; the link from there to the pen rule is not proved in that file. `ConantGasket` starts from the pen rule and proves everything it uses.
 
 `check_against_conant.py` is the link to the real object. It ports Conant's own 2019 program and compares every segment with our model for stages 2 to 20. It also matches Sigrist's published region counts through stage 26.

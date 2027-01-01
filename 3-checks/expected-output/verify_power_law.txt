@@ -1,0 +1,5 @@
+1. half-step rule solves the full-step equation, to degree 16 in each variable
+2. denominators of tau: bound holds to index 16
+3. drift inequality: 94339 nonzero entries, least slack 0
+4. square 0..3: one conserved parity; the word of 8 levels kills every even vector
+5. B = 8388630  delta = 1.374e-42
