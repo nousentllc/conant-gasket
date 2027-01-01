@@ -46,18 +46,21 @@ Proposition 5.4(a), the invariance in Theorem 8.5(a), and two statements about `
 
 ## Theorem 8.10: in Lean only under hypotheses
 
-`23-decay` proves `Page.dyadicDecay`, a statement about its own transfer operators: under four hypotheses, the measure of a
-family of events tends to 0. It also contains the corner lemma and the case `M <= m`, both given the finite check (F). It is **not** a Lean proof of
-Theorem 8.10. Five things are open:
+`Bit.endpoints` in `26-closure` is about `Bubble` from `Rule.lean`: under two hypotheses the share of white grid cells for
+`2^(k+1)` colours has a limit for each `k`, and these limits tend to 0. It is **not** a Lean proof of Theorem 8.10. Two things are open, and both are needed:
 
-1. `HeavyHits`: the heavy case of Lemma 8.17.
-2. `Calibration`: 36 comparisons modulo 8 of the actual signal with the finite table.
-3. The substitution identities behind Lemma 8.11: that the operators are the cell rule.
-4. `PenWitness`: every orbit from the blank page is given by the two integer pen arrays, with a nonzero count at the origin.
-5. Event inclusion: the bubbles lie in the "ready" events, and the law on addresses is area.
+1. `Ink.Origin`: for every address, the constant coefficient of the transferred state is the integer pen count. This is what ties
+   the operators to the cell rule (Lemma 8.11). `Ink.childIff` reduces the child identity to one equation, which is not proved.
+2. Either `Bit.Exposure` or `Bit.NoHardTrees`. The first says that a short prefix brings out a visible line, with the square fixed
+   at 22; it implies `Page.HeavyHits 22 6 (7/256)`. `Ink.bubbleDecay` accepts `Page.HeavyHits` with any constants, so a
+   counterexample at 22 would not refute the heavy case of Lemma 8.17.
 
-`23-decay` does not import `ConantGasket`, so the final statement still has to be joined to `Bubble` in `Rule.lean`.
-Both use Lean 4.37.0 and the same Mathlib commit.
+Settled since `23-decay`, which had four hypotheses: `Calibration`, that is the finite check (F), is proved (`Cal.calibration`, `24-origin`),
+so the corner lemma and the case `M <= m` hold without it. Given `Ink.Origin`, the bubble events equal the norm events (`Ink.eventExact`).
+The law on addresses gives the limit of the grid-cell shares with no hypothesis (`Ink.area`). `Page.PenWitness` is not needed in this form.
+
+`24-origin`, `25-grid` and `26-closure`: 275 named theorems, each passed by five checkers in Uriel's run. Claude checked the logs, hashes and
+statements and did not rebuild them. All use Lean 4.37.0 and the same Mathlib commit.
 
 ## Not in Lean
 

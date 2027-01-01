@@ -1,0 +1,26 @@
+Export SHA256 af2e4ebc61cfa0884e2ed2d230827de96fa1b29505d006c705b149cd64178d82
+5 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Cal.calibration
+Cal.eight
+Cal.good
+Cal.initial
+Cal.three
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+[anonymous]:thmDecl Cal.check2._proof_1_1: lean4lean took 1183
+[anonymous]:thmDecl Cal.check0._proof_1_1: lean4lean took 1152
+[anonymous]:thmDecl Cal.check1._proof_1_1: lean4lean took 1372
+checked 17029 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.2s (index 0.0s), check 8.3s
+con-leche: stats: check (one worker): 8.394s wall, 1 worker, 17033 records, busy 8.390s (99.9%)
+con-leche: accepted 17032 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 17032 declarations (--verified)
+con-ron exit 0

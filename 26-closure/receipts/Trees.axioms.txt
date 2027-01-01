@@ -1,0 +1,8 @@
+'Bit.prefixMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bit.priceFor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bit.saveAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bit.avoidAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bit.forcedThin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bit.awayAxis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bit.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bit.treeDecay' depends on axioms: [propext, Classical.choice, Quot.sound]

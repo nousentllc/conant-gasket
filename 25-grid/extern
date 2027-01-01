@@ -1,0 +1,6 @@
+set -eu
+name=$1
+shift
+leanexport "$name" -- "$@" >"$name.jsonl"
+ls -lh "$name.jsonl"
+python3 kernels.py "$name.jsonl" "$(shasum -a 256 "$name.jsonl"|cut -d' ' -f1)" "$@" >"$name.ext" 2>&1

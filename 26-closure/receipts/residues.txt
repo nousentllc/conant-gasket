@@ -1,0 +1,45 @@
+kernel 4 [[0 0 0 0 0 0 0 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 1 0 0 0 0 1]
+ [0 0 0 0 0 0 1 0 0 0 0 1 0]
+ [0 0 0 0 0 0 1 1 0 0 0 1 1]]
+origin True invariant True
+[(0, 0, 0), (0, 0, 1), (0, 0, 2), (0, 1, 0), (0, 1, 1), (0, 1, 2), (0, 2, 0), (0, 2, 1), (1, 0, 0), (1, 0, 1), (1, 0, 2), (1, 1, 0), (1, 1, 1)] [4 4 2 4 4 2 2 2 4 4 2 2 2]
+0 1
+1 4
+2 16
+3 60
+4 225
+5 742
+6 1830
+7 3034
+8 3475
+9 3503
+1 256
+2 3194
+3 3444
+ten [46, 2, 40, 38, 61, 59, 39, 29, 10, 37] recover 3444 classes
+4 3444
+differences 1970
+missing [1, 6, 8, 40, 65, 97, 104, 111, 136, 139, 168, 193, 225, 258, 290, 331, 363, 386, 418, 459, 491, 520, 552, 577, 609, 648, 680, 705, 737, 770, 779, 780, 802, 843, 858, 866, 869, 875, 898, 930, 971, 1003, 1052, 1084, 1109, 1141, 1180, 1212, 1237, 1269, 1291, 1302, 1334, 1375, 1378, 1407, 1430, 1462, 1503, 1535, 1537, 1564, 1596, 1621, 1640, 1653, 1692, 1724, 1749, 1781, 1814, 1846, 1887, 1919, 1942, 1974, 2015, 2047]
+Missing list and mask agree with Ten.lean
+2 closure sizes [1, 4, 14, 27, 34, 35]
+support [(0, 0), (0, 1), (1, 0), (1, 1), (2, 0), (2, 1), (3, 0), (3, 1)]
+max parity fibre 1
+depth 1 classes 16
+depth 2 classes 35
+depth 3 classes 35
+depth 4 classes 35
+depth 5 classes 35
+4 closure sizes [1, 4, 16, 60, 225, 737, 1809, 2984, 3416, 3444]
+support [(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (1, 2), (2, 0), (2, 1), (2, 2), (2, 3), (3, 0), (3, 1), (3, 2)]
+max parity fibre 204
+depth 1 classes 256
+depth 2 classes 3194
+depth 3 classes 3444
+All 3444 length-three signatures match direct pen enumeration
+even differences incl zero 1970 rank 11
+basis readings [0, 1, 2, 3, 4, 8, 10, 17, 21, 32, 40] classes 3444
+largest avoiding subspace [0, 1] hence lower bound 10
+verified probes [46, 2, 40, 38, 61, 59, 39, 29, 10, 37]
+depth 4 classes 3444
+depth 5 classes 3444

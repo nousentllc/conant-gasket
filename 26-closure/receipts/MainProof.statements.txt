@@ -1,0 +1,22 @@
+Bit.softBound (R N : ℕ) (x : Reach.F) (h : Bit.softSoon R N x) :
+  1 / Page.budget (R + 1) (R + 2) / 4 ^ N ≤ (Page.law (Page.stays x)).toReal
+Bit.hardOnly :
+  ∀ᵐ (w : Page.Addr) ∂Page.law, w ∈ Page.lost → ∀ (R N : ℕ), ∃ b, ∀ t ≥ b, ¬Bit.softSoon R N (Page.orbit w t)
+Bit.hardTrees (idn : Ink.Origin) :
+  ∀ᵐ (w : Page.Addr) ∂Page.law,
+    w ∈ Page.lost →
+      ∀ (R N : ℕ),
+        ∃ b,
+          ∀ t ≥ b,
+            ∀ (u : Escape.Address),
+              List.length u ≤ N →
+                have x := Escape.walk (Page.orbit w t) u;
+                x ≠ 0 ∧ Bit.thin x ∧ ∀ (a : Reach.Grid), Page.topAt R x a → ¬Page.light R x ‖x a‖
+Bit.hardDecay (h : Ink.Origin) (net : Bit.NoHardTrees) : Filter.Tendsto (⇑Page.law ∘ Ink.B) Filter.atTop (nhds 0)
+Bit.endpoints (h : Ink.Origin) (net : Bit.Exposure ∨ Bit.NoHardTrees) :
+  Page.law (⋂ k, Ink.B k) = 0 ∧
+    Filter.Tendsto (⇑Page.law ∘ Ink.B) Filter.atTop (nhds 0) ∧
+      ∀ (k : ℕ),
+        Filter.Tendsto (fun t => ↑(Ink.squares k t).card / 4 ^ t) Filter.atTop (nhds (Page.law (Ink.B k)).toReal)
+Bit.viaSeries (idn : Ink.Trajectory) (net : Bit.Exposure ∨ Bit.NoHardTrees) :
+  Page.law (⋂ k, Ink.B k) = 0 ∧ Filter.Tendsto (⇑Page.law ∘ Ink.B) Filter.atTop (nhds 0)

@@ -1,0 +1,9 @@
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+-rw-r--r--@ 1 jc  staff   6.4M Dec 31 23:22 Grid.jsonl
+Export SHA256 75fb15c122c60f3c771bf08e33cb9ba13310a9f4cad74328118bbcd84b3d0668
+10 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+leanchecker-paranoid exit 0
+lean4lean exit 0
+nanoda_bin exit 0
+con-leche exit 0
+con-ron exit 0

@@ -1,0 +1,17 @@
+import Encode
+import Tiles
+#print Page.Calibration
+#print Ink.Origin
+#print Ink.Substitution
+#print Ink.white
+#print Ink.B
+#check Cal.calibration
+#check Cal.good
+#check Ink.onlyP
+#check Ink.whiteIff
+#check Ink.area
+#check Ink.eventExact
+#check Ink.allRecords
+#check Ink.penWitness
+#check Ink.bubbleDecay
+#check Ink.decayOfStep

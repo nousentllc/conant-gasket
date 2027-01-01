@@ -1,0 +1,183 @@
+Export SHA256 290e491ddca6c9eb320ee96b4afe058ddb7425a63c394739542e3730ada96455
+162 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Cal.add
+Cal.b00
+Cal.b01
+Cal.b02
+Cal.b03
+Cal.b10
+Cal.b11
+Cal.b12
+Cal.b13
+Cal.b20
+Cal.b21
+Cal.b22
+Cal.b23
+Cal.b30
+Cal.b31
+Cal.b32
+Cal.b33
+Cal.c00
+Cal.c01
+Cal.c02
+Cal.c03
+Cal.c04
+Cal.c05
+Cal.c10
+Cal.c11
+Cal.c12
+Cal.c13
+Cal.c14
+Cal.c15
+Cal.c20
+Cal.c21
+Cal.c22
+Cal.c23
+Cal.c24
+Cal.c25
+Cal.c30
+Cal.c31
+Cal.c32
+Cal.c33
+Cal.c34
+Cal.c35
+Cal.c40
+Cal.c41
+Cal.c42
+Cal.c43
+Cal.c44
+Cal.c45
+Cal.c50
+Cal.c51
+Cal.c52
+Cal.c53
+Cal.c54
+Cal.c55
+Cal.calibration
+Cal.check0
+Cal.check1
+Cal.check2
+Cal.check3
+Cal.check4
+Cal.check5
+Cal.check6
+Cal.check7
+Cal.complete
+Cal.convLift
+Cal.e0
+Cal.e1
+Cal.e2
+Cal.e3
+Cal.e4
+Cal.e5
+Cal.eight
+Cal.good
+Cal.h00
+Cal.h01
+Cal.h02
+Cal.h03
+Cal.h04
+Cal.h10
+Cal.h11
+Cal.h12
+Cal.h13
+Cal.h14
+Cal.h20
+Cal.h21
+Cal.h22
+Cal.h23
+Cal.h24
+Cal.h30
+Cal.h31
+Cal.h32
+Cal.h33
+Cal.h34
+Cal.h40
+Cal.h41
+Cal.h42
+Cal.h43
+Cal.h44
+Cal.initial
+Cal.jEq
+Cal.letterLift
+Cal.liftsJ
+Cal.liftsP
+Cal.minus
+Cal.mixLift
+Cal.nearSum
+Cal.pEq
+Cal.polyEq
+Cal.r0
+Cal.r1
+Cal.r2
+Cal.r3
+Cal.r4
+Cal.r5
+Cal.residue
+Cal.signedFit
+Cal.smulI
+Cal.tauEntry
+Cal.tensorLift
+Cal.three
+Cal.totalEq
+Cal.transferFit
+Ink.addressEq
+Ink.allFrames
+Ink.allRecords
+Ink.area
+Ink.beginPage
+Ink.bijection
+Ink.bitEq
+Ink.bubbleDecay
+Ink.bubbleShare
+Ink.castCount
+Ink.cellArea
+Ink.decayOfStep
+Ink.descendant
+Ink.divisible
+Ink.eventExact
+Ink.everyPoint
+Ink.measurableB
+Ink.more
+Ink.nextFrame
+Ink.nonzero
+Ink.normIff
+Ink.onlyP
+Ink.originOfStep
+Ink.penWitness
+Ink.persists
+Ink.positive
+Ink.seedScale
+Ink.share
+Ink.sheetAppend
+Ink.snoc
+Ink.splitDigit
+Ink.startSums
+Ink.stepSums
+Ink.subtree
+Ink.suffix
+Ink.tiled
+Ink.totalSet
+Ink.whiteExact
+Ink.whiteIff
+Ink.whiteNorm
+Ink.zeroth
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+[anonymous]:thmDecl Cal.check2._proof_1_1: lean4lean took 1271
+[anonymous]:thmDecl Cal.check0._proof_1_1: lean4lean took 1182
+[anonymous]:thmDecl Cal.check1._proof_1_1: lean4lean took 1234
+checked 32050 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 1.8s (index 0.1s), check 39.0s
+con-leche: stats: check (one worker): 39.013s wall, 1 worker, 32053 records, busy 38.968s (99.8%)
+con-leche: accepted 32053 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 32053 declarations (--verified)
+con-ron exit 0

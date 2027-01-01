@@ -1,0 +1,12 @@
+Grid.decodeSample (s : Grid.SixBits) : Grid.decode (Grid.sample s) = s
+'Grid.decodeSample' depends on axioms: [propext, Classical.choice]
+Grid.sampleInjective {s t : Grid.SixBits} (h : Grid.sample s = Grid.sample t) : s = t
+'Grid.sampleInjective' depends on axioms: [propext, Classical.choice]
+Grid.stable (e f : Bool) (s : Grid.SixBits) (v : Grid.Mat) :
+  Grid.pair (Grid.step e f v) s = Grid.pair v (Grid.nextBits e f s)
+'Grid.stable' depends on axioms: [propext, Classical.choice]
+Grid.history (u : List (Bool × Bool)) (v : Grid.Mat) (s : Grid.SixBits) :
+  Grid.pair (Grid.prefixRow u v) s = Grid.pair v (Grid.evolve s u)
+'Grid.history' depends on axioms: [propext, Classical.choice]
+Grid.recoverAfter (u : List (Bool × Bool)) : Grid.decode (Grid.readings u) = Grid.evolve Grid.seed u
+'Grid.recoverAfter' depends on axioms: [propext, Classical.choice]

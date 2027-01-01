@@ -1,0 +1,36 @@
+Export SHA256 1897edc9a4efe540e3bf7dcbf946ce87d7da5cfaf1ed81b8717b1f9a965da0a3
+18 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Cal.add
+Cal.complete
+Cal.convLift
+Cal.jEq
+Cal.letterLift
+Cal.liftsJ
+Cal.liftsP
+Cal.minus
+Cal.mixLift
+Cal.nearSum
+Cal.pEq
+Cal.polyEq
+Cal.residue
+Cal.signedFit
+Cal.smulI
+Cal.tensorLift
+Cal.totalEq
+Cal.transferFit
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+checked 16927 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.3s (index 0.0s), check 5.9s
+con-leche: stats: check (one worker): 5.909s wall, 1 worker, 16931 records, busy 5.902s (99.8%)
+con-leche: accepted 16930 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 16930 declarations (--verified)
+con-ron exit 0

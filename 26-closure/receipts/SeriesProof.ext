@@ -1,0 +1,47 @@
+Export SHA256 4c7017f231abea62b4290a9de94e65f7f9869c1bfd7f551ae700234852855223
+28 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Ink.advanceAdd
+Ink.binomialKap
+Ink.childIff
+Ink.childP
+Ink.childR
+Ink.clearAction
+Ink.clearStar
+Ink.convScale
+Ink.cutPoly
+Ink.japSucc
+Ink.originOfTrajectory
+Ink.penRaw
+Ink.quadratic
+Ink.residualOfRules
+Ink.scaleJ
+Ink.scalePull
+Ink.splitWt
+Ink.stepOfResidual
+Ink.tauAdd
+Ink.tensorScale
+Ink.transferRaw
+Ink.triPlus
+Ink.twoAdd
+Ink.unscale
+Probe.correctBits
+Probe.lower
+Probe.pairBits
+Probe.sumFree
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+[anonymous]:thmDecl Probe.pairBits._proof_1_1: lean4lean took 1197
+checked 18403 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.5s (index 0.0s), check 6.8s
+con-leche: stats: check (one worker): 6.862s wall, 1 worker, 18407 records, busy 6.856s (99.9%)
+con-leche: accepted 18406 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 18406 declarations (--verified)
+con-ron exit 0

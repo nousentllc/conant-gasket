@@ -1,0 +1,30 @@
+Export SHA256 75fb15c122c60f3c771bf08e33cb9ba13310a9f4cad74328118bbcd84b3d0668
+10 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Grid.corners
+Grid.edgeX
+Grid.edgeY
+Grid.evenRows
+Grid.mustFlip
+Grid.mustX
+Grid.mustY
+Grid.noBijection
+Grid.obstruction
+Grid.oddRows
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+checked 1807 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: stats: phases: parse 0.1s (index 0.0s), check 2.0s
+con-leche: stats: check (one worker): 2.070s wall, 1 worker, 1811 records, busy 2.063s (99.6%)
+con-leche: accepted 1810 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: accepted 1810 declarations (--verified)
+con-ron exit 0

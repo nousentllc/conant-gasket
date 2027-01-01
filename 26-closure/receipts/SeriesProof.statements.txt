@@ -1,0 +1,52 @@
+Ink.quadratic : Conant.Qp 2 = Polynomial.X ^ 1 * (Polynomial.X + Polynomial.C 2)
+Ink.binomialKap (e i k : ℕ) : Conant.kap 2 e i k = ↑(Reach.poly e i k)
+Ink.japSucc (e i k : ℕ) : Conant.jap 2 e (i + 1) k = Conant.kap 2 (1 + e) i k
+Ink.cutPoly (e i k : ℕ) (h : 2 * i + e < k) : Reach.poly e i k = 0
+Ink.scalePull (e : Bool) (k i : ℕ) :
+  Reach.pull e k i * 2 ^ ReachBudget.tri i = ↑(Conant.kap 2 e.toNat i k) * 2 ^ ReachBudget.tri k
+Ink.scaleJ (e : Bool) (k i : ℕ) :
+  Reach.j e k i * 2 ^ ReachBudget.tri i = ↑(Conant.jap 2 e.toNat i k) * 2 ^ ReachBudget.tri k
+Ink.triPlus (i j : ℕ) : ReachBudget.tri (i + j) = ReachBudget.tri i + ReachBudget.tri j + i * j
+Ink.splitWt (k i : Reach.Grid) (h : i ≤ k) : Reach.wt (k - i) + Reach.cross k i + Reach.wt i = Reach.wt k
+Ink.unscale (x : Reach.F) (k : Reach.Grid) : Reach.raw x k * 2 ^ Reach.wt k = x k
+Ink.convScale (x : Mult.Series) (k : Reach.Grid) :
+  Ink.mulTau x k * 2 ^ Reach.wt k = ∑ i ∈ Ink.box k, Reach.convEntry Mult.tau k i * (x i * 2 ^ Reach.wt i)
+Ink.penRaw (x : Reach.F) (s : Conant.St ℤ) :
+  Ink.Encodes x s ↔ Reach.raw x = Ink.liftPen (Ink.pArr s) + Ink.mulTau (Ink.liftPen (Ink.rArr s))
+Ink.tensorScale {A B : Reach.Band} {a b : Ink.Mat} (ha : Ink.scales A a) (hb : Ink.scales B b) (x : Reach.F)
+  (k : Reach.Grid) : Ink.two a b (Reach.raw x) k * 2 ^ Reach.wt k = ((Reach.tensor A B).op x) k
+Ink.transferRaw (e f : Bool) (x : Reach.F) : Reach.raw ((Escape.op e f) x) = Ink.advance e f (Reach.raw x)
+Ink.twoAdd (a b : Ink.Mat) (x y : Mult.Series) : Ink.two a b (x + y) = Ink.two a b x + Ink.two a b y
+Ink.tauAdd (x y : Mult.Series) : Ink.mulTau (x + y) = Ink.mulTau x + Ink.mulTau y
+Ink.advanceAdd (e f : Bool) (x y : Mult.Series) : Ink.advance e f (x + y) = Ink.advance e f x + Ink.advance e f y
+Ink.childR (s : Conant.St ℤ) (e f : Bool) :
+  Ink.liftPen (Ink.rArr (Conant.St.child 2 e.toNat f.toNat s)) =
+    Ink.two (Ink.PP e) (Ink.PP f) (Ink.liftPen (Ink.rArr s)) + Ink.two (Ink.JJ e) (Ink.PP f) (Ink.liftPen (Ink.pArr s))
+Ink.childP (s : Conant.St ℤ) (e f : Bool) :
+  Ink.liftPen (Ink.pArr (Conant.St.child 2 e.toNat f.toNat s)) =
+    Ink.two (Ink.PP e) (Ink.PP f) (Ink.liftPen (Ink.pArr s)) +
+        Ink.two (Ink.PP e) (Ink.JJ f) (Ink.liftPen (Ink.rArr s)) +
+      Ink.two (Ink.JJ e) (Ink.JJ f) (Ink.liftPen (Ink.pArr s))
+Ink.childIff (s : Conant.St ℤ) (e f : Bool) (x : Reach.F) (h : Ink.Encodes x s) :
+  Ink.Encodes ((Escape.op e f) x) (Conant.St.child 2 e.toNat f.toNat s) ↔ Ink.Residual e f (Ink.liftPen (Ink.rArr s))
+Ink.stepOfResidual (h : ∀ (e f : Bool) (r : Page.Pens), Ink.Residual e f (Ink.liftPen r)) : Ink.Substitution
+Ink.originOfTrajectory (h : Ink.Trajectory) : Ink.Origin
+Ink.clearStar {A : Type} [CommRing A] (x y X Y a b t T : A) (ha : X = x * a) (hb : Y = y * b)
+  (eq : T = a - a * b * T - b * (T - a) * t) : (x * y + x * Y * t + X * Y) * T = X * (y + Y * t)
+Ink.clearAction {A : Type} [CommRing A] (x y X Y t T p q u v w : A) (reg : Function.Injective fun z => X * Y * z)
+  (star : (x * y + x * Y * t + X * Y) * T = X * (y + Y * t)) (pull : u = T * p) (jx : X * v = x * u)
+  (jy : Y * (w - q) = y * (v - p)) : w + u + t * v = q + t * p
+Ink.residualOfRules {A : Type} [CommRing A] (E : Mult.Series →+ A) (inj : Function.Injective ⇑E) (x y X Y a b t T : A)
+  (reg : Function.Injective fun z => X * Y * z) (ha : X = x * a) (hb : Y = y * b)
+  (eq : T = a - a * b * T - b * (T - a) * t) (mul : ∀ (s : Mult.Series), E (Ink.mulTau s) = t * E s) (e f : Bool)
+  (r : Mult.Series) (pull : E (Ink.two (Ink.PP e) (Ink.PP f) (Ink.mulTau r)) = T * E (Ink.two (Ink.PP e) (Ink.PP f) r))
+  (jx : X * E (Ink.two (Ink.JJ e) (Ink.PP f) (Ink.mulTau r)) = x * E (Ink.two (Ink.PP e) (Ink.PP f) (Ink.mulTau r)))
+  (jy :
+    Y * (E (Ink.two (Ink.JJ e) (Ink.JJ f) (Ink.mulTau r)) - E (Ink.two (Ink.PP e) (Ink.JJ f) r)) =
+      y * (E (Ink.two (Ink.JJ e) (Ink.PP f) (Ink.mulTau r)) - E (Ink.two (Ink.PP e) (Ink.PP f) r))) :
+  Ink.Residual e f r
+Probe.correctBits (i : ℕ) : i ∈ Probe.missing → Probe.mask.testBit i = true
+Probe.pairBits (i : ℕ) : i ∈ Probe.missing → ∀ j ∈ Probe.missing, Probe.mask.testBit (i ^^^ j) = false
+Probe.sumFree {i j : ℕ} (hi : i ∈ Probe.missing) (hj : j ∈ Probe.missing) : i ^^^ j ∉ Probe.missing
+Probe.lower {n : ℕ} (readout : Fin 2048 → Fin n → Bool)
+  (collision : ∀ (x y : Fin 2048), x ≠ y → readout x = readout y → ↑x ^^^ ↑y ∈ Probe.missing) : 10 ≤ n

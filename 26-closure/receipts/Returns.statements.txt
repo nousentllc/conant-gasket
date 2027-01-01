@@ -1,0 +1,95 @@
+Bit.normA (s : Bit.S) (e : Bool) : Bit.normalized (Bit.A e s)
+Bit.nonexp (s : Bit.S) (M : ℝ) (hs : Reach.supB s M) (e : Bool) : Reach.supB (Bit.A e s) M
+Bit.second (s : Bit.S) (h : Bit.normalized s) (e : Bool) : Bit.A e s 2 = (if e = true then 7 else 5) * s 2 + s 3
+Bit.odd (e : Bool) : ‖if e = true then 7 else 5‖ = 1
+Bit.actionSub (e : Bool) (s t : Bit.S) : Bit.A e s - Bit.A e t = Bit.A e (s - t)
+Bit.difference (s : Bit.S) (hz : Bit.normalized s) (h : Reach.supB s 1) (hu : ‖s 2‖ = 1) :
+  Bit.lead (Bit.A true s - Bit.A false s)
+Bit.preserve (s : Bit.S) (h : Bit.lead s) (e : Bool) : Bit.lead (Bit.A e s)
+Bit.pair (s : Bit.S) (hz : Bit.normalized s) (h : Reach.supB s 1) (hu : ‖s 2‖ = 1) (w : List Bool) :
+  1 / 2 ≤ ‖Reach.unforced (Bit.A true s) w 2‖ ∨ 1 / 2 ≤ ‖Reach.unforced (Bit.A false s) w 2‖
+Bit.splitCard (U V : Finset Bit.Bits) :
+  (Finset.image (fun x => false :: x) U ∪ Finset.image (fun x => true :: x) V).card = U.card + V.card
+Bit.lengthPath {t : ℕ} {v : Bit.Bits} (hv : v ∈ Bit.paths t) : List.length v = t
+Bit.cardPaths (t : ℕ) : (Bit.paths t).card = 2 ^ t
+Bit.splitGood (B : ℕ) (s : Bit.S) (t : ℕ) :
+  (Bit.goodAt B s (t + 1)).card = (Bit.goodAt B (Bit.A false s) t).card + (Bit.goodAt B (Bit.A true s) t).card
+Bit.endGood {B i : ℕ} (s : Bit.S) (hi : i ≤ B) (h : 1 / 2 ≤ ‖s i‖) : (Bit.goodAt B s 0).card = 1
+Bit.twoPeaks {B : ℕ} (hB : 2 ≤ B) (s : Bit.S) (hz : Bit.normalized s) (h : Reach.supB s 1) (hu : ‖s 2‖ = 1) (n : ℕ) :
+  2 ^ n ≤ 2 * (Bit.goodAt B s n).card
+Bit.localized {B : ℕ} (hB : 2 ≤ B) (s : Bit.S) (hz : Bit.normalized s) (h : Reach.supB s 1) (m : ℕ) (hm : 2 ≤ m)
+  (hu : ‖s m‖ = 1) (n : ℕ) (fit : m ≤ B + n) : 2 ^ n ≤ 2 * (Bit.goodAt B s n).card
+Bit.Qdiff (u v : Bit.S) {b : ℝ} (hb : 0 ≤ b) (k : ℕ) (h : ∀ i ≤ max k 1, ‖u i - v i‖ ≤ b) :
+  ‖Reach.Q u k - Reach.Q v k‖ ≤ b
+Bit.strip {M : ℝ} {u : Bit.S} (hu : Reach.supB u M) (i : ℕ) : ‖(u - Reach.Q u) i‖ ≤ Reach.dy (ReachBudget.tri i) * M
+Bit.weightedJ (e : Bool) (k i : ℕ) : ‖Reach.j e k i‖ * Reach.dy (ReachBudget.tri i) ≤ Reach.dy (ReachBudget.tri k)
+Bit.lowQuot (e : Bool) (u : Bit.S) (k : ℕ) (hk : k < 5) : Bit.A e u k = Bit.A e (Reach.Q u) k
+Bit.approxQuot {M : ℝ} {u : Bit.S} (hu : Reach.supB u M) (e : Bool) (k : ℕ) :
+  ‖Bit.A e u k - Bit.A e (Reach.Q u) k‖ ≤ Reach.dy 7 * M
+Bit.transition (row e f : Bool) (x : Reach.F) (n k : ℕ) (hn : 19 ≤ n) :
+  ‖Reach.Q (Reach.slice row ((Escape.op e f) x) n) k -
+        Bit.A (Reach.along row e f) (Reach.Q (Reach.slice row x (n + 1))) k‖ ≤
+    Reach.dy 7 * ‖x‖
+Bit.scaleA (e : Bool) (c : Six.K) (s : Bit.S) (k : ℕ) : Bit.A e (fun i => c * s i) k = c * Bit.A e s k
+Bit.stepNear {r : Bool} {x : Reach.F} {n t : ℕ} {c : Six.K} {s : Bit.S} (hn : 19 ≤ n) (size : ‖x‖ ≤ 32 * ‖c‖)
+  (u : Bit.near r x (n + 1) (t + 1) c s) (e f : Bool) :
+  Bit.near r ((Escape.op e f) x) n t c (Bit.A (Reach.along r e f) s)
+Bit.track (r : Bool) (n : ℕ) (hn : 19 ≤ n) (a b : Bit.Bits) (hb : List.length b = List.length a) (x : Reach.F)
+  (s : Bit.S) (c : Six.K) (size : ‖x‖ ≤ 32 * ‖c‖) (u : Bit.near r x (n + List.length a) (List.length a) c s) :
+  Bit.near r (Escape.walk x (Bit.sew r a b)) n 0 c (Reach.unforced s a)
+Bit.finish {r : Bool} {n : ℕ} {x : Reach.F} {s : Bit.S} {c : Six.K} (hn : n ≤ 22) (hc : 0 < ‖c‖) (size : ‖x‖ ≤ 32 * ‖c‖)
+  (h : Bit.near r x n 0 c s) (i : ℕ) (hi : i ≤ 22) (hit : 1 / 2 ≤ ‖s i‖) : Page.qualifies 22 6 x
+Bit.half {r : Bool} {x : Reach.F} {t : ℕ} (H : Bit.PeakAt r x t) :
+  ∃ U ⊆ Bit.paths t,
+    2 ^ t ≤ 2 * U.card ∧ ∀ a ∈ U, ∀ b ∈ Bit.paths t, Page.qualifies 22 6 (Escape.walk x (Bit.sew r a b))
+Bit.mixLength {h : ℕ} {b : Bit.Bits} (hb : b ∈ Bit.mixed h) : List.length b = h
+Bit.many (h : ℕ) : 2 ^ h - 2 ≤ (Bit.mixed h).card
+Bit.sewLen (r : Bool) {a b : Bit.Bits} {h : ℕ} (ha : List.length a = h) (hb : List.length b = h) :
+  List.length (Bit.sew r a b) = h
+Bit.recoverSew (r : Bool) {a b c d : Bit.Bits} {h : ℕ} (ha : List.length a = h) (hb : List.length b = h)
+  (hc : List.length c = h) (hd : List.length d = h) (eq : Bit.sew r a b = Bit.sew r c d) : a = c ∧ b = d
+Bit.uniformCyl {S : Finset Escape.Address} {n : ℕ} (len : ∀ w ∈ S, List.length w = n) (q : ℝ)
+  (mass : q * 4 ^ n ≤ ↑S.card) (x : Reach.F) (qual : ∀ w ∈ S, Page.qualifies 22 6 (Escape.walk x w)) :
+  Page.Hits 22 6 q Page.law x
+Bit.fraction (h t B : ℕ) (lo : 2 ≤ h) (hi : h ≤ 4) (count : (2 ^ h - 2) * 2 ^ t * 2 ^ t ≤ 2 * B) :
+  7 / 256 * 4 ^ (h + t) ≤ ↑B
+Bit.windowHits {x : Reach.F} (h : Bit.Window x) : Page.Hits 22 6 (7 / 256) Page.law x
+Page.allGates (C : Reach.F → Prop) (n : ℕ) : Page.gates C n = ⋃ t, Page.gate C n t
+Page.splitGate (C : Reach.F → Prop) (n t : ℕ) : Page.firstGate C n t = ⋃ v ∈ Page.chosen C n t, Page.cell t v
+Page.firstMeas (C : Reach.F → Prop) (n t : ℕ) : MeasurableSet (Page.firstGate C n t)
+Page.firstDis (C : Reach.F → Prop) (n : ℕ) (s : Finset ℕ) : (↑s).PairwiseDisjoint (Page.firstGate C n)
+Page.subseqNull (C : Reach.F → Prop) {μ : MeasureTheory.Measure Page.Addr} (fair : Page.Fair μ) (c : ℝ) (hc : 0 < c)
+  (save :
+    ∀ (u : List (Bool × Bool)), C (Escape.walk Page.blank u) → c ≤ (μ (Page.stays (Escape.walk Page.blank u))).toReal) :
+  μ (⋂ n, Page.gates C n) = 0
+Page.recurrentNull {ι : Type} [Countable ι] {μ : MeasureTheory.Measure Page.Addr} (fair : Page.Fair μ)
+  (D : ι → Reach.F → Prop) (c : ι → ℝ) (hc : ∀ (i : ι), 0 < c i)
+  (save :
+    ∀ (i : ι) (u : List (Bool × Bool)),
+      D i (Escape.walk Page.blank u) → c i ≤ (μ (Page.stays (Escape.walk Page.blank u))).toReal) :
+  μ {w | w ∈ Page.lost ∧ ∃ i, Page.recurrent w (D i)} = 0
+Page.drift :
+  ∀ᵐ (w : Page.Addr) ∂Page.law, w ∈ Page.lost → ∀ (R r : ℕ), ∃ b, ∀ t ≥ b, ¬Page.qualifies R r (Page.orbit w t)
+Page.decayOfReturns {ι : Type} [Countable ι] (D : ι → Reach.F → Prop) (c : ι → ℝ) (hc : ∀ (i : ι), 0 < c i)
+  (save :
+    ∀ (i : ι) (u : List (Bool × Bool)),
+      D i (Escape.walk Page.blank u) → c i ≤ (Page.law (Page.stays (Escape.walk Page.blank u))).toReal)
+  (back : ∀ᵐ (w : Page.Addr) ∂Page.law, w ∈ Page.lost → ∃ i, Page.recurrent w (D i)) :
+  Filter.Tendsto (⇑Page.law ∘ Page.ever) Filter.atTop (nhds 0)
+Bit.normalize {r : Bool} {x : Reach.F} {t : ℕ} (h : Bit.visible r x t) : Bit.PeakAt r x t
+Bit.clearHits {x : Reach.F} (h : Bit.clear x) : Page.Hits 22 6 (7 / 256) Page.law x
+Bit.heavyOfExposure (ex : Bit.Exposure) : Page.HeavyHits 22 6 (7 / 256) Page.law
+Bit.uniformDecay (h : Ink.Origin) (ex : Bit.Exposure) : Filter.Tendsto (⇑Page.law ∘ Ink.B) Filter.atTop (nhds 0)
+Bit.exposedHits {x : Reach.F} (h : Bit.exposed x) : Page.Hits 22 6 (1 / 512) Page.law x
+Bit.singleNull {c : ℝ} (hc : 0 < c)
+  (save :
+    ∀ (u : List (Bool × Bool)),
+      Bit.exposed (Escape.walk Page.blank u) → c ≤ (Page.law (Page.stays (Escape.walk Page.blank u))).toReal) :
+  Page.law {w | w ∈ Page.lost ∧ Page.recurrent w Bit.exposed} = 0
+Bit.recurrentExclusion (n r : ℕ) (q : ℝ) (hq : 0 < q)
+  (hits : ∀ (x : Reach.F), Bit.exposed x → Page.Hits n r q Page.law x) :
+  Page.law {w | w ∈ Page.lost ∧ Page.recurrent w Bit.exposed} = 0
+Bit.noReturns : Page.law {w | w ∈ Page.lost ∧ Page.recurrent w Bit.exposed} = 0
+Bit.recurrentDecay (h : Ink.Origin)
+  (back : ∀ᵐ (w : Page.Addr) ∂Page.law, w ∈ Page.lost → Page.recurrent w Bit.exposed) :
+  Filter.Tendsto (⇑Page.law ∘ Ink.B) Filter.atTop (nhds 0)

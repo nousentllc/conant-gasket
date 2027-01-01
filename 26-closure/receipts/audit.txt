@@ -1,0 +1,29 @@
+Grid.noBijection (n : Nat) (hn : 2 ≤ n) (E F : Grid.Word → Prop) (ex : ∀ (x : Grid.Word), E x → List.length x = n)
+  (fy : ∀ (y : Grid.Word), F y → List.length y = n) : ¬(Grid.separates n E F ∧ Grid.realizes n E F)
+'Grid.noBijection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Grid.obstruction (n : Nat) (hn : 2 ≤ n) (E F : Grid.Word → Prop) (ex : ∀ (x : Grid.Word), E x → List.length x = n)
+  (fy : ∀ (y : Grid.Word), F y → List.length y = n) : Grid.lost n E F ∨ Grid.redundant n E F
+'Grid.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Grid.evenRows (n : Nat) (ha : Grid.B n 1 1 = false) (i j : Nat) :
+  Grid.diff n (Grid.C n false) i j = Grid.diff n (Grid.C n true) i j
+'Grid.evenRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Grid.oddRows (n : Nat) (ha : Grid.B (n + 1) 1 1 = false) (f : Bool) (i j : Nat) :
+  Grid.diff (n + 2) (false :: Grid.C (n + 1) f) i j = Grid.diff (n + 2) (true :: Grid.C (n + 1) f) i j
+'Grid.oddRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Grid.edgeX (x y : Grid.Word) (len : List.length x = List.length y) (i : Nat) :
+  Grid.obs x y i (List.length y) = Grid.edge x i
+'Grid.edgeX' depends on axioms: [propext, Classical.choice, Quot.sound]
+Grid.edgeY (x y : Grid.Word) (len : List.length x = List.length y) (j : Nat) :
+  Grid.obs x y (List.length x) j = Grid.edge y j
+'Grid.edgeY' depends on axioms: [propext, Classical.choice, Quot.sound]
+Grid.corners (n : Nat) (e f : Bool) : Grid.obs (Grid.C n e) (Grid.C n f) = Grid.X e (Grid.Y f (Grid.B n))
+'Grid.corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+Grid.mustFlip (n : Nat) (hn : 3 ≤ n + 2) (E F : Grid.Word → Prop) (ex : ∀ (x : Grid.Word), E x → List.length x = n + 2)
+  (fy : ∀ (y : Grid.Word), F y → List.length y = n + 2) (h : ¬Grid.lost (n + 2) E F) : ∃ b, F ((!b) :: Grid.C (n + 1) b)
+'Grid.mustFlip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Grid.mustX {n : Nat} (hn : 2 ≤ n) (E F : Grid.Word → Prop) (ex : ∀ (x : Grid.Word), E x → List.length x = n)
+  (fy : ∀ (y : Grid.Word), F y → List.length y = n) (h : ¬Grid.lost n E F) (b : Bool) : E (Grid.C n b)
+'Grid.mustX' depends on axioms: [propext, Classical.choice, Quot.sound]
+Grid.mustY {n : Nat} (hn : 2 ≤ n) (E F : Grid.Word → Prop) (ex : ∀ (x : Grid.Word), E x → List.length x = n)
+  (fy : ∀ (y : Grid.Word), F y → List.length y = n) (h : ¬Grid.lost n E F) (b : Bool) : F (Grid.C n b)
+'Grid.mustY' depends on axioms: [propext, Classical.choice, Quot.sound]

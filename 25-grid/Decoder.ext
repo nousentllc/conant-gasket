@@ -1,0 +1,25 @@
+Export SHA256 bb289689b6f97f34cb8395419172f7b3c763424a8cd74dda7bab4549a379fdc2
+5 theorem roots with proofs. Axioms ['Classical.choice', 'propext']
+Grid.decodeSample
+Grid.history
+Grid.recoverAfter
+Grid.sampleInjective
+Grid.stable
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+checked 735 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: stats: phases: parse 0.0s (index 0.0s), check 0.2s
+con-leche: stats: check (one worker): 0.207s wall, 1 worker, 741 records, busy 0.207s (99.8%)
+con-leche: accepted 735 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: accepted 735 declarations (--verified)
+con-ron exit 0

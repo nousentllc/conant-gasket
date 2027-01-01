@@ -1,0 +1,6 @@
+'Bit.softBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bit.hardOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bit.hardTrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bit.hardDecay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bit.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bit.viaSeries' depends on axioms: [propext, Classical.choice, Quot.sound]

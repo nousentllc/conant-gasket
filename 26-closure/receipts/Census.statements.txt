@@ -1,0 +1,6 @@
+Grid.censusSize : Grid.roster.length = 35 ∧ Grid.roster.Nodup
+Grid.certifyTours : List.map (Grid.evolve Grid.seed) Grid.tours = Grid.roster
+Grid.closed (s : Grid.SixBits) : s ∈ Grid.roster → ∀ (e f : Bool), Grid.nextBits e f s ∈ Grid.roster
+Grid.complete (s : Grid.SixBits) (hs : s ∈ Grid.roster) (u : List (Bool × Bool)) : Grid.evolve s u ∈ Grid.roster
+Grid.reachable (s : Grid.SixBits) : (∃ u, Grid.evolve Grid.seed u = s) ↔ s ∈ Grid.roster
+Grid.decodedRange (s : Grid.SixBits) : (∃ u, Grid.decode (Grid.readings u) = s) ↔ s ∈ Grid.roster

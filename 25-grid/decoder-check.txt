@@ -1,0 +1,9 @@
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+-rw-r--r--@ 1 jc  staff   2.4M Dec 31 23:29 Decoder.jsonl
+Export SHA256 bb289689b6f97f34cb8395419172f7b3c763424a8cd74dda7bab4549a379fdc2
+5 theorem roots with proofs. Axioms ['Classical.choice', 'propext']
+leanchecker-paranoid exit 0
+lean4lean exit 0
+nanoda_bin exit 0
+con-leche exit 0
+con-ron exit 0

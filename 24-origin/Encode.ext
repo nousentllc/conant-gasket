@@ -1,0 +1,30 @@
+Export SHA256 671e326af04b1a250a7bb4732b1d40f19b8ae7e81f571a8c15c192f2dcf236f4
+9 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Ink.allRecords
+Ink.beginPage
+Ink.decayOfStep
+Ink.originOfStep
+Ink.penWitness
+Ink.seedScale
+Ink.startSums
+Ink.stepSums
+Ink.zeroth
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+[anonymous]:thmDecl Cal.check2._proof_1_1: lean4lean took 1143
+[anonymous]:thmDecl Cal.check0._proof_1_1: lean4lean took 1347
+[anonymous]:thmDecl Cal.check1._proof_1_1: lean4lean took 1379
+checked 31992 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.6s (index 0.0s), check 19.6s
+con-leche: stats: check (one worker): 19.611s wall, 1 worker, 31995 records, busy 19.597s (99.9%)
+con-leche: accepted 31995 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 31995 declarations (--verified)
+con-ron exit 0

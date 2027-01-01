@@ -1,0 +1,13 @@
+depth 1 matched 4 cells
+depth 2 matched 16 cells
+depth 3 matched 64 cells
+depth 4 matched 256 cells
+depth 5 matched 1024 cells
+depth 6 matched 4096 cells
+depth 7 matched 16384 cells
+depth 8 matched 65536 cells
+depth 9 matched 262144 cells
+depth 10 matched 1048576 cells
+depth 11 matched 4194304 cells
+depth 12 matched 16777216 cells
+matched through depth 12 22369620

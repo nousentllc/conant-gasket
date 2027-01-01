@@ -1,0 +1,6 @@
+exact agreement 1 16 entries
+exact agreement 2 144 entries
+exact agreement 3 1024 entries
+exact agreement 4 6400 entries
+exact agreement 5 36864 entries
+exact agreement 6 200704 entries

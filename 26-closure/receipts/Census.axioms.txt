@@ -1,0 +1,6 @@
+'Grid.censusSize' does not depend on any axioms
+'Grid.certifyTours' does not depend on any axioms
+'Grid.closed' depends on axioms: [propext]
+'Grid.complete' depends on axioms: [propext]
+'Grid.reachable' depends on axioms: [propext, Quot.sound]
+'Grid.decodedRange' depends on axioms: [propext, Classical.choice, Quot.sound]

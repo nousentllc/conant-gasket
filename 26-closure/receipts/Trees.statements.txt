@@ -1,0 +1,17 @@
+Bit.prefixMass {x : Reach.F} {u : Escape.Address} {N : ℕ} (hu : List.length u ≤ N) {c : ℝ}
+  (h : c ≤ (Page.law (Page.stays (Escape.walk x u))).toReal) : c / 4 ^ N ≤ (Page.law (Page.stays x)).toReal
+Bit.priceFor (n r : ℕ) :
+  ∃ c,
+    0 < c ∧
+      ∀ (x : Reach.F), Page.qualifies n r x ∨ Page.Hits n r (1 / 512) Page.law x → c ≤ (Page.law (Page.stays x)).toReal
+Bit.saveAll : ∃ c, 0 < c ∧ ∀ (N : ℕ) (x : Reach.F), Bit.accessible N x → c / 4 ^ N ≤ (Page.law (Page.stays x)).toReal
+Bit.avoidAll : ∀ᵐ (w : Page.Addr) ∂Page.law, w ∈ Page.lost → ∀ (N : ℕ), ∃ b, ∀ t ≥ b, ¬Bit.accessible N (Page.orbit w t)
+Bit.forcedThin {x : Reach.F} {N : ℕ} (h : ¬Bit.accessible N x) (u : Escape.Address) (hu : List.length u ≤ N) :
+  Bit.thin (Escape.walk x u)
+Bit.awayAxis {x : Reach.F} (h : Bit.thin x) (r : Bool) (n k : ℕ) (hn : 22 < n) (hk : k ≤ n) (low : 2 ≤ k) :
+  ‖Reach.slice r x n k‖ ≤ ‖x‖ / 2
+Bit.obstruction :
+  ∀ᵐ (w : Page.Addr) ∂Page.law,
+    w ∈ Page.lost →
+      ∀ (N : ℕ), ∃ b, ∀ t ≥ b, ∀ (u : Escape.Address), List.length u ≤ N → Bit.thin (Escape.walk (Page.orbit w t) u)
+Bit.treeDecay (origin : Ink.Origin) (trees : Bit.noDeepTrees) : Filter.Tendsto (⇑Page.law ∘ Ink.B) Filter.atTop (nhds 0)

@@ -1,0 +1,26 @@
+Export SHA256 6b365f757d13fcb5e164acb7bd3e90e9a0c98c55adb4eaf21ac0ea127fcd3bff
+8 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Ink.allFrames
+Ink.castCount
+Ink.descendant
+Ink.divisible
+Ink.nextFrame
+Ink.positive
+Ink.sheetAppend
+Ink.snoc
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+checked 5632 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.0s (index 0.0s), check 0.8s
+con-leche: stats: check (one worker): 0.880s wall, 1 worker, 5636 records, busy 0.879s (99.8%)
+con-leche: accepted 5635 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 5635 declarations (--verified)
+con-ron exit 0

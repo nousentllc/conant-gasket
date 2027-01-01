@@ -1,0 +1,71 @@
+Export SHA256 03ced4f39986a8d75629233a6a282161d685ffeb3bac6c0e8d36e3264e247a76
+50 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Bit.Qdiff
+Bit.actionSub
+Bit.approxQuot
+Bit.cardPaths
+Bit.clearHits
+Bit.difference
+Bit.endGood
+Bit.exposedHits
+Bit.finish
+Bit.fraction
+Bit.half
+Bit.heavyOfExposure
+Bit.lengthPath
+Bit.localized
+Bit.lowQuot
+Bit.many
+Bit.mixLength
+Bit.noReturns
+Bit.nonexp
+Bit.normA
+Bit.normalize
+Bit.odd
+Bit.pair
+Bit.preserve
+Bit.recoverSew
+Bit.recurrentDecay
+Bit.recurrentExclusion
+Bit.scaleA
+Bit.second
+Bit.sewLen
+Bit.singleNull
+Bit.splitCard
+Bit.splitGood
+Bit.stepNear
+Bit.strip
+Bit.track
+Bit.transition
+Bit.twoPeaks
+Bit.uniformCyl
+Bit.uniformDecay
+Bit.weightedJ
+Bit.windowHits
+Page.allGates
+Page.decayOfReturns
+Page.drift
+Page.firstDis
+Page.firstMeas
+Page.recurrentNull
+Page.splitGate
+Page.subseqNull
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+[anonymous]:thmDecl Cal.check2._proof_1_1: lean4lean took 1092
+[anonymous]:thmDecl Cal.check0._proof_1_1: lean4lean took 1049
+[anonymous]:thmDecl Cal.check1._proof_1_1: lean4lean took 1105
+checked 31514 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.6s (index 0.0s), check 15.4s
+con-leche: stats: check (one worker): 15.471s wall, 1 worker, 31517 records, busy 15.462s (99.9%)
+con-leche: accepted 31517 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 31517 declarations (--verified)
+con-ron exit 0

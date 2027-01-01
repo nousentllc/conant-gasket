@@ -1,0 +1,25 @@
+def Page.Calibration : Prop :=
+Page.matchesTable Escape.signal
+def Ink.Origin : Prop :=
+∀ (u : List (Bool × Bool)), (Escape.walk Page.blank u) (0, 0) = ↑(Ink.countP u)
+def Ink.Substitution : Prop :=
+∀ (s : Conant.St ℤ) (x : Reach.F) (e f : Bool),
+  Ink.Encodes x s → Ink.Encodes ((Escape.op e f) x) (Conant.St.child 2 e.toNat f.toNat s)
+def Ink.white : ℕ → Escape.Address → Prop :=
+fun k u => Conant.Bubble 2 (Ink.sheet (ZMod (2 ^ (k + 1))) u) (Ink.loc u).1 (Ink.loc u).2
+def Ink.B : ℕ → Set Page.Addr :=
+fun k => {w | ∃ n, Ink.white k (Page.pre w n)}
+Cal.calibration : Page.Calibration
+Cal.good : Escape.Good Escape.signal
+Ink.onlyP.{u_1} {A : Type u_1} [CommRing A] {b : ℕ} (hb : 2 ≤ b) (s : Conant.Pic A) (p q : ℕ) :
+  Conant.Bubble b s p q ↔ ∀ (n x y : ℕ), Conant.Inside b n p q x y → (Conant.levels b s n).P x y = 0
+Ink.whiteIff (k : ℕ) (u : Escape.Address) : Ink.white k u ↔ ∀ (v : Escape.Address), 2 ^ (k + 1) ∣ Ink.countP (u ++ v)
+Ink.area (k : ℕ) :
+  Filter.Tendsto (fun t => ↑(Ink.squares k t).card / 4 ^ t) Filter.atTop (nhds (Page.law (Ink.B k)).toReal)
+Ink.eventExact (o : Ink.Origin) (k : ℕ) : Ink.B k = Page.ever (k + 1)
+Ink.allRecords (step : Ink.Substitution) (u : Escape.Address) : Ink.Encodes (Escape.walk Page.blank u) (Ink.sums u)
+Ink.penWitness (step : Ink.Substitution) : Page.PenWitness
+Ink.bubbleDecay (h : Ink.Origin) (R r : ℕ) (ρ : ℝ) (hp : 0 < ρ) (fast : Page.HeavyHits R r ρ Page.law) :
+  Filter.Tendsto (⇑Page.law ∘ Ink.B) Filter.atTop (nhds 0)
+Ink.decayOfStep (step : Ink.Substitution) (R r : ℕ) (ρ : ℝ) (hp : 0 < ρ) (fast : Page.HeavyHits R r ρ Page.law) :
+  Filter.Tendsto (⇑Page.law ∘ Ink.B) Filter.atTop (nhds 0)

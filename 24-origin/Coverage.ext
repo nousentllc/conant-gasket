@@ -1,0 +1,26 @@
+Export SHA256 d774ec71d9101341a83ef78403b1b60425f91eef3817d3c1d16ad1c2ed91a564
+8 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Ink.bubbleShare
+Ink.cellArea
+Ink.measurableB
+Ink.more
+Ink.persists
+Ink.share
+Ink.tiled
+Ink.totalSet
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+checked 30387 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.6s (index 0.0s), check 8.8s
+con-leche: stats: check (one worker): 8.845s wall, 1 worker, 30390 records, busy 8.838s (99.9%)
+con-leche: accepted 30390 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 30390 declarations (--verified)
+con-ron exit 0

@@ -1,0 +1,16 @@
+states, span rank, last BFS layer 35 6 5
+zero reached by 10 01 11
+n, distinguishable states, image rank 1 16 4
+n, distinguishable states, image rank 2 35 6
+dimensions 2 3 first full pair None
+dimensions 3 2 first full pair ('00 01 10', '00 11')
+dimensions 3 3 first full pair ('00 01 10', '00 01 11')
+six paired probes [('00', '00'), ('00', '01'), ('00', '10'), ('00', '11'), ('01', '00'), ('10', '00')]
+n, distinguishable states, image rank 3 35 6
+dimensions 2 3 first full pair ('000 100', '000 010 101')
+dimensions 3 2 first full pair ('000 001 100', '000 111')
+dimensions 3 3 first full pair ('000 001 100', '000 001 111')
+n, distinguishable states, image rank 4 35 6
+dimensions 2 3 first full pair ('0000 1000', '0000 0010 1001')
+dimensions 3 2 first full pair ('0000 0001 1000', '0000 1111')
+dimensions 3 3 first full pair ('0000 0001 1000', '0000 0001 1001')

@@ -1,0 +1,108 @@
+Export SHA256 23d2e3924a4b3f0641c7d940d5b19dacf1c8b774fba399f5f40f2868406a59dd
+90 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Cal.b00
+Cal.b01
+Cal.b02
+Cal.b03
+Cal.b10
+Cal.b11
+Cal.b12
+Cal.b13
+Cal.b20
+Cal.b21
+Cal.b22
+Cal.b23
+Cal.b30
+Cal.b31
+Cal.b32
+Cal.b33
+Cal.c00
+Cal.c01
+Cal.c02
+Cal.c03
+Cal.c04
+Cal.c05
+Cal.c10
+Cal.c11
+Cal.c12
+Cal.c13
+Cal.c14
+Cal.c15
+Cal.c20
+Cal.c21
+Cal.c22
+Cal.c23
+Cal.c24
+Cal.c25
+Cal.c30
+Cal.c31
+Cal.c32
+Cal.c33
+Cal.c34
+Cal.c35
+Cal.c40
+Cal.c41
+Cal.c42
+Cal.c43
+Cal.c44
+Cal.c45
+Cal.c50
+Cal.c51
+Cal.c52
+Cal.c53
+Cal.c54
+Cal.c55
+Cal.e0
+Cal.e1
+Cal.e2
+Cal.e3
+Cal.e4
+Cal.e5
+Cal.h00
+Cal.h01
+Cal.h02
+Cal.h03
+Cal.h04
+Cal.h10
+Cal.h11
+Cal.h12
+Cal.h13
+Cal.h14
+Cal.h20
+Cal.h21
+Cal.h22
+Cal.h23
+Cal.h24
+Cal.h30
+Cal.h31
+Cal.h32
+Cal.h33
+Cal.h34
+Cal.h40
+Cal.h41
+Cal.h42
+Cal.h43
+Cal.h44
+Cal.r0
+Cal.r1
+Cal.r2
+Cal.r3
+Cal.r4
+Cal.r5
+Cal.tauEntry
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+checked 14289 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.2s (index 0.0s), check 3.9s
+con-leche: stats: check (one worker): 3.997s wall, 1 worker, 14293 records, busy 3.993s (99.9%)
+con-leche: accepted 14292 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 14292 declarations (--verified)
+con-ron exit 0
