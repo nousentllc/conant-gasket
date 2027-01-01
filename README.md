@@ -173,6 +173,7 @@ They are listed because the same traps are easy to fall into again.
 | [33-power-law](33-power-law/README.md) | Uriel: Theorem 8.18 (the power of k), Lemma 8.19 and, under an assumption, Corollary 8.20; searches for large rises of v |
 | [34-by-hand-to-lean](34-by-hand-to-lean/README.md) | Claude, after a plan by Gemini: Proposition 5.4, Corollaries 5.5, 6.3, 6.4, 7.2, 8.6, Theorems 10.3 and 11.2, and Theorem 3.2 of the companion |
 | [35-power-law-second-proof](35-power-law-second-proof/README.md) | Claude: the local facts behind Theorem 8.18, proved another way |
+| [36-rise-obstruction](36-rise-obstruction/README.md) | R20–R21. Unclamped drift, abstract double jumps and the six-rise restriction. The blank-page unit-jump conjecture remains open. |
 | [18-companion](18-companion) | The companion paper, its LaTeX, figures and check programs |
 
 ## Open questions

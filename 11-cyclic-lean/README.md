@@ -33,6 +33,10 @@ To see the subtraction of two, take the distinct equal-length prefixes in the pe
 
 ## Proof map
 
+The following historical notes explain individual modules. Open assumptions in these notes refer to the module at that stage. Use the complete proof map below for the assembled result.
+
+[Align](Align.md) · [Canonical](Canonical.md) · [Control](Control.md) · [Drop](Drop.md) · [Dual](Dual.md) · [High](High.md) · [Lift](Lift.md) · [Project](Project.md) · [Pulses](Pulses.md) · [Seed](Seed.md) · [Synth](Synth.md) · [Two](Two.md)
+
 1. [Seed](Seed.lean) derives the visit rule on tensors with factors $a=(1,0,0)$, $v=(1,1,0)$ and $t=(0,0,1)$. [Synth](Synth.lean) spans every raw input by these tensors. [Dual](Dual.lean) reads out $a,v$ and [Kernel](Kernel.lean) proves exactly which sums are lost. [Project](Project.lean), [Canonical](Canonical.lean) and [Realize](Realize.lean) prove that projection commutes with the ordered sweep on every input.
 2. [Interval](Interval.lean) derives the single-interval formula from elementary visits. [Bands](Bands.lean) proves the two-zero reduction, excitation and the selector identity, including both endpoints.
 3. [Pulses](Pulses.lean) counts the two- and three-axis paths. [Align](Align.lean) actually places those visits in full sweeps across the cyclic boundary. An unused axis and three trailing zero sweeps return pure inputs to constants. [Control](Control.lean) connects every nonzero pair using stride two in odd dimension and strides two and three in even dimension.
