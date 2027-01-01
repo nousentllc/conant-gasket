@@ -1,0 +1,83 @@
+Export SHA256 b13112d90519d04cef25e8104f9c935a1b9dd973c68e4da5e1f5be7901dcc4d6
+64 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Blank.bernstein
+Blank.clear
+Blank.digit_sum
+Blank.ee_deg
+Blank.ee_map
+Blank.ee_one
+Blank.eqP
+Blank.eqR
+Blank.exS_C
+Blank.exS_X
+Blank.exS_apply
+Blank.expand_inj'
+Blank.h_series
+Blank.inc_inj
+Blank.inc_up
+Blank.independent
+Blank.independent_fin
+Blank.io_X
+Blank.iota_coeff
+Blank.iota_inj
+Blank.iota_up
+Blank.iota_x
+Blank.iota_x1
+Blank.iota_y
+Blank.iota_y1
+Blank.kernel_digit
+Blank.kernel_infinite
+Blank.nats
+Blank.no_const
+Blank.no_coprime
+Blank.no_relation
+Blank.no_series_relation
+Blank.not_automatic
+Blank.one_X
+Blank.one_Y
+Blank.ones
+Blank.page_P
+Blank.page_R
+Blank.phi_coe
+Blank.rows_in_span
+Blank.serR_ne
+Blank.ser_add
+Blank.ser_coeff
+Blank.ser_ext
+Blank.ser_iter
+Blank.ser_smul
+Blank.ser_sum
+Blank.span_digit
+Blank.split_ser
+Blank.split_series
+Blank.split_y
+Blank.ss_deg
+Blank.ss_map
+Blank.ss_one
+Blank.upK_eval
+Blank.v_series
+Blank.value
+Conant.Quad.Agree.levels
+Conant.Quad.Agree.step
+Conant.Quad.later
+Conant.Quad.next
+Conant.Quad.page_level
+Conant.Quad.page_step
+Conant.Quad.small
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+checked 28071 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.7s (index 0.1s), check 11.8s
+con-leche: stats: check (one worker): 11.878s wall, 1 worker, 28074 records, busy 11.863s (99.8%)
+con-leche: stats: peak RSS 0.18 GiB
+con-leche: accepted 28074 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 28074 declarations (--verified)
+con-ron exit 0

@@ -1,0 +1,24 @@
+Export SHA256 d1c13412dc33de1d053e3737b62e3496010fc44b5be8bf06dab777c8404f9dc9
+6 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Gasket.Query.balanced
+Gasket.Query.cor42b
+Gasket.Query.exactRank
+Gasket.Query.gram
+Gasket.Query.ones
+Gasket.Query.pair
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+checked 19373 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.3s (index 0.0s), check 6.9s
+con-leche: stats: check (one worker): 6.998s wall, 1 worker, 19376 records, busy 6.994s (99.9%)
+con-leche: accepted 19376 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 19376 declarations (--verified)
+con-ron exit 0

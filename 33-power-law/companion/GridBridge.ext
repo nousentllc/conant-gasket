@@ -1,0 +1,37 @@
+Export SHA256 a9547b6d92e38800f8fcfedfef9e47beb8a3b3bebef5a51cc70c73ccf8575753
+17 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Fold.Grid.advance
+Fold.Grid.backward
+Fold.Grid.clearPrefix
+Fold.Grid.copyAt
+Fold.Grid.edit
+Fold.Grid.forward
+Fold.Grid.initRest
+Fold.Grid.matchTree
+Fold.Grid.p0
+Fold.Grid.prodLast
+Fold.Grid.pushRest
+Fold.Grid.reads
+Fold.Grid.start
+Fold.Grid.theorem63
+Fold.Grid.w0
+Fold.Grid.waveLast
+Fold.Grid.waveZero
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+checked 1818 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: stats: phases: parse 0.0s (index 0.0s), check 0.3s
+con-leche: stats: check (one worker): 0.349s wall, 1 worker, 1822 records, busy 0.348s (99.8%)
+con-leche: accepted 1821 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: accepted 1821 declarations (--verified)
+con-ron exit 0

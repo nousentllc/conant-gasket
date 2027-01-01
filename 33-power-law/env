@@ -1,0 +1,4 @@
+: "${P:?Set P to the absolute path of the built plane project}"
+export LEAN_PATH=.:$P:$P/.lake/build/lib/lean
+for d in $P/.lake/packages/*/.lake/build/lib/lean; do export LEAN_PATH="$LEAN_PATH:$d"; done
+export PATH="$(lean --print-prefix)/bin:$PATH"

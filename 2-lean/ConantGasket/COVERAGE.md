@@ -61,12 +61,19 @@ that say otherwise.
 | Theorem 11.2, and the "same points" half of Theorem 11.1 | the white points agree up to Lebesgue measure 0. The rule for labels in a group is defined in the file: ordered products along a ray | `Conant.Twins.twins`, `twins_central`, `quaternion_dihedral` |
 | Companion, Theorem 3.2 | if no axis hears itself, no cell is ever silent. The wired rule is defined in the file; `WiringBridge.same_cut` says that for the ring it is the cut used for Theorem 11.5 | `WiringLock.wiring_lock` |
 
-Folder `33-power-law` (Uriel and Claude):
+Folder `33-power-law` (Uriel; rebuilt by Claude). `Share.region (K-1)` is the region for `2^K` colours.
 
 | Paper | Statement | Lean |
 |---|---|---|
-| Theorem 8.18 | the area for `2^n` colours is at most `3 n^-d` with `d = 7.5e-42`, for every `n >= 1` | `Printed.power818` |
-| Lemma 8.19, second half | the denominators of the coefficients of `tau` | `Local.rawTau` |
+| Theorem 8.18 | the area for `2^K` colours is at most `2 K^-d` with `d = 137/10^44`, for every `K >= 1` | `Sprint.explicit818`; by the stopping time of the printed proof: `Sprint.stopArea` |
+| Lemma 8.19 | the half-step rule, its uniqueness, the denominators | `Sprint.lemma819`, `Sprint.uniqueHalf`, `R18.rawTau` |
+| Corollary 8.20 | `C exp(-a sqrt K)`, if no step raises `v` by more than `J` | `Sprint.paper820`, hypothesis `Sprint.Jump J` |
+| After 8.20 | exponential decay, if no step raises `v` by more than 1 | `unitExponential` in `R18Rate.lean`, hypothesis `UnitJump` |
+
+Folder `35-power-law-second-proof` (Claude): the local facts again, by another route (`Local.localData`), and `3 K^-d` with `d = 7.5e-42` (`Printed.power818`).
+
+The companion gained `Gasket.Query.cor42b` (the real rank in Corollary 4.2(b), `14-query-geometry/RealRank.lean`) and `Fold.Grid.theorem63` (the step from the full
+set of bits to the two-word model, `18-observation/GridBridge.lean`), both by Uriel.
 
 ## Theorem 8.10: in Lean since 1 January 2027
 
@@ -100,7 +107,7 @@ rate that comes near the observed one.
 - Section 5 (facets, 260 types), apart from Proposition 5.4, Corollary 5.5 and the count of regions, Theorem 5.1,
   which others proved in Lean (Open Math Agents).
 - 6.5, 6.6 and 6.10; Theorem 6.7 apart from its binary recurrences (`21-unequal`).
-- Theorem 8.5 apart from the invariance, 8.8 (the other exact shares), 8.9, the first half of 8.19, 8.20 and 8.21.
+- Theorem 8.5 apart from the invariance, 8.8 (the other exact shares), 8.9 and 8.21. Corollary 8.20 only under its assumption.
 - Section 9 apart from the two statements in the old files.
 - Theorem 10.1, Lemma 10.2 and the count in Theorem 10.3.
 - The value of the area in Theorem 11.1 (six white cells are in `10-open-problems/lean`), and the two fractions of Theorem 11.3.

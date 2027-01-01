@@ -1,0 +1,384 @@
+Conant.Doubling.exists_half {α : ℕ → ℤ} (h1 : ¬2 ∣ α 1) (h23 : ∀ (j : ℕ), j = 2 ∨ j = 3 → 4 ∣ α j)
+  (h4 : ∀ (j : ℕ), 2 ^ (j.choose 2 - 2) ∣ α j) (t : ℕ) :
+  ∃ p, 2 ^ (t + 1) ∣ ∑ j ∈ Finset.range (p + 1), ↑(p.choose j) * α j - 2 ^ t
+Conant.Doubling.top_comb {b k : ℕ} (hb0 : 0 < b) (p : ℕ) (hpb : p < b ^ p) :
+  Conant.st (Conant.levels b (Conant.blank (ZMod (2 ^ k))) p) p 0 =
+    Conant.St.map (Int.castRingHom (ZMod (2 ^ k))) (Conant.Exc.comb (fun j => ↑(p.choose j)) (p + 1))
+Conant.Doubling.odd_level {k : ℕ} (hk : 1 ≤ k) {i : ℕ} (hi : i < k) (y : ZMod (2 ^ k)) (hy : (Conant.Exc.to2 hk) y = 1)
+  (Z : ℤ) (hZ : 2 ^ i * y = ↑Z) : ¬2 ^ (i + 1) ∣ Z
+Conant.Doubling.dvd_of_level {k i : ℕ} (hi : i ≤ k) (y : ZMod (2 ^ k)) (Z : ℤ) (hZ : 2 ^ i * y = ↑Z) : 2 ^ i ∣ Z
+Conant.Doubling.exists_strict {b k : ℕ} (hb : b % 4 = 2) (hk : 2 ≤ k) :
+  ∃ n x y,
+    x < b ^ n ∧
+      y < b ^ n ∧
+        Conant.Bubble b (Conant.levels b (Conant.blank (ZMod (2 ^ k))) n) x y ∧
+          Conant.NoBubbleInside b (Conant.levels b (Conant.blank (ZMod (2 ^ (k + 1)))) n) x y
+Conant.Doubling.mem_crossed.{u_1} {A : Type u_1} [CommRing A] {b : ℕ} (s : Conant.Pic A) (n : ℕ) (z : ℕ × ℕ) :
+  z ∈ Conant.crossedCells b s 0 0 n ↔ (z.1 < b ^ n ∧ z.2 < b ^ n) ∧ ¬Conant.Bubble b (Conant.levels b s n) z.1 z.2
+Conant.Doubling.crossed_succ.{u_1} {A : Type u_1} [CommRing A] {b : ℕ} (hb : 2 ≤ b) (s : Conant.Pic A) (n : ℕ) :
+  (Conant.crossedCells b s 0 0 (n + 1)).card ≤ (Conant.crossedCells b s 0 0 n).card * b ^ 2
+Conant.Doubling.share_mono.{u_1} {A : Type u_1} [CommRing A] {b : ℕ} (hb : 2 ≤ b) (s : Conant.Pic A) :
+  Monotone (Conant.whiteShare b s 0 0)
+Conant.Doubling.share_limit.{u_1} {A : Type u_1} [CommRing A] {b : ℕ} (hb : 2 ≤ b) (s : Conant.Pic A) :
+  ∃ l, Filter.Tendsto (Conant.whiteShare b s 0 0) Filter.atTop (nhds l)
+Conant.Doubling.share_gap {b k : ℕ} (hb : b % 4 = 2) (hk : 2 ≤ k) :
+  ∃ ε,
+    0 < ε ∧
+      ∃ N,
+        ∀ n ≥ N,
+          Conant.whiteShare b (Conant.blank (ZMod (2 ^ (k + 1)))) 0 0 n + ε ≤
+            Conant.whiteShare b (Conant.blank (ZMod (2 ^ k))) 0 0 n
+Conant.Doubling.area_strict {b k : ℕ} (hb : b % 4 = 2) (hk : 2 ≤ k) :
+  ∃ l l',
+    Filter.Tendsto (Conant.whiteShare b (Conant.blank (ZMod (2 ^ k))) 0 0) Filter.atTop (nhds l) ∧
+      Filter.Tendsto (Conant.whiteShare b (Conant.blank (ZMod (2 ^ (k + 1)))) 0 0) Filter.atTop (nhds l') ∧ l' < l
+Conant.Waiting.empty_iff.{u_1} {A : Type u_1} [CommRing A] {b : ℕ} (hb : 2 ≤ b) (s : Conant.Pic A) (p q N : ℕ) :
+  Conant.Waiting.Empty b s p q N ↔ Conant.Waiting.Still b s p q N
+Conant.Waiting.Still.child.{u_1} {A : Type u_1} [CommRing A] {b : ℕ} {s : Conant.Pic A} {p q N : ℕ}
+  (h : Conant.Waiting.Still b s p q (N + 1)) {e f : ℕ} (he : e < b) (hf : f < b) :
+  Conant.Waiting.Still b (Conant.step b s) (b * p + e) (b * q + f) N
+Conant.Waiting.Still.sums.{u_2} {b : ℕ} {K : Type u_2} [Field K] (hb : 2 ≤ b) (h0 : ↑b ≠ 0) (h1 : ↑b - 1 ≠ 0) (j : ℕ)
+  {s : Conant.Pic K} {p q : ℕ} :
+  Conant.Waiting.Still b s p q (j + 1) →
+    ∀ i ≤ j, Conant.S^[i] (s.P p) q = 0 ∧ ∀ e < b, Conant.S^[i] (Conant.T b s e p) q = 0
+Conant.Waiting.S_low.{u_1} {A : Type u_1} [CommRing A] (F : ℕ → A) (j k : ℕ) :
+  k ≤ j → Conant.S^[j] F k = if k = j then F 0 else 0
+Conant.Waiting.line_field.{u_2} {b : ℕ} {K : Type u_2} [Field K] (hb : 2 ≤ b) (h0 : ↑b ≠ 0) (h1 : ↑b - 1 ≠ 0)
+  (s : Conant.Pic K) (p q : ℕ) (htop : s.h p 0 ≠ 0) : ¬Conant.Waiting.Empty b s p q (q + 1)
+Conant.Waiting.line_within {b m ℓ : ℕ} (hb : 2 ≤ b) (hℓ : Nat.Prime ℓ) (hm : ℓ ∣ m) (hn : ¬ℓ ∣ b * (b - 1))
+  (s : Conant.Pic (ZMod m)) (p q : ℕ) (htop : (ZMod.castHom hm (ZMod ℓ)) (s.h p 0) ≠ 0) :
+  ∃ n ≤ q + 1,
+    ∃ x y,
+      Conant.Inside b n p q x y ∧
+        (x % b ^ n ≠ 0 ∧ (Conant.levels b s n).v x y ≠ 0 ∨ y % b ^ n ≠ 0 ∧ (Conant.levels b s n).h x y ≠ 0)
+Conant.Waiting.alt_step.{u_1} {A : Type u_1} [CommRing A] (m c n : ℕ) (hc : c < m) :
+  Conant.Waiting.alt A m (c + 1) (n + 1) = Conant.Waiting.alt A m (c + 1) n + Conant.Waiting.alt A m c n
+Conant.Waiting.alt_sum.{u_1} {A : Type u_1} [CommRing A] (m c : ℕ) :
+  c ≤ m → Conant.S^[c] (Conant.Waiting.alt A m 0) = Conant.Waiting.alt A m c
+Conant.Waiting.doodle_P.{u_1} {A : Type u_1} [CommRing A] (m p : ℕ) :
+  (Conant.Waiting.doodle A m).P p = Conant.Waiting.alt A m 0
+Conant.Waiting.Row.child.{u_1} {A : Type u_1} [CommRing A] {b j : ℕ} {v : Conant.St A}
+  (h : Conant.Waiting.Row (j + 1) v) (e f : ℕ) : Conant.Waiting.Row j (Conant.St.child b e f v)
+Conant.Waiting.doodle_row.{u_1} {A : Type u_1} [CommRing A] (m : ℕ) :
+  Conant.Waiting.Row (m + 1) (Conant.st (Conant.Waiting.doodle A m) 0 (m + 1))
+Conant.Waiting.row_still.{u_1} {A : Type u_1} [CommRing A] {b : ℕ} (hb : 2 ≤ b) (N : ℕ) (s : Conant.Pic A) (p q : ℕ) :
+  Conant.Waiting.Row N (Conant.st s p q) → Conant.Waiting.Still b s p q N
+Conant.Waiting.sharp.{u_2} {b : ℕ} (A : Type u_2) [CommRing A] (hb : 2 ≤ b) (q : ℕ) :
+  ∃ s, s.h 0 0 = 1 ∧ Conant.Waiting.Empty b s 0 q q
+Conant.Waiting.pair_spec (ds : List (ℕ × ℕ)) :
+  0 < (Conant.Waiting.pair ds).1 ∧
+    0 < (Conant.Waiting.pair ds).2 ∧
+      (Conant.Waiting.pair ds).1.Coprime (Conant.Waiting.pair ds).2 ∧
+        Conant.Waiting.fraction ds = ↑(Conant.Waiting.pair ds).1 / ↑(Conant.Waiting.pair ds).2
+Conant.Waiting.fraction_num (ds : List (ℕ × ℕ)) : (Conant.Waiting.fraction ds).num = ↑(Conant.Waiting.pair ds).1
+Conant.Waiting.pair_blank.{u_1} {A : Type u_1} [CommRing A] {b : ℕ} (h1 : ↑b = 1) (ds : List (ℕ × ℕ))
+  (hd : Conant.Digits b ds) :
+  (Conant.levels b (Conant.blank A) ds.length).P (Conant.goX b 0 ds) (Conant.goY b 0 ds) = ↑(Conant.Waiting.pair ds).1 ∧
+    (Conant.levels b (Conant.blank A) ds.length).R (Conant.goX b 0 ds) (Conant.goY b 0 ds) = ↑(Conant.Waiting.pair ds).2
+Conant.Waiting.continued_fraction {b m : ℕ} (hb : 2 ≤ b) (hm : m ∣ b - 1) (ds : List (ℕ × ℕ)) (hd : Conant.Digits b ds)
+  (e f : ℕ) (h0 : 0 < e) (he : e < b) (hf : f < b) :
+  (Conant.levels b (Conant.blank (ZMod m)) (ds.length + 1)).v (b * Conant.goX b 0 ds + e) (b * Conant.goY b 0 ds + f) =
+    ↑(Conant.Waiting.fraction ds).num
+Conant.Mirror.kid_tally (s : Conant.Pic (ZMod 2)) (p q : ℕ) {e f : ℕ} (he : e < 2) (hf : f < 2) :
+  Conant.tally (Conant.step 2 s) (2 * p + e) (2 * q + f) = Conant.Mirror.kid e f (Conant.tally s p q)
+Conant.Mirror.add_kid (e f : ℕ) (s t : Conant.Tally (ZMod 2)) :
+  Conant.Mirror.kid e f (Conant.Mirror.add s t) = Conant.Mirror.add (Conant.Mirror.kid e f s) (Conant.Mirror.kid e f t)
+Conant.Mirror.add_sig (dx dy : Bool) (s t : Conant.Tally (ZMod 2)) :
+  Conant.Mirror.sig dx dy (Conant.Mirror.add s t) =
+    Conant.Mirror.add (Conant.Mirror.sig dx dy s) (Conant.Mirror.sig dx dy t)
+Conant.Mirror.two_zero (x : ZMod 2) : x + x = 0
+Conant.Mirror.sig_kid (dx dy : Bool) {e f : ℕ} (he : e < 2) (hf : f < 2) (t : Conant.Tally (ZMod 2)) :
+  Conant.Mirror.sig dx dy (Conant.Mirror.kid e f t) =
+    Conant.Mirror.kid (Conant.Mirror.turn dx e) (Conant.Mirror.turn dy f) (Conant.Mirror.sig dx dy t)
+Conant.Mirror.cell_lt {d : Bool} {n i : ℕ} (h : i < 2 ^ n) : Conant.Mirror.cell d n i < 2 ^ n
+Conant.Mirror.cell_succ (d : Bool) {n i e : ℕ} (h : i < 2 ^ n) (he : e < 2) :
+  Conant.Mirror.cell d (n + 1) (2 * i + e) = 2 * Conant.Mirror.cell d n i + Conant.Mirror.turn d e
+Conant.Mirror.line_odd (d : Bool) {n i : ℕ} (h : i < 2 ^ n) :
+  Conant.Mirror.line d (n + 1) (2 * i + 1) = 2 * Conant.Mirror.cell d n i + 1
+Conant.Mirror.line_even (d : Bool) {n i : ℕ} (h : i < 2 ^ n) :
+  Conant.Mirror.line d (n + 1) (2 * i + 0) = 2 * Conant.Mirror.line d n i + 0
+Conant.Mirror.shape (n p i e : ℕ) : 2 ^ (n + 1) * p + (2 * i + e) = 2 * (2 ^ n * p + i) + e
+Conant.Mirror.turn_lt (d : Bool) {e : ℕ} (he : e < 2) : Conant.Mirror.turn d e < 2
+Conant.Mirror.newH_eq (s : Conant.Pic (ZMod 2)) (e p q : ℕ) :
+  Conant.T 2 s e p q = Conant.Mirror.newH e (Conant.tally s p q)
+Conant.Mirror.sig_P (dx dy : Bool) (t : Conant.Tally (ZMod 2)) : (Conant.Mirror.sig dx dy t).P = t.P
+Conant.Mirror.sig_H (dx dy : Bool) {e : ℕ} (he : e < 2) (t : Conant.Tally (ZMod 2)) :
+  Conant.Mirror.newH (Conant.Mirror.turn dx e) (Conant.Mirror.sig dx dy t) = Conant.Mirror.newH e t
+Conant.Mirror.tallies (dx dy : Bool) {s s' : Conant.Pic (ZMod 2)} {p q p' q' : ℕ}
+  (h : Conant.tally s' p' q' = Conant.Mirror.sig dx dy (Conant.tally s p q)) (n i : ℕ) :
+  i < 2 ^ n →
+    ∀ j < 2 ^ n,
+      Conant.tally (Conant.levels 2 s' n) (2 ^ n * p' + Conant.Mirror.cell dx n i)
+          (2 ^ n * q' + Conant.Mirror.cell dy n j) =
+        Conant.Mirror.sig dx dy (Conant.tally (Conant.levels 2 s n) (2 ^ n * p + i) (2 ^ n * q + j))
+Conant.Mirror.silent (t : Conant.Tally (ZMod 2)) :
+  t.P = 0 →
+    Conant.Mirror.newH 0 t = 0 →
+      (∀ e < 2, ∀ f < 2, (Conant.Mirror.kid e f t).P = 0 ∧ Conant.Mirror.newH 0 (Conant.Mirror.kid e f t) = 0) →
+        t = Conant.Tally.zero (ZMod 2)
+Conant.Mirror.add_zero_iff (s t : Conant.Tally (ZMod 2)) (h : Conant.Mirror.add s t = Conant.Tally.zero (ZMod 2)) :
+  s = t
+Conant.Mirror.same_iff (dx dy : Bool) (s s' : Conant.Pic (ZMod 2)) (p q p' q' : ℕ) :
+  Conant.Mirror.Same dx dy s s' p q p' q' ↔ Conant.tally s' p' q' = Conant.Mirror.sig dx dy (Conant.tally s p q)
+Conant.Trains.read (n x : ℕ) :
+  x < 2 ^ n →
+    ∀ y < 2 ^ n,
+      Conant.tally (Conant.Trains.page n) x y = Conant.Trains.tl n x y ∧
+        (Conant.Trains.page n).v x y = Conant.Trains.vl n x y ∧ (Conant.Trains.page n).h x y = Conant.Trains.hl n x y
+Conant.Trains.tl_kid (n x y : ℕ) {e f : ℕ} (he : e < 2) (hf : f < 2) :
+  Conant.Trains.tl (n + 1) (2 * x + e) (2 * y + f) = Conant.Mirror.kid e f (Conant.Trains.tl n x y)
+Conant.Trains.closedV (t : Conant.Tally (ZMod 2)) :
+  Conant.Trains.classV t → ∀ f < 2, Conant.Trains.classV (Conant.Mirror.kid 1 f t)
+Conant.Trains.closedR (t : Conant.Tally (ZMod 2)) :
+  Conant.Trains.classR t → ∀ e < 2, Conant.Trains.classR (Conant.Mirror.kid e 1 t)
+Conant.Trains.closedP (t : Conant.Tally (ZMod 2)) :
+  Conant.Trains.classP t → ∀ e < 2, Conant.Trains.classP (Conant.Mirror.kid e 1 t)
+Conant.Trains.sig_right (flip : Bool) {f : ℕ} (hf : f < 2) (t : Conant.Tally (ZMod 2)) :
+  Conant.Mirror.sig true flip (Conant.Mirror.kid 0 (Conant.Mirror.turn flip f) t) =
+    Conant.Mirror.kid 1 f (Conant.Mirror.sig true flip t)
+Conant.Trains.sig_down {e f : ℕ} (he : e < 2) (hf : f < 2) (t : Conant.Tally (ZMod 2)) :
+  Conant.Mirror.sig false true (Conant.Mirror.kid e (1 - f) t) = Conant.Mirror.kid e f (Conant.Mirror.sig false true t)
+Conant.Trains.newH_add (e : ℕ) (a b : Conant.Tally (ZMod 2)) :
+  Conant.Mirror.newH e (Conant.Mirror.add a b) = Conant.Mirror.newH e a + Conant.Mirror.newH e b
+Conant.Trains.opp (x y : ZMod 2) (h : x + y = 0) : x = y
+Conant.Trains.vtrain (flip : Bool) {n a r l : ℕ} (ha : 0 < a) (h0 : Conant.Trains.VTrain flip n a r l 0) (t : ℕ) :
+  Conant.Trains.VTrain flip n a r l t
+Conant.Trains.dH_kid (n α x : ℕ) (h : 0 < α) :
+  Conant.Trains.dH (n + 1) (2 * α) x = Conant.Mirror.kid (x % 2) 1 (Conant.Trains.dH n α (x / 2))
+Conant.Trains.dH_P (n a x : ℕ) :
+  (Conant.Trains.dH n a x).P = (Conant.Trains.tl n x (a - 1)).P + (Conant.Trains.tl n x a).P
+Conant.Trains.dH_H (n a x : ℕ) {e : ℕ} (he : e < 2) :
+  Conant.Mirror.newH e (Conant.Trains.dH n a x) =
+    Conant.Mirror.newH e (Conant.Trains.tl n x (a - 1)) + Conant.Mirror.newH e (Conant.Trains.tl n x a)
+Conant.Trains.htrain {n a r l : ℕ} (ha : 0 < a) (h0 : Conant.Trains.HTrain n a r l 0) (t : ℕ) :
+  Conant.Trains.HTrain n a r l t
+Conant.Trains.ptrain {n a r l : ℕ} (ha : 0 < a) (h0 : Conant.Trains.PTrain n a r l 0) (t : ℕ) :
+  Conant.Trains.PTrain n a r l t
+Conant.Trains.train1 (t : ℕ) : Conant.Trains.VTrain true 3 6 0 8 t
+Conant.Trains.train2 (t : ℕ) : Conant.Trains.VTrain false 5 8 16 16 t
+Conant.Trains.train3 (t : ℕ) : Conant.Trains.VTrain false 6 12 32 16 t
+Conant.Trains.train4 (t : ℕ) : Conant.Trains.HTrain 5 16 16 16 t
+Conant.Trains.train5 (t : ℕ) : Conant.Trains.PTrain 4 8 0 8 t
+Conant.Trains.trains (t : ℕ) :
+  (∀ (y : ℕ),
+      0 < y →
+        y < 8 * 2 ^ t →
+          (Conant.Trains.page (3 + t)).h (6 * 2 ^ t - 1) y =
+            (Conant.Trains.page (3 + t)).h (6 * 2 ^ t) (8 * 2 ^ t - y)) ∧
+    (∀ k ≤ t,
+        ∀ y < 8 * 2 ^ t,
+          (Conant.Trains.page (3 + t)).v (6 * 2 ^ t - 2 ^ k) y +
+              (Conant.Trains.page (3 + t)).v (6 * 2 ^ t + 2 ^ k) (8 * 2 ^ t - 1 - y) =
+            1) ∧
+      (∀ (y : ℕ),
+          16 * 2 ^ t < y →
+            y < 32 * 2 ^ t →
+              (Conant.Trains.page (5 + t)).h (8 * 2 ^ t - 1) y = (Conant.Trains.page (5 + t)).h (8 * 2 ^ t) y) ∧
+        (∀ k ≤ t,
+            ∀ (y : ℕ),
+              16 * 2 ^ t ≤ y →
+                y < 32 * 2 ^ t →
+                  (Conant.Trains.page (5 + t)).v (8 * 2 ^ t - 2 ^ k) y +
+                      (Conant.Trains.page (5 + t)).v (8 * 2 ^ t + 2 ^ k) y =
+                    1) ∧
+          (∀ (y : ℕ),
+              32 * 2 ^ t < y →
+                y < 48 * 2 ^ t →
+                  (Conant.Trains.page (6 + t)).h (12 * 2 ^ t - 1) y = (Conant.Trains.page (6 + t)).h (12 * 2 ^ t) y) ∧
+            (∀ k ≤ t,
+                ∀ (y : ℕ),
+                  32 * 2 ^ t ≤ y →
+                    y < 48 * 2 ^ t →
+                      (Conant.Trains.page (6 + t)).v (12 * 2 ^ t - 2 ^ k) y +
+                          (Conant.Trains.page (6 + t)).v (12 * 2 ^ t + 2 ^ k) y =
+                        1) ∧
+              (∀ (x : ℕ),
+                  16 * 2 ^ t < x →
+                    x < 32 * 2 ^ t →
+                      (Conant.Trains.page (5 + t)).v x (16 * 2 ^ t - 1) =
+                        (Conant.Trains.page (5 + t)).v x (16 * 2 ^ t)) ∧
+                (∀ k ≤ t,
+                    ∀ (x : ℕ),
+                      16 * 2 ^ t ≤ x →
+                        x < 32 * 2 ^ t →
+                          (Conant.Trains.page (5 + t)).h x (16 * 2 ^ t - 2 ^ k) +
+                              (Conant.Trains.page (5 + t)).h x (16 * 2 ^ t + 2 ^ k) =
+                            1) ∧
+                  (∀ (x : ℕ),
+                      0 < x →
+                        x < 8 * 2 ^ t →
+                          (Conant.Trains.page (4 + t)).v x (8 * 2 ^ t - 1) +
+                              (Conant.Trains.page (4 + t)).v x (8 * 2 ^ t) =
+                            1) ∧
+                    ∀ x < 8 * 2 ^ t,
+                      (Conant.Trains.page (4 + t)).h x (8 * 2 ^ t - 1) +
+                          (Conant.Trains.page (4 + t)).h x (8 * 2 ^ t + 1) =
+                        ↑(x % 2)
+Conant.Blanking.h_of_tally.{u_1} {A : Type u_1} [CommRing A] {D D' : Conant.Pic A} {p q : ℕ}
+  (h : Conant.tally D p q = Conant.tally D' p q) (h' : q = 0 ∨ Conant.tally D p (q - 1) = Conant.tally D' p (q - 1)) :
+  D.h p q = D'.h p q
+Conant.Blanking.v_of_tally.{u_1} {A : Type u_1} [CommRing A] {D D' : Conant.Pic A} {p q : ℕ}
+  (h : Conant.tally D p q = Conant.tally D' p q) (h' : p = 0 ∨ Conant.tally D (p - 1) q = Conant.tally D' (p - 1) q) :
+  D.v p q = D'.v p q
+Conant.Blanking.blanking.{u_1} {A : Type u_1} [CommRing A] {b : ℕ} (hb : 2 ≤ b) (h0 : ↑b = 0) (D₁ : Conant.Pic A)
+  (S : Set (ℕ × ℕ)) :
+  ∃ D,
+    (∀ (p q : ℕ), (p, q) ∈ S → Conant.Bubble b D p q) ∧
+      (∀ (p q : ℕ), Conant.Blanking.Away S p q → Conant.tally D p q = Conant.tally D₁ p q) ∧
+        (∀ (p q : ℕ), Conant.Blanking.Away S p q → q = 0 ∨ Conant.Blanking.Away S p (q - 1) → D.h p q = D₁.h p q) ∧
+          ∀ (p q : ℕ), Conant.Blanking.Away S p q → p = 0 ∨ Conant.Blanking.Away S (p - 1) q → D.v p q = D₁.v p q
+Conant.Blanking.blanking_frame.{u_1} {A : Type u_1} [CommRing A] {b : ℕ} (hb : 2 ≤ b) (h0 : ↑b = 0) (D₁ : Conant.Pic A)
+  (S : Set (ℕ × ℕ)) (hS : ∀ (p q : ℕ), (p, q) ∈ S → 2 ≤ p ∧ 2 ≤ q) :
+  ∃ D,
+    (∀ (p q : ℕ), (p, q) ∈ S → Conant.Bubble b D p q) ∧
+      (∀ (p q : ℕ), Conant.Blanking.Away S p q → Conant.tally D p q = Conant.tally D₁ p q) ∧
+        (∀ (p : ℕ), D.h p 0 = D₁.h p 0) ∧ ∀ (q : ℕ), D.v 0 q = D₁.v 0 q
+Conant.Blanking.strokes_R (p q : ℕ) (hp : 1 ≤ p) : Conant.Blanking.strokes.R p q = 0
+Conant.Blanking.strokes_P (p q : ℕ) (hq : 2 ≤ q) : Conant.Blanking.strokes.P p q = 0
+Conant.Blanking.strokes_YP (p q : ℕ) (hq : 2 ≤ q) : Conant.Y Conant.Blanking.strokes.P p q = 0
+Conant.Blanking.two_strokes (p q : ℕ) (hp : 1 ≤ p) (hq : 2 ≤ q) : Conant.Bubble 2 Conant.Blanking.strokes p q
+Conant.Twins.map_along.{u_1, u_2} {M : Type u_1} [Monoid M] {N : Type u_2} [Monoid N] (φ : M →* N) (f : ℕ → M) (n : ℕ) :
+  φ (Conant.Twins.along f n) = Conant.Twins.along (fun k => φ (f k)) n
+Conant.Twins.gstageV_map.{u_1, u_2} {M : Type u_1} [Monoid M] {N : Type u_2} [Monoid N] (φ : M →* N) (b : ℕ)
+  (s : Conant.Twins.GPic M) (x q : ℕ) :
+  Conant.Twins.gstageV b (Conant.Twins.GPic.map φ s) x q = φ (Conant.Twins.gstageV b s x q)
+Conant.Twins.gstep_map.{u_1, u_2} {M : Type u_1} [Monoid M] {N : Type u_2} [Monoid N] (φ : M →* N) (b : ℕ)
+  (s : Conant.Twins.GPic M) :
+  Conant.Twins.gstep b (Conant.Twins.GPic.map φ s) = Conant.Twins.GPic.map φ (Conant.Twins.gstep b s)
+Conant.Twins.glevels_succ.{u_1} {M : Type u_1} [Monoid M] (b : ℕ) (s : Conant.Twins.GPic M) (n : ℕ) :
+  Conant.Twins.glevels b s (n + 1) = Conant.Twins.gstep b (Conant.Twins.glevels b s n)
+Conant.Twins.glevels_add.{u_1} {M : Type u_1} [Monoid M] (b : ℕ) (s : Conant.Twins.GPic M) (n k : ℕ) :
+  Conant.Twins.glevels b s (n + k) = Conant.Twins.glevels b (Conant.Twins.glevels b s n) k
+Conant.Twins.glevels_map.{u_1, u_2} {M : Type u_1} [Monoid M] {N : Type u_2} [Monoid N] (φ : M →* N) (b : ℕ)
+  (s : Conant.Twins.GPic M) (n : ℕ) :
+  Conant.Twins.glevels b (Conant.Twins.GPic.map φ s) n = Conant.Twins.GPic.map φ (Conant.Twins.glevels b s n)
+Conant.Twins.colour_along.{u_1, u_2} {M : Type u_1} [Monoid M] {A : Type u_2} [CommRing A] (φ : M →* Multiplicative A)
+  (f : ℕ → M) (n : ℕ) :
+  Multiplicative.toAdd (φ (Conant.Twins.along f n)) = ∑ k ∈ Finset.range n, Multiplicative.toAdd (φ (f k))
+Conant.Twins.colour_step.{u_1, u_2} {M : Type u_1} [Monoid M] {A : Type u_2} [CommRing A] (φ : M →* Multiplicative A)
+  (b : ℕ) (s : Conant.Twins.GPic M) :
+  Conant.Twins.GPic.colour φ (Conant.Twins.gstep b s) = Conant.step b (Conant.Twins.GPic.colour φ s)
+Conant.Twins.colour_levels.{u_1, u_2} {M : Type u_1} [Monoid M] {A : Type u_2} [CommRing A] (φ : M →* Multiplicative A)
+  (b : ℕ) (s : Conant.Twins.GPic M) (n : ℕ) :
+  Conant.Twins.GPic.colour φ (Conant.Twins.glevels b s n) = Conant.levels b (Conant.Twins.GPic.colour φ s) n
+Conant.Twins.words_map.{u_1} {G : Type u_1} [Monoid G] (h v : G) :
+  Conant.Twins.GPic.map (Conant.Twins.value h v) Conant.Twins.words = Conant.Twins.gblank h v
+Conant.Twins.glevels_words.{u_1} {G : Type u_1} [Monoid G] (h v : G) (b m : ℕ) :
+  Conant.Twins.glevels b (Conant.Twins.gblank h v) m =
+    Conant.Twins.GPic.map (Conant.Twins.value h v) (Conant.Twins.glevels b Conant.Twins.words m)
+Conant.Twins.universal_pair : ∃ ds, Conant.Universal 2 (ZMod 4 × ZMod 4) ds
+Conant.Twins.white_iff.{u_1, u_2} {G : Type u_1} {G' : Type u_2} [Monoid G] [Monoid G'] {h v : G} {h' v' : G'}
+  (ha : Conant.Twins.Agree h v h' v') {n p q : ℕ}
+  (hB : Conant.Bubble 2 (Conant.levels 2 (Conant.Twins.GPic.colour Conant.Twins.count Conant.Twins.words) n) p q)
+  {k x y : ℕ} (hin : Conant.Inside 2 k p q x y) :
+  Conant.Twins.White 2 (Conant.Twins.glevels 2 (Conant.Twins.gblank h v) (n + k)) x y ↔
+    Conant.Twins.White 2 (Conant.Twins.glevels 2 (Conant.Twins.gblank h' v') (n + k)) x y
+Conant.Twins.side {t x : ℕ} {a : ℝ} : a ∈ Set.Ico (↑x / 2 ^ t) ((↑x + 1) / 2 ^ t) ↔ 0 ≤ a ∧ ⌊a * 2 ^ t⌋₊ = x
+Conant.Twins.mem_square {t x y : ℕ} {z : ℝ × ℝ} :
+  z ∈ Conant.Twins.square t x y ↔ (0 ≤ z.1 ∧ ⌊z.1 * 2 ^ t⌋₊ = x) ∧ 0 ≤ z.2 ∧ ⌊z.2 * 2 ^ t⌋₊ = y
+Conant.Twins.coarse (a : ℝ) (t s : ℕ) : ⌊a * 2 ^ (t + s)⌋₊ / 2 ^ s = ⌊a * 2 ^ t⌋₊
+Conant.Twins.area_square (t x y : ℕ) : MeasureTheory.volume (Conant.Twins.square t x y) = ENNReal.ofReal (1 / 4 ^ t)
+Conant.Twins.white_page.{u_1} {G : Type u_1} [Monoid G] {h v : G} {z : ℝ × ℝ} (hz : z ∈ Conant.Twins.white h v) :
+  0 ≤ z.1 ∧ z.1 < 1 ∧ 0 ≤ z.2 ∧ z.2 < 1
+Conant.Twins.White.inside.{u_1} {M : Type u_1} [Monoid M] {b n p q x y : ℕ} {s : Conant.Twins.GPic M}
+  (h : Conant.Twins.White b s p q) (hin : Conant.Inside b n p q x y) :
+  Conant.Twins.White b (Conant.Twins.glevels b s n) x y
+Conant.Twins.good_point.{u_1, u_2} {G : Type u_1} {G' : Type u_2} [Monoid G] [Monoid G'] {h v : G} {h' v' : G'}
+  (ha : Conant.Twins.Agree h v h' v') {n p q : ℕ}
+  (hB : Conant.Bubble 2 (Conant.levels 2 (Conant.Twins.GPic.colour Conant.Twins.count Conant.Twins.words) n) p q)
+  {z : ℝ × ℝ} (hz : z ∈ Conant.Twins.square n p q) (hw : z ∈ Conant.Twins.white h v) : z ∈ Conant.Twins.white h' v'
+Conant.Twins.twins.{u_1, u_2} {G : Type u_1} {G' : Type u_2} [Monoid G] [Monoid G'] {h v : G} {h' v' : G'}
+  (ha : Conant.Twins.Agree h v h' v') :
+  MeasureTheory.volume (symmDiff (Conant.Twins.white h v) (Conant.Twins.white h' v')) = 0
+Conant.Twins.sort_snoc (w : Conant.Twins.Word) (c : Bool) :
+  Conant.Twins.sort (w * FreeMonoid.of c) =
+    if c = true then ((Conant.Twins.sort w).1, (Conant.Twins.sort w).2.1 + 1, (Conant.Twins.sort w).2.2)
+    else ((Conant.Twins.sort w).1 + 1, (Conant.Twins.sort w).2.1, (Conant.Twins.sort w).2.2 + (Conant.Twins.sort w).2.1)
+Conant.Twins.word_induction {P : Conant.Twins.Word → Prop} (h1 : P 1)
+  (h2 : ∀ (w : Conant.Twins.Word) (c : Bool), P w → P (w * FreeMonoid.of c)) (w : Conant.Twins.Word) : P w
+Conant.Twins.count_sort (w : Conant.Twins.Word) :
+  Conant.Twins.count w = Multiplicative.ofAdd (↑(Conant.Twins.sort w).1, ↑(Conant.Twins.sort w).2.1)
+Conant.Twins.value_sort.{u_1} {G : Type u_1} [Group G] (h v : G) (hc : ⁅h, v⁆ ∈ Subgroup.center G) (h2 : ⁅h, v⁆ ^ 2 = 1)
+  (w : Conant.Twins.Word) :
+  (Conant.Twins.value h v) w =
+    h ^ (Conant.Twins.sort w).1 * v ^ (Conant.Twins.sort w).2.1 * ⁅h, v⁆ ^ (Conant.Twins.sort w).2.2
+Conant.Twins.Nice.value_iff.{u_1} {G : Type u_1} [Group G] {h v : G} (n : Conant.Twins.Nice h v) (w : Conant.Twins.Word)
+  (hw : Conant.Twins.count w = 1) : (Conant.Twins.value h v) w = 1 ↔ 2 ∣ (Conant.Twins.sort w).2.2
+Conant.Twins.twins_central.{u_1, u_2} {G : Type u_1} {G' : Type u_2} [Group G] [Group G'] {h v : G} {h' v' : G'}
+  (n : Conant.Twins.Nice h v) (n' : Conant.Twins.Nice h' v') :
+  MeasureTheory.volume (symmDiff (Conant.Twins.white h v) (Conant.Twins.white h' v')) = 0
+Conant.Twins.nice_quaternion : Conant.Twins.Nice (QuaternionGroup.a 1) (QuaternionGroup.xa 0)
+Conant.Twins.nice_dihedral : Conant.Twins.Nice (DihedralGroup.sr 0) (DihedralGroup.r 1)
+Conant.Twins.nice_dihedral' : Conant.Twins.Nice (DihedralGroup.r 1) (DihedralGroup.sr 0)
+Conant.Twins.quaternion_dihedral :
+  MeasureTheory.volume
+      (symmDiff (Conant.Twins.white (QuaternionGroup.a 1) (QuaternionGroup.xa 0))
+        (Conant.Twins.white (DihedralGroup.sr 0) (DihedralGroup.r 1))) =
+    0
+WiringLock.paired_half {D : ℕ} (j : Fin D) (f : WiringLock.Pos D → ZMod 2) :
+  WiringLock.Paired j fun q => f (WiringLock.half j q)
+WiringLock.paired_half_ne {D : ℕ} {i j : Fin D} (ne : j ≠ i) {f : WiringLock.Pos D → ZMod 2}
+  (h : WiringLock.Paired i f) : WiringLock.Paired i fun q => f (WiringLock.half j q)
+WiringLock.paired_X {D : ℕ} {i j : Fin D} (ne : j ≠ i) {f : WiringLock.Pos D → ZMod 2} (h : WiringLock.Paired i f) :
+  WiringLock.Paired i (WiringLock.X j f)
+WiringLock.even_cast {n : ℕ} (h : ¬Odd n) : ↑n = 0
+WiringLock.cut_self {D : ℕ} (g : Fin D → Fin D → ℕ) (i l : Fin D) (b : WiringLock.Board D (ZMod 2)) (h : ¬Odd (g i l)) :
+  WiringLock.Paired i (WiringLock.cut g i b l)
+WiringLock.cut_other {D : ℕ} (g : Fin D → Fin D → ℕ) {i j : Fin D} (ne : j ≠ i) (l : Fin D)
+  (b : WiringLock.Board D (ZMod 2)) (hl : WiringLock.Paired i (b l)) (h : Odd (g j l) → WiringLock.Paired i (b j)) :
+  WiringLock.Paired i (WiringLock.cut g j b l)
+WiringLock.X_paired {D : ℕ} (j : Fin D) (f : WiringLock.Pos D → ZMod 2) (h : WiringLock.Paired j f)
+  (q : WiringLock.Pos D) : WiringLock.X j f q = ↑(q j % 2) * f q
+WiringLock.symm_axis {D : ℕ} (hD : 0 < D) (o : Equiv.Perm (Fin D)) (t : ℕ) :
+  ↑((Equiv.symm o) (WiringLock.axis hD o t)) = t % D
+WiringLock.after_axis {D : ℕ} (hD : 0 < D) (o : Equiv.Perm (Fin D)) (m t : ℕ) (ht : t < D) :
+  WiringLock.after o (WiringLock.axis hD o m) (WiringLock.axis hD o (m + t)) = t
+WiringLock.axis_again {D : ℕ} (hD : 0 < D) (o : Equiv.Perm (Fin D)) (m : ℕ) :
+  WiringLock.axis hD o (m + D) = WiringLock.axis hD o m
+WiringLock.axis_ne {D : ℕ} (hD : 0 < D) (o : Equiv.Perm (Fin D)) (m t : ℕ) (h0 : 0 < t) (ht : t < D) :
+  WiringLock.axis hD o (m + t) ≠ WiringLock.axis hD o m
+WiringLock.axis_onto {D : ℕ} (hD : 0 < D) (o : Equiv.Perm (Fin D)) (m : ℕ) (l : Fin D) :
+  ∃ t < D, WiringLock.axis hD o (m + t) = l
+WiringLock.chain_of_spoiled {D : ℕ} (hD : 0 < D) (o : Equiv.Perm (Fin D)) (g : Fin D → Fin D → ℕ)
+  (b : WiringLock.Board D (ZMod 2)) (m t : ℕ) (ht : t < D) (l : Fin D) :
+  ¬WiringLock.Paired (WiringLock.axis hD o m) (WiringLock.boards hD g o b (m + t + 1) l) →
+    ∃ as,
+      List.IsChain (fun a c => Odd (g a c)) (WiringLock.axis hD o m :: (as ++ [l])) ∧
+        List.Pairwise
+            (fun a c => WiringLock.after o (WiringLock.axis hD o m) a < WiringLock.after o (WiringLock.axis hD o m) c)
+            as ∧
+          ∀ a ∈ as, a ≠ WiringLock.axis hD o m ∧ WiringLock.after o (WiringLock.axis hD o m) a ≤ t
+WiringLock.paired_again {D : ℕ} (hD : 0 < D) (o : Equiv.Perm (Fin D)) (g : Fin D → Fin D → ℕ)
+  (b : WiringLock.Board D (ZMod 2)) (m : ℕ) (h : ¬WiringLock.Hears g o (WiringLock.axis hD o m)) :
+  WiringLock.Paired (WiringLock.axis hD o m) (WiringLock.boards hD g o b (m + D) (WiringLock.axis hD o m))
+WiringLock.go_snoc {D : ℕ} (hD : 0 < D) (o : Equiv.Perm (Fin D)) (w : List Bool) (e : Bool) (t : ℕ)
+  (q : WiringLock.Pos D) :
+  WiringLock.go hD o t (w ++ [e]) q =
+    WiringLock.child (WiringLock.axis hD o (t + w.length)) e (WiringLock.go hD o t w q)
+WiringLock.go_zero {D : ℕ} (hD : 0 < D) (o : Equiv.Perm (Fin D)) (j : Fin D) (w : List Bool)
+  (h : ∀ t < w.length, WiringLock.axis hD o t ≠ j) : WiringLock.go hD o 0 w 0 j = 0
+WiringLock.half_child {D : ℕ} (j : Fin D) (e : Bool) (q : WiringLock.Pos D) :
+  WiringLock.half j (WiringLock.child j e q) = q
+WiringLock.local_step {D : ℕ} (hD : 0 < D) (o : Equiv.Perm (Fin D)) (g : Fin D → Fin D → ℕ)
+  (hg : ∀ (j : Fin D), ¬WiringLock.Hears g o j) (b : WiringLock.Board D (ZMod 2)) (w : List Bool) (e : Bool) :
+  ∃ c,
+    ∀ (l : Fin D),
+      WiringLock.boards hD g o b (w ++ [e]).length l (WiringLock.go hD o 0 (w ++ [e]) 0) =
+        WiringLock.boards hD g o b w.length l (WiringLock.go hD o 0 w 0) +
+          ↑(g (WiringLock.axis hD o w.length) l) *
+            (c * WiringLock.boards hD g o b w.length (WiringLock.axis hD o w.length) (WiringLock.go hD o 0 w 0))
+WiringLock.alive {D : ℕ} (hD : 0 < D) (o : Equiv.Perm (Fin D)) (g : Fin D → Fin D → ℕ)
+  (hg : ∀ (j : Fin D), ¬WiringLock.Hears g o j) (b : WiringLock.Board D (ZMod 2)) (h0 : ∃ l, b l 0 ≠ 0)
+  (w : List Bool) : ∃ l, WiringLock.boards hD g o b w.length l (WiringLock.go hD o 0 w 0) ≠ 0
+WiringLock.boards_map.{u_1, u_2} {D : ℕ} {A : Type u_1} [CommRing A] {B : Type u_2} [CommRing B] (φ : A →+* B)
+  (hD : 0 < D) (g : Fin D → Fin D → ℕ) (o : Equiv.Perm (Fin D)) (b : WiringLock.Board D A) (t : ℕ) :
+  WiringLock.boards hD g o (fun l q => φ (b l q)) t = fun l q => φ (WiringLock.boards hD g o b t l q)
+WiringLock.wiring_lock {D : ℕ} (hD : 0 < D) (g : Fin D → Fin D → ℕ) (o : Equiv.Perm (Fin D))
+  (hg : ∀ (j : Fin D), ¬WiringLock.Hears g o j) {m : ℕ} (hm : Even m) (b : WiringLock.Board D (ZMod m))
+  (hb : ∀ (l : Fin D), b l 0 = 1) (w : List Bool) : ¬WiringLock.Silent hD g o b w
+WiringBridge.put_update {n : ℕ} (q : Gasket.Machine.Orders n) (j : Fin n) (a : ℕ) :
+  Gasket.Machine.putAt q j a = Function.update q j a
+WiringBridge.sum_X (f : ℕ → ℕ) (k : ℕ) : Gasket.Sheet.X f k = ∑ t ∈ Finset.range k, f t
+WiringBridge.same_cut.{u_1} {n : ℕ} {A : Type u_1} [CommRing A] (j : Fin n) (e : Bool) (s : Gasket.Grid.Cell n)
+  (l : Fin n) (q : WiringLock.Pos n) :
+  ↑((Gasket.Grid.visit j e s).1 l q) = WiringLock.cut (WiringBridge.ring n) j (fun l q => ↑(s.1 l q)) l q

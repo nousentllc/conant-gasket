@@ -1,0 +1,162 @@
+Blank.ee_map.{u_2, u_3} {b : ℕ} {R : Type u_2} {S : Type u_3} [CommRing R] [CommRing S] (f : R →+* S) :
+  Polynomial.map f (Blank.ee R b) = Blank.ee S b
+Blank.ss_map.{u_2, u_3} {b : ℕ} {R : Type u_2} {S : Type u_3} [CommRing R] [CommRing S] (f : R →+* S) :
+  Polynomial.map f (Blank.ss R b) = Blank.ss S b
+Blank.no_const.{u_1} {F : Type u_1} [Field F] {b : ℕ} (hb : 2 ≤ b) (g h : Polynomial F)
+  (e : Blank.ss F b * (Polynomial.expand F b) g = Blank.ee F b * (Polynomial.expand F b) h) : h = 0
+Blank.expand_inj'.{u_1} {F : Type u_1} [Field F] {b : ℕ} (hb0 : 0 < b) :
+  Function.Injective ⇑((algebraMap (Polynomial F) (Blank.K F)).comp (Polynomial.expand F b).toRingHom)
+Blank.phi_coe.{u_1} {F : Type u_1} [Field F] {b : ℕ} (hb0 : 0 < b) (p : Polynomial F) :
+  (Blank.phi hb0) ((algebraMap (Polynomial F) (Blank.K F)) p) =
+    (algebraMap (Polynomial F) (Blank.K F)) ((Polynomial.expand F b) p)
+Blank.upK_eval.{u_1} {F : Type u_1} [Field F] {b : ℕ} (hb0 : 0 < b) (A : Polynomial (Blank.K F)) :
+  Polynomial.eval 1 ((Blank.upK hb0) A) = (Blank.phi hb0) (Polynomial.eval 1 A)
+Blank.value.{u_1} {F : Type u_1} [Field F] {b : ℕ} (hb : 2 ≤ b) (hb0 : 0 < b) (u v : Blank.K F)
+  (h : Blank.sx F b * (Blank.phi hb0) u = Blank.ex F b * (Blank.phi hb0) v) : v = 0
+Blank.ss_one.{u_2} {b : ℕ} (R : Type u_2) [CommRing R] : Polynomial.eval 1 (Blank.ss R b) = 0
+Blank.ee_one.{u_2} {b : ℕ} (R : Type u_2) [CommRing R] : Polynomial.eval 1 (Blank.ee R b) = ↑b - 1
+Blank.ss_deg.{u_2} {b : ℕ} {R : Type u_2} [CommRing R] : (Blank.ss R b).natDegree ≤ b
+Blank.ee_deg.{u_2} {b : ℕ} {R : Type u_2} [CommRing R] : (Blank.ee R b).natDegree ≤ b
+Blank.no_coprime.{u_1} {F : Type u_1} [Field F] {b : ℕ} (hb : 2 ≤ b) (hb0 : 0 < b) (h0 : ↑b ≠ 0) (h1 : ↑b ≠ 1)
+  {A B : Polynomial (Blank.K F)} (hc : IsCoprime A B) (hA : A ≠ 0) (hB : B ≠ 0)
+  (e :
+    (Polynomial.C (Blank.sx F b) * (Blank.upK hb0) A - Polynomial.C (Blank.ex F b) * (Blank.upK hb0) B) *
+        (Blank.ss (Blank.K F) b * B + Blank.ee (Blank.K F) b * A) =
+      Polynomial.C (Blank.sx F b) * Blank.ss (Blank.K F) b * (Blank.upK hb0) B * A) :
+  False
+Blank.inc_inj.{u_1} {F : Type u_1} [Field F] : Function.Injective ⇑(Blank.inc F)
+Blank.inc_up.{u_1} {F : Type u_1} [Field F] {b : ℕ} (hb0 : 0 < b) (A : Polynomial (Polynomial F)) :
+  (Blank.inc F) ((Blank.up b) A) = (Blank.upK hb0) ((Blank.inc F) A)
+Blank.no_relation.{u_1} {F : Type u_1} [Field F] {b : ℕ} (hb : 2 ≤ b) (h0 : ↑b ≠ 0) (h1 : ↑b ≠ 1)
+  (A B : Polynomial (Polynomial F))
+  (e :
+    (Polynomial.C (Blank.ss F b) * (Blank.up b) A - Polynomial.C (Blank.ee F b) * (Blank.up b) B) *
+        (Blank.ss (Polynomial F) b * B + Blank.ee (Polynomial F) b * A) =
+      Polynomial.C (Blank.ss F b) * Blank.ss (Polynomial F) b * (Blank.up b) B * A) :
+  A = 0 ∧ B = 0
+Conant.Quad.Agree.step.{u_1} {A : Type u_1} [CommRing A] {b : ℕ} {s s' : Conant.Pic A} {N : ℕ}
+  (h : Conant.Quad.Agree s s' N) : Conant.Quad.Agree (Conant.step b s) (Conant.step b s') (b * N)
+Conant.Quad.Agree.levels.{u_1} {A : Type u_1} [CommRing A] {b : ℕ} {s s' : Conant.Pic A} (h : Conant.Quad.Agree s s' 1)
+  (n : ℕ) : Conant.Quad.Agree (Conant.levels b s n) (Conant.levels b s' n) (b ^ n)
+Conant.Quad.next.{u_1} {A : Type u_1} [CommRing A] (b n : ℕ) :
+  Conant.Quad.Agree (Conant.levels b (Conant.blank A) (n + 1)) (Conant.levels b (Conant.blank A) n) (b ^ n)
+Conant.Quad.later.{u_1} {A : Type u_1} [CommRing A] {b : ℕ} (hb : 0 < b) (n k : ℕ) :
+  Conant.Quad.Agree (Conant.levels b (Conant.blank A) (n + k)) (Conant.levels b (Conant.blank A) n) (b ^ n)
+Conant.Quad.small {b : ℕ} (hb : 2 ≤ b) (x y : ℕ) : x < b ^ (x + y) ∧ y < b ^ (x + y)
+Conant.Quad.page_level.{u_1} {A : Type u_1} [CommRing A] {b : ℕ} (hb : 2 ≤ b) (n : ℕ) :
+  Conant.Quad.Agree (Conant.Quad.page b A) (Conant.levels b (Conant.blank A) n) (b ^ n)
+Conant.Quad.page_step.{u_1} {A : Type u_1} [CommRing A] {b : ℕ} (hb : 2 ≤ b) :
+  Conant.step b (Conant.Quad.page b A) = Conant.Quad.page b A
+Blank.ser_coeff.{u_1} {F : Type u_1} [Field F] (f : ℕ → ℕ → F) (p q : ℕ) :
+  (PowerSeries.coeff p) ((PowerSeries.coeff q) (Blank.ser f)) = f p q
+Blank.ser_ext.{u_1} {F : Type u_1} [Field F] {u v : PowerSeries (PowerSeries F)}
+  (h : ∀ (p q : ℕ), (PowerSeries.coeff p) ((PowerSeries.coeff q) u) = (PowerSeries.coeff p) ((PowerSeries.coeff q) v)) :
+  u = v
+Blank.ser_add.{u_1} {F : Type u_1} [Field F] (f g : ℕ → ℕ → F) :
+  (Blank.ser fun p q => f p q + g p q) = Blank.ser f + Blank.ser g
+Blank.ser_smul.{u_1} {F : Type u_1} [Field F] (c : F) (f : ℕ → ℕ → F) :
+  (Blank.ser fun p q => c * f p q) = PowerSeries.C (PowerSeries.C c) * Blank.ser f
+Blank.exS_apply.{u_2} {b : ℕ} {R : Type u_2} [CommRing R] (hb : b ≠ 0) (f : PowerSeries R) :
+  (Blank.exS R hb) f = (PowerSeries.expand b hb) f
+Blank.exS_X.{u_2} {b : ℕ} (R : Type u_2) [CommRing R] (hb : b ≠ 0) : (Blank.exS R hb) PowerSeries.X = PowerSeries.X ^ b
+Blank.exS_C.{u_2} {b : ℕ} {R : Type u_2} [CommRing R] (hb : b ≠ 0) (r : R) :
+  (Blank.exS R hb) (PowerSeries.C r) = PowerSeries.C r
+Blank.split_series.{u_2} {b : ℕ} {R : Type u_2} [CommRing R] (hb : b ≠ 0) (c k : ℕ → R) :
+  (PowerSeries.mk fun n => c (n % b) * k (n / b)) =
+    (∑ e ∈ Finset.range b, PowerSeries.C (c e) * PowerSeries.X ^ e) * (Blank.exS R hb) (PowerSeries.mk k)
+Blank.split_ser.{u_1} {F : Type u_1} [Field F] {b : ℕ} (hb : b ≠ 0) (c d : ℕ → F) (k : ℕ → ℕ → F) :
+  (Blank.ser fun x y => c (x % b) * d (y % b) * k (x / b) (y / b)) =
+    (PowerSeries.C (∑ e ∈ Finset.range b, PowerSeries.C (c e) * PowerSeries.X ^ e) *
+        ∑ f ∈ Finset.range b, PowerSeries.C (PowerSeries.C (d f)) * PowerSeries.X ^ f) *
+      (Blank.upS F hb) (Blank.ser k)
+Blank.one_X.{u_1} {F : Type u_1} [Field F] (k : ℕ → ℕ → F) :
+  PowerSeries.C (1 - PowerSeries.X) * Blank.ser (Conant.X k) = PowerSeries.C PowerSeries.X * Blank.ser k
+Blank.one_Y.{u_1} {F : Type u_1} [Field F] (k : ℕ → ℕ → F) :
+  (1 - PowerSeries.X) * Blank.ser (Conant.Y k) = PowerSeries.X * Blank.ser k
+Blank.h_series.{u_1} {F : Type u_1} [Field F] (s : Conant.Pic F) : Blank.ser s.h = (1 - PowerSeries.X) * Blank.ser s.P
+Blank.v_series.{u_1} {F : Type u_1} [Field F] (s : Conant.Pic F) :
+  Blank.ser s.v = PowerSeries.C (1 - PowerSeries.X) * Blank.ser s.R
+Blank.split_y.{u_1} {F : Type u_1} [Field F] {b : ℕ} (hb : b ≠ 0) (d : ℕ → F) (k : ℕ → ℕ → F) :
+  (Blank.ser fun x y => d (y % b) * k x (y / b)) =
+    (∑ f ∈ Finset.range b, PowerSeries.C (PowerSeries.C (d f)) * PowerSeries.X ^ f) *
+      (Blank.exS (PowerSeries F) hb) (Blank.ser k)
+Blank.digit_sum.{u_2} (R : Type u_2) [CommRing R] (b : ℕ) :
+  (↑b - 1) * Blank.sg R b * PowerSeries.X ^ b + (∑ e ∈ Finset.range b, ↑e * PowerSeries.X ^ e) * Blank.sS R b =
+    Blank.sg R b * Blank.eS R b
+Blank.page_R.{u_1} (F : Type u_1) [Field F] {b : ℕ} (hb : 2 ≤ b) (x y : ℕ) :
+  (Conant.Quad.page b F).R x y = Conant.T b (Conant.Quad.page b F) (x % b) (x / b) (y / b)
+Blank.page_P.{u_1} (F : Type u_1) [Field F] {b : ℕ} (hb : 2 ≤ b) (x y : ℕ) :
+  (Conant.Quad.page b F).P x y =
+    (Conant.Quad.page b F).P (x / b) (y / b) +
+        (↑b - 1) * Conant.Y (Conant.T b (Conant.Quad.page b F) (x % b)) (x / b) (y / b) +
+      ↑(y % b) * Conant.T b (Conant.Quad.page b F) (x % b) (x / b) (y / b)
+Blank.ones.{u_2} (R : Type u_2) [CommRing R] (b : ℕ) :
+  ∑ e ∈ Finset.range b, PowerSeries.C 1 * PowerSeries.X ^ e = Blank.sg R b
+Blank.nats.{u_2} (R : Type u_2) [CommRing R] (b : ℕ) :
+  ∑ e ∈ Finset.range b, PowerSeries.C ↑e * PowerSeries.X ^ e = ∑ e ∈ Finset.range b, ↑e * PowerSeries.X ^ e
+Blank.eqR.{u_1} (F : Type u_1) [Field F] {b : ℕ} (hb : 2 ≤ b) (h0 : b ≠ 0) :
+  PowerSeries.C (Blank.sS F b) * Blank.serR F b =
+    PowerSeries.C (Blank.sg F b) * Blank.sg (PowerSeries F) b *
+      (PowerSeries.C (Blank.sS F b) * (Blank.upS F h0) (Blank.serR F b) +
+        PowerSeries.C (Blank.eS F b) * (Blank.upS F h0) (Blank.serP F b))
+Blank.eqP.{u_1} (F : Type u_1) [Field F] {b : ℕ} (hb : 2 ≤ b) (h0 : b ≠ 0) :
+  Blank.sS (PowerSeries F) b * Blank.serP F b =
+    Blank.sS (PowerSeries F) b *
+        (PowerSeries.C (Blank.sg F b) * Blank.sg (PowerSeries F) b * (Blank.upS F h0) (Blank.serP F b)) +
+      Blank.eS (PowerSeries F) b * Blank.serR F b
+Blank.serR_ne.{u_1} (F : Type u_1) [Field F] {b : ℕ} : Blank.serR F b ≠ 0
+Blank.iota_coeff.{u_1} {F : Type u_1} [Field F] (A : Polynomial (Polynomial F)) (p q : ℕ) :
+  (PowerSeries.coeff p) ((PowerSeries.coeff q) ((Blank.iota F) A)) = (A.coeff q).coeff p
+Blank.iota_inj.{u_1} {F : Type u_1} [Field F] : Function.Injective ⇑(Blank.iota F)
+Blank.iota_up.{u_1} {F : Type u_1} [Field F] {b : ℕ} (hb : b ≠ 0) (A : Polynomial (Polynomial F)) :
+  (Blank.iota F) ((Blank.up b) A) = (Blank.upS F hb) ((Blank.iota F) A)
+Blank.iota_x.{u_1} {F : Type u_1} [Field F] (p : Polynomial F) :
+  (Blank.iota F) (Polynomial.C p) = PowerSeries.C ((Blank.io F) p)
+Blank.io_X.{u_1} {F : Type u_1} [Field F] : (Blank.io F) Polynomial.X = PowerSeries.X
+Blank.iota_y.{u_1} {F : Type u_1} [Field F] : (Blank.iota F) Polynomial.X = PowerSeries.X
+Blank.no_series_relation.{u_1} {F : Type u_1} [Field F] {b : ℕ} (hb : 2 ≤ b) (h0 : ↑b ≠ 0) (h1 : ↑b ≠ 1)
+  (A B : Polynomial (Polynomial F)) (e : (Blank.iota F) A * Blank.serP F b + (Blank.iota F) B * Blank.serR F b = 0) :
+  A = 0 ∧ B = 0
+Blank.bernstein.{u_2} {R : Type u_2} [CommRing R] (N : ℕ) (c : R) (k : ℕ → R)
+  (h :
+    Polynomial.C c * (1 - Polynomial.X) ^ (N + 1) +
+        ∑ i ∈ Finset.range (N + 1), Polynomial.C (k i) * Polynomial.X ^ i * (1 - Polynomial.X) ^ (N - i) =
+      0) :
+  c = 0 ∧ ∀ i ≤ N, k i = 0
+Blank.iota_x1.{u_1} {F : Type u_1} [Field F] : (Blank.iota F) (Blank.x1 F) = PowerSeries.C (1 - PowerSeries.X)
+Blank.iota_y1.{u_1} {F : Type u_1} [Field F] : (Blank.iota F) (Blank.y1 F) = 1 - PowerSeries.X
+Blank.ser_iter.{u_1} {F : Type u_1} [Field F] (k : ℕ → ℕ → F) (a c : ℕ) :
+  (Blank.iota F) (Blank.x1 F) ^ a * (Blank.iota F) (Blank.y1 F) ^ c * Blank.ser (Conant.X^[a] (Conant.Y^[c] k)) =
+    (Blank.iota F) (Polynomial.C Polynomial.X) ^ a * (Blank.iota F) Polynomial.X ^ c * Blank.ser k
+Blank.ser_sum.{u_1, u_2} {F : Type u_1} [Field F] {ι : Type u_2} (s : Finset ι) (f : ι → ℕ → ℕ → F) :
+  (Blank.ser fun p q => ∑ i ∈ s, f i p q) = ∑ i ∈ s, Blank.ser (f i)
+Blank.clear.{u_1} {F : Type u_1} [Field F] (k : ℕ → ℕ → F) {N a c : ℕ} (ha : a ≤ N) (hc : c ≤ N) :
+  (Blank.iota F) (Blank.x1 F ^ N * Blank.y1 F ^ N) * Blank.ser (Conant.X^[a] (Conant.Y^[c] k)) =
+    (Blank.iota F)
+        (Polynomial.C (Polynomial.X ^ a * (1 - Polynomial.X) ^ (N - a)) * Polynomial.X ^ c * Blank.y1 F ^ (N - c)) *
+      Blank.ser k
+Blank.independent_fin.{u_1} {F : Type u_1} [Field F] {b : ℕ} (hb : 2 ≤ b) (h0 : ↑b ≠ 0) (h1 : ↑b ≠ 1) (N : ℕ)
+  (cv ch : F) (α β : ℕ → ℕ → F)
+  (h :
+    ∀ (p q : ℕ),
+      cv * (Conant.Quad.page b F).v p q + ch * (Conant.Quad.page b F).h p q +
+          ∑ a ∈ Finset.range (N + 1),
+            ∑ c ∈ Finset.range (N + 1),
+              (α a c * Conant.X^[a] (Conant.Y^[c] (Conant.Quad.page b F).P) p q +
+                β a c * Conant.X^[a] (Conant.Y^[c] (Conant.Quad.page b F).R) p q) =
+        0) :
+  cv = 0 ∧ ch = 0 ∧ ∀ a ≤ N, ∀ c ≤ N, α a c = 0 ∧ β a c = 0
+Blank.independent.{u_1} {F : Type u_1} [Field F] {b : ℕ} (hb : 2 ≤ b) (h0 : ↑b ≠ 0) (h1 : ↑b ≠ 1) :
+  LinearIndependent F (Blank.fam (Conant.Quad.page b F))
+Blank.kernel_digit.{u_2} {b : ℕ} {V : Type u_2} {f g : ℕ → ℕ → V} (hg : g ∈ Blank.kernel b f) {e d : ℕ} (he : e < b)
+  (hd : d < b) : (fun p q => g (b * p + e) (b * q + d)) ∈ Blank.kernel b f
+Blank.span_digit.{u_1} {F : Type u_1} [Field F] {b : ℕ} (s : Conant.Pic F) {g : ℕ → ℕ → F}
+  (hg : g ∈ Submodule.span F (Blank.kernel b s.v ∪ Blank.kernel b s.h)) {e d : ℕ} (he : e < b) (hd : d < b) :
+  (fun p q => g (b * p + e) (b * q + d)) ∈ Submodule.span F (Blank.kernel b s.v ∪ Blank.kernel b s.h)
+Blank.rows_in_span.{u_1} {F : Type u_1} [Field F] {b : ℕ} (hb : 2 ≤ b) (h0 : ↑b ≠ 0) (h1 : ↑b ≠ 1) (c : ℕ) :
+  Conant.Y^[c] (Conant.Quad.page b F).P ∈
+    Submodule.span F (Blank.kernel b (Conant.Quad.page b F).v ∪ Blank.kernel b (Conant.Quad.page b F).h)
+Blank.kernel_infinite.{u_1} {F : Type u_1} [Field F] {b : ℕ} (hb : 2 ≤ b) (h0 : ↑b ≠ 0) (h1 : ↑b ≠ 1) :
+  (Blank.kernel b (Conant.Quad.page b F).v ∪ Blank.kernel b (Conant.Quad.page b F).h).Infinite
+Blank.not_automatic {b ℓ : ℕ} (hℓ : Nat.Prime ℓ) (hb : 2 ≤ b) (hn : ¬ℓ ∣ b * (b - 1)) :
+  (Blank.kernel b fun p q => ((Conant.Quad.page b (ZMod ℓ)).v p q, (Conant.Quad.page b (ZMod ℓ)).h p q)).Infinite

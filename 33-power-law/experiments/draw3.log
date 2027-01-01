@@ -1,0 +1,11 @@
+depth 0 origins matched 1 mod 8
+depth 1 origins matched 4 mod 8
+depth 2 origins matched 16 mod 8
+depth 3 origins matched 64 mod 8
+depth 4 origins matched 256 mod 8
+depth 5 origins matched 1024 mod 8
+depth 6 origins matched 4096 mod 8
+depth 7 origins matched 16384 mod 8
+depth 8 origins matched 65536 mod 8
+depth 9 origins matched 262144 mod 8
+total 349525

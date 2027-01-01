@@ -1,0 +1,159 @@
+Export SHA256 32042ebecae2a0bf82807af45f0a1e0d9f9d4e6d8cedb3fec951cbda46eed48f
+130 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Conant.Blanking.blanking
+Conant.Blanking.blanking_frame
+Conant.Blanking.h_of_tally
+Conant.Blanking.strokes_P
+Conant.Blanking.strokes_R
+Conant.Blanking.strokes_YP
+Conant.Blanking.two_strokes
+Conant.Blanking.v_of_tally
+Conant.Doubling.area_strict
+Conant.Doubling.crossed_succ
+Conant.Doubling.dvd_of_level
+Conant.Doubling.exists_half
+Conant.Doubling.exists_strict
+Conant.Doubling.mem_crossed
+Conant.Doubling.odd_level
+Conant.Doubling.share_gap
+Conant.Doubling.share_limit
+Conant.Doubling.share_mono
+Conant.Doubling.top_comb
+Conant.Mirror.add_kid
+Conant.Mirror.add_sig
+Conant.Mirror.add_zero_iff
+Conant.Mirror.cell_lt
+Conant.Mirror.cell_succ
+Conant.Mirror.kid_tally
+Conant.Mirror.line_even
+Conant.Mirror.line_odd
+Conant.Mirror.newH_eq
+Conant.Mirror.same_iff
+Conant.Mirror.shape
+Conant.Mirror.sig_H
+Conant.Mirror.sig_P
+Conant.Mirror.sig_kid
+Conant.Mirror.silent
+Conant.Mirror.tallies
+Conant.Mirror.turn_lt
+Conant.Mirror.two_zero
+Conant.Trains.closedP
+Conant.Trains.closedR
+Conant.Trains.closedV
+Conant.Trains.dH_H
+Conant.Trains.dH_P
+Conant.Trains.dH_kid
+Conant.Trains.htrain
+Conant.Trains.newH_add
+Conant.Trains.opp
+Conant.Trains.ptrain
+Conant.Trains.read
+Conant.Trains.sig_down
+Conant.Trains.sig_right
+Conant.Trains.tl_kid
+Conant.Trains.train1
+Conant.Trains.train2
+Conant.Trains.train3
+Conant.Trains.train4
+Conant.Trains.train5
+Conant.Trains.trains
+Conant.Trains.vtrain
+Conant.Twins.Nice.value_iff
+Conant.Twins.White.inside
+Conant.Twins.area_square
+Conant.Twins.coarse
+Conant.Twins.colour_along
+Conant.Twins.colour_levels
+Conant.Twins.colour_step
+Conant.Twins.count_sort
+Conant.Twins.glevels_add
+Conant.Twins.glevels_map
+Conant.Twins.glevels_succ
+Conant.Twins.glevels_words
+Conant.Twins.good_point
+Conant.Twins.gstageV_map
+Conant.Twins.gstep_map
+Conant.Twins.map_along
+Conant.Twins.mem_square
+Conant.Twins.nice_dihedral
+Conant.Twins.nice_dihedral'
+Conant.Twins.nice_quaternion
+Conant.Twins.quaternion_dihedral
+Conant.Twins.side
+Conant.Twins.sort_snoc
+Conant.Twins.twins
+Conant.Twins.twins_central
+Conant.Twins.universal_pair
+Conant.Twins.value_sort
+Conant.Twins.white_iff
+Conant.Twins.white_page
+Conant.Twins.word_induction
+Conant.Twins.words_map
+Conant.Waiting.Row.child
+Conant.Waiting.S_low
+Conant.Waiting.Still.child
+Conant.Waiting.Still.sums
+Conant.Waiting.alt_step
+Conant.Waiting.alt_sum
+Conant.Waiting.continued_fraction
+Conant.Waiting.doodle_P
+Conant.Waiting.doodle_row
+Conant.Waiting.empty_iff
+Conant.Waiting.fraction_num
+Conant.Waiting.line_field
+Conant.Waiting.line_within
+Conant.Waiting.pair_blank
+Conant.Waiting.pair_spec
+Conant.Waiting.row_still
+Conant.Waiting.sharp
+WiringBridge.put_update
+WiringBridge.same_cut
+WiringBridge.sum_X
+WiringLock.X_paired
+WiringLock.after_axis
+WiringLock.alive
+WiringLock.axis_again
+WiringLock.axis_ne
+WiringLock.axis_onto
+WiringLock.boards_map
+WiringLock.chain_of_spoiled
+WiringLock.cut_other
+WiringLock.cut_self
+WiringLock.even_cast
+WiringLock.go_snoc
+WiringLock.go_zero
+WiringLock.half_child
+WiringLock.local_step
+WiringLock.paired_X
+WiringLock.paired_again
+WiringLock.paired_half
+WiringLock.paired_half_ne
+WiringLock.symm_axis
+WiringLock.wiring_lock
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+[anonymous]:thmDecl Conant.exists_address_prime: lean4lean took 2170
+[anonymous]:thmDecl Conant.Mirror.sig_kid._proof_1_3: lean4lean took 2687
+[anonymous]:thmDecl Conant.Mirror.sig_kid._proof_1_4: lean4lean took 2621
+[anonymous]:thmDecl Conant.Mirror.sig_kid._proof_1_1: lean4lean took 2158
+[anonymous]:thmDecl Conant.Mirror.sig_kid._proof_1_2: lean4lean took 2261
+[anonymous]:thmDecl Conant.Eight.settle_check._proof_1_1: lean4lean took 2523
+[anonymous]:thmDecl Conant.four_check._proof_1_1: lean4lean took 10404
+[anonymous]:thmDecl Conant.Exc.start_check._proof_1_1: lean4lean took 1496
+[anonymous]:thmDecl Conant.Trains.sig_right._proof_1_1: lean4lean took 1362
+[anonymous]:thmDecl Conant.Trains.sig_right._proof_1_2: lean4lean took 1421
+checked 41761 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 1.2s (index 0.1s), check 44.6s
+con-leche: stats: check (one worker): 44.622s wall, 1 worker, 41764 records, busy 44.598s (99.9%)
+con-leche: stats: peak RSS 1.10 GiB
+con-leche: accepted 41764 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 41764 declarations (--verified)
+con-ron exit 0

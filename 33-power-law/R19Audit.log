@@ -1,0 +1,63 @@
+def Sprint.rate : ℝ :=
+137 / 10 ^ 44
+def Sprint.Jump : ℕ → Prop :=
+fun J => ∀ (u : Escape.Address) (d : Page.Digit), R18.val (u ++ [d]) ≤ R18.val u + J
+def Sprint.charge : Reach.F → Six.K :=
+fun x => x (2, 2) + x (2, 3) + x (3, 2) + x (3, 3)
+def Sprint.span : ℕ :=
+2 * 8388630 * 5 * 4 ^ 64
+def Sprint.level : ℕ → ℕ → ℕ :=
+fun J r => ((J + 20) * r) ^ 2
+def FixedTrial.delta : ℝ :=
+-Real.log Ladder.factor / Real.log FixedTrial.ratio
+def Ladder.factor : ℝ :=
+1 - FloorBound.saving / 2
+Sprint.explicit818 (K : ℕ) (h : 1 ≤ K) : (MeasureTheory.volume (Share.region (K - 1))).toReal ≤ 2 * ↑K ^ (-Sprint.rate)
+Sprint.paper818 :
+  ∃ C δ, 0 < C ∧ 0 < δ ∧ ∀ (K : ℕ), 1 ≤ K → (MeasureTheory.volume (Share.region (K - 1))).toReal ≤ C * ↑K ^ (-δ)
+Sprint.stopArea (k r : ℕ) (hk : 2 * (1 + Sprint.span) ^ (2 * r) ≤ k) :
+  (MeasureTheory.volume (Share.region k)).toReal ≤ Ladder.factor ^ r
+Sprint.expectedTime (t : ℕ) (u : Escape.Address) (h : 1 ≤ List.length u) :
+  Sprint.total (R18.val u + 6 * List.length u + 9) t u ≤ 8388630 * ↑(List.length u) * FixedTrial.mass u
+Sprint.lemma819 :
+  Formal.tau * (1 + Formal.embed (Formal.ax Formal.eps) * Formal.embed (Sprint.halfMap Mult.coeff)) =
+    Formal.embed (Formal.ax Formal.eps)
+Sprint.uniqueHalf {x y : Mult.Series} (a : Sprint.defect x = 0) (b : Sprint.defect y = 0) : x = y
+R18.rawTau (x y : ℕ) : ‖Mult.coeff (x, y)‖ ≤ 2 ^ R18.price x y
+Sprint.quadratic (u : Escape.Address) (i : Reach.Grid) (h : 4 ≤ Reach.rad i) (t : ℕ) (e : ‖(R18.X u) i‖ = Reach.dy t) :
+  3 * Reach.rad i * Reach.rad i + 7 ≤ 8 * t + 26 * Reach.rad i
+Sprint.entryDrift (e f : Bool) (i k : Reach.Grid) (t : ℕ) (h : ‖((Escape.op e f) (Sprint.unitAt i)) k‖ = Reach.dy t) :
+  Reach.rad k - 3 ≤ Reach.rad i - 3 - 1 + t
+Sprint.conserved (x : Reach.F) (v : ℕ) (h : R18.Tail x v 0) (w : Escape.Address) :
+  ‖Sprint.charge (Escape.walk x w)‖ ≤ Reach.dy (v + 1) ↔ ‖Sprint.charge x‖ ≤ Reach.dy (v + 1)
+Sprint.lock (u : Escape.Address) (s : R18.pot u = 0) (odd : ¬‖Sprint.charge (R18.X u)‖ ≤ Reach.dy (R18.val u + 1))
+  (w : Escape.Address) : R18.val (u ++ w) = R18.val u ∧ R18.pot (u ++ w) = 0
+Sprint.force (u : Escape.Address) (s : R18.pot u = 0) (even : ‖Sprint.charge (R18.X u)‖ ≤ Reach.dy (R18.val u + 1)) :
+  R18.val u < R18.val (u ++ R18.kill)
+Sprint.saveAt (u : Escape.Address) (n m : ℕ) (hn : 1 ≤ n) (h : R18.val u ≤ n * n + n)
+  (cost : R18.val u + 6 * n + 9 ≤ m) :
+  FloorBound.saving * FixedTrial.mass u ≤ FixedTrial.part (FloorBound.safe m Page.blank) u
+Sprint.stretch {J : ℕ} (hj : Sprint.Jump J) (k : ℕ) :
+  (MeasureTheory.volume (Share.region k)).toReal ≤
+    Real.exp FloorBound.saving * Real.exp (-(FloorBound.saving / (↑J + 20)) * √↑k)
+Sprint.paper820 {J : ℕ} (hj : Sprint.Jump J) :
+  ∃ C α,
+    0 < C ∧ 0 < α ∧ ∀ (K : ℕ), 1 ≤ K → (MeasureTheory.volume (Share.region (K - 1))).toReal ≤ C * Real.exp (-α * √↑K)
+R18.exponential {b : ℕ} (H : R18.Burst b) (hb : b ≤ 22) (k j : ℕ) (h : R18.stride * j + b + 6 ≤ k) :
+  (MeasureTheory.volume (Share.region k)).toReal ≤ Ladder.factor ^ j
+'Sprint.explicit818' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sprint.paper818' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sprint.stopArea' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sprint.expectedTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sprint.lemma819' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sprint.uniqueHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R18.rawTau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sprint.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sprint.entryDrift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sprint.conserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sprint.lock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sprint.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sprint.saveAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sprint.stretch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sprint.paper820' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R18.exponential' depends on axioms: [propext, Classical.choice, Quot.sound]

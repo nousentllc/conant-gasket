@@ -1,0 +1,19 @@
+exporting
+standard
+external
+Trials.lean: OK
+Concentration.lean: OK
+Scale.lean: OK
+R17Bridge.lean: OK
+Power.lean: OK
+R18Tau.lean: OK
+R18Cut.lean: OK
+R18State.lean: OK
+R18Drift.lean: OK
+R18Cert.lean: OK
+R18Block.lean: OK
+R18Basis.lean: OK
+R18Escape.lean: OK
+lean-toolchain: OK
+kernels.py: OK
+complete

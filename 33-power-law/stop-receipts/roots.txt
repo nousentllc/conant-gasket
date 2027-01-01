@@ -1,0 +1,15 @@
+Sprint.totalPos
+Sprint.nextDigit
+Sprint.splitMass
+Sprint.recurse
+Sprint.expand
+Sprint.payEight
+Sprint.stopped
+Sprint.expectedTime
+Sprint.notStopped
+Sprint.markov
+Sprint.stopEpoch
+Sprint.stopIter
+Sprint.stopArea
+Sprint.paper818
+Sprint.paper820

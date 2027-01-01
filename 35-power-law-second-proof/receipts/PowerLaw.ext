@@ -1,0 +1,140 @@
+Export SHA256 ac47727d8f91fc2d6c6d11ba2187f79f75c00582fe62445385211bcf827116a3
+111 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+FixedTrial.area
+FixedTrial.blankArea
+FixedTrial.deltaPos
+FixedTrial.drift
+FixedTrial.epoch
+FixedTrial.extend
+FixedTrial.factorPos
+FixedTrial.finite
+FixedTrial.geometricDrift
+FixedTrial.half
+FixedTrial.inputsOf
+FixedTrial.iter
+FixedTrial.massSum
+FixedTrial.power
+FixedTrial.qp
+FixedTrial.rankOf
+FixedTrial.ratioGt
+FixedTrial.refineSum
+FixedTrial.small
+FixedTrial.tailBound
+Local.aOut
+Local.aRes
+Local.alive
+Local.axisOdd
+Local.bitStep
+Local.bitZero
+Local.blankOne
+Local.boxNear
+Local.boxOne
+Local.boxOut
+Local.boxStep
+Local.boxWalk
+Local.bubblePower
+Local.budget
+Local.child
+Local.drift
+Local.dyLe
+Local.dyUp
+Local.epsE
+Local.epsZero
+Local.escape
+Local.even
+Local.everyClosed
+Local.everyColour
+Local.exponent
+Local.far
+Local.first
+Local.ground
+Local.inner
+Local.jCast
+Local.keepSteep
+Local.level
+Local.localData
+Local.m00
+Local.m01
+Local.m10
+Local.m11
+Local.nearLe
+Local.nearPos
+Local.octetBit
+Local.oddLock
+Local.one0
+Local.p2
+Local.p3
+Local.p4
+Local.p5
+Local.p6
+Local.p7
+Local.p8
+Local.pCast
+Local.pOut
+Local.pRes
+Local.parKeep
+Local.parWalk
+Local.payWay
+Local.peak
+Local.polyOut
+Local.power2
+Local.prodOne
+Local.productPart
+Local.pullPart
+Local.rawSize
+Local.rawTau
+Local.resAdd
+Local.resHalf
+Local.resIff
+Local.resMul
+Local.resNat
+Local.resOf
+Local.resSum
+Local.sHolds
+Local.sLeast
+Local.sNear
+Local.sStep
+Local.second
+Local.shiftPart
+Local.small
+Local.someS
+Local.spreadOut
+Local.subSteep
+Local.subZero
+Local.tauEntry
+Local.third
+Local.toSquare
+Local.triTwo
+Local.vEq
+Local.vUp
+Local.wide
+Printed.atMostOne
+Printed.power818
+Printed.smallDelta
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+[anonymous]:thmDecl Local.p8._proof_1_1: lean4lean took 1260
+[anonymous]:thmDecl Cal.check2._proof_1_1: lean4lean took 1839
+[anonymous]:thmDecl Cal.check0._proof_1_1: lean4lean took 1678
+[anonymous]:thmDecl Cal.check1._proof_1_1: lean4lean took 1857
+[anonymous]:thmDecl Local.p6._proof_1_1: lean4lean took 1269
+[anonymous]:thmDecl Local.p2._proof_1_1: lean4lean took 1393
+[anonymous]:thmDecl Local.p4._proof_1_1: lean4lean took 1338
+[anonymous]:thmDecl Local.p5._proof_1_1: lean4lean took 1428
+[anonymous]:thmDecl Local.p3._proof_1_1: lean4lean took 1663
+[anonymous]:thmDecl Local.p7._proof_1_1: lean4lean took 1577
+checked 47666 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 1.5s (index 0.2s), check 37.6s
+con-leche: stats: check (one worker): 37.615s wall, 1 worker, 47669 records, busy 37.590s (99.9%)
+con-leche: stats: peak RSS 0.39 GiB
+con-leche: accepted 47669 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 47669 declarations (--verified)
+con-ron exit 0

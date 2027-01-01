@@ -1,0 +1,3 @@
+*.olean*
+*.jsonl
+__pycache__/

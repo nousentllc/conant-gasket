@@ -189,7 +189,7 @@ Let $D\ge3$ and $m=2^{D+1}$. There are addresses $H(x)$, one for each $x\in\F_2^
 
 We think of $H(x)$ as a history and of $Q(a)$ as a question about it. The idea of the proof is that modulo $2$ some cells keep nothing but their $D$ field values. On these the digits of the next levels act by elementary matrices, which lead from any nonzero vector to any other. Then a final address reads one linear form of the vector and turns the answer into silence or its opposite.
 
-\begin{corollary}\label{bits}
+\begin{corollary}[Partly Lean]\label{bits}
 Take the addresses of Theorem \ref{memory}.
 \begin{enumerate}
 \item[(a)] Any summary of the history from which all questions $Q(a)$ can be answered takes at least $2^D$ values on the histories $H(x)$, that is, $D$ bits. For these histories $D$ bits are enough.
@@ -202,7 +202,7 @@ Take the addresses of Theorem \ref{memory}.
 (a) Different $x,y$ are separated by some $a$ with $a\cdot(x+y)=1$. (b) Over $\R$ each column of $T$ has $2^{D-1}$ ones, and two different columns have $2^{D-2}$ ones in common. So $T^{\mathsf T}T=2^{D-2}(I+J)$ with the all-ones matrix $J$, which is invertible. (c) The answers determine a coset of a subspace of dimension $D-r$.
 \end{proof}
 
-The table is the inner-product matrix, a standard example in communication complexity. What is new, as far as we know, is that it sits inside this drawing. Lean contains the bound in (a) and the linear independence of the columns in (b).
+The table is the inner-product matrix, a standard example in communication complexity. What is new, as far as we know, is that it sits inside this drawing. Lean contains the bound in (a) and, for $D\ge3$, the formula for $T^{\mathsf T}T$ and the real rank in (b).
 
 \section{When the records become alike}\label{sec:collapse}
 
@@ -301,7 +301,7 @@ Let $D\ge4$ and $m=2$. Among mixtures of the unordered types with the same law o
 and by no more. The first $D+1$ colours already force this bound.
 \end{theorem}
 
-So one path says less and less: in dimension seven two populations can look the same on every single path and differ by $\frac{32}{33}$ in their silent shares. The proof uses a much smaller model of the types, found in the same round. A state consists of two words $x,y$ of $D$ bits. It reads the colour $x_1+y_1+\dots+y_D$. In both halves the first bit of $x$ is dropped and the colour is appended to $x$. In one half all of $y$ except its first bit is set to $0$; in the other the first bit of $y$ is dropped and the old first bit of $x$ is appended. This model has the same unordered types as the $D\,2^D$ bits of Section \ref{sec:machine}.
+So one path says less and less: in dimension seven two populations can look the same on every single path and differ by $\frac{32}{33}$ in their silent shares. The proof uses a much smaller model of the types, found in the same round. A state consists of two words $x,y$ of $D$ bits. It reads the colour $x_1+y_1+\dots+y_D$. In both halves the first bit of $x$ is dropped and the colour is appended to $x$. In one half all of $y$ except its first bit is set to $0$; in the other the first bit of $y$ is dropped and the old first bit of $x$ is appended. This model has the same unordered types as the $D\,2^D$ bits of Section \ref{sec:machine}. For $D\ge4$ Uriel has proved this in Lean, starting from the way the bits change at a cut, for the states that are reached from the blank cube.
 
 \subsection*{A better question}
 Two paths can do more if they are not independent. Follow two random paths that are forced into \emph{different} halves at the first cut.
@@ -492,13 +492,13 @@ Criterion, \ref{criterion} & \textbf{Lean}: \texttt{Network.classification}, fol
 Lock, \ref{lock} & \textbf{Lean}: \texttt{WiringLock.wiring\_lock}, folder 34-by-hand-to-lean; also by hand, refereed by Gemini & \texttt{verify\_graphs.py}: all $512$ wirings \\
 Census, \ref{census} & Finite enumeration & \texttt{verify\_graphs.py}; the $64$ without loops agree with folder 14 \\
 Reading the wiring, \ref{wiring} & Finite enumeration; (a) by hand & \texttt{verify\_wirings.py}: all $512$ wirings \\
-Memory, \ref{memory}, \ref{bits} & \textbf{Lean}: \texttt{Query.table}, \texttt{Query.lower}, \texttt{Query.exponential}, folder 14; real rank and (c) by hand & Rebuilt the project \\
+Memory, \ref{memory}, \ref{bits} & \textbf{Lean}: \texttt{Query.table}, \texttt{Query.lower}, \texttt{Query.exponential}, and \texttt{Query.cor42b} (the real rank), folder 14; (c) by hand & Rebuilt the project; the file on the real rank was read, and its log \\
 Collapse, \ref{collapse} & \textbf{Lean}: \texttt{Phase.cycle}, folder 15; the step to unordered types by hand & Rebuilt the project \\
 Entropies, \ref{entropy} & \textbf{Lean}: \texttt{globalPeak}, \texttt{combined}, folder 16-exact-lineage; decimals numerical & \texttt{verify\_lineage.py}; the logs were read, not rerun \\
 Ranks, \ref{ladder}, \ref{opposite}, \ref{joint} & Exact linear algebra; $D\ge5$: folders 17- and 18-observation & \texttt{verify\_one\_path.py} in rational arithmetic for $D\le4$; \texttt{verify\_lineage.py}, \texttt{verify\_five.py} and \texttt{verify\_words.py} modulo primes for $D\le6$ \\
 All dimensions, \ref{alld} & Proof by hand, folder 20-observation; small parts in \textbf{Lean} & Read line by line; \texttt{verify\_round5.py}: every step for $D=4,\dots,8$, the counts for $D\le10$ \\
 One bit, \ref{onebit} & Proof by hand (Claude); refereed by Gemini, which found that \eqref{group} leaves out $E_0$ and that the earlier text needed it; the bounds $c$ in floating point & \texttt{verify\_hidden.py} \\
-One path, \ref{single} & Proof by hand; \textbf{Lean} from the two-word model on, folder 18-observation & Read; the model gives the right types for $D\le5$; logs read, not rerun \\
+One path, \ref{single} & Proof by hand; \textbf{Lean} from the two-word model on, and for the step from the $D\,2^D$ bits to the two words (\texttt{Fold.Grid.theorem63}), folder 18-observation & Read; the model gives the right types for $D\le5$; logs read, not rerun \\
 Dimension four, \ref{four} & Proof from the finite machine; \textbf{Lean} from the table of the machine on: \texttt{Four.pairNull}, folder 16-observation & \texttt{verify\_four.py}; the logs of that folder were read, not rerun \\
 Bound, \ref{bound} & Proof by hand; its core in Lean, folder 16-observation & Read \\
 Strips, \ref{strips} & \textbf{Lean}: \texttt{Inverse.homometry}, \texttt{Inverse.region}, folder 14; counting displacements by hand & Rebuilt the project; \texttt{verify\_strips.py} \\

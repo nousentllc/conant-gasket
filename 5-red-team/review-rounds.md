@@ -284,9 +284,10 @@ Gemini has not seen the mended texts.
 
 ## Round 20 (1 January 2027): from proofs by hand to Lean
 
-Gemini wrote a plan for the statements that were closest to the existing Lean files. Claude followed it and wrote the files in `34-by-hand-to-lean`: Proposition 5.4(b), Corollaries 5.5, 6.3, 6.4, 7.2 and 8.6, Theorem 11.2, Theorem 10.3 without the count, and Theorem 3.2 of the companion. Uriel proved in Lean that the power law (Theorem 8.18) follows from six local facts, and Claude proved those (`33-power-law`).
+**The power law.** Uriel proved Theorem 8.18 in Lean with the printed constants, Lemma 8.19, and Corollary 8.20 under its assumption (`33-power-law`), and two statements of the companion: the real rank in Corollary 4.2(b) and the step to the two-word model behind Theorem 6.3. Claude read the main statements and rebuilt the twenty files of `33-power-law` from source; the two companion files were read, not rebuilt. At the same time Claude had proved the local facts separately (`35-power-law-second-proof`). Uriel also searched for steps that raise v by more than 1. There is none from a cell with v <= 1, at any level (an exhaustive search modulo 8), and none among 420,000 sampled rises up to v = 20.
+
+**Nine statements with a plan by Gemini.** Claude wrote the files in `34-by-hand-to-lean`: Proposition 5.4(b), Corollaries 5.5, 6.3, 6.4, 7.2 and 8.6, Theorem 11.2, Theorem 10.3 without the count, and Theorem 3.2 of the companion.
 
 - No statement was wrong.
 - Corollary 6.3, sharpness: the step from one level to the next was justified with too few sums, in the paper and in the plan. The text is corrected.
-- Theorem 8.18 now has the constants of the Lean version, C = 3 and delta = 7.5e-42.
 - Half of Theorem 11.1, that the quaternion and the dihedral gasket end white at the same points, follows from Theorem 11.2 and is in Lean. The value of the area is not.

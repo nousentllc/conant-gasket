@@ -1,0 +1,168 @@
+FixedTrial.refineSum (E : Set Page.Addr) (me : MeasurableSet E) (u : Escape.Address) (l : ℕ) :
+  FixedTrial.part E u = ∑ w, FixedTrial.part E (u ++ List.ofFn w)
+FixedTrial.massSum (u : Escape.Address) (l : ℕ) : FixedTrial.mass u = ∑ w, FixedTrial.mass (u ++ List.ofFn w)
+FixedTrial.drift {E F : Set Page.Addr} {r : Escape.Address → ℕ} (h : FixedTrial.Rank E F r) (u : Escape.Address)
+  (e : FixedTrial.Live E u) (f : FixedTrial.Live F u) :
+  ∑ w, ↑(r (u ++ List.ofFn w)) * FixedTrial.mass (u ++ List.ofFn w) + 1 / 65536 * FixedTrial.mass u ≤
+    ↑(r u) * FixedTrial.mass u
+FixedTrial.finite {E F : Set Page.Addr} {r : Escape.Address → ℕ} (h : FixedTrial.Rank E F r) (me : MeasurableSet E)
+  (mf : MeasurableSet F) (D : ℝ) (d : 0 ≤ D) (j : ℕ) (u : Escape.Address)
+  (base : ∀ (v : Escape.Address), List.length v = List.length u + 8 * j → FixedTrial.part E v ≤ D * FixedTrial.mass v) :
+  ↑j * (FixedTrial.part E u + D * FixedTrial.part F u) ≤ (↑j + 65536 * ↑(r u)) * D * FixedTrial.mass u
+FixedTrial.qp : 0 ≤ FixedTrial.q
+FixedTrial.geometricDrift {E F : Set Page.Addr} {r : Escape.Address → ℕ} (h : FixedTrial.Rank E F r)
+  (u : Escape.Address) (e : FixedTrial.Live E u) (f : FixedTrial.Live F u) :
+  ∑ w, 2 ^ r (u ++ List.ofFn w) * FixedTrial.mass (u ++ List.ofFn w) ≤ FixedTrial.q * 2 ^ r u * FixedTrial.mass u
+FixedTrial.tailBound {E F : Set Page.Addr} {r : Escape.Address → ℕ} (h : FixedTrial.Rank E F r) (me : MeasurableSet E)
+  (mf : MeasurableSet F) (D : ℝ) (d : 0 ≤ D) (j : ℕ) (u : Escape.Address)
+  (base : ∀ (v : Escape.Address), List.length v = List.length u + 8 * j → FixedTrial.part E v ≤ D * FixedTrial.mass v) :
+  FixedTrial.part E u + D * FixedTrial.part F u - D * FixedTrial.mass u ≤
+    FixedTrial.q ^ j * D * (2 ^ r u * FixedTrial.mass u)
+FixedTrial.half (m : ℕ) (hm : ↑m * (1 / 131072) = 1) : FixedTrial.q ^ m ≤ 1 / 2
+FixedTrial.small (n r : ℕ) (hr : r ≤ 38 * n) : FixedTrial.q ^ FixedTrial.blocks n * 2 ^ r ≤ FloorBound.saving / 2
+FixedTrial.epoch (H : FixedTrial.Inputs) (k : ℕ) (u : Escape.Address) (hu : 17 * (List.length u + 1) ^ 2 ≤ k) (D : ℝ)
+  (d : 0 ≤ D)
+  (base :
+    ∀ (v : Escape.Address),
+      List.length v = List.length u + 8 * FixedTrial.blocks (List.length u + 1) →
+        FixedTrial.part (Ink.B k) v ≤ D * FixedTrial.mass v) :
+  FixedTrial.part (Ink.B k) u ≤ Ladder.factor * D * FixedTrial.mass u
+FixedTrial.iter (H : FixedTrial.Inputs) (k j : ℕ) (u : Escape.Address)
+  (hu : 17 * (FixedTrial.A ^ j * (List.length u + 1)) ^ 2 ≤ k) :
+  FixedTrial.part (Ink.B k) u ≤ Ladder.factor ^ j * FixedTrial.mass u
+FixedTrial.area (H : FixedTrial.Inputs) (k j : ℕ) (h : 17 * (FixedTrial.A ^ j) ^ 2 ≤ k) :
+  (MeasureTheory.volume (Share.region k)).toReal ≤ Ladder.factor ^ j
+FixedTrial.extend {v s : Escape.Address → ℕ} (H : FixedTrial.LocalData v s) (u w : Escape.Address) :
+  v u ≤ v (u ++ w) ∧ s (u ++ w) ≤ s u - List.length w + (v (u ++ w) - v u)
+FixedTrial.rankOf {v s : Escape.Address → ℕ} (H : FixedTrial.LocalData v s) {m k : ℕ} (mk : m ≤ k) :
+  FixedTrial.Rank (Ink.B k) (FloorBound.safe m Page.blank) (FixedTrial.score v s m)
+FixedTrial.inputsOf {v s : Escape.Address → ℕ} (H : FixedTrial.LocalData v s) : FixedTrial.Inputs
+FixedTrial.blankArea {v s : Escape.Address → ℕ} (H : FixedTrial.LocalData v s) (k j : ℕ)
+  (h : 17 * (FixedTrial.A ^ j) ^ 2 ≤ k) : (MeasureTheory.volume (Share.region k)).toReal ≤ Ladder.factor ^ j
+FixedTrial.ratioGt : 1 < FixedTrial.ratio
+FixedTrial.factorPos : 0 < Ladder.factor
+FixedTrial.deltaPos : 0 < FixedTrial.delta
+FixedTrial.power {v s : Escape.Address → ℕ} (H : FixedTrial.LocalData v s) (k : ℕ) (hk : 17 ≤ k) :
+  (MeasureTheory.volume (Share.region k)).toReal ≤ Ladder.factor⁻¹ * (↑k / 17) ^ (-FixedTrial.delta)
+Local.epsZero : Mult.eps 0 = 0
+Local.epsE (n : ℕ) : ‖Mult.eps (n + 1)‖ ≤ 2 ^ (2 * n)
+Local.subSteep (X : Mult.Series) (h : Local.steep X) (k m : ℕ) :
+  ‖Mult.sub X (k + 1) m‖ ≤ 2 ^ ((6 * k + 4 * m + 2 + (k + 1) * m) / 2)
+Local.subZero (X : Mult.Series) (h : Local.steep X) (m : ℕ) : Mult.sub X 0 m = 0
+Local.first (i p j z : ℕ) : 2 * j + 2 * i + Local.bet (p + 1) z ≤ Local.bet (i + p + 2) (j + z + 1)
+Local.second (p k j s m : ℕ) :
+  2 * j + (Local.bet (p + 2) (s + 1) + (6 * k + 4 * m + 2 + (k + 1) * m) / 2) ≤
+    Local.bet (p + 2 + (k + 1)) (j + (s + 1) + m + 1)
+Local.keepSteep (X : Mult.Series) (h : Local.steep X) : Local.steep (Mult.step X)
+Local.rawTau : Local.steep Mult.coeff
+Local.spreadOut (b q : ℕ) (h : 1 ≤ b) (hb : b < q) : q - 1 ≤ b * (q - b)
+Local.payWay {a : Six.K} {z b : ℝ} {t g h : ℕ} (ha : ‖a‖ ≤ Reach.dy t) (w : g ≤ h + t) (hz : 0 ≤ z)
+  (q : z * 2 ^ h ≤ b) : ‖a‖ * z * 2 ^ g ≤ b
+Local.small {a : Six.K} {g : ℕ} {b : ℝ} : ‖a‖ * 2 ^ g ≤ b ↔ ‖a‖ ≤ b / 2 ^ g
+Local.one0 {a : Six.K} (h : ‖a‖ ≤ 1) : ‖a‖ ≤ Reach.dy 0
+Local.nearPos {x : Reach.F} {b : ℝ} (H : Local.near x b) : 0 ≤ b
+Local.nearLe {x : Reach.F} {b : ℝ} (H : Local.near x b) (h : Reach.Grid) : ‖x h‖ ≤ b
+Local.shiftPart {x : Reach.F} {b : ℝ} (H : Local.near x b) (e f : Bool) (g : Reach.Grid) :
+  ‖((Reach.tensor (Reach.J e) (Reach.J f)).op x) g‖ * 2 ^ Local.out g ≤ b
+Local.pullPart {x : Reach.F} {b : ℝ} (H : Local.near x b) (e f : Bool) (g : Reach.Grid) :
+  ‖((Reach.tensor (Reach.P e) (Reach.P f)).op x) g‖ * 2 ^ Local.out g ≤ b
+Local.inner {x : Reach.F} {b : ℝ} (H : Local.near x b) (e f : Bool) (g : Reach.Grid) :
+  ‖((Reach.tensor (Reach.J e) (Reach.P f)).op x) g‖ * 2 ^ (g.2 - 2) ≤ b
+Local.tauEntry (g h : Reach.Grid) (l : h ≤ g) :
+  ‖Reach.convEntry Mult.tau g h‖ ≤ Reach.dy (Reach.cross g h + (g.1 - h.1 - 3 + (g.2 - h.2 - 3)))
+Local.productPart {x : Reach.F} {b : ℝ} (H : Local.near x b) (e f : Bool) (g : Reach.Grid) :
+  ‖((Reach.convolution Mult.tau Mult.unit).op ((Reach.tensor (Reach.J e) (Reach.P f)).op x)) g‖ * 2 ^ Local.out g ≤ b
+Local.drift {x : Reach.F} {b : ℝ} (H : Local.near x b) (e f : Bool) (g : Reach.Grid) :
+  ‖((Reach.T Mult.tau Mult.unit e f) x) g‖ * 2 ^ Local.out g ≤ b
+Local.resOf {y : Six.K} (h : ‖y‖ ≤ 1) : Local.res y = PadicInt.toZMod (Local.zp y h)
+Local.prodOne {a b : Six.K} (ha : ‖a‖ ≤ 1) (hb : ‖b‖ ≤ 1) : ‖a * b‖ ≤ 1
+Local.resAdd {a b : Six.K} (ha : ‖a‖ ≤ 1) (hb : ‖b‖ ≤ 1) : Local.res (a + b) = Local.res a + Local.res b
+Local.resMul {a b : Six.K} (ha : ‖a‖ ≤ 1) (hb : ‖b‖ ≤ 1) : Local.res (a * b) = Local.res a * Local.res b
+Local.resNat (n : ℕ) : Local.res ↑n = ↑n
+Local.resIff {y : Six.K} (h : ‖y‖ ≤ 1) : Local.res y = 0 ↔ ‖y‖ ≤ 1 / 2
+Local.resHalf {y : Six.K} (h : ‖y‖ ≤ 1 / 2) : Local.res y = 0
+Local.resSum {α : Type} (s : Finset α) (g : α → Six.K) (h : ∀ i ∈ s, ‖g i‖ ≤ 1) :
+  Local.res (∑ i ∈ s, g i) = ∑ i ∈ s, Local.res (g i)
+Local.jCast (e : Bool) (k i : ℕ) : Reach.j e k i = ↑(Local.jN e k i)
+Local.pCast (e : Bool) (k i : ℕ) : Reach.pull e k i = ↑(Local.pN e k i)
+Local.boxNear {z : Reach.F} (H : Local.box1 z) : Local.near z 1
+Local.boxStep {z : Reach.F} (H : Local.box1 z) (e f : Bool) : Local.box1 ((Reach.T Mult.tau Mult.unit e f) z)
+Local.boxOne {z : Reach.F} (H : Local.box1 z) (h : Reach.Grid) : ‖z h‖ ≤ 1
+Local.boxOut {z : Reach.F} (H : Local.box1 z) (h : Reach.Grid) (o : 4 ≤ Reach.rad h) : ‖z h‖ ≤ 1 / 2
+Local.toSquare (A B : Reach.Band) (a b : ℕ → ℕ → ZMod 2) (ha : ∀ (k i : ℕ), Local.res (A.coeff k i) = a k i)
+  (hb : ∀ (k i : ℕ), Local.res (B.coeff k i) = b k i) (za : ∀ (k i : ℕ), k + 2 ≤ i → a k i = 0)
+  (zb : ∀ (k i : ℕ), k + 2 ≤ i → b k i = 0) {z : Reach.F} (H : Local.box1 z) (k l : Fin 4) :
+  Local.res (((Reach.tensor A B).op z) (↑k, ↑l)) = ∑ s, a ↑k ↑s.1 * b ↑l ↑s.2 * Local.bit z s
+Local.aRes (e : Bool) (k i : ℕ) : Local.res ((Reach.J e).coeff k i) = Local.a e k i
+Local.pRes (e : Bool) (k i : ℕ) : Local.res ((Reach.P e).coeff k i) = Local.p e k i
+Local.polyOut (e i k : ℕ) (h : k < i) : Reach.poly e i k = 0
+Local.aOut (e : Bool) (k i : ℕ) (h : k + 2 ≤ i) : Local.a e k i = 0
+Local.pOut (e : Bool) (k i : ℕ) (h : k + 2 ≤ i) : Local.p e k i = 0
+Local.axisOdd (k : Fin 4) (h : k ≠ 0) : Local.res (Mult.tau (↑k, 0)) = 1
+Local.third {y : Reach.F} (hy : ∀ (h : Reach.Grid), ‖y h‖ ≤ 1) (k l : Fin 4) :
+  Local.res (((Reach.convolution Mult.tau Mult.unit).op y) (↑k, ↑l)) = if k = 0 then 0 else Local.res (y (0, ↑l))
+Local.bitStep {z : Reach.F} (H : Local.box1 z) (d : Bool × Bool) :
+  Local.bit ((Reach.T Mult.tau Mult.unit d.1 d.2) z) = (Local.M d).mulVec (Local.bit z)
+Local.m00 : Local.M (false, false) = Local.tab Local.r00
+Local.m01 : Local.M (false, true) = Local.tab Local.r01
+Local.m10 : Local.M (true, false) = Local.tab Local.r10
+Local.m11 : Local.M (true, true) = Local.tab Local.r11
+Local.parKeep (d : Bool × Bool) : Matrix.vecMul Local.par (Local.M d) = Local.par
+Local.p2 : Local.tab Local.r00 * Local.tab Local.r00 = Local.tab Local.q2
+Local.p3 : Local.tab Local.r10 * Local.tab Local.q2 = Local.tab Local.q3
+Local.p4 : Local.tab Local.r01 * Local.tab Local.q3 = Local.tab Local.q4
+Local.p5 : Local.tab Local.r01 * Local.tab Local.q4 = Local.tab Local.q5
+Local.p6 : Local.tab Local.r11 * Local.tab Local.q5 = Local.tab Local.q6
+Local.p7 : Local.tab Local.r00 * Local.tab Local.q6 = Local.tab Local.q7
+Local.p8 : Local.tab Local.r10 * Local.tab Local.q7 = Matrix.vecMulVec Local.hitsTo Local.par
+Local.boxWalk {z : Reach.F} (H : Local.box1 z) (w : Escape.Address) : Local.box1 (Escape.walk z w)
+Local.parWalk {z : Reach.F} (H : Local.box1 z) (w : Escape.Address) :
+  Local.par ⬝ᵥ Local.bit (Escape.walk z w) = Local.par ⬝ᵥ Local.bit z
+Local.octetBit {z : Reach.F} (H : Local.box1 z) :
+  Local.bit (Escape.walk z Local.octet) = (Local.par ⬝ᵥ Local.bit z) • Local.hitsTo
+Local.bitZero {z : Reach.F} (H : Local.box1 z) (h : Local.bit z = 0) (g : Reach.Grid) : ‖z g‖ ≤ 1 / 2
+Local.even {z : Reach.F} (H : Local.box1 z) (h : Local.par ⬝ᵥ Local.bit z = 0) : ‖Escape.walk z Local.octet‖ ≤ 1 / 2
+Local.oddLock {z : Reach.F} (H : Local.box1 z) (h : Local.par ⬝ᵥ Local.bit z ≠ 0) (w : Escape.Address) :
+  1 / 2 < ‖Escape.walk z w‖
+Local.triTwo (n : ℕ) : 2 * ReachBudget.tri n + n = n * n
+Local.rawSize (u : Escape.Address) (k : Reach.Grid) : ‖Reach.raw (Escape.walk Page.blank u) k‖ ≤ 2 ^ Local.bet k.1 k.2
+Local.ground (u : Escape.Address) :
+  Reach.dy (List.length u + List.length u * List.length u + 1) ≤ ‖Escape.walk Page.blank u‖
+Local.far (L a c : ℕ) (h : 6 * (L + 1) + 4 ≤ max a c) :
+  Local.bet a c + Local.out (a, c) + (L + L * L + 1) ≤ 6 * (L + 1) + (ReachBudget.tri a + ReachBudget.tri c)
+Local.wide (u : Escape.Address) (g : Reach.Grid) :
+  ‖(Escape.walk Page.blank u) g‖ * 2 ^ Local.out g ≤ 2 ^ (6 * (List.length u + 1)) * ‖Escape.walk Page.blank u‖
+Local.alive (u : Escape.Address) : 0 < ‖Local.page u‖
+Local.peak (u : Escape.Address) : ∃ a, Reach.rad a ≤ 6 * (List.length u + 1) + 3 ∧ ‖(Local.page u) a‖ = ‖Local.page u‖
+Local.power2 {y : Six.K} (h : ‖y‖ ≤ 1) (z : y ≠ 0) : ∃ n, ‖y‖ = Reach.dy n
+Local.blankOne : ‖Page.blank‖ ≤ 1
+Local.level (u : Escape.Address) : ∃ n, ‖Local.page u‖ = Reach.dy n
+Local.vEq (u : Escape.Address) : ‖Local.page u‖ = Reach.dy (Local.vOf u)
+Local.someS (u : Escape.Address) : ∃ t, Local.holds u t
+Local.sHolds (u : Escape.Address) : Local.holds u (Local.sOf u)
+Local.sLeast {u : Escape.Address} {t : ℕ} (h : Local.holds u t) : Local.sOf u ≤ t
+Local.dyLe {a b : ℕ} : Reach.dy a ≤ Reach.dy b ↔ b ≤ a
+Local.dyUp (a b : ℕ) (h : a ≤ b) : Reach.dy a = 2 ^ (b - a) * Reach.dy b
+Local.child (u : Escape.Address) (d : Page.Digit) :
+  Local.page (u ++ [d]) = (Reach.T Mult.tau Mult.unit d.1 d.2) (Local.page u)
+Local.vUp (u w : Escape.Address) : Local.vOf u ≤ Local.vOf (u ++ w)
+Local.sNear (u : Escape.Address) : Local.near (Local.page u) (2 ^ (Local.sOf u - 1) * ‖Local.page u‖)
+Local.sStep (u : Escape.Address) (d : Page.Digit) :
+  Local.sOf (u ++ [d]) ≤ Local.sOf u - 1 + (Local.vOf (u ++ [d]) - Local.vOf u)
+Local.budget (u : Escape.Address) :
+  ∃ a,
+    Page.topAt 26 (Local.page u) a ∧
+      64 * Reach.dy (Local.vOf u + 15 * (List.length u + 1)) ≤ max ‖(Local.page u) a‖ (Fast.cap 26 (Local.page u))
+Local.escape (u : Escape.Address) (k : ℕ) (s0 : Local.sOf u = 0) (vk : Local.vOf u ≤ k)
+  (l : FixedTrial.Live (Ink.B k) u) : ∃ w, Local.vOf u < Local.vOf (u ++ List.ofFn w)
+Local.localData : FixedTrial.LocalData Local.vOf Local.sOf
+Local.bubblePower (k : ℕ) (hk : 17 ≤ k) :
+  (MeasureTheory.volume (Share.region k)).toReal ≤ Ladder.factor⁻¹ * (↑k / 17) ^ (-FixedTrial.delta)
+Local.exponent : 7.5 * 10 ^ (-42) ≤ FixedTrial.delta
+Local.everyColour (k : ℕ) (h1 : 1 ≤ k) :
+  (MeasureTheory.volume (Share.region k)).toReal ≤ 2 * (↑k / 17) ^ (-FixedTrial.delta)
+Local.everyClosed (k : ℕ) (h1 : 1 ≤ k) :
+  (MeasureTheory.volume (Share.closedRegion k)).toReal ≤ 2 * (↑k / 17) ^ (-FixedTrial.delta)
+Printed.atMostOne (k : ℕ) : (MeasureTheory.volume (Share.region k)).toReal ≤ 1
+Printed.smallDelta : FixedTrial.delta ≤ 1 / 10
+Printed.power818 (k : ℕ) : (MeasureTheory.volume (Share.region k)).toReal ≤ 3 * ↑(k + 1) ^ (-(7.5 * 10 ^ (-42)))
