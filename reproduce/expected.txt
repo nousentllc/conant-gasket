@@ -26,7 +26,30 @@
 # Conant.Blanking.blanking_frame: Corollary 7.2
 # Conant.Twins.twins: Theorem 11.2
 # Conant.Twins.quaternion_dihedral: Theorem 11.1, the same points
-# Blank.not_automatic: Theorem 10.3, without the count
+# Blank.not_automatic: Theorem 10.3, independence and automata
+# Exact.sums: Lemma 2.2, the formula
+# Exact.leading: Lemma 2.2(a)
+# Exact.vanish: Lemma 2.2(b)
+# Exact.finite: Lemma 2.3, first sentence
+# Exact.finite_up: Lemma 2.3, second sentence
+# Exact.lemma81: Lemma 8.1
+# Exact.theorem82: Theorem 8.2, with the residues
+# Exact.theorem82_area: Theorem 8.2, in terms of area
+# Exact.blank_caseII: Theorem 8.2, last claim
+# Phi.part_a: Theorem 8.5(a)
+# Phi.uniqueness: Theorem 8.5(a), uniqueness
+# Phi.ready_bubble: Theorem 8.5(b), first sentence
+# Phi.phi_zero: Theorem 8.5(b), second sentence
+# Phi.phi_one: Theorem 8.5(b), last sentence
+# Phi.part_c: Theorem 8.5(c)
+# TauU.exactly_one: Lemma 8.11, first sentence
+# TauU.child_rule: Lemma 8.11, the child rule
+# TauU.zero_quiet: Lemma 8.11, last sentence
+# Count.theorem101: Theorem 10.1
+# Count.Hidden.child: Lemma 10.2
+# Count.page_count: Theorem 10.3, the count
+# Sharp.decays: before a first larger rise: the multiplier
+# Sharp.drift: before a first larger rise: the drift
 # WiringLock.wiring_lock: companion, Theorem 3.2
 @Conant.persistence : ∀ {A : Type u_1} [inst : CommRing A] {b : ℕ},
   2 ≤ b → ↑b = 0 → ∀ {s : Conant.Pic A} {p q : ℕ}, Conant.tally s p q = Conant.Tally.zero A → Conant.Bubble b s p q
@@ -222,6 +245,154 @@ Conant.Twins.quaternion_dihedral : MeasureTheory.volume
       ¬ℓ ∣ b * (b - 1) →
         (Blank.kernel b fun p q => ((Conant.Quad.page b (ZMod ℓ)).v p q, (Conant.Quad.page b (ZMod ℓ)).h p q)).Infinite
 'Blank.not_automatic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exact.sums : ∀ {A : Type u_1} [inst : CommRing A] {b f s : ℕ},
+  f < b →
+    s ≤ 1 →
+      ∀ (F : ℕ → A) (j q : ℕ),
+        Conant.S^[j] (fun y => ↑((y % b).choose s) * F (y / b)) (b * q + f) =
+          ∑ i ∈ Finset.range (j + 1), ↑(Exact.cc b f s i j) * Conant.S^[i] F q
+'Exact.sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exact.leading : ∀ (b f j : ℕ), 1 ≤ j → Exact.cc b f 0 j j = ↑b ^ j ∧ Exact.cc b f 1 j j = ↑(b.choose 2) * ↑b ^ (j - 1)
+'Exact.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exact.vanish : ∀ {b l t k : ℕ},
+  Nat.Prime l →
+    1 ≤ t →
+      l ^ t ∣ b →
+        1 ≤ k → ∀ {f s i j : ℕ}, s ≤ 1 → 1 ≤ i → j + s + (l ^ t - 1) * (k - 1) < l ^ t * i → ↑(Exact.cc b f s i j) = 0
+'Exact.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exact.finite : ∀ {b l k : ℕ},
+  l ∣ b →
+    ∀ {v w : Conant.St (ZMod (l ^ k))},
+      Exact.Same (k + 1) v w → ∀ (e f : ℕ), Exact.Same (k + 1) (Conant.St.child b e f v) (Conant.St.child b e f w)
+'Exact.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exact.finite_up : ∀ {b l k J : ℕ},
+  l ∣ b →
+    k + 1 < J →
+      ∀ {v w : Conant.St (ZMod (l ^ k))},
+        Exact.Same (J - 1) v w → ∀ (e f : ℕ), Exact.Same J (Conant.St.child b e f v) (Conant.St.child b e f w)
+'Exact.finite_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exact.lemma81 : ∀ {A : Type u_1} [inst : CommRing A] {b : ℕ} {s : Conant.Pic A} {p q : ℕ},
+  2 ≤ b → IsUnit (↑b - 1) → Conant.Bubble b s p q → Exact.At b s p q 2 fun v => ↑b ^ 2 * v.p 2 2 = 0
+'Exact.lemma81' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exact.theorem82 : ∀ {b k o : ℕ},
+  b % 4 = 2 →
+    3 ≤ k →
+      Odd o →
+        (∀ (ℓ : ℕ), Nat.Prime ℓ → ℓ ∣ 2 ^ k * o → ℓ ∣ b) →
+          ∃ ds, Conant.Reaches b (fun s p q => Exact.CaseI b k ⋯ s p q ∨ Exact.CaseII b k ⋯ s p q) ds
+'Exact.theorem82' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exact.theorem82_area : ∀ {b k o : ℕ},
+  b % 4 = 2 →
+    3 ≤ k →
+      Odd o →
+        (∀ (ℓ : ℕ), Nat.Prime ℓ → ℓ ∣ 2 ^ k * o → ℓ ∣ b) →
+          ∀ (s : Conant.Pic (ZMod (2 ^ k * o))) (p q : ℕ),
+            Filter.Tendsto
+              (fun n =>
+                ↑(Conant.bad b (fun s p q => Exact.CaseI b k ⋯ s p q ∨ Exact.CaseII b k ⋯ s p q) s p q n).card /
+                  (↑b ^ n) ^ 2)
+              Filter.atTop (nhds 0)
+'Exact.theorem82_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Exact.blank_caseII : ∀ {b k o : ℕ},
+  b % 4 = 2 →
+    3 ≤ k →
+      Odd o →
+        (∀ (ℓ : ℕ), Nat.Prime ℓ → ℓ ∣ 2 ^ k * o → ℓ ∣ b) →
+          have s := Conant.levels b (Conant.blank (ZMod (2 ^ k * o))) 4;
+          Conant.NoBubbleInside b s (Conant.goX b 0 Conant.dark) (Conant.goY b 0 Conant.dark) ∧
+            Filter.Tendsto
+              (fun n =>
+                ↑(Conant.bad b (Exact.CaseII b k ⋯) s (Conant.goX b 0 Conant.dark) (Conant.goY b 0 Conant.dark)
+                        n).card /
+                  (↑b ^ n) ^ 2)
+              Filter.atTop (nhds 0)
+'Exact.blank_caseII' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Phi.part_a : ∀ {b : ℕ},
+  b % 4 = 2 →
+    ∀ {T : ℕ},
+      1 ≤ T →
+        ∀ {s : Conant.Pic ℤ} {p q : ℕ},
+          Phi.RCell T s p q →
+            ∀ (n x y : ℕ),
+              Conant.Inside b n p q x y →
+                Phi.RCell T (Conant.levels b s n) x y ∧
+                  Phi.PhiK T (Conant.st (Conant.levels b s n) x y) = Phi.PhiK T (Conant.st s p q)
+'Phi.part_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Phi.uniqueness : ∀ {b : ℕ},
+  b % 4 = 2 →
+    ∀ {T : ℕ},
+      2 ≤ T →
+        ∀ (cp cr : ℕ → ℕ → ZMod 2),
+          (∀ (v : Conant.St ℤ),
+              Conant.Exc.Ready T v → ∀ e < b, ∀ f < b, Phi.Lin T cp cr (Conant.St.child b e f v) = Phi.Lin T cp cr v) →
+            ∃ t,
+              (∀ (a c : ℕ), Phi.wp a c ≤ T → cp a c = if 2 ≤ a ∧ 2 ≤ c then t else 0) ∧
+                ∀ (a c : ℕ), Phi.wr a c ≤ T → cr a c = if 1 ≤ a ∧ 2 ≤ c then t else 0
+'Phi.uniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Phi.ready_bubble : ∀ {b : ℕ},
+  b % 4 = 2 →
+    ∀ {T : ℕ} {s : Conant.Pic ℤ} {p q : ℕ}, Phi.RCell T s p q → Conant.Bubble b (Conant.Pic.map (Phi.red (2 ^ T)) s) p q
+'Phi.ready_bubble' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Phi.phi_zero : ∀ {b : ℕ},
+  b % 4 = 2 →
+    ∀ {T : ℕ},
+      2 ≤ T →
+        ∀ {s : Conant.Pic ℤ} {p q : ℕ},
+          Phi.RCell T s p q →
+            Phi.PhiK T (Conant.st s p q) = 0 →
+              Filter.Tendsto
+                (fun n =>
+                  ↑(Conant.bad b (Conant.Bubble b) (Conant.Pic.map (Phi.red (2 ^ (T + 1))) s) p q n).card /
+                    (↑b ^ n) ^ 2)
+                Filter.atTop (nhds 0)
+'Phi.phi_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Phi.phi_one : ∀ {b : ℕ},
+  b % 4 = 2 →
+    ∀ {T : ℕ},
+      2 ≤ T →
+        ∀ {s : Conant.Pic ℤ} {p q : ℕ},
+          Phi.RCell T s p q →
+            Phi.PhiK T (Conant.st s p q) = 1 → Conant.NoBubbleInside b (Conant.Pic.map (Phi.red (2 ^ (T + 1))) s) p q
+'Phi.phi_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Phi.part_c : ∀ {b : ℕ},
+  b % 4 = 2 →
+    ∀ {T : ℕ},
+      2 ≤ T →
+        ∀ {s : Conant.Pic ℤ} {p q : ℕ},
+          Conant.Bubble b (Conant.Pic.map (Phi.red (2 ^ T)) s) p q →
+            Filter.Tendsto (fun n => ↑(Conant.bad b (Phi.RCell T) s p q n).card / (↑b ^ n) ^ 2) Filter.atTop (nhds 0)
+'Phi.part_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+TauU.exactly_one : ∃! t, (∀ (k : ℕ), t (0, k) = 0) ∧ TauU.Star t
+'TauU.exactly_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+TauU.child_rule : ∀ (s : Conant.St ℤ) (e f : Bool),
+  Formal.embed (TauU.phi (Conant.St.child 2 e.toNat f.toNat s)) =
+    Formal.embed (TauU.Jy f (TauU.Jx e (TauU.phi s))) +
+        Formal.x ^ e.toNat * Formal.y ^ f.toNat * Formal.embed (Formal.swing (TauU.phi s)) +
+      Formal.tau * Formal.y ^ f.toNat * Formal.embed (Formal.Ymap (⇑Formal.sq) (TauU.Jx e (TauU.phi s)))
+'TauU.child_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+TauU.zero_quiet : ∀ (s : Conant.Pic ℤ) {p q : ℕ},
+  TauU.phi (Conant.st s p q) = 0 → Conant.Quiet 2 s p q ∧ Conant.Bubble 2 s p q
+'TauU.zero_quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Count.theorem101 : ∀ {b ℓ : ℕ} [inst : Fact (Nat.Prime ℓ)],
+  2 ≤ b → ¬ℓ ∣ b * (b - 1) → ∀ (k : ℕ), Module.finrank (ZMod ℓ) ↥(Count.U (ZMod ℓ) b k) = k ^ 2 + k + 2
+'Count.theorem101' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Count.Hidden.child : ∀ {F : Type u_1} [inst : Field F] {b : ℕ} {l m : PowerSeries (PowerSeries F)},
+  (Count.sub (PowerSeries F) b) l * Count.dx F b m = 1 →
+    (Count.sy F b) m * Count.dy F b l = 1 →
+      ∀ {v : Conant.St F}, Count.Hidden l v → ∀ (e f : ℕ), Count.Hidden l (Conant.St.child b e f v)
+'Count.Hidden.child' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Count.page_count : ∀ {b ℓ : ℕ} [inst : Fact (Nat.Prime ℓ)],
+  2 ≤ b →
+    ¬ℓ ∣ b * (b - 1) →
+      ∀ (k : ℕ),
+        Module.finrank (ZMod ℓ) ↥(Submodule.span (ZMod ℓ) (Count.Seen b k (Conant.Quad.page b (ZMod ℓ)))) =
+          k ^ 2 + k + 2
+'Count.page_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.decays : ∀ (p : Reach.Grid), ‖Mult.sc p‖ ≤ Reach.dy (Sharp.loss p.1 + Sharp.loss p.2)
+'Sharp.decays' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.drift : ∀ (u : Escape.Address) (d : Page.Digit),
+  R18.pot (u ++ [d]) ≤ R18.pot u + (R18.val (u ++ [d]) - R18.val u) - 1
+'Sharp.drift' depends on axioms: [propext, Classical.choice, Quot.sound]
 @WiringLock.wiring_lock : ∀ {D : ℕ} (hD : 0 < D) (g : Fin D → Fin D → ℕ) (o : Equiv.Perm (Fin D)),
   (∀ (j : Fin D), ¬WiringLock.Hears g o j) →
     ∀ {m : ℕ},

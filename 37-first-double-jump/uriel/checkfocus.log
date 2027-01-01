@@ -1,0 +1,13 @@
+32 15 100
+300211331300 1 {(0, 0): 2, (0, 1): 1, (1, 1): 2, (1, 2): 2, (2, 1): 2, (2, 2): 2, (3, 0): 2, (3, 1): 2, (3, 2): 2}
+300211331300 2 {(0, 0): 2, (0, 1): 1, (0, 2): 2, (1, 0): 2, (1, 2): 2, (2, 0): 2, (2, 1): 2, (3, 0): 2, (3, 1): 2, (3, 2): 2}
+edges 19774612
+visits 295189
+digit 0 distinct 96 singleton violations [0, 0, 0, 0, 0, 2618, 1437, 0, 2311]
+digit 1 distinct 96 singleton violations [0, 5623, 0, 0, 0, 2473, 1537, 0, 3178]
+digit 2 distinct 96 singleton violations [0, 0, 0, 0, 0, 1872, 1375, 0, 2496]
+digit 3 distinct 96 singleton violations [3351, 2616, 0, 0, 0, 2101, 1025, 0, 1820]
+0 exact empirical support confirmed
+1 exact empirical support confirmed
+2 exact empirical support confirmed
+3 exact empirical support confirmed

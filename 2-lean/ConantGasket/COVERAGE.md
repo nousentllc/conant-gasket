@@ -18,7 +18,7 @@ derived from the pen rule in `Rule.lean`. "Old files" are `../Conant.lean` and `
 | Theorem 6.8 | the forced bubble | `forced_bubble` |
 | Theorem 6.9 | a fixed address is always a bubble; bubbles fill the page | `exists_universal_all`, `fill_page` |
 | Theorem 7.1 | cut and paste | `cut_and_paste`, `same_inside` |
-| Lemma 8.1 | `b^2 X^2Y^2P = 0` deep enough inside a bubble (the paper adds: two levels are enough) | `bubble_z` |
+| Lemma 8.1 | `b^2 X^2Y^2P = 0` deep enough inside a bubble; with "two levels" in `36-exact-statements` | `bubble_z` |
 | Lemma 8.3 | the weights, over the integers and for the law derived from the pen rule | `Exc.Ready.child` |
 | Theorem 8.4 | a blank page has bubbles for every number of colours whose primes divide `b` (`Exists.lean`, 31 December 2026) | `exists_bubble` |
 | Theorem 8.7 | with eight colours the bubbles cover exactly 17/40 of the page; also the share in any cell of any doodle | `Eight.seventeen_fortieths`, `Eight.share_eight` |
@@ -27,13 +27,14 @@ derived from the pen rule in `Rule.lean`. "Old files" are `../Conant.lean` and `
 
 | Paper | Proved | Missing |
 |---|---|---|
-| Lemma 2.3 | the sums of order at most `k` are closed modulo `n^k`, `n` dividing `b` (`St.Low.child`) | that higher orders depend on lower ones only: proved modulo `n`, in the cases used (`St.Low.up`, `Exc.low_wait`) |
 | Theorem 4.1 | the white blocks have total area 1 (`conant_white_area`) | the dimension 1.9446 |
-| Theorem 8.2 | almost every point ends in a bubble or in a cell without bubbles at any scale, for every `m` (`dichotomy`, `almost_all`); the second kind has positive area from a blank page (`never_white`) | the list of residues of `z` in (i) and (ii) is only inside the proofs (`Exc.Locked`, `bubble_z`), not in the statement |
+
+Theorem 8.2 without the residues of `z` is `dichotomy`, `almost_all`, `never_white` here; Lemma 2.3 in the form that is used is `St.Low.child`.
+Both are proved as printed in `36-exact-statements`.
 
 ## Only in the old files
 
-Proposition 5.4(a), the invariance in Theorem 8.5(a), and two statements about `b = 2` and `b = 6` in Section 9.
+The uniqueness in Proposition 5.4(a), and two statements about `b = 2` and `b = 6` in Section 9.
 
 ## Lean in other folders
 
@@ -57,9 +58,26 @@ that say otherwise.
 | Corollary 6.4 | the colour is the numerator of the continued fraction | `Conant.Waiting.continued_fraction` |
 | Corollary 7.2 | blanking a pattern, with the frame untouched; the two strokes | `Conant.Blanking.blanking`, `blanking_frame`, `two_strokes` |
 | Corollary 8.6 | a cell that is a bubble for `2^k` colours and contains none for `2^(k+1)`, `k >= 2`; both shares have limits and the second is smaller | `Conant.Doubling.exists_strict`, `area_strict` |
-| Theorem 10.3, without the count `k^2+k+2` | `v`, `h` and all running sums are independent on the infinite page; the `b`-kernel is infinite | `Blank.independent`, `Blank.not_automatic` |
+| Theorem 10.3, without the count `k^2+k+2` (that is in `36-exact-statements`) | `v`, `h` and all running sums are independent on the infinite page; the `b`-kernel is infinite | `Blank.independent`, `Blank.not_automatic` |
 | Theorem 11.2, and the "same points" half of Theorem 11.1 | the white points agree up to Lebesgue measure 0. The rule for labels in a group is defined in the file: ordered products along a ray | `Conant.Twins.twins`, `twins_central`, `quaternion_dihedral` |
 | Companion, Theorem 3.2 | if no axis hears itself, no cell is ever silent. The wired rule is defined in the file; `WiringBridge.same_cut` says that for the ring it is the cut used for Theorem 11.5 | `WiringLock.wiring_lock` |
+
+Folder `36-exact-statements` (written by Claude): nine statements exactly as the paper prints them. Everything starts from `Rule.lean`; Lemma 8.11
+uses Uriel's model of the series in `27-identity` and `33-power-law`.
+
+| Paper | Statement | Lean |
+|---|---|---|
+| Lemma 2.2 | the formula with integer coefficients, (a) the leading ones, (b) which vanish modulo `l^k` | `Exact.sums`, `zero_order`, `leading`, `vanish` |
+| Lemma 2.3 | orders at most `k+1` determine themselves modulo `l^k`; a higher order depends on lower ones only | `Exact.finite`, `finite_up` |
+| Lemma 8.1 | `b^2 z = 0` at all cells at least two levels inside a bubble | `Exact.lemma81` |
+| Theorem 8.2 | almost every point is in case (i) or (ii), with the residues of `z` in both; not in both; case (ii) on the blank page | `Exact.theorem82`, `theorem82_area`, `not_both`, `blank_caseII` |
+| Theorem 8.5(a) | `K`-ready cells and `Phi_K` are inherited; no other nonzero linear function of the parities is conserved, already for the digits 0 and 1 | `Phi.part_a`, `uniqueness` |
+| Theorem 8.5(b) | a `K`-ready cell is a bubble for `2^(K-1)` colours; `Phi_K = 0`: almost all of it is bubbles for `2^K`; `Phi_K = 1`: none | `Phi.ready_bubble`, `phi_zero`, `phi_one` |
+| Theorem 8.5(c) | almost every point of a bubble for `2^(K-1)` colours is in a `K`-ready cell | `Phi.part_c` |
+| Lemma 8.11 | exactly one `tau`; the child rule and the colour for a cell of any doodle; `phi = 0` makes a bubble | `TauU.exactly_one`, `child_rule`, `colour`, `zero_quiet` |
+| Theorem 10.1 | `dim U_k = k^2 + k + 2` | `Count.theorem101` |
+| Lemma 10.2 | the invisible pairs exist and stay invisible | `Count.exists_lm`, `Hidden.zero`, `Hidden.child` |
+| Theorem 10.3, the count | the colours seen on the blank page after at most `k` subdivisions span `k^2 + k + 2` functions | `Count.page_count` |
 
 Folder `33-power-law` (Uriel; rebuilt by Claude). `Share.region (K-1)` is the region for `2^K` colours.
 
@@ -86,7 +104,7 @@ Lebesgue measure on the plane, and there are no further hypotheses. `Share.vanis
 | Theorem 8.10 | `Cutoff.theorem810`, `Share.vanish` | `30-area-review`, `29-page-area` |
 | Proposition 8.13, for every nonzero state | `States.proposition813` | `31-escape` |
 | Lemma 8.16 | `States.lemma816` | `31-escape` |
-| Lemma 8.11, in part: the child rule and the integer counts | `Formal.intertwine`, `Formal.counts` | `27-identity` |
+| Lemma 8.11, in part: the child rule and the integer counts (the rest in `36-exact-statements`) | `Formal.intertwine`, `Formal.counts` | `27-identity` |
 | Lemma 8.17, for every nonzero state, with `R = 26`, `r = 70`, `c_0 = 4^-66` | `Rescue.lemma817` | `32-unrestricted` |
 | An explicit but extremely weak rate (Section 8.5) | `Ladder.geometric`, `Ladder.towerIndex` | `32-unrestricted` |
 | The corner lemma and the case `M <= m` after it | in `Corner.lean`, `Soft.lean`; the finite check (F) is `Cal.calibration` | `23-decay`, `24-origin` |
@@ -107,9 +125,8 @@ rate that comes near the observed one.
 - Section 5 (facets, 260 types), apart from Proposition 5.4, Corollary 5.5 and the count of regions, Theorem 5.1,
   which others proved in Lean (Open Math Agents).
 - 6.5, 6.6 and 6.10; Theorem 6.7 apart from its binary recurrences (`21-unequal`).
-- Theorem 8.5 apart from the invariance, 8.8 (the other exact shares), 8.9 and 8.21. Corollary 8.20 only under its assumption.
+- 8.8 (the other exact shares), 8.9 and 8.21. Corollary 8.20 only under its assumption.
 - Section 9 apart from the two statements in the old files.
-- Theorem 10.1, Lemma 10.2 and the count in Theorem 10.3.
 - The value of the area in Theorem 11.1 (six white cells are in `10-open-problems/lean`), and the two fractions of Theorem 11.3.
 
 The companion paper lists its own support in its Table 2.
@@ -125,5 +142,8 @@ The companion paper lists its own support in its Table 2.
 
 6. Corollary 6.3, sharpness: the step from one level to the next needs the sums `X^a Y^i P` and `X^a Y^i R` with all `a`, not only
    `Y^i P` and `Y^i T_e`. The paper had used the latter; its proof is corrected.
+
+7. Theorem 8.5(a), uniqueness: no matrix check is needed. Comparing a conserved function at the children for the digits 0 and 1 alone gives it
+   row by row.
 
 No statement in the paper turned out to be wrong.

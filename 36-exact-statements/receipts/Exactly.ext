@@ -1,0 +1,118 @@
+Export SHA256 396c5e116ea58e5f3afd4d5b0773f199f4482d874e973bc5bb06b6d85bfd77f0
+96 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Exact.At.and
+Exact.At.child
+Exact.At.down
+Exact.At.later
+Exact.At.mono
+Exact.Ob.mul
+Exact.Ob.pow
+Exact.Same.iff_low
+Exact.ZIn.inherited
+Exact.ZIn.map
+Exact.blank_caseII
+Exact.bubble_residue
+Exact.caseII_inherited
+Exact.caseI_inherited
+Exact.coeff_low
+Exact.dead_z
+Exact.dvd_choose
+Exact.finite
+Exact.finite_page
+Exact.finite_up
+Exact.kap_diag
+Exact.kap_next
+Exact.leading
+Exact.lemma81
+Exact.locked_z
+Exact.not_both
+Exact.ob_Qp
+Exact.ob_kap
+Exact.only_caseII
+Exact.pow_coeff_one
+Exact.small
+Exact.sums
+Exact.theorem82
+Exact.theorem82_area
+Exact.vanish
+Exact.zero_order
+Phi.Fn_child_uP
+Phi.Fn_child_uR
+Phi.Fn_uP
+Phi.Fn_uR
+Phi.Ph_child
+Phi.Ph_more
+Phi.S2_child
+Phi.Sc.large
+Phi.Sc.lin
+Phi.Sc.phi
+Phi.Sc.small
+Phi.Sc.tilde
+Phi.ch_uP
+Phi.ch_uR
+Phi.col_jj
+Phi.col_kk
+Phi.col_kr
+Phi.conserved
+Phi.down
+Phi.even_of
+Phi.even_pow
+Phi.ex_jj
+Phi.ex_kk
+Phi.ex_kr
+Phi.ex_sc
+Phi.final
+Phi.halves
+Phi.inside_offset
+Phi.jj_out
+Phi.kap_d
+Phi.kk0
+Phi.kk_out
+Phi.kr_out
+Phi.lift_doodle
+Phi.only
+Phi.only0
+Phi.part_a
+Phi.part_c
+Phi.phi_one
+Phi.phi_zero
+Phi.pick
+Phi.pt_eq
+Phi.pt_uP
+Phi.pt_uR
+Phi.rcell_inherited
+Phi.ready_bubble
+Phi.ready_iff
+Phi.sc_child
+Phi.shift
+Phi.shrink
+Phi.sum3
+Phi.tendsto_of_le
+Phi.tri0
+Phi.tri1
+Phi.tri2
+Phi.tri_ge
+Phi.tri_lt
+Phi.two0
+Phi.uniqueness
+Phi.z_iff
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+[anonymous]:thmDecl Conant.exists_address_prime: lean4lean took 3049
+[anonymous]:thmDecl Conant.Eight.settle_check._proof_1_1: lean4lean took 4010
+[anonymous]:thmDecl Conant.four_check._proof_1_1: lean4lean took 14629
+checked 19566 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.6s (index 0.0s), check 24.4s
+con-leche: stats: check (one worker): 24.493s wall, 1 worker, 19569 records, busy 24.482s (99.9%)
+con-leche: stats: peak RSS 1.00 GiB
+con-leche: accepted 19569 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 19569 declarations (--verified)
+con-ron exit 0

@@ -1,0 +1,218 @@
+Count.ev_s1.{u_1} {F : Type u_1} [Field F] (x : Count.Sym → F) (g : Count.Sym) : (Count.ev x) (Count.s1 F g) = x g
+Count.pull_s1.{u_1} {F : Type u_1} [Field F] {b : ℕ} (e f : ℕ) (g : Count.Sym) :
+  (Count.pull b e f) (Count.s1 F g) = Count.img F b e f g
+Count.ev_tt.{u_1} {F : Type u_1} [Field F] {b : ℕ} (x y : F) (v : Conant.St F) (e a i : ℕ) :
+  (Count.ev (Count.sums x y v)) (Count.tt F b e a i) = Conant.St.t b e v a i
+Count.ev_P.{u_1} {F : Type u_1} [Field F] {b : ℕ} (x y : F) (v : Conant.St F) (e f a c : ℕ) :
+  (Count.ev (Count.sums x y v)) (Count.img F b e f (Count.Sym.P a c)) = (Conant.St.child b e f v).p a c
+Count.ev_R.{u_1} {F : Type u_1} [Field F] {b : ℕ} (x y : F) (v : Conant.St F) (e f a c : ℕ) :
+  (Count.ev (Count.sums x y v)) (Count.img F b e f (Count.Sym.R a c)) = (Conant.St.child b e f v).r a c
+Count.val_sums.{u_1} {F : Type u_1} [Field F] (s : Conant.Pic F) (p q : ℕ) :
+  Count.val s p q = Count.sums (s.v p q) (s.h p q) (Conant.st s p q)
+Count.ev_pull.{u_1} {F : Type u_1} [Field F] {b e f : ℕ} (he : e < b) (hf : f < b) (s : Conant.Pic F) (p q : ℕ)
+  (w : Count.W F) :
+  (Count.ev (Count.val s p q)) ((Count.pull b e f) w) =
+    (Count.ev (Count.val (Conant.step b s) (b * p + e) (b * q + f))) w
+Count.ev_pullL.{u_1} {F : Type u_1} [Field F] {b : ℕ} (ds : List (ℕ × ℕ)) (hd : Conant.Digits b ds) (s : Conant.Pic F)
+  (p q : ℕ) (w : Count.W F) :
+  (Count.ev (Count.val s p q)) ((Count.pullL b ds) w) =
+    (Count.ev (Count.val (Conant.levels b s ds.length) (Conant.goX b p ds) (Conant.goY b q ds))) w
+Count.s1_apply.{u_1} {F : Type u_1} [Field F] (g g' : Count.Sym) : (Count.s1 F g) g' = if g = g' then 1 else 0
+Count.kap0.{u_1} {F : Type u_1} [Field F] {b : ℕ} (e : ℕ) {i j : ℕ} (h : j < i) : ↑(Conant.kap b e i j) = 0
+Count.jap0.{u_1} {F : Type u_1} [Field F] {b : ℕ} (e : ℕ) {i j : ℕ} (h : j + 1 < i) : ↑(Conant.jap b e i j) = 0
+Count.tt_P.{u_1} {F : Type u_1} [Field F] {b : ℕ} (e a i j c : ℕ) :
+  (Count.tt F b e a i) (Count.Sym.P j c) = if c = i then ↑(Conant.jap b e j a) else 0
+Count.tt_R.{u_1} {F : Type u_1} [Field F] {b : ℕ} (e a i j c : ℕ) :
+  (Count.tt F b e a i) (Count.Sym.R j c) = if c = i then ↑(Conant.kap b e j a) else 0
+Count.tt_V.{u_1} {F : Type u_1} [Field F] {b : ℕ} (e a i : ℕ) : (Count.tt F b e a i) Count.Sym.V = 0
+Count.tt_H.{u_1} {F : Type u_1} [Field F] {b : ℕ} (e a i : ℕ) : (Count.tt F b e a i) Count.Sym.H = 0
+Count.pick.{u_1} {F : Type u_1} [Field F] (g : ℕ → F) (c n : ℕ) (h : ¬c < n → g c = 0) :
+  (∑ i ∈ Finset.range n, if c = i then g i else 0) = g c
+Count.img_RP.{u_1} {F : Type u_1} [Field F] {b : ℕ} (e f a c j i : ℕ) :
+  (Count.img F b e f (Count.Sym.R a c)) (Count.Sym.P j i) = ↑(Conant.kap b f i c) * ↑(Conant.jap b e j a)
+Count.img_RR.{u_1} {F : Type u_1} [Field F] {b : ℕ} (e f a c j i : ℕ) :
+  (Count.img F b e f (Count.Sym.R a c)) (Count.Sym.R j i) = ↑(Conant.kap b f i c) * ↑(Conant.kap b e j a)
+Count.img_PR.{u_1} {F : Type u_1} [Field F] {b : ℕ} (e f a c j i : ℕ) :
+  (Count.img F b e f (Count.Sym.P a c)) (Count.Sym.R j i) = ↑(Conant.jap b f i c) * ↑(Conant.kap b e j a)
+Count.img_PP.{u_1} {F : Type u_1} [Field F] {b : ℕ} (e f a c j i : ℕ) :
+  (Count.img F b e f (Count.Sym.P a c)) (Count.Sym.P j i) =
+    ↑(Conant.kap b f i c) * ↑(Conant.kap b e j a) + ↑(Conant.jap b f i c) * ↑(Conant.jap b e j a)
+Count.img_PV.{u_1} {F : Type u_1} [Field F] {b : ℕ} (e f a c : ℕ) :
+  (Count.img F b e f (Count.Sym.P a c)) Count.Sym.V = 0
+Count.img_PH.{u_1} {F : Type u_1} [Field F] {b : ℕ} (e f a c : ℕ) :
+  (Count.img F b e f (Count.Sym.P a c)) Count.Sym.H = 0
+Count.img_RV.{u_1} {F : Type u_1} [Field F] {b : ℕ} (e f a c : ℕ) :
+  (Count.img F b e f (Count.Sym.R a c)) Count.Sym.V = 0
+Count.img_RH.{u_1} {F : Type u_1} [Field F] {b : ℕ} (e f a c : ℕ) :
+  (Count.img F b e f (Count.Sym.R a c)) Count.Sym.H = 0
+Count.kap0'.{u_1} {R : Type u_1} [CommRing R] (b e : ℕ) {i j : ℕ} (h : j < i) : ↑(Conant.kap b e i j) = 0
+Count.gg_eq.{u_1} {R : Type u_1} [CommRing R] (b : ℕ) : (1 + PowerSeries.X) ^ b - 1 = PowerSeries.X * Count.gg R b
+Count.gg_zero.{u_1} {R : Type u_1} [CommRing R] (b : ℕ) : PowerSeries.constantCoeff (Count.gg R b) = ↑b
+Count.hasq.{u_1} {R : Type u_1} [CommRing R] (b : ℕ) : PowerSeries.HasSubst (PowerSeries.X * Count.gg R b)
+Count.sub_X.{u_1} {R : Type u_1} [CommRing R] (b : ℕ) : (Count.sub R b) PowerSeries.X = PowerSeries.X * Count.gg R b
+Count.sub_C.{u_1} {R : Type u_1} [CommRing R] (b : ℕ) (r : R) : (Count.sub R b) (PowerSeries.C r) = PowerSeries.C r
+Count.kap_series.{u_1} {R : Type u_1} [CommRing R] (b e i n : ℕ) :
+  (PowerSeries.coeff n) ((1 + PowerSeries.X) ^ e * (PowerSeries.X * Count.gg R b) ^ i) = ↑(Conant.kap b e i n)
+Count.split.{u_1} {R : Type u_1} [CommRing R] (f : PowerSeries R) (n : ℕ) :
+  ∃ g, f = ∑ i ∈ Finset.range n, PowerSeries.C ((PowerSeries.coeff i) f) * PowerSeries.X ^ i + PowerSeries.X ^ n * g
+Count.lemA.{u_1} {R : Type u_1} [CommRing R] {b : ℕ} (e n : ℕ) (f : PowerSeries R) :
+  ∑ i ∈ Finset.range (n + 2), ↑(Conant.kap b e i n) * (PowerSeries.coeff i) f =
+    (PowerSeries.coeff n) ((1 + PowerSeries.X) ^ e * (Count.sub R b) f)
+Count.lemB.{u_1} {R : Type u_1} [CommRing R] {b : ℕ} (e n : ℕ) (f : PowerSeries R) :
+  ∑ i ∈ Finset.range (n + 2), ↑(Conant.jap b e i n) * (PowerSeries.coeff i) (PowerSeries.X * f) =
+    (PowerSeries.coeff n) ((1 + PowerSeries.X) ^ e * ((Count.gg R b - 1) * (Count.sub R b) f))
+Count.coeff_sub.{u_1} {R : Type u_1} [CommRing R] {b : ℕ} (n : ℕ) (f : PowerSeries R) :
+  (PowerSeries.coeff n) ((Count.sub R b) f) =
+    ∑ i ∈ Finset.range n, ↑(Conant.kap b 0 i n) * (PowerSeries.coeff i) f + ↑b ^ n * (PowerSeries.coeff n) f
+Count.sub_dvd.{u_1} {R : Type u_1} [CommRing R] {b : ℕ} (hu : IsUnit ↑b) (n : ℕ) (f : PowerSeries R)
+  (h : PowerSeries.X ^ n ∣ (Count.sub R b) f) : PowerSeries.X ^ n ∣ f
+Count.sub_surj.{u_1} {R : Type u_1} [CommRing R] {b : ℕ} (hu : IsUnit ↑b) (h : PowerSeries R) :
+  ∃ f, (Count.sub R b) f = h
+Count.fixed.{u_1} {R : Type u_1} [CommRing R] (Φ : PowerSeries R → PowerSeries R)
+  (h : ∀ (n : ℕ) (f g : PowerSeries R), PowerSeries.X ^ n ∣ f - g → PowerSeries.X ^ (n + 1) ∣ Φ f - Φ g) : ∃ f, Φ f = f
+Count.unit_cast.{u_1} {F : Type u_1} [Field F] {b : ℕ} (h0 : ↑b ≠ 0) : IsUnit ↑b
+Count.sub_inj.{u_1} {F : Type u_1} [Field F] {b : ℕ} (h0 : ↑b ≠ 0) (f : PowerSeries F) (h : (Count.sub F b) f = 0) :
+  f = 0
+Count.sy_dvd.{u_1} {F : Type u_1} [Field F] {b : ℕ} (h0 : ↑b ≠ 0) (n : ℕ) (f : PowerSeries (PowerSeries F))
+  (h : PowerSeries.X ^ n ∣ (Count.sy F b) f) : PowerSeries.X ^ n ∣ f
+Count.sy_surj.{u_1} {F : Type u_1} [Field F] {b : ℕ} (h0 : ↑b ≠ 0) (h : PowerSeries (PowerSeries F)) :
+  ∃ f, (Count.sy F b) f = h
+Count.dx_unit.{u_1} {F : Type u_1} [Field F] {b : ℕ} (h1 : ↑b ≠ 1) (m : PowerSeries (PowerSeries F)) :
+  IsUnit (Count.dx F b m)
+Count.dy_unit.{u_1} {F : Type u_1} [Field F] {b : ℕ} (h1 : ↑b ≠ 1) (l : PowerSeries (PowerSeries F)) :
+  IsUnit (Count.dy F b l)
+Count.quot_dvd.{u_2} {R : Type u_2} [CommRing R] {p q u v w : R} (hu : p * u = 1) (hv : q * v = 1) (h : w ∣ u - v) :
+  w ∣ p - q
+Count.exists_lm.{u_1} {F : Type u_1} [Field F] {b : ℕ} (h0 : ↑b ≠ 0) (h1 : ↑b ≠ 1) :
+  ∃ l m, (Count.sub (PowerSeries F) b) l * Count.dx F b m = 1 ∧ (Count.sy F b) m * Count.dy F b l = 1
+Count.gen_coeff.{u_1} {F : Type u_1} [Field F] (f : ℕ → ℕ → F) (a c : ℕ) :
+  (PowerSeries.coeff c) ((PowerSeries.coeff a) (Count.gen f)) = f a c
+Count.gen_row.{u_1} {F : Type u_1} [Field F] (f : ℕ → ℕ → F) (a : ℕ) :
+  (PowerSeries.coeff a) (Count.gen f) = PowerSeries.mk (f a)
+Count.int_mul.{u_1} {F : Type u_1} [Field F] (z : ℤ) (f : PowerSeries F) (c : ℕ) :
+  (PowerSeries.coeff c) (↑z * f) = ↑z * (PowerSeries.coeff c) f
+Count.gen_t.{u_1} {F : Type u_1} [Field F] {b : ℕ} (v : Conant.St F) (P1 : PowerSeries (PowerSeries F))
+  (h : Count.gen v.p = PowerSeries.X * P1) (e : ℕ) :
+  Count.gen (Conant.St.t b e v) =
+    (1 + PowerSeries.X) ^ e *
+      ((Count.sub (PowerSeries F) b) (Count.gen v.r) +
+        (Count.gg (PowerSeries F) b - 1) * (Count.sub (PowerSeries F) b) P1)
+Count.gen_r.{u_1} {F : Type u_1} [Field F] {b : ℕ} (v : Conant.St F) (e f : ℕ) :
+  Count.gen (Conant.St.child b e f v).r =
+    PowerSeries.C ((1 + PowerSeries.X) ^ f) * (Count.sy F b) (Count.gen (Conant.St.t b e v))
+Count.gen_p.{u_1} {F : Type u_1} [Field F] {b : ℕ} (v : Conant.St F) (T1 : PowerSeries (PowerSeries F)) (e f : ℕ)
+  (h : Count.gen (Conant.St.t b e v) = PowerSeries.C PowerSeries.X * T1) :
+  Count.gen (Conant.St.child b e f v).p =
+    PowerSeries.C ((1 + PowerSeries.X) ^ f) *
+      ((Count.sy F b) ((1 + PowerSeries.X) ^ e * (Count.sub (PowerSeries F) b) (Count.gen v.p)) +
+        PowerSeries.C (Count.gg F b - 1) * (Count.sy F b) T1)
+Count.Hidden.t.{u_1} {F : Type u_1} [Field F] {b : ℕ} {l m : PowerSeries (PowerSeries F)}
+  (e1 : (Count.sub (PowerSeries F) b) l * Count.dx F b m = 1) {v : Conant.St F} (h : Count.Hidden l v) (e : ℕ) :
+  Count.gen (Conant.St.t b e v) =
+    PowerSeries.C PowerSeries.X * (m * ((1 + PowerSeries.X) ^ e * (Count.sub (PowerSeries F) b) (Count.gen v.p)))
+Count.Hidden.child.{u_1} {F : Type u_1} [Field F] {b : ℕ} {l m : PowerSeries (PowerSeries F)}
+  (e1 : (Count.sub (PowerSeries F) b) l * Count.dx F b m = 1) (e2 : (Count.sy F b) m * Count.dy F b l = 1)
+  {v : Conant.St F} (h : Count.Hidden l v) (e f : ℕ) : Count.Hidden l (Conant.St.child b e f v)
+Count.Hidden.zero.{u_1} {F : Type u_1} [Field F] {b : ℕ} {l m : PowerSeries (PowerSeries F)}
+  (e1 : (Count.sub (PowerSeries F) b) l * Count.dx F b m = 1) {v : Conant.St F} (h : Count.Hidden l v) :
+  v.p 0 0 = 0 ∧ ∀ (e : ℕ), Conant.St.t b e v 0 0 = 0
+Count.ev_apply.{u_1} {F : Type u_1} [Field F] (x : Count.Sym → F) (w : Count.W F) :
+  (Count.ev x) w = Finsupp.sum w fun g c => c * x g
+Count.pull_apply.{u_1} {F : Type u_1} [Field F] {b : ℕ} (e f : ℕ) (w : Count.W F) (x : Count.Sym) :
+  ((Count.pull b e f) w) x = Finsupp.sum w fun g c => c * (Count.img F b e f g) x
+Count.kap_diag.{u_1} {F : Type u_1} [Field F] {b : ℕ} (e i : ℕ) : ↑(Conant.kap b e i i) = ↑b ^ i
+Count.jap_diag.{u_1} {F : Type u_1} [Field F] {b : ℕ} (e i : ℕ) : ↑(Conant.jap b e (i + 1) i) = ↑b ^ i * (↑b - 1)
+Count.lam_zero.{u_1} {F : Type u_1} [Field F] (l : PowerSeries (PowerSeries F)) (j : ℕ) : Count.lam l 0 j = 0
+Count.u_P.{u_1} {F : Type u_1} [Field F] (l : PowerSeries (PowerSeries F)) (a c i j : ℕ) :
+  (Count.u l a c) (Count.Sym.P i j) = if a = i ∧ c = j then 1 else 0
+Count.u_V.{u_1} {F : Type u_1} [Field F] (l : PowerSeries (PowerSeries F)) (a c : ℕ) : (Count.u l a c) Count.Sym.V = 0
+Count.u_H.{u_1} {F : Type u_1} [Field F] (l : PowerSeries (PowerSeries F)) (a c : ℕ) : (Count.u l a c) Count.Sym.H = 0
+Count.Kills.sub.{u_1} {F : Type u_1} [Field F] (l : PowerSeries (PowerSeries F)) {w w' : Count.W F}
+  (h : Count.Kills l w) (h' : Count.Kills l w') : Count.Kills l (w - w')
+Count.Kills.smul.{u_1} {F : Type u_1} [Field F] (l : PowerSeries (PowerSeries F)) {w : Count.W F} (c : F)
+  (h : Count.Kills l w) : Count.Kills l (c • w)
+Count.Kills.add.{u_1} {F : Type u_1} [Field F] (l : PowerSeries (PowerSeries F)) {w w' : Count.W F}
+  (h : Count.Kills l w) (h' : Count.Kills l w') : Count.Kills l (w + w')
+Count.Kills.sum.{u_1, u_2} {F : Type u_1} [Field F] (l : PowerSeries (PowerSeries F)) {ι : Type u_2} (s : Finset ι)
+  (w : ι → Count.W F) (h : ∀ i ∈ s, Count.Kills l (w i)) : Count.Kills l (∑ i ∈ s, w i)
+Count.kills_V.{u_1} {F : Type u_1} [Field F] (l : PowerSeries (PowerSeries F)) : Count.Kills l (Count.s1 F Count.Sym.V)
+Count.kills_H.{u_1} {F : Type u_1} [Field F] (l : PowerSeries (PowerSeries F)) : Count.Kills l (Count.s1 F Count.Sym.H)
+Count.kills_u.{u_1} {F : Type u_1} [Field F] (l : PowerSeries (PowerSeries F)) (a c : ℕ) : Count.Kills l (Count.u l a c)
+Count.Kills.zero.{u_1} {F : Type u_1} [Field F] (l : PowerSeries (PowerSeries F)) {w : Count.W F} (h : Count.Kills l w)
+  (hV : w Count.Sym.V = 0) (hH : w Count.Sym.H = 0) (hP : ∀ (a c : ℕ), w (Count.Sym.P a c) = 0) : w = 0
+Count.Kills.ext.{u_1} {F : Type u_1} [Field F] (l : PowerSeries (PowerSeries F)) {w w' : Count.W F}
+  (h : Count.Kills l w) (h' : Count.Kills l w') (hV : w Count.Sym.V = w' Count.Sym.V)
+  (hH : w Count.Sym.H = w' Count.Sym.H) (hP : ∀ (a c : ℕ), w (Count.Sym.P a c) = w' (Count.Sym.P a c)) : w = w'
+Count.kills_pull.{u_1} {F : Type u_1} [Field F] {b : ℕ} (l : PowerSeries (PowerSeries F))
+  {m : PowerSeries (PowerSeries F)} (e1 : (Count.sub (PowerSeries F) b) l * Count.dx F b m = 1)
+  (e2 : (Count.sy F b) m * Count.dy F b l = 1) {w : Count.W F} (h : Count.Kills l w) (e f : ℕ) :
+  Count.Kills l ((Count.pull b e f) w)
+Count.box_pull.{u_1} {F : Type u_1} [Field F] {b n : ℕ} {w : Count.W F} (h : Count.Box n w) (e f : ℕ) :
+  Count.Box (n + 1) ((Count.pull b e f) w)
+Count.bas_indep.{u_1} {F : Type u_1} [Field F] (l : PowerSeries (PowerSeries F)) (k : ℕ) :
+  LinearIndependent F (Count.bas l k)
+Count.img_V0.{u_1} {F : Type u_1} [Field F] {b : ℕ} (e f : ℕ) (g : Count.Sym) (hg : g ≠ Count.Sym.V)
+  (hg' : g ≠ Count.Sym.H) : (Count.img F b e f g) Count.Sym.V = 0 ∧ (Count.img F b e f g) Count.Sym.H = 0
+Count.pull_V0.{u_1} {F : Type u_1} [Field F] {b : ℕ} (e f : ℕ) {w : Count.W F} (h1 : w Count.Sym.V = 0)
+  (h2 : w Count.Sym.H = 0) : ((Count.pull b e f) w) Count.Sym.V = 0 ∧ ((Count.pull b e f) w) Count.Sym.H = 0
+Count.expand_w.{u_1} {F : Type u_1} [Field F] (l : PowerSeries (PowerSeries F)) {k : ℕ} {w : Count.W F}
+  (hK : Count.Kills l w) (hB : Count.Box k w) :
+  w =
+    w Count.Sym.V • Count.s1 F Count.Sym.V + w Count.Sym.H • Count.s1 F Count.Sym.H +
+      ∑ a ∈ Finset.range (k + 1), ∑ c ∈ Finset.range k, w (Count.Sym.P a c) • Count.u l a c
+Count.U_sub.{u_1} {F : Type u_1} [Field F] {b : ℕ} {P : Count.W F → Prop} {k : ℕ} (hV : P (Count.s1 F Count.Sym.V))
+  (hH : P (Count.s1 F Count.Sym.H)) (hp : ∀ (w : Count.W F) (e f : ℕ), P w → P ((Count.pull b e f) w))
+  (hadd : ∀ (w w' : Count.W F), P w → P w' → P (w + w')) (h0 : P 0) (hs : ∀ (c : F) (w : Count.W F), P w → P (c • w))
+  {w : Count.W F} (hw : w ∈ Count.U F b k) : P w
+Count.U_kills.{u_1} {F : Type u_1} [Field F] {b : ℕ} {l m : PowerSeries (PowerSeries F)}
+  (e1 : (Count.sub (PowerSeries F) b) l * Count.dx F b m = 1) (e2 : (Count.sy F b) m * Count.dy F b l = 1) {k : ℕ}
+  {w : Count.W F} (hw : w ∈ Count.U F b k) : Count.Kills l w
+Count.U_box.{u_1} {F : Type u_1} [Field F] {b k : ℕ} {w : Count.W F} (hw : w ∈ Count.U F b k) : Count.Box k w
+Count.U_mono.{u_1} {F : Type u_1} [Field F] {b n k : ℕ} (h : n ≤ k) : Count.U F b n ≤ Count.U F b k
+Count.U_pull.{u_1} {F : Type u_1} [Field F] {b k e f : ℕ} (he : e < b) (hf : f < b) {w : Count.W F}
+  (hw : w ∈ Count.U F b k) : (Count.pull b e f) w ∈ Count.U F b (k + 1)
+Count.lead.{u_1} {F : Type u_1} [Field F] {b : ℕ} {l m : PowerSeries (PowerSeries F)}
+  (e1 : (Count.sub (PowerSeries F) b) l * Count.dx F b m = 1) (e2 : (Count.sy F b) m * Count.dy F b l = 1) {k a c : ℕ}
+  {w : Count.W F} (hw : w ∈ Count.U F b k) (hV : w Count.Sym.V = 0) (hH : w Count.Sym.H = 0)
+  (h0 : w (Count.Sym.P a c) ≠ 0)
+  (low : ∀ (i j : ℕ), w (Count.Sym.P i j) ≠ 0 → (i, j) ≠ (a, c) → Count.u l i j ∈ Count.U F b k) :
+  Count.u l a c ∈ Count.U F b k
+Count.lam0.{u_1} {F : Type u_1} [Field F] {l : PowerSeries (PowerSeries F)} (a c : ℕ) : Count.lam l (a - a) c = 0
+Count.pull_u.{u_1} {F : Type u_1} [Field F] {b : ℕ} {l : PowerSeries (PowerSeries F)} (e f a c : ℕ) (x : Count.Sym) :
+  ((Count.pull b e f) (Count.u l a c)) x =
+    (Count.img F b e f (Count.Sym.P a c)) x -
+      ∑ i ∈ Finset.range (a + 1),
+        ∑ j ∈ Finset.range (c + 1), Count.lam l (a - i) (c - j) * (Count.img F b e f (Count.Sym.R i j)) x
+Count.jap_zero.{u_1} {F : Type u_1} [Field F] {b : ℕ} (e : ℕ) :
+  ↑(Conant.jap b e 0 0) = ↑e ∧ ↑(Conant.jap b e 1 0) = ↑b - 1 ∧ ∀ (j : ℕ), 2 ≤ j → ↑(Conant.jap b e j 0) = 0
+Count.lower.{u_1} {F : Type u_1} [Field F] {b : ℕ} {l m : PowerSeries (PowerSeries F)} (hb : 2 ≤ b) (h0 : ↑b ≠ 0)
+  (h1 : ↑b ≠ 1) (e1 : (Count.sub (PowerSeries F) b) l * Count.dx F b m = 1) (e2 : (Count.sy F b) m * Count.dy F b l = 1)
+  (k a c : ℕ) : a ≤ k → c < k → Count.u l a c ∈ Count.U F b k
+Count.U_eq.{u_1} {F : Type u_1} [Field F] {b : ℕ} {l m : PowerSeries (PowerSeries F)} (hb : 2 ≤ b) (h0 : ↑b ≠ 0)
+  (h1 : ↑b ≠ 1) (e1 : (Count.sub (PowerSeries F) b) l * Count.dx F b m = 1) (e2 : (Count.sy F b) m * Count.dy F b l = 1)
+  (k : ℕ) : Count.U F b k = Submodule.span F (Set.range (Count.bas l k))
+Count.dimension.{u_1} {F : Type u_1} [Field F] {b : ℕ} (hb : 2 ≤ b) (h0 : ↑b ≠ 0) (h1 : ↑b ≠ 1) (k : ℕ) :
+  Module.finrank F ↥(Count.U F b k) = k ^ 2 + k + 2
+Count.theorem101 {b ℓ : ℕ} [Fact (Nat.Prime ℓ)] (hb : 2 ≤ b) (h : ¬ℓ ∣ b * (b - 1)) (k : ℕ) :
+  Module.finrank (ZMod ℓ) ↥(Count.U (ZMod ℓ) b k) = k ^ 2 + k + 2
+Count.address {b : ℕ} (hb : 0 < b) (n i j : ℕ) :
+  i < b ^ n →
+    j < b ^ n →
+      ∃ ds,
+        Conant.Digits b ds ∧
+          ds.length = n ∧ ∀ (p q : ℕ), Conant.goX b p ds = b ^ n * p + i ∧ Conant.goY b q ds = b ^ n * q + j
+Count.goX_form {b : ℕ} (hb : 0 < b) (ds : List (ℕ × ℕ)) (hd : Conant.Digits b ds) :
+  ∃ i < b ^ ds.length,
+    ∃ j < b ^ ds.length,
+      ∀ (p q : ℕ), Conant.goX b p ds = b ^ ds.length * p + i ∧ Conant.goY b q ds = b ^ ds.length * q + j
+Count.iter_st.{u_1} {F : Type u_1} [Field F] (s : Conant.Pic F) (g : ℕ → ℕ → F) (a c p q : ℕ) :
+  Conant.X^[a] (Conant.Y^[c] g) p q = Conant.S^[a] (fun l => Conant.S^[c] (g l) q) p
+Count.onPage_inj.{u_1} {F : Type u_1} [Field F] {b : ℕ} (hb : 2 ≤ b) (h0 : ↑b ≠ 0) (h1 : ↑b ≠ 1) :
+  Function.Injective ⇑(Count.onPage (Conant.Quad.page b F))
+Count.levels_page.{u_1} {F : Type u_1} [Field F] {b : ℕ} (hb : 2 ≤ b) (n : ℕ) :
+  Conant.levels b (Conant.Quad.page b F) n = Conant.Quad.page b F
+Count.map_U.{u_1} {F : Type u_1} [Field F] {b : ℕ} (hb : 2 ≤ b) (k : ℕ) :
+  Submodule.map (Count.onPage (Conant.Quad.page b F)) (Count.U F b k) =
+    Submodule.span F (Count.Seen b k (Conant.Quad.page b F))
+Count.page_count {b ℓ : ℕ} [Fact (Nat.Prime ℓ)] (hb : 2 ≤ b) (h : ¬ℓ ∣ b * (b - 1)) (k : ℕ) :
+  Module.finrank (ZMod ℓ) ↥(Submodule.span (ZMod ℓ) (Count.Seen b k (Conant.Quad.page b (ZMod ℓ)))) = k ^ 2 + k + 2

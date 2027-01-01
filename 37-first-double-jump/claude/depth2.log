@@ -1,0 +1,6 @@
+16 13 56
+final digit 0 histories of two levels that remain ['01+', '0+0+', '0+1+', '0+2+', '11+', '1+1+', '1+3+', '2+0+', '2+1+', '2+2+', '3+0+', '3+1+', '3+3+']
+final digit 1 histories of two levels that remain ['00+', '0+0+', '0+2+', '10+', '1+0+', '1+1+', '1+3+', '2+0+', '2+1+', '2+2+', '3+0+', '3+1+', '3+3+']
+final digit 2 histories of two levels that remain ['0+0+', '0+2+', '0+3+', '1+1+', '1+2+', '1+3+', '23+', '2+0+', '2+2+', '2+3+', '33+', '3+1+', '3+3+']
+final digit 3 histories of two levels that remain ['0+0+', '0+2+', '0+3+', '1+1+', '1+2+', '1+3+', '22+', '2+0+', '2+2+', '32+', '3+1+', '3+2+', '3+3+']
+a flat predecessor must be (e,1-f); two flat ones are impossible: confirmed

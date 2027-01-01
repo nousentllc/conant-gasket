@@ -67,9 +67,9 @@ Every numbered statement carries a mark.
 \item \mk{By hand} The proof is in the text. With \emph{finite check}, a program verifies finitely many cases that the proof names.
 \item \mk{Computed} The statement is the result of a computation, in exact arithmetic unless the mark says otherwise.
 \end{itemize}
-Mixed marks say which part is which. Of the 62 numbered statements, 32 are in Lean and 10 more in part, 4 are computed, and 16 are proved by hand. No person has checked our proofs yet. Table \ref{ledger} says who examined what.
+Mixed marks say which part is which. Of the 62 numbered statements, 41 are in Lean and 3 more in part, 4 are computed, and 14 are proved by hand. No person has checked our proofs yet. Table \ref{ledger} says who examined what.
 
-The classification (D), the persistence and area statements in (A) and (B), the value $\frac{17}{40}$, the dichotomy behind (E) and cut and paste (H) have been proved in Lean~4 with Mathlib, starting from the pen rule itself. A second project, without Mathlib, works with cubes: it proves the threshold $2^{D+1}$, also with odd weights on the sheets, and what the order of the cuts changes. Appendix \ref{app:lean} says exactly what is covered and what is not. Theorem \ref{vanish}, the longest proof here, is now covered too, and so are the power of $k$ in Theorem \ref{power}, the twins of Theorem \ref{twins} and the fact that the blank page is not automatic (Theorem \ref{blank}). The main gaps are the facets, the fate law and the exact count of independent colours (Theorems \ref{shapes}, \ref{fate} and \ref{indep}). Some other results rest on finite computations. The text says which, and Table \ref{ledger} lists the support for each result. ``Gemini'' and ``Co-Scientist'' both mean Google's AI Co-Scientist, which runs on Gemini; ``Uriel'' means OpenAI's ChatGPT through Uriel (Section \ref{sec:how}); and ``the script'' means the program named in Appendix \ref{app:prog}. What single cells remember of their past, and what can be reconstructed from samples of cells, is the subject of a companion paper \cite{memory}. The number of regions and the machine with $81$ states were settled first by others (Section \ref{sec:facets}). How our results on colours and groups compare with the work of Terlep and Conant is set out under ``Earlier work'' in Section \ref{sec:how}. We have not reviewed any unreleased work, and we claim no priority for these results.
+The classification (D), the persistence and area statements in (A) and (B), the value $\frac{17}{40}$, the dichotomy behind (E) and cut and paste (H) have been proved in Lean~4 with Mathlib, starting from the pen rule itself. A second project, without Mathlib, works with cubes: it proves the threshold $2^{D+1}$, also with odd weights on the sheets, and what the order of the cuts changes. Appendix \ref{app:lean} says exactly what is covered and what is not. Theorem \ref{vanish}, the longest proof here, is now covered too, and so are the power of $k$ in Theorem \ref{power}, the twins of Theorem \ref{twins} the conserved parity of Theorem \ref{parity}, the count of independent colours (Theorem \ref{indep}) and the fact that the blank page is not automatic (Theorem \ref{blank}). The main gaps are the facets and the fate law (Theorems \ref{shapes} and \ref{fate}). Some other results rest on finite computations. The text says which, and Table \ref{ledger} lists the support for each result. ``Gemini'' and ``Co-Scientist'' both mean Google's AI Co-Scientist, which runs on Gemini; ``Uriel'' means OpenAI's ChatGPT through Uriel (Section \ref{sec:how}); and ``the script'' means the program named in Appendix \ref{app:prog}. What single cells remember of their past, and what can be reconstructed from samples of cells, is the subject of a companion paper \cite{memory}. The number of regions and the machine with $81$ states were settled first by others (Section \ref{sec:facets}). How our results on colours and groups compare with the work of Terlep and Conant is set out under ``Earlier work'' in Section \ref{sec:how}. We have not reviewed any unreleased work, and we claim no priority for these results.
 
 \section{The rule and the running sums}\label{sec:rule}
 
@@ -99,7 +99,7 @@ A new vertical in column $p$ has crossed the horizontals of that column down to 
 
 For $P,R$ and their running sums we need the effect of one level on sums of sums.
 
-\begin{lemma}\label{transfer}\mk{\textbf{Lean}, in the form used below; by hand as stated}
+\begin{lemma}\label{transfer}\mk{\textbf{Lean}; also by hand}
 Let $F$ be a function of the row, let $s\in\{0,1\}$, and let $G(bk+f)=\binom fsF(k)$ one level later. For $j\ge1$,
 \[
 (Y^jG)(bq+f_0)=\sum_{i=0}^{j}c_i\,(Y^iF)(q)
@@ -121,7 +121,7 @@ For (b), let $E$ be the shift of the fine row and $\Delta=E-1$. A step in $d$ is
 \subsection{A finite machine}
 The \emph{order} of $X^iY^jP$ and $X^iY^jR$ is $\max(i,j)$.
 
-\begin{lemma}\label{finite}\mk{By hand; \textbf{Lean} in part}
+\begin{lemma}\label{finite}\mk{\textbf{Lean}; also by hand}
 Let every prime of $m$ divide $b$, and let $\ell^k$ be the power of $\ell$ in $m$. Modulo $\ell^k$, the sums of order at most $k+1$ at a cell determine the same sums at its children, linearly. The sums of a larger order at the children depend only on sums of smaller order at the cell.
 \end{lemma}
 
@@ -730,7 +730,7 @@ There is also a lazy version. On an $N\times N$ grid of blank cells, add to the 
 
 Let $8\mid m$ and $b\equiv2\pmod4$, and let every prime of $m$ divide $b$. Throughout, $z=X^2Y^2P$. We first show that inside a bubble $z$ must be highly divisible. This needs no computer.
 
-\begin{lemma}\label{z}\mk{\textbf{Lean}, without the count of levels}
+\begin{lemma}\label{z}\mk{\textbf{Lean}; also by hand}
 Let $b-1$ be invertible modulo $M$. If a cell of any doodle is a bubble modulo $M$, then $b^2z\equiv0\pmod M$ at all cells at least two levels inside it.
 \end{lemma}
 
@@ -756,7 +756,7 @@ Counting levels: $P$, $T_e$, $YT_e$, $YP$, $bY^2T_e$, $bY^2P$ vanish in the bubb
 
 Now let $b\equiv2\pmod4$. Modulo $2$ the sum $z$ is special: no other sum of order at most $2$ depends on it, and $z'=z+(\text{other sums of order}\le2)$. (The matrices modulo $2$ depend only on $b$ modulo $8$ and on the digits modulo $4$; the script checks them.) Call a cell \emph{settled} if all the other sums of order at most $2$ are even. Descendants of a settled cell are settled, with $z$ of the same parity. By the address $u$ in the proof of Theorem \ref{fill}, almost every point of the page ends up in a settled cell. (Shorter addresses, found by Gemini: $(1,0),(1,1),(1,0),(0,1),(0,0),(1,0),(0,0),(0,0)$ for $b=2$, and $(0,0),(0,1),(0,3),(1,2),(0,0),(0,0)$ for $b\ge6$.)
 
-\begin{theorem}\label{exception}\mk{\textbf{Lean}, without the residues of $z$}
+\begin{theorem}\label{exception}\mk{\textbf{Lean}; also by hand, finite check}
 Let $b\equiv2\pmod4$, let every prime of $m$ divide $b$, and let $2^k$ with $k\ge3$ be the power of $2$ in $m$. For any doodle and almost every point $x$ of the page, exactly one of the following holds.
 \begin{enumerate}
 \item[(i)] $x$ lies in a bubble. Then $z\equiv0\pmod{2^{k-2}}$ at all small enough cells around $x$.
@@ -834,7 +834,7 @@ Let $K\ge3$. Call a cell \emph{$K$-ready} if every sum $g$ with $w(g)<K$ is divi
 \Phi_K=\sum_{\substack{a,c\ge2\\ \binom a2+\binom c2<K}}\bigl(\widetilde{X^aY^cP}+\widetilde{X^{a-1}Y^cR}\bigr)\in\Z/2 .
 \]
 
-\begin{theorem}\label{parity}\mk{Invariance: \textbf{Lean}; the rest by hand, finite check}
+\begin{theorem}\label{parity}\mk{\textbf{Lean}; also by hand, finite check}
 Let $b\equiv2\pmod4$ and $K\ge3$, and start from any doodle.
 \begin{enumerate}
 \item[(a)] All descendants of a $K$-ready cell are $K$-ready and have the same $\Phi_K$. No other nonzero linear function of the parities $\tilde g$ is conserved by all digits.
@@ -848,7 +848,7 @@ By Lemma \ref{weights} descendants of a $K$-ready cell are $K$-ready, sums of we
 
 Consider first $g'=X^aY^cR$ of positive weight, so $a\ge1$ or $c\ge2$. In $T_e$ nothing raises the $X$-degree $a+1$ or $c$. In the direction that carries weight, not losing any costs the even factor $b^a$ or $b^c$, with no gain. So the whole row is $0$. Next let $g'=X^aY^cP$ with $a,c\ge2$. By Lemma \ref{transfer}(b), with $r=2$ and $k=1$, the terms that keep the $X$-degree have even coefficients, except for $a=2$, where $R$ and $XP$ give the odd number $c_1(2,0,e)=\binom b2+eb$. Those that raise it, again $R$ and $XP$, have $b^a$ times an odd number, which is exactly the gain. The same holds for $Y$. So the row of $g'$ has its odd entries exactly at the sums $X^{a_1}Y^{c_1}P$ and $X^{a_1-1}Y^{c_1}R$ with $a_1\in A(a)$, $c_1\in A(c)$, where $A(2)=\{2,3\}$ and $A(j)=\{j+1\}$ for $j\ge3$. The digits do not matter. These sets partition $\{2,3,4,\dots\}$, so every sum in $\Phi_K$ is hit exactly once, and by a sum in $\Phi_K$, because its weight is not larger. So $\Phi_K$ is conserved.
 
-For uniqueness, let $\varphi$ be a conserved linear function. The $13$ sums of weight at most $1$ receive nothing from rows of larger weight. For digits $0,1$ the $13\times13$ matrices are the same for all $b\equiv2\pmod4$, and they have no common fixed row vector except $0$ (a finite check). So $\varphi$ is $0$ on these sums. An odd entry between two sums of the same weight at least $2$ can occur only in the row of $z$, by the above, at $z$ and $XY^2R$. Hence the coefficients of $\varphi$ in weight $2,3,\dots$ are determined one after the other by the coefficient at $z$.
+For uniqueness, let $\varphi$ be a conserved linear function. The $13$ sums of weight at most $1$ receive nothing from rows of larger weight. For digits $0,1$ the $13\times13$ matrices are the same for all $b\equiv2\pmod4$, and they have no common fixed row vector except $0$ (a finite check). So $\varphi$ is $0$ on these sums. An odd entry between two sums of the same weight at least $2$ can occur only in the row of $z$, by the above, at $z$ and $XY^2R$. Hence the coefficients of $\varphi$ in weight $2,3,\dots$ are determined one after the other by the coefficient at $z$. (The Lean proof does without the matrix check: comparing $\varphi$ at the children for the digits $0$ and $1$ alone shows, row by row, that $\varphi$ vanishes on all sums with $X$-degree or $Y$-degree at most $1$.)
 
 (b) By (a) all descendants are $K$-ready. The later colours are $P$ and $R+(b-1)XP+eP$, and $P$, $R$ and $XP$ have weight $0$. So they are divisible by $2^{K-1}$. Now take the terms of $\Phi_K$, where $a,c\ge2$. By the above the rows of $X^{a-1}Y^cR$ are $0$, and the rows of $X^aY^cP$ of weight at least $3$ have odd entries only at larger weights. So after at most $K$ levels all terms of $\Phi_K$ vanish except $\tilde z$, and they stay $0$. From then on $\Phi_K$ is the parity of $z/2^{K-3}$. If $\Phi_K=0$, then $z\equiv0\pmod{2^{K-2}}$ at all these cells. This excludes case (ii) of Theorem \ref{exception} with $k=K$, so almost every point is in a bubble. If $\Phi_K=1$, then $z\not\equiv0\pmod{2^{K-2}}$ at all of them. A bubble for $2^K$ colours inside the cell would contain some of them, against Lemma \ref{z}.
 
@@ -950,7 +950,7 @@ again a power series in $\lambda$. Write $J^x_e$ and $J^y_f$ when it acts on one
 \mathbf R'=y^fQ(x,y^2),\qquad \mathbf P'=x^ey^f\,\mathbf P(x^2,y^2)+J^y_fQ .
 \]
 
-\begin{lemma}\label{series}\mk{By hand; the child rule and the counts in \textbf{Lean}}
+\begin{lemma}\label{series}\mk{\textbf{Lean}; also by hand}
 There is exactly one power series $\tau(x,y)$, divisible by $\lambda$, with
 \begin{equation}\label{star}
 \frac1{\tau(x^2,y^2)}=\frac x{x^2-1}+\frac1{\Theta(x,y)},\qquad \Theta(x,y)=\frac y{y^2-1}+\tau(x,y).
@@ -1246,7 +1246,7 @@ Suppose that there is a $J$ such that on the blank page $v$ never rises by more 
 Let $K_0=1$ and $K_{r+1}=K_r+J+\lceil9\sqrt{K_r+J}\,\rceil+6$. At the first level with $v\ge K_r$ we have $v<K_r+J$ by assumption, and $N\le9\sqrt{v+1}$. By Step 5 $v$ then stays below $K_{r+1}$ with probability at least $c$. So $\mu_{K_r}\le(1-c)^r$, and $K_r$ grows like $r^2$.
 \end{proof}
 
-Gemini asked for such a $J$ and argues that any $J$ would even give exponential decay; we have not checked that. For $J=1$ it is true: Uriel has proved in Lean that the decay is then exponential (\texttt{unitExponential} in \texttt{R18Rate.lean}). For doodles there is no $J$: Gemini has examples with arbitrarily large rises. On the blank page we have only seen $J=1$. That holds for all cells up to level $7$ and for $3933$ rises up to $v=16$, where Claude started the search again and again from cells that had just risen. Uriel went further. For cells with $v\le1$ it holds at every level: modulo $8$ the states of the blank page are finitely many, a search found all $737\,930$ of them with $v\le1$, and no step from them raises $v$ by more than $1$ (Claude reran this search). A sampling of $420\,000$ rises, $20\,000$ from each value $v=0,\dots,20$ and not all different, found no larger rise either. Claude then worked out which states modulo $4$ would rise by $2$ or more if $S_n\le1$, and steered a search towards them, up to $v=56$: in $50$ million steps it met such states $261\,074$ times, and a further condition modulo $4$ always prevented the larger rise. We cannot prove that it must. So one statement about a single level now stands between the power of $k$ and exponential decay: that $v$ never rises by more than $1$.
+Gemini asked for such a $J$ and argues that any $J$ would even give exponential decay; we have not checked that. For $J=1$ it is true: Uriel has proved in Lean that the decay is then exponential (\texttt{unitExponential} in \texttt{R18Rate.lean}). For doodles there is no $J$: Gemini has examples with arbitrarily large rises. On the blank page we have only seen $J=1$. That holds for all cells up to level $7$ and for $3933$ rises up to $v=16$, where Claude started the search again and again from cells that had just risen. Uriel went further. For cells with $v\le1$ it holds at every level: modulo $8$ the states of the blank page are finitely many, a search found all $737\,930$ of them with $v\le1$, and no step from them raises $v$ by more than $1$ (Claude reran this search). A sampling of $420\,000$ rises, $20\,000$ from each value $v=0,\dots,20$ and not all different, found no larger rise either. Claude then worked out which states modulo $4$ would rise by $2$ or more if $S_n\le1$, and steered a search towards them, up to $v=56$: in $50$ million steps it met such states $261\,074$ times, and a further condition modulo $4$ always prevented the larger rise. Uriel then found out what a first larger rise would need. Before it the scaled coefficients $c_{ij}$ of $2^{-v}\varphi$ are divisible by fixed powers of $2$ that grow with $\max(i,j)$, so that only $13$ of them matter modulo $4$. For the digits $(e,f)$ the only odd ones must be $c_{01}$ and, if $e=1$, $c_{11}$; then $c_{32}\equiv2\pmod4$; and the second binary digits of the $13$ numbers must satisfy nine linear equations. After the first two levels of the page, the level just before it must itself have raised $v$ (Uriel excluded two levels without a rise, Claude a single one). All this is a proof with finite checks by program, except that the divisibility for $\max(i,j)\ge4$ along a level is in Lean (\texttt{Sharp.entry}, \texttt{Sharp.drift}); Claude reran the checks. In $39.6$ million further steps, steered by Uriel, states with the required odd coefficients came up $594\,295$ times, without a larger rise. In the second half of them Uriel also followed two bits, combinations of the nine equations that must both vanish: they never did at the same time, nor in $1\,773\,835$ further visits with other random numbers. We cannot prove that they never do. That would finish the matter. So one statement about a single level now stands between the power of $k$ and exponential decay: that $v$ never rises by more than $1$.
 
 \begin{remark}
 The first proof uses compactness three times. The second uses none. It gives a number for $c$, and with Theorem \ref{power} a power of $k$. The numbers suggest that the share is close to $0.8553\cdot2^{-(k-2)}$. For $b=6,10,\dots$ the same plan should work, but we have not carried it out. One part is known to carry over. The fifteen sums $X^iY^jP$ with $i,j\le2$ and $X^iY^jR$ with $i\le1$, $j\le2$ are closed modulo $2$, and for digits $0$ and $1$ their matrices are the same for $b=2,6,10,14$ (Gemini). The larger digits only help: for $b=6,10,14$ all but $16$ of the $2^{15}$ states are sent to $0$ with a chance between $\frac{b-2}{4(b-1)}$ and $\frac{3b-2}{4(b-1)}$, while for $b=2$ there are $256$ exceptions and the chance lies between $\frac14$ and $\frac34$. What is missing for an exponential rate is a bound on how often a cell returns to the exceptional states.
@@ -1344,7 +1344,7 @@ On the blank page, the points all of whose cells are crossed in the original gas
 
 Let $\ell$ be a prime. Subdivide a picture $k$ times and take one left or top side of a small cell, at a fixed position inside the original cells. By Lemmas \ref{step} and \ref{transfer} its colour modulo $\ell$, as a function of the original cell, is a fixed combination of $v$ and $h$ or of the sums $X^aY^cP$ and $X^aY^cR$. Let $U_k$ be the space of all these combinations for sides at depth at most $k$, with $v$, $h$ and the sums $X^aY^cP$, $X^aY^cR$ ($a,c\ge0$) treated as independent symbols. If $\dim U_k$ stays bounded, a finite machine computes the picture.
 
-\begin{theorem}\label{indep}\mk{By hand}
+\begin{theorem}\label{indep}\mk{\textbf{Lean}; also by hand}
 If $\ell\nmid b(b-1)$, then $\dim U_k=k^2+k+2$ for every $k\ge0$.
 \end{theorem}
 
@@ -1377,7 +1377,7 @@ and $\lambda$ is divisible by $x$, $\mu$ by $y$. Putting $s^b$ for $s$ in the fi
 1+\kappa(s)\lambda(s^b,t)=\lambda(s^b,t)\,\mu(s,t),\qquad 1+\kappa(t)\mu(s,t^b)=\mu(s,t^b)\,\lambda(s,t).
 \end{equation}
 
-\begin{lemma}\label{invisible}\mk{By hand}
+\begin{lemma}\label{invisible}\mk{\textbf{Lean}; also by hand}
 Let $\hat R$ be any power series and $\hat P=\lambda\hat R$. Then $P=0$ and $T_e=0$ for all $e$, and the relation $\hat P'=\lambda\hat R'$ holds again at every child. So every function in $U_k$ other than $v$ and $h$ vanishes on these pairs.
 \end{lemma}
 
@@ -1418,7 +1418,7 @@ There is an independent check of \eqref{uac}. For Plate~S20 of the supplement Co
 \subsection*{The blank page}
 All drawings of the blank page fit into one infinite quadrant, since each is the top left corner of the next. On it the functions could in principle satisfy extra relations. They do not. The next theorem and its proof are due to Gemini; we have checked the proof line by line, equation \eqref{mahler} to degree $39$ for seven pairs $(b,\ell)$, and the count by drawing (for $b=2$, $\ell=3,5$ up to $k=7$).
 
-\begin{theorem}\label{blank}\mk{\textbf{Lean}, without the count $k^2+k+2$; also by hand}
+\begin{theorem}\label{blank}\mk{\textbf{Lean}; also by hand}
 Let $\ell$ be a prime with $\ell\nmid b(b-1)$. On the quadrant of the blank page, $v$, $h$ and all sums $X^aY^cP$, $X^aY^cR$ $(a,c\ge0)$ are linearly independent over $\F_\ell$. So for every $k$ the colours seen after $k$ subdivisions span exactly $k^2+k+2$ functions there, and the picture modulo $\ell$ is not $b$-automatic: no finite automaton computes it from the base-$b$ digits of $p$ and $q$.
 \end{theorem}
 
@@ -1630,7 +1630,7 @@ Several questions that earlier drafts left open have been answered since: bubble
 \item Which aspect ratios can maximal symmetric patches have (Section \ref{sec:trains})?
 \item Theorem \ref{unequalpower} says when unequal cuts fill the page. In the exceptional cases, are there bubbles for \emph{every} power of the prime, and does their share tend to $0$?
 \item Does the blank page with labels in $S_3$ have a white block? For which groups is the white area positive? What is it for the dihedral group of order $16$?
-\item Lean proofs of Theorems \ref{shapes}, \ref{fate} and \ref{indep}, and of the count $k^2+k+2$ in Theorem \ref{blank}.
+\item Lean proofs of Theorems \ref{shapes} and \ref{fate}.
 \item Let the axes be cut in any order that repeats after finitely many levels. We know three kinds of behaviour: the threshold $2^{D+1}$, no white box at all, and white everywhere for every power of two. Gemini conjectures that there is no fourth. It found none among $2628$ schedules: in dimension three all sequences of up to four orders and all sequences of six single cuts, in dimension four all pairs of orders. We have confirmed this count with a separate program. For the third kind one finite computation suffices (the test \texttt{fills} after Theorem \ref{order}).
 \item What have Terlep and Conant proved about other label groups? They have shown pictures \cite{terlep,slides}; we have found no published theorem and have not reviewed any unreleased work (Section \ref{sec:how}).
 \end{enumerate}
@@ -1703,19 +1703,19 @@ Prime powers, \ref{unequalpower} & Uriel's proof by hand, rewritten; finite chec
 Bubbles fill the page, \ref{forced}, \ref{fill} & Proof plus finite checks & \textbf{Lean}; Gemini, with a second proof \\
 Dimensions for $m=b\le7$, \ref{dims} & Partly numerical & Claude only \\
 Cut and paste, \ref{graft}, \ref{blanking} & Proof by hand & \textbf{Lean}; 600 random tests \\
-Exceptional family, \ref{z}, \ref{exception} & Proof plus finite checks & \textbf{Lean}, without the residues of $z$; Gemini, on an outline \\
+Exceptional family, \ref{z}, \ref{exception} & Proof plus finite checks & \textbf{Lean}; Gemini, on an outline \\
 Bubbles for all $m$, \ref{weights}, \ref{exist} & Gemini's proof; computation modulo $4$ & \textbf{Lean}; Claude; explicit bubbles up to $2^{12}$ colours \\
 Strict loss at each doubling, \ref{strict} & Proof by hand from \ref{exist} & \textbf{Lean}; Claude and Gemini; the recipe followed up to $2^8$ colours \\
 Share tends to $0$, \ref{nozero}, \ref{reach}, \ref{escape}, \ref{vanish} & \textbf{Lean}, by the second route; also a proof by hand plus one finite check & Hand proof: Claude and Gemini for Lemmas \ref{nozero} and \ref{reach}, each repaired by Uriel; Gemini for Lemma \ref{onedim} (first proof). Lean: written by Uriel and Claude; Uriel and Claude each rebuilt the other's part of the last step \\
-Conserved parity, \ref{parity} & Proof plus one $13\times13$ check & Lean for the invariance; the rest: Claude and Gemini; $K\le16$ computed \\
+Conserved parity, \ref{parity} & Proof plus one $13\times13$ check & \textbf{Lean}, without that check; Claude and Gemini; $K\le16$ computed \\
 A power of $k$, \ref{halfstep}, \ref{power} & \textbf{Lean}; also by hand with finite checks & Lean: Uriel, rebuilt by Claude; a second proof of the local part by Claude. The proof by hand: Gemini, in three sessions, on earlier versions; \texttt{verify\_power\_law.py} \\
 Faster, if $v$ rises slowly, \ref{stretched} & Proof by hand from \ref{power} & \textbf{Lean} (Uriel). That $v$ rises slowly is an assumption \\
 $\frac{17}{40}$, \ref{share} & Exact computation & \textbf{Lean}, by a second proof; Claude and Gemini \\
 Other exact shares, \ref{fractions} & Exact computation & New prime; Gemini's decimals agree for $(6,8)$, $(2,16)$ \\
 Odd residues, \ref{odd} & Gemini's proof & Claude only \\
 Fate law, \ref{fate}, \ref{twokinds} & Proof plus exact computations & Claude and Gemini for $j\le2$; $j\ge3$: Gemini found no error; depth at $37$: Uriel and Claude \\
-Independent colours, \ref{indep} & Proof by hand & Claude and Gemini; exact algebra in 12 cases; 60 measured functions agree \\
-Blank page not automatic, \ref{blank} & Gemini's proof & \textbf{Lean}, without the count; Claude; counts by drawing \\
+Independent colours, \ref{indep} & Proof by hand & \textbf{Lean}; Claude and Gemini; exact algebra in 12 cases; 60 measured functions agree \\
+Blank page not automatic, \ref{blank} & Gemini's proof & \textbf{Lean}; Claude; counts by drawing \\
 Groups, \ref{groups} & Uriel: finite exact computation & Claude, from drawings; \textbf{Lean} for the same points \\
 Twins, \ref{twins} & Proof by hand from \ref{fill} & \textbf{Lean}; Claude and Gemini; the relation between the labels drawn to level $9$ \\
 Cubes, \ref{cubes} & Threshold: proof in the text; shares: exact computation & \textbf{Lean} for the threshold (Uriel); the steps of the text run on the rule by Claude; Claude for the two shares \\
@@ -1748,7 +1748,7 @@ The list is here because the same traps are easy to fall into again.
 \end{itemize}
 
 \subsection*{What would overturn the conclusions}
-Theorems \ref{main} and \ref{blocks} would fall only with the model of the rule. A program of Conant's own, from the OEIS entry, was ported and agrees with it segment by segment for stages 2 to 20, and Sigrist's published counts agree through stage 42. The results most exposed to error are the repaired proof of Theorem \ref{shapes}, the reduction to $j=2$ in Theorem \ref{fate}, and the newer proofs that Lean does not cover in full, above all that of Theorem \ref{parity}. Theorem \ref{vanish} no longer rests on its long proof by hand, in which three gaps or errors were found and repaired. It would fall only if the definitions in Lean do not say what the text says. On 1 January 2027 Gemini refereed the written proofs of Theorems \ref{shapes}, \ref{families} and \ref{parity}, of Corollary \ref{strict} and of Theorem \ref{power}, sentence by sentence. It found no false theorem, one false sentence in the proof of Theorem \ref{shapes}, a wrong definition in an earlier version of the proof of Theorem \ref{power}, and many missing reasons. These are mended here, and Gemini has not seen the mended text. The proof of Theorem \ref{cubes} written out here, whose threshold is in Lean, has had only one reader. Gemini has rebuilt the list of Theorem \ref{shapes} with its own notion of type. A single facet of another shape, a white block of the blank page with both eight-colour fates, two $K$-ready cells with the same $\Phi_K$ and different fates, or fewer than $k^2+k+2$ independent colours on the blank page for some $k$ would refute them.
+Theorems \ref{main} and \ref{blocks} would fall only with the model of the rule. A program of Conant's own, from the OEIS entry, was ported and agrees with it segment by segment for stages 2 to 20, and Sigrist's published counts agree through stage 42. The results most exposed to error are the repaired proof of Theorem \ref{shapes}, the reduction to $j=2$ in Theorem \ref{fate}, and the newer proofs that Lean does not cover. Theorem \ref{vanish} no longer rests on its long proof by hand, in which three gaps or errors were found and repaired. It would fall only if the definitions in Lean do not say what the text says. On 1 January 2027 Gemini refereed the written proofs of Theorems \ref{shapes}, \ref{families} and \ref{parity}, of Corollary \ref{strict} and of Theorem \ref{power}, sentence by sentence. It found no false theorem, one false sentence in the proof of Theorem \ref{shapes}, a wrong definition in an earlier version of the proof of Theorem \ref{power}, and many missing reasons. These are mended here, and Gemini has not seen the mended text. The proof of Theorem \ref{cubes} written out here, whose threshold is in Lean, has had only one reader. Gemini has rebuilt the list of Theorem \ref{shapes} with its own notion of type. A single facet of another shape or a white block of the blank page with both eight-colour fates would refute them.
 
 \subsection*{Earlier work}
 McIlroy \cite{M} found recurrences for the drawn segments in 2020 and wrote the 2023 report on which Section \ref{sec:facets} builds. The search for prior work covered the OEIS entries, Open Math Agents, and web and literature searches by Claude and Gemini on 30 and 31 December 2026. Claude searched again for Terlep's work on 1 January 2027. Nothing turned up on the inventory of shapes beyond McIlroy's report, and nothing on the results about colours except Terlep's pictures with other labels. Two ingredients are standard: the dimension of automatic sets \cite{mw,bgs}, and the random walk behind the two thirds after Corollary \ref{cf} \cite{as}. That each family of facets grows by doubling is already suggested in McIlroy's report. The search was not exhaustive.
@@ -1770,7 +1770,7 @@ This paper is the product of a human--AI collaboration between the author and th
 
 In separate sessions, OpenAI's ChatGPT through Uriel started from Gemini's findings and the files of the repository. It attacked the results with programs of its own, extended them, repaired the proofs of Lemmas \ref{nozero} and \ref{reach}, found Theorem \ref{oddweights}, proved Theorem \ref{unequalpower} (the exact shares and conserved quantities there are Gemini's), contributed most of Section \ref{sec:beyond}, and wrote the Lean proofs for Theorems \ref{cubes} and \ref{oddweights}. For Theorem \ref{vanish} it found the route that Lean follows and wrote most of the Lean files. Claude wrote a second version of the last estimate, the step from addresses to area, and the Lean proof of Proposition \ref{escape} for every state. For Theorem \ref{power} it proposed the blocks of eight levels and wrote the Lean proof as printed, with those of Lemma \ref{halfstep} and Corollary \ref{stretched}; Claude wrote the proof by hand and a second Lean proof of the local facts.
 
-\emph{What was checked, and what was not.} Of the $62$ numbered statements, $32$ are proved in Lean and $10$ more in part, $4$ rest on finite computation and $16$ on proofs by hand; the mark on each statement and Table \ref{ledger} say which. A proof assistant checks that a stated theorem follows from its definitions. Whether those definitions and statements say what the text says has been reviewed only by AI systems. The refereeing by Gemini and Uriel is AI criticism, not human review or peer review. In general the checks cannot be counted as independent: the systems were often given one another's work, and Claude often checked proofs that it had written itself. The author recalls that some cross-checks between Uriel and Co-Scientist were blind, but the record does not show, case by case, which inputs were withheld. The one finding claimed here as made separately is the gap in the first proof of Theorem \ref{shapes}, which Gemini and Claude each found before seeing the other's. No person has checked any of the mathematics, and the paper has not been peer reviewed. Exact model versions were not recorded for all of the work, so none are given.
+\emph{What was checked, and what was not.} Of the $62$ numbered statements, $41$ are proved in Lean and $3$ more in part, $4$ rest on finite computation and $14$ on proofs by hand; the mark on each statement and Table \ref{ledger} say which. A proof assistant checks that a stated theorem follows from its definitions. Whether those definitions and statements say what the text says has been reviewed only by AI systems. The refereeing by Gemini and Uriel is AI criticism, not human review or peer review. In general the checks cannot be counted as independent: the systems were often given one another's work, and Claude often checked proofs that it had written itself. The author recalls that some cross-checks between Uriel and Co-Scientist were blind, but the record does not show, case by case, which inputs were withheld. The one finding claimed here as made separately is the gap in the first proof of Theorem \ref{shapes}, which Gemini and Claude each found before seeing the other's. No person has checked any of the mathematics, and the paper has not been peer reviewed. Exact model versions were not recorded for all of the work, so none are given.
 
 Justin Candler retains responsibility for contributor attribution, interpretation, the final claims, and release.
 
@@ -1797,7 +1797,7 @@ Justin Candler retains responsibility for contributor attribution, interpretatio
 \appendix
 
 \section{The machine-checked core}\label{app:lean}
-One command, \texttt{python3 reproduce/build\_lean.py}, compiles the files behind this appendix from source and prints the statements and axioms of $36$ headline theorems; \texttt{reproduce/expected.txt} holds them.
+One command, \texttt{python3 reproduce/build\_lean.py}, compiles the files behind this appendix from source and prints the statements and axioms of $59$ headline theorems; \texttt{reproduce/expected.txt} holds them.
 
 
 The main project and the two earlier files are in the folder \texttt{2-lean} of the repository. The projects of Uriel have folders of their own.
@@ -1821,8 +1821,8 @@ Theorem \ref{classification} & \texttt{classification}, \texttt{bubble\_iff\_pri
 Theorem \ref{none} & \texttt{no\_bubble\_of\_prime}, \texttt{not\_bubble\_of\_top} & \\
 Theorems \ref{forced}, \ref{fill} & \texttt{forced\_bubble}, \texttt{fill\_page} & one argument for all primes in Case 1 \\
 Theorem \ref{graft} & \texttt{cut\_and\_paste}, \texttt{same\_inside} & \\
-Lemma \ref{z} & \texttt{bubble\_z} & ``deep enough'' instead of two levels \\
-Theorem \ref{exception} & \texttt{dichotomy}, \texttt{almost\_all}, \texttt{never\_white} & every $m$; the residues of $z$ are in the proof, not in the statement \\
+Lemma \ref{z} & \texttt{bubble\_z} & ``deep enough'' instead of two levels; as printed in Table \ref{leantable3} \\
+Theorem \ref{exception} & \texttt{dichotomy}, \texttt{almost\_all}, \texttt{never\_white} & every $m$; with the residues of $z$ in Table \ref{leantable3} \\
 Theorem \ref{exist} & \texttt{exists\_bubble} & \\
 Theorem \ref{share} & \texttt{seventeen\_fortieths}, \texttt{share\_eight} & for every cell of every doodle \\
 \bottomrule
@@ -1868,16 +1868,41 @@ Corollary \ref{late} & \texttt{Waiting.line\_within}, \texttt{Waiting.sharp} & s
 Corollary \ref{cf} & \texttt{Waiting.continued\_fraction} & \\
 Corollary \ref{blanking} & \texttt{Blanking.blanking\_frame}, \texttt{Blanking.two\_strokes} & every $m\mid b$; the two strokes for two colours \\
 Corollary \ref{strict} & \texttt{Doubling.exists\_strict}, \texttt{Doubling.area\_strict} & the cell, and the limits of the shares \\
-Theorem \ref{blank} & \texttt{Blank.independent}, \texttt{Blank.not\_automatic} & independence and the infinite kernel; not the count \\
+Theorem \ref{blank} & \texttt{Blank.independent}, \texttt{Blank.not\_automatic} & independence and the infinite kernel; the count is in Table \ref{leantable3} \\
 Theorems \ref{twins}, \ref{groups} & \texttt{Twins.twins}, \texttt{Twins.twins\_central}, \texttt{Twins.quaternion\_dihedral} & the same points up to area $0$; not the value of the area \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The theorems of all three folders, with everything they use, passed the hardened Lean kernel and the same four other checkers, with only the three standard axioms.
+\subsection*{Nine statements as printed}
+For nine statements Lean had covered a weaker form or a part, or nothing. The folder \texttt{36-exact-statements} (Claude) proves them as they are printed here, for all $b$, $\ell$ and $K$ that the text allows. In Theorem \ref{parity} the colours are integers, which loses nothing, since every doodle modulo $2^K$ is the reduction of one with integer colours.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{What the folder \texttt{36-exact-statements} proves.}
+\label{leantable3}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}@{}}
+\toprule
+In this paper & In Lean & Remarks \\
+\midrule
+Lemma \ref{transfer} & \texttt{Exact.sums}, \texttt{zero\_order}, \texttt{leading}, \texttt{vanish} & the formula, (a) and (b) \\
+Lemma \ref{finite} & \texttt{Exact.finite}, \texttt{finite\_up} & both sentences \\
+Lemma \ref{z} & \texttt{Exact.lemma81} & two levels \\
+Theorem \ref{exception} & \texttt{Exact.theorem82}, \texttt{theorem82\_area}, \texttt{not\_both}, \texttt{blank\_caseII} & with the residues of $z$ in both cases \\
+Theorem \ref{parity} & \texttt{Phi.part\_a}, \texttt{uniqueness}, \texttt{ready\_bubble}, \texttt{phi\_zero}, \texttt{phi\_one}, \texttt{part\_c} & (a), (b) and (c); uniqueness already for the digits $0$ and $1$ \\
+Lemma \ref{series} & \texttt{TauU.exactly\_one}, \texttt{child\_rule}, \texttt{colour}, \texttt{zero\_quiet} & for a cell of any doodle; on Uriel's model of the series \\
+Theorem \ref{indep} & \texttt{Count.theorem101} & the symbols are free generators, as in the text \\
+Lemma \ref{invisible} & \texttt{Count.exists\_lm}, \texttt{Hidden.zero}, \texttt{Hidden.child} & existence of $\lambda$; the pairs stay invisible \\
+Theorem \ref{blank} & \texttt{Count.page\_count} & the count; the rest is in Table \ref{leantable2} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The theorems of all four folders, with everything they use, passed the hardened Lean kernel and the same four other checkers, with only the three standard axioms.
 
 \subsection*{Not formalized}
-Missing are the facets, the dimension, the fate law, the count $k^2+k+2$ of Theorems \ref{indep} and \ref{blank}, unequal cuts except for the binary recurrences, and Proposition \ref{fragile}.
+Missing are Proposition \ref{junction}, the sizes, shapes and waiting times of the white blocks (Theorems \ref{shave}--\ref{shape}) apart from their total area, the facets, the dimensions, the exact shares other than $\frac{17}{40}$, Proposition \ref{odd}, the fate law, unequal cuts except for the binary recurrences, and Proposition \ref{fragile}.
 
 \subsection*{Cubes, weights and orders}
 Uriel proved Theorem \ref{cubes} without the two fractions (folders \texttt{11-cyclic-lean} and \texttt{12-grid-threshold}, Lean 4.37, no Mathlib). Its main statements are \texttt{Gasket.Grid.critical} and \texttt{Gasket.Grid.coexistence}. Claude rebuilt it, and the export of the second folder passed the hardened Lean kernel and four other checkers, with the three standard axioms. The folder \texttt{13-memory-and-weights} proves Theorem \ref{oddweights} (\texttt{Gasket.Odd.block}, \texttt{sync}, \texttt{bound}, \texttt{both}); it was rebuilt and checked in the same way. The file \texttt{3-checks/GridCylinders.lean} adds that the boxes of the second kind can be chosen so that no box inside them is ever white. Theorem \ref{order} is in the folder \texttt{22-cut-order}, which Claude wrote on Uriel's model of the grid (\texttt{part\_a}, \texttt{part\_a\_never}, \texttt{part\_b}, \texttt{part\_c}, and the test \texttt{fills} with \texttt{fills\_volume}, all in \texttt{Gasket.CutOrder}). Its export passed the hardened Lean kernel and the same four other checkers, with the three standard axioms.
@@ -1898,7 +1923,7 @@ A second file, \texttt{ConantExtensions.lean}, was written by Gemini and repaire
 \item \texttt{phiK\_invariant}: the parity $\Phi_K$ of Theorem \ref{parity} is conserved, for all $b\equiv2\pmod4$, all digits and all $K$;
 \item \texttt{b2\_Gprime\_psi3\_conserved} and \texttt{b6\_blank\_bubble\_splits\_fates}: for $b=2$ the sum $z+XY^2P+X^2YP$ does not change inside a bubble (Section \ref{sec:fate}), and for $b=6$ the blank page has a bubble for two colours that contains both eight-colour fates.
 \end{itemize}
-Here Lean also reports the standard axiom \texttt{Classical.choice}. The uniqueness of $\Phi_K$ and parts (b) and (c) of Theorem \ref{parity} rest on the proofs in the text.
+Here Lean also reports the standard axiom \texttt{Classical.choice}. The folder \texttt{36-exact-statements} now covers Theorem \ref{parity} from the pen rule on.
 
 \section{Programs}\label{app:prog}
 

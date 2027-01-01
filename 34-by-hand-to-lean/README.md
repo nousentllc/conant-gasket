@@ -27,8 +27,8 @@ Mathlib `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Except where noted, everythi
 **What changed in the papers.** In the proof that Corollary 6.3 is sharp, the step from one level to the next needs all sums `X^a Y^i P`, `X^a Y^i R`,
 not only `Y^i P` and `Y^i T_e`. The statement was right.
 
-**Not covered.** Uniqueness in Proposition 5.4(a) is only in `2-lean/ConantExtensions.lean`. The count in Theorem 10.3 needs Theorem 10.1, which is not
-in Lean. The value of the area in Theorem 11.1 is a computation.
+**Not covered.** Uniqueness in Proposition 5.4(a) is only in `2-lean/ConantExtensions.lean`. The count in Theorem 10.3 is in
+`36-exact-statements`. The value of the area in Theorem 11.1 is a computation.
 
 Checks: `verify.py` builds the files, prints statements and axioms, exports all theorems with everything they use and runs five checkers. Its output
 is in `receipts`. It needs the compiled modules of `ConantGasket` and, for `WiringBridge`, of `25-grid` and `22-cut-order` in `LEAN_PATH`.

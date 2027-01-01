@@ -1,0 +1,117 @@
+Export SHA256 32b70347c23508319925b57c205488e3f5773a441a197f0c9096cd8865967e2b
+98 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Count.Hidden.child
+Count.Hidden.t
+Count.Hidden.zero
+Count.Kills.add
+Count.Kills.ext
+Count.Kills.smul
+Count.Kills.sub
+Count.Kills.sum
+Count.Kills.zero
+Count.U_box
+Count.U_eq
+Count.U_kills
+Count.U_mono
+Count.U_pull
+Count.U_sub
+Count.address
+Count.bas_indep
+Count.box_pull
+Count.coeff_sub
+Count.dimension
+Count.dx_unit
+Count.dy_unit
+Count.ev_P
+Count.ev_R
+Count.ev_apply
+Count.ev_pull
+Count.ev_pullL
+Count.ev_s1
+Count.ev_tt
+Count.exists_lm
+Count.expand_w
+Count.fixed
+Count.gen_coeff
+Count.gen_p
+Count.gen_r
+Count.gen_row
+Count.gen_t
+Count.gg_eq
+Count.gg_zero
+Count.goX_form
+Count.hasq
+Count.img_PH
+Count.img_PP
+Count.img_PR
+Count.img_PV
+Count.img_RH
+Count.img_RP
+Count.img_RR
+Count.img_RV
+Count.img_V0
+Count.int_mul
+Count.iter_st
+Count.jap0
+Count.jap_diag
+Count.jap_zero
+Count.kap0
+Count.kap0'
+Count.kap_diag
+Count.kap_series
+Count.kills_H
+Count.kills_V
+Count.kills_pull
+Count.kills_u
+Count.lam0
+Count.lam_zero
+Count.lead
+Count.lemA
+Count.lemB
+Count.levels_page
+Count.lower
+Count.map_U
+Count.onPage_inj
+Count.page_count
+Count.pick
+Count.pull_V0
+Count.pull_apply
+Count.pull_s1
+Count.pull_u
+Count.quot_dvd
+Count.s1_apply
+Count.split
+Count.sub_C
+Count.sub_X
+Count.sub_dvd
+Count.sub_inj
+Count.sub_surj
+Count.sy_dvd
+Count.sy_surj
+Count.theorem101
+Count.tt_H
+Count.tt_P
+Count.tt_R
+Count.tt_V
+Count.u_H
+Count.u_P
+Count.u_V
+Count.unit_cast
+Count.val_sums
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+checked 29125 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 1.0s (index 0.1s), check 15.4s
+con-leche: stats: check (one worker): 15.423s wall, 1 worker, 29128 records, busy 15.403s (99.8%)
+con-leche: stats: peak RSS 0.19 GiB
+con-leche: accepted 29128 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 29128 declarations (--verified)
+con-ron exit 0

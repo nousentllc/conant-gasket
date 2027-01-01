@@ -1,0 +1,7 @@
+nonzero sums {(0, 1): 8, (1, 2): 8, (2, 2): 4, (3, 2): 1} R zero True
+v before (3, (0, 1))
+child (0, 0) v after (5, (0, 1))
+child (0, 1) v after (5, (0, 1))
+child (1, 0) v after (3, (0, 0))
+child (1, 1) v after (3, (0, 0))
+blank page v (0, (0, 0))

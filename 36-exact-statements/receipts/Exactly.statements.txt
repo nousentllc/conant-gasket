@@ -1,0 +1,202 @@
+Exact.sums.{u_1} {A : Type u_1} [CommRing A] {b f s : ℕ} (hf : f < b) (hs : s ≤ 1) (F : ℕ → A) (j q : ℕ) :
+  Conant.S^[j] (fun y => ↑((y % b).choose s) * F (y / b)) (b * q + f) =
+    ∑ i ∈ Finset.range (j + 1), ↑(Exact.cc b f s i j) * Conant.S^[i] F q
+Exact.coeff_low (b i : ℕ) : ∃ r, Conant.Qp b ^ i = Polynomial.X ^ i * r ^ i ∧ r.coeff 0 = ↑b ∧ r.coeff 1 = ↑(b.choose 2)
+Exact.kap_diag (b f i : ℕ) : Conant.kap b f i i = ↑b ^ i
+Exact.pow_coeff_one (r : Polynomial ℤ) (i : ℕ) : (r ^ i).coeff 1 = ↑i * r.coeff 0 ^ (i - 1) * r.coeff 1
+Exact.kap_next (b f i : ℕ) : Conant.kap b f i (i + 1) = ↑f * ↑b ^ i + ↑i * ↑b ^ (i - 1) * ↑(b.choose 2)
+Exact.leading (b f j : ℕ) (hj : 1 ≤ j) : Exact.cc b f 0 j j = ↑b ^ j ∧ Exact.cc b f 1 j j = ↑(b.choose 2) * ↑b ^ (j - 1)
+Exact.zero_order (b f s : ℕ) (hs : s ≤ 1) : Exact.cc b f s 0 0 = ↑(f.choose s)
+Exact.Ob.mul {l : ℤ} {q w w' : ℕ} (hq : 1 ≤ q) {P P' : Polynomial ℤ} (h : Exact.Ob l q w P) (h' : Exact.Ob l q w' P') :
+  Exact.Ob l q (w + w') (P * P')
+Exact.Ob.pow {l : ℤ} {q w : ℕ} (hq : 1 ≤ q) {P : Polynomial ℤ} (h : Exact.Ob l q w P) (i : ℕ) :
+  Exact.Ob l q (w * i) (P ^ i)
+Exact.dvd_choose {b l t j : ℕ} (hl : Nat.Prime l) (hb : l ^ t ∣ b) (h0 : 0 < j) (h : j < l ^ t) : l ∣ b.choose j
+Exact.ob_Qp {b l t : ℕ} (hl : Nat.Prime l) (ht : 1 ≤ t) (hb : l ^ t ∣ b) :
+  Exact.Ob (↑l) (l ^ t - 1) (l ^ t) (Conant.Qp b)
+Exact.ob_kap {b l t : ℕ} (hl : Nat.Prime l) (ht : 1 ≤ t) (hb : l ^ t ∣ b) (f i J : ℕ) :
+  ↑l ^ ((l ^ t * i - J + (l ^ t - 1) - 1) / (l ^ t - 1)) ∣ Conant.kap b f i J
+Exact.vanish {b l t k : ℕ} (hl : Nat.Prime l) (ht : 1 ≤ t) (hb : l ^ t ∣ b) (hk : 1 ≤ k) {f s i j : ℕ} (hs : s ≤ 1)
+  (hi : 1 ≤ i) (h : j + s + (l ^ t - 1) * (k - 1) < l ^ t * i) : ↑(Exact.cc b f s i j) = 0
+Exact.Same.iff_low.{u_1} {A : Type u_1} [CommRing A] {N : ℕ} {v w : Conant.St A} :
+  Exact.Same N v w ↔ Conant.St.Low N (Conant.St.lin (-1) w v)
+Exact.small {b l k : ℕ} (hb : l ∣ b) {N J : ℕ} (h : ∀ (i j : ℕ), N < i → j ≤ J → k + 2 + j ≤ 2 * i) :
+  (∀ (e i j : ℕ), N < i → j ≤ J → ↑(Conant.kap b e i j) = 0) ∧ ∀ (e i j : ℕ), N < i → j ≤ J → ↑(Conant.jap b e i j) = 0
+Exact.finite {b l k : ℕ} (hb : l ∣ b) {v w : Conant.St (ZMod (l ^ k))} (h : Exact.Same (k + 1) v w) (e f : ℕ) :
+  Exact.Same (k + 1) (Conant.St.child b e f v) (Conant.St.child b e f w)
+Exact.finite_up {b l k J : ℕ} (hb : l ∣ b) (hJ : k + 1 < J) {v w : Conant.St (ZMod (l ^ k))}
+  (h : Exact.Same (J - 1) v w) (e f : ℕ) : Exact.Same J (Conant.St.child b e f v) (Conant.St.child b e f w)
+Exact.finite_page {b l k : ℕ} (hb : l ∣ b) (s s' : Conant.Pic (ZMod (l ^ k))) {p q p' q' : ℕ}
+  (h : Exact.Same (k + 1) (Conant.st s p q) (Conant.st s' p' q')) {e f : ℕ} (he : e < b) (hf : f < b) :
+  Exact.Same (k + 1) (Conant.st (Conant.step b s) (b * p + e) (b * q + f))
+    (Conant.st (Conant.step b s') (b * p' + e) (b * q' + f))
+Exact.At.mono.{u_1} {A : Type u_1} [CommRing A] {b : ℕ} {s : Conant.Pic A} {p q : ℕ} {Q Q' : Conant.St A → Prop} {d : ℕ}
+  (h : Exact.At b s p q d Q) (hQ : ∀ (v : Conant.St A), Q v → Q' v) : Exact.At b s p q d Q'
+Exact.At.and.{u_1} {A : Type u_1} [CommRing A] {b : ℕ} {s : Conant.Pic A} {p q : ℕ} {Q Q' : Conant.St A → Prop} {d : ℕ}
+  (h : Exact.At b s p q d Q) (h' : Exact.At b s p q d Q') : Exact.At b s p q d fun v => Q v ∧ Q' v
+Exact.At.later.{u_1} {A : Type u_1} [CommRing A] {b : ℕ} {s : Conant.Pic A} {p q : ℕ} {Q : Conant.St A → Prop} {d : ℕ}
+  (h : Exact.At b s p q d Q) : Exact.At b s p q (d + 1) Q
+Exact.At.child.{u_1} {A : Type u_1} [CommRing A] {b : ℕ} {s : Conant.Pic A} {p q : ℕ} {Q : Conant.St A → Prop} {d : ℕ}
+  (h : Exact.At b s p q d Q) : Exact.At b s p q d fun v => ∀ e < b, ∀ f < b, Q (Conant.St.child b e f v)
+Exact.At.down.{u_1} {A : Type u_1} [CommRing A] {b : ℕ} {s : Conant.Pic A} {p q : ℕ} {Q Q' : Conant.St A → Prop} {d : ℕ}
+  (hb : 0 < b) (h : Exact.At b s p q d Q)
+  (hQ : ∀ (v : Conant.St A), Q v → ∀ e < b, ∀ f < b, Q' (Conant.St.child b e f v)) : Exact.At b s p q (d + 1) Q'
+Exact.lemma81.{u_1} {A : Type u_1} [CommRing A] {b : ℕ} {s : Conant.Pic A} {p q : ℕ} (hb : 2 ≤ b) (hu : IsUnit (↑b - 1))
+  (h : Conant.Bubble b s p q) : Exact.At b s p q 2 fun v => ↑b ^ 2 * v.p 2 2 = 0
+Exact.ZIn.inherited.{u_1} {A : Type u_1} [CommRing A] {b : ℕ} (Q : A → Prop) :
+  Conant.Inherited b fun s p q => Exact.ZIn b s p q Q
+Exact.not_both {b k m : ℕ} (hd : 2 ^ k ∣ m) (s : Conant.Pic (ZMod m)) (p q : ℕ) :
+  ¬(Exact.CaseI b k hd s p q ∧ Exact.CaseII b k hd s p q)
+Exact.caseI_inherited {b : ℕ} (hb : 2 ≤ b) {k m : ℕ} (hd : 2 ^ k ∣ m) : Conant.Inherited b (Exact.CaseI b k hd)
+Exact.caseII_inherited {b k m : ℕ} (hd : 2 ^ k ∣ m) : Conant.Inherited b (Exact.CaseII b k hd)
+Exact.dead_z {b k r : ℕ} (hb : b % 4 = 2) (hk : 2 ≤ k) {s : Conant.Pic (ZMod (2 ^ k))} {p q : ℕ}
+  (h : Conant.Exc.Dead hk r (Conant.st s p q)) : Exact.ZIn b s p q fun z => ∃ y, z = 2 ^ r * y
+Exact.locked_z {b k r : ℕ} (hb : b % 4 = 2) (hk : 2 ≤ k) {s : Conant.Pic (ZMod (2 ^ k))} {p q : ℕ}
+  (h : Conant.Exc.Locked ⋯ r (Conant.st s p q)) :
+  ∃ i < r, Exact.ZIn b s p q fun z => ∃ y, z = 2 ^ i * y ∧ (Conant.Exc.to2 ⋯) y = 1
+Exact.ZIn.map.{u_1, u_2} {A : Type u_1} [CommRing A] {b : ℕ} {s : Conant.Pic A} {p q : ℕ} {B : Type u_2} [CommRing B]
+  (φ : A →+* B) {Q : B → Prop} : Exact.ZIn b (Conant.Pic.map φ s) p q Q ↔ Exact.ZIn b s p q fun z => Q (φ z)
+Exact.theorem82 {b k o : ℕ} (h4 : b % 4 = 2) (hk : 3 ≤ k) (ho : Odd o)
+  (hd : ∀ (ℓ : ℕ), Nat.Prime ℓ → ℓ ∣ 2 ^ k * o → ℓ ∣ b) :
+  ∃ ds, Conant.Reaches b (fun s p q => Exact.CaseI b k ⋯ s p q ∨ Exact.CaseII b k ⋯ s p q) ds
+Exact.theorem82_area {b k o : ℕ} (h4 : b % 4 = 2) (hk : 3 ≤ k) (ho : Odd o)
+  (hd : ∀ (ℓ : ℕ), Nat.Prime ℓ → ℓ ∣ 2 ^ k * o → ℓ ∣ b) (s : Conant.Pic (ZMod (2 ^ k * o))) (p q : ℕ) :
+  Filter.Tendsto
+    (fun n =>
+      ↑(Conant.bad b (fun s p q => Exact.CaseI b k ⋯ s p q ∨ Exact.CaseII b k ⋯ s p q) s p q n).card / (↑b ^ n) ^ 2)
+    Filter.atTop (nhds 0)
+Exact.only_caseII {b k o : ℕ} (h4 : b % 4 = 2) (hk : 3 ≤ k) (ho : Odd o)
+  (hd : ∀ (ℓ : ℕ), Nat.Prime ℓ → ℓ ∣ 2 ^ k * o → ℓ ∣ b) {s : Conant.Pic (ZMod (2 ^ k * o))} {p q : ℕ}
+  (h : Conant.NoBubbleInside b s p q) :
+  Filter.Tendsto (fun n => ↑(Conant.bad b (Exact.CaseII b k ⋯) s p q n).card / (↑b ^ n) ^ 2) Filter.atTop (nhds 0)
+Exact.blank_caseII {b k o : ℕ} (h4 : b % 4 = 2) (hk : 3 ≤ k) (ho : Odd o)
+  (hd : ∀ (ℓ : ℕ), Nat.Prime ℓ → ℓ ∣ 2 ^ k * o → ℓ ∣ b) :
+  have s := Conant.levels b (Conant.blank (ZMod (2 ^ k * o))) 4;
+  Conant.NoBubbleInside b s (Conant.goX b 0 Conant.dark) (Conant.goY b 0 Conant.dark) ∧
+    Filter.Tendsto
+      (fun n =>
+        ↑(Conant.bad b (Exact.CaseII b k ⋯) s (Conant.goX b 0 Conant.dark) (Conant.goY b 0 Conant.dark) n).card /
+          (↑b ^ n) ^ 2)
+      Filter.atTop (nhds 0)
+Exact.bubble_residue {b k : ℕ} (h4 : b % 4 = 2) (hk : 2 ≤ k) {s : Conant.Pic (ZMod (2 ^ k))} {p q : ℕ}
+  (h : Conant.Bubble b s p q) : Exact.At b s p q 2 fun v => (ZMod.castHom ⋯ (ZMod (2 ^ (k - 2)))) (v.p 2 2) = 0
+Phi.tri_lt {a c : ℕ} (h : a < c) (h1 : 1 ≤ a) : Phi.tri a < Phi.tri c
+Phi.tri_ge (n : ℕ) : n ≤ Phi.tri n + 1
+Phi.tri0 : Phi.tri 0 = 0
+Phi.tri1 : Phi.tri 1 = 0
+Phi.tri2 : Phi.tri 2 = 1
+Phi.even_of {x : ℤ} (h : 2 ∣ x) : ↑x = 0
+Phi.even_pow {n : ℕ} (x : ℤ) (h : 1 ≤ n) : ↑(2 ^ n * x) = 0
+Phi.down {m n : ℕ} (x : ℤ) (h : m ≤ n) : 2 ^ n * x = 2 ^ m * (2 ^ (n - m) * x)
+Phi.kap_d (b e i : ℕ) : Conant.kap b e i i = ↑b ^ i
+Phi.halves {b : ℕ} (hb : b % 4 = 2) : ∃ h, ↑b = 2 * h ∧ ↑h = 1 ∧ ↑(b.choose 2) = 1
+Phi.ex_kk {b : ℕ} (hb : b % 4 = 2) (e a l : ℕ) :
+  ∃ x, 2 ^ Phi.tri a * Conant.kap b e l a = 2 ^ Phi.tri l * x ∧ ↑x = Phi.kk e a l
+Phi.ex_kr {b : ℕ} (hb : b % 4 = 2) (e a l : ℕ) :
+  ∃ x, 2 ^ Phi.tri a * Conant.kap b e l a = 2 ^ Phi.tri (l + 1) * x ∧ ↑x = Phi.kr e a l
+Phi.ex_jj {b : ℕ} (hb : b % 4 = 2) (e a l : ℕ) :
+  ∃ x, 2 ^ Phi.tri a * Conant.jap b e l a = 2 ^ Phi.tri l * x ∧ ↑x = Phi.jj e a l
+Phi.ex_sc {T w : ℕ} {n : ℤ} (h : 2 ^ (T - w) ∣ n) : ∃ m, 2 ^ w * n = 2 ^ T * m
+Phi.ready_iff {T : ℕ} {v : Conant.St ℤ} : Conant.Exc.Ready T v ↔ ∃ x, Phi.Sc T v x
+Phi.Sc.small {T : ℕ} {v x : Conant.St ℤ} (h : Phi.Sc T v x) {a c : ℕ} :
+  (Phi.wp a c ≤ T → v.p a c = 2 ^ (T - Phi.wp a c) * x.p a c) ∧
+    (Phi.wr a c ≤ T → v.r a c = 2 ^ (T - Phi.wr a c) * x.r a c)
+Phi.Sc.large {T : ℕ} {v x : Conant.St ℤ} (h : Phi.Sc T v x) {a c : ℕ} :
+  (T < Phi.wp a c → ↑(x.p a c) = 0) ∧ (T < Phi.wr a c → ↑(x.r a c) = 0)
+Phi.sc_child {b : ℕ} (hb : b % 4 = 2) {T : ℕ} {v x : Conant.St ℤ} (h : Phi.Sc T v x) (e f : ℕ) :
+  ∃ x', Phi.Sc T (Conant.St.child b e f v) x' ∧ Phi.two x' = Phi.pch e f (Phi.two x)
+Phi.kk0 (e : ℕ) {a : ℕ} (h : 2 ≤ a) (l : ℕ) : Phi.kk e a l = 0
+Phi.pt_eq (e : ℕ) (x : Conant.St (ZMod 2)) {a : ℕ} (h : 2 ≤ a) (i : ℕ) :
+  Phi.pt e x a i = if a = 2 then Phi.S2 x 2 i + Phi.S2 x 3 i else Phi.S2 x (a + 1) i
+Phi.S2_child (e f : ℕ) (x : Conant.St (ZMod 2)) {a c : ℕ} (ha : 2 ≤ a) (hc : 2 ≤ c) :
+  Phi.S2 (Phi.pch e f x) a c = if c = 2 then Phi.pt e x a 2 + Phi.pt e x a 3 else Phi.pt e x a (c + 1)
+Phi.shift (g : ℕ → ZMod 2) (N : ℕ) :
+  3 ≤ N → (∑ a ∈ Finset.Ico 2 N, if a = 2 then g 2 + g 3 else g (a + 1)) = ∑ a ∈ Finset.Ico 2 (N + 1), g a
+Phi.Ph_child (e f : ℕ) (x : Conant.St (ZMod 2)) {N : ℕ} (hN : 3 ≤ N) : Phi.Ph N (Phi.pch e f x) = Phi.Ph (N + 1) x
+Phi.Ph_more {T : ℕ} {v x : Conant.St ℤ} (h : Phi.Sc T v x) {N : ℕ} (hN : T + 2 ≤ N) :
+  Phi.Ph N (Phi.two x) = Phi.Ph (T + 2) (Phi.two x)
+Phi.Sc.tilde {T : ℕ} {v x : Conant.St ℤ} (h : Phi.Sc T v x) {a c : ℕ} :
+  (Phi.wp a c ≤ T → Phi.tp T v a c = (Phi.two x).p a c) ∧ (Phi.wr a c ≤ T → Phi.tr T v a c = (Phi.two x).r a c)
+Phi.Sc.phi {T : ℕ} {v x : Conant.St ℤ} (h : Phi.Sc T v x) : Phi.PhiK T v = Phi.Ph (T + 2) (Phi.two x)
+Phi.conserved {b : ℕ} (hb : b % 4 = 2) {T : ℕ} (hT : 1 ≤ T) {v : Conant.St ℤ} (h : Conant.Exc.Ready T v) (e f : ℕ) :
+  Conant.Exc.Ready T (Conant.St.child b e f v) ∧ Phi.PhiK T (Conant.St.child b e f v) = Phi.PhiK T v
+Phi.sum3 (g : ℕ → ZMod 2) {N : ℕ} (hN : 3 ≤ N) (h : ∀ (c : ℕ), 3 ≤ c → g c = 0) :
+  ∑ c ∈ Finset.range N, g c = g 0 + g 1 + g 2
+Phi.col_kk (e : ℕ) (g : ℕ → ZMod 2) {N : ℕ} (hN : 3 ≤ N) (i : ℕ) :
+  ∑ c ∈ Finset.range N, g c * Phi.kk e c i = if i = 0 then g 0 + ↑e * g 1 else 0
+Phi.col_kr (e : ℕ) (g : ℕ → ZMod 2) {N : ℕ} (hN : 3 ≤ N) {i : ℕ} (hi : i < N) :
+  ∑ c ∈ Finset.range N, g c * Phi.kr e c i = if i = 0 then g 0 + ↑e * g 1 else if i = 1 then g 1 + g 2 else g i
+Phi.col_jj (e : ℕ) (g : ℕ → ZMod 2) {N : ℕ} (hN : 3 ≤ N) {i : ℕ} (hi : i ≤ N) :
+  ∑ c ∈ Finset.range N, g c * Phi.jj e c i =
+    if i = 0 then ↑e * g 0 + ↑(e.choose 2) * g 1
+    else if i = 1 then g 0 + (1 + ↑e) * g 1 else if i = 2 then g 1 + g 2 else g (i - 1)
+Phi.Fn_uP {N l i : ℕ} (hl : l < N) (hi : i < N) (cp cr : ℕ → ℕ → ZMod 2) : Phi.Fn N cp cr (Phi.uP l i) = cp l i
+Phi.Fn_uR {N l i : ℕ} (hl : l < N) (hi : i < N) (cp cr : ℕ → ℕ → ZMod 2) : Phi.Fn N cp cr (Phi.uR l i) = cr l i
+Phi.kr_out (e a l : ℕ) (h : a + 2 ≤ l) : Phi.kr e a l = 0
+Phi.jj_out (e a l : ℕ) (h : a + 2 ≤ l) : Phi.jj e a l = 0
+Phi.kk_out (e a l : ℕ) (h : a + 2 ≤ l) : Phi.kk e a l = 0
+Phi.pick (m : ℕ) (M g : ℕ → ZMod 2) (l : ℕ) (h : m ≤ l → M l = 0) :
+  (∑ j ∈ Finset.range m, M j * if j = l then g j else 0) = M l * g l
+Phi.pt_uR (e l i a i' : ℕ) : Phi.pt e (Phi.uR l i) a i' = if i' = i then Phi.kr e a l else 0
+Phi.pt_uP (e l i a i' : ℕ) : Phi.pt e (Phi.uP l i) a i' = if i' = i then Phi.jj e a l else 0
+Phi.ch_uR (e f l i a c : ℕ) :
+  (Phi.pch e f (Phi.uR l i)).p a c = Phi.jj f c i * Phi.kr e a l ∧
+    (Phi.pch e f (Phi.uR l i)).r a c = if a = 0 then Phi.kk f c i * Phi.kr e 0 l else 0
+Phi.ch_uP (e f l i a c : ℕ) :
+  (Phi.pch e f (Phi.uP l i)).p a c = Phi.kk f c i * Phi.kk e a l + Phi.jj f c i * Phi.jj e a l ∧
+    (Phi.pch e f (Phi.uP l i)).r a c = if a = 0 then Phi.kk f c i * Phi.jj e 0 l else 0
+Phi.only0 {N : ℕ} (hN : 0 < N) (g : ℕ → ZMod 2) : (∑ a ∈ Finset.range N, if a = 0 then g a else 0) = g 0
+Phi.Fn_child_uR {N : ℕ} (hN : 0 < N) (cp cr : ℕ → ℕ → ZMod 2) (e f l i : ℕ) :
+  Phi.Fn N cp cr (Phi.pch e f (Phi.uR l i)) = ∑ a ∈ Finset.range N, Phi.Aa N cp cr f a i * Phi.kr e a l
+Phi.Fn_child_uP {N : ℕ} (hN : 0 < N) (cp cr : ℕ → ℕ → ZMod 2) (e f l i : ℕ) :
+  Phi.Fn N cp cr (Phi.pch e f (Phi.uP l i)) =
+    ∑ a ∈ Finset.range N,
+      ((∑ c ∈ Finset.range N, cp a c * Phi.kk f c i) * Phi.kk e a l + Phi.Aa N cp cr f a i * Phi.jj e a l)
+Phi.two0 (x : ZMod 2) : x + x = 0
+Phi.only {T : ℕ} (hT : 2 ≤ T) (cp cr : ℕ → ℕ → ZMod 2) (zp : ∀ (a c : ℕ), T < Phi.wp a c → cp a c = 0)
+  (zr : ∀ (a c : ℕ), T < Phi.wr a c → cr a c = 0)
+  (hP : ∀ (l i : ℕ), Phi.wp l i ≤ T → ∀ e < 2, ∀ f < 2, Phi.Fn (T + 2) cp cr (Phi.pch e f (Phi.uP l i)) = cp l i)
+  (hR : ∀ (l i : ℕ), Phi.wr l i ≤ T → ∀ e < 2, ∀ f < 2, Phi.Fn (T + 2) cp cr (Phi.pch e f (Phi.uR l i)) = cr l i) :
+  (∀ (a c : ℕ), Phi.wp a c ≤ T → cp a c = if 2 ≤ a ∧ 2 ≤ c then cp 2 2 else 0) ∧
+    ∀ (a c : ℕ), Phi.wr a c ≤ T → cr a c = if 1 ≤ a ∧ 2 ≤ c then cp 2 2 else 0
+Phi.Sc.lin {T : ℕ} {v x : Conant.St ℤ} (h : Phi.Sc T v x) (cp cr : ℕ → ℕ → ZMod 2) :
+  Phi.Lin T cp cr v =
+    Phi.Fn (T + 2) (fun a c => if Phi.wp a c ≤ T then cp a c else 0) (fun a c => if Phi.wr a c ≤ T then cr a c else 0)
+      (Phi.two x)
+Phi.uniqueness {b : ℕ} (hb : b % 4 = 2) {T : ℕ} (hT : 2 ≤ T) (cp cr : ℕ → ℕ → ZMod 2)
+  (h :
+    ∀ (v : Conant.St ℤ),
+      Conant.Exc.Ready T v → ∀ e < b, ∀ f < b, Phi.Lin T cp cr (Conant.St.child b e f v) = Phi.Lin T cp cr v) :
+  ∃ t,
+    (∀ (a c : ℕ), Phi.wp a c ≤ T → cp a c = if 2 ≤ a ∧ 2 ≤ c then t else 0) ∧
+      ∀ (a c : ℕ), Phi.wr a c ≤ T → cr a c = if 1 ≤ a ∧ 2 ≤ c then t else 0
+Phi.lift_doodle {n : ℕ} (s : Conant.Pic (ZMod n)) : ∃ s', Conant.Pic.map (Phi.red n) s' = s
+Phi.rcell_inherited {b : ℕ} (hb : b % 4 = 2) (T : ℕ) : Conant.Inherited b (Phi.RCell T)
+Phi.part_a {b : ℕ} (hb : b % 4 = 2) {T : ℕ} (hT : 1 ≤ T) {s : Conant.Pic ℤ} {p q : ℕ} (h : Phi.RCell T s p q)
+  (n x y : ℕ) :
+  Conant.Inside b n p q x y →
+    Phi.RCell T (Conant.levels b s n) x y ∧
+      Phi.PhiK T (Conant.st (Conant.levels b s n) x y) = Phi.PhiK T (Conant.st s p q)
+Phi.ready_bubble {b : ℕ} (hb : b % 4 = 2) {T : ℕ} {s : Conant.Pic ℤ} {p q : ℕ} (h : Phi.RCell T s p q) :
+  Conant.Bubble b (Conant.Pic.map (Phi.red (2 ^ T)) s) p q
+Phi.shrink (e f : ℕ) {x : Conant.St (ZMod 2)} {M : ℕ} (hM : 3 ≤ M)
+  (h : ∀ (a c : ℕ), 2 ≤ a → 2 ≤ c → M + 1 ≤ a ∨ M + 1 ≤ c → Phi.S2 x a c = 0) (a c : ℕ) :
+  2 ≤ a → 2 ≤ c → M ≤ a ∨ M ≤ c → Phi.S2 (Phi.pch e f x) a c = 0
+Phi.final {b : ℕ} (hb : b % 4 = 2) {T : ℕ} (hT : 2 ≤ T) {s : Conant.Pic ℤ} {p q : ℕ} (h : Phi.RCell T s p q) {n : ℕ}
+  (hn : T ≤ n) {x y : ℕ} (hin : Conant.Inside b n p q x y) :
+  ∃ m, (Conant.st (Conant.levels b s n) x y).p 2 2 = 2 ^ (T - 2) * m ∧ ↑m = Phi.PhiK T (Conant.st s p q)
+Phi.z_iff {T : ℕ} (hT : 2 ≤ T) {y m : ℤ} (h : y = 2 ^ (T - 2) * m) : ↑y = 0 ↔ ↑m = 0
+Phi.phi_one {b : ℕ} (hb : b % 4 = 2) {T : ℕ} (hT : 2 ≤ T) {s : Conant.Pic ℤ} {p q : ℕ} (h : Phi.RCell T s p q)
+  (h1 : Phi.PhiK T (Conant.st s p q) = 1) : Conant.NoBubbleInside b (Conant.Pic.map (Phi.red (2 ^ (T + 1))) s) p q
+Phi.tendsto_of_le {f g : ℕ → ℝ} (N : ℕ) (h0 : ∀ (n : ℕ), 0 ≤ f n) (h : ∀ n ≥ N, f n ≤ g n)
+  (hg : Filter.Tendsto g Filter.atTop (nhds 0)) : Filter.Tendsto f Filter.atTop (nhds 0)
+Phi.inside_offset {b : ℕ} (hb : 0 < b) (n p q : ℕ) {i j : ℕ} (hi : i < b ^ n) (hj : j < b ^ n) :
+  Conant.Inside b n p q (b ^ n * p + i) (b ^ n * q + j)
+Phi.phi_zero {b : ℕ} (hb : b % 4 = 2) {T : ℕ} (hT : 2 ≤ T) {s : Conant.Pic ℤ} {p q : ℕ} (h : Phi.RCell T s p q)
+  (h0 : Phi.PhiK T (Conant.st s p q) = 0) :
+  Filter.Tendsto
+    (fun n => ↑(Conant.bad b (Conant.Bubble b) (Conant.Pic.map (Phi.red (2 ^ (T + 1))) s) p q n).card / (↑b ^ n) ^ 2)
+    Filter.atTop (nhds 0)
+Phi.part_c {b : ℕ} (hb : b % 4 = 2) {T : ℕ} (hT : 2 ≤ T) {s : Conant.Pic ℤ} {p q : ℕ}
+  (h : Conant.Bubble b (Conant.Pic.map (Phi.red (2 ^ T)) s) p q) :
+  Filter.Tendsto (fun n => ↑(Conant.bad b (Phi.RCell T) s p q n).card / (↑b ^ n) ^ 2) Filter.atTop (nhds 0)

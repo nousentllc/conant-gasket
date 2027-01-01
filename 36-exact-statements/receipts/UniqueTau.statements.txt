@@ -1,0 +1,32 @@
+TauU.inj : Function.Injective ⇑(algebraMap Formal.A TauU.Fr)
+TauU.c0 :
+  PowerSeries.constantCoeff Formal.x = 1 ∧
+    PowerSeries.constantCoeff Formal.y = 1 + PowerSeries.X ∧ PowerSeries.constantCoeff Formal.U = 0
+TauU.star_iff (t : Mult.Series) :
+  TauU.Star t ↔
+    Formal.U * (Formal.y + Formal.V * Formal.embed t) =
+      Formal.embed (Formal.swing t) * (Formal.x * Formal.y + Formal.x * Formal.V * Formal.embed t + Formal.U * Formal.V)
+TauU.swing_inj : Function.Injective Formal.swing
+TauU.regXY {a b : Formal.A} (h : Formal.x * Formal.y * a = Formal.x * Formal.y * b) : a = b
+TauU.star_fixed (t : Mult.Series) :
+  TauU.Star t ↔
+    t =
+      Formal.ax Formal.eps -
+        Formal.prod (Formal.ay Formal.eps)
+          (Formal.prod (Formal.ax Formal.eps) t + Formal.prod (t - Formal.ax Formal.eps) (Formal.subRoot t))
+TauU.low_subRoot {s : Mult.Series} {n : ℕ} (h : Sprint.Below s n) : Sprint.Below (Formal.subRoot s) n
+TauU.subRootSub (a b : Mult.Series) : Formal.subRoot (a - b) = Formal.subRoot a - Formal.subRoot b
+TauU.unique {t t' : Mult.Series} (h : TauU.Star t) (h' : TauU.Star t') : t = t'
+TauU.exactly_one : ∃! t, (∀ (k : ℕ), t (0, k) = 0) ∧ TauU.Star t
+TauU.J_def (e : Bool) (f : Formal.W) :
+  Formal.q * Formal.lin (Ink.JJ e) f =
+    (1 + PowerSeries.X) ^ (1 + e.toNat) * Formal.sq f -
+      (1 + PowerSeries.X) ^ (1 - e.toNat) * PowerSeries.C (PowerSeries.constantCoeff f)
+TauU.child_rule (s : Conant.St ℤ) (e f : Bool) :
+  Formal.embed (TauU.phi (Conant.St.child 2 e.toNat f.toNat s)) =
+    Formal.embed (TauU.Jy f (TauU.Jx e (TauU.phi s))) +
+        Formal.x ^ e.toNat * Formal.y ^ f.toNat * Formal.embed (Formal.swing (TauU.phi s)) +
+      Formal.tau * Formal.y ^ f.toNat * Formal.embed (Formal.Ymap (⇑Formal.sq) (TauU.Jx e (TauU.phi s)))
+TauU.colour (s : Conant.St ℤ) : TauU.phi s (0, 0) = ↑(s.p 0 0)
+TauU.zero_quiet (s : Conant.Pic ℤ) {p q : ℕ} (h : TauU.phi (Conant.st s p q) = 0) :
+  Conant.Quiet 2 s p q ∧ Conant.Bubble 2 s p q
