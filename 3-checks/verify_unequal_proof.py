@@ -138,7 +138,7 @@ for b, d, l in mixed:
     for _ in range(40): dark = {x for x in dark if all(six_rule(x, e, f, l, c, g) in dark for e in range(b) for f in range(d))}
     assert not dark
     # clearing from the blank page, then a bubble for l^(r+1) colours
-    word = clear2[c, g] if l == 2 else [(0, l-1), (1, 1), (0, 0), (0, l-1), (1, 1), (1, l-1), (0, 0), (0, 0), (0, 0)]
+    word = clear2[c, g] if l == 2 else [(1, l-1), (1, 1), (0, 0), (0, 0), (0, 0)]
     K = Cuts(b, d, 2, 1); assert not (K.word(word, l).dot(K.blank()) % l).any(), (b, d)
     k = r+1; K = Cuts(b, d, k+1, 1); v = K.word(word + Z*k + (killbase(b, l) + Z*(k+2))*r, l**k).dot(K.blank()) % l**k
     assert all(x % l**(k if j == 0 else 1) == 0 for x, (F, i, j) in zip(v, K.names())), (b, d)

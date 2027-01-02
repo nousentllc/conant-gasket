@@ -601,14 +601,14 @@ $\ell=2$, $c\equiv1$ & $(1,0),(0,1),(0,0)$ & $(0,0,0;\,1+g,1,0)$\\
 \small
 \begin{tabular}{ll}
 \toprule
-$\ell$ odd & $(0,\ell-1),(1,1),(0,0),(0,\ell-1),(1,1),(1,\ell-1),(0,0)$\\
+$\ell$ odd & $(1,\ell-1),(1,1),(0,0)$\\
 $\ell=2$, $c\equiv g\equiv0$ & $(0,1),(1,1),(1,1),(0,0)$\\
 $\ell=2$, $c\equiv1$, $g\equiv0$ & $(1,0),(1,1),(0,1),(0,0)$\\
 $\ell=2$, $c\equiv g\equiv1$ & $(1,1),(0,1),(1,0),(0,1),(0,1),(0,0),(0,0)$\\
 \bottomrule
 \end{tabular}
 \end{center}
-kill the tally modulo $\ell$, by the rule above. In the first three cases further digits $(0,0)$ kill the sums with $i=1,2,3,\dots$ in both layers. In the last case the digits given already kill all twelve sums with $i\le2$, $j\le1$ (a finite check), and further digits $(0,0)$ kill the rest.
+kill the tally modulo $\ell$, by the rule above. (The address for odd $\ell$ is Gemini's and replaces a longer one; the tally becomes $(-1,2,0;1,-2,0)$, then $(0,1,1;0,0,0)$, then $0$.) In the first three cases further digits $(0,0)$ kill the sums with $i=1,2,3,\dots$ in both layers. In the last case the digits given already kill all twelve sums with $i\le2$, $j\le1$ (a finite check), and further digits $(0,0)$ kill the rest.
 \end{proof}
 
 So with halves across and thirds down two colours fill the page and four do not, while with quarters and thirds every power of $2$ fills it.
@@ -2090,7 +2090,7 @@ Theorem \ref{blank} & \texttt{Count.page\_count} & the count; the rest is in Tab
 The theorems of all four folders, with everything they use, passed the hardened Lean kernel and the same four other checkers, with only the three standard axioms.
 
 \subsection*{Not formalized}
-Missing are Proposition \ref{junction}, the shaving, the dimension and the waiting times of the white blocks in Section \ref{sec:geom}, the facets, the exact shares other than $\frac{17}{40}$, Proposition \ref{odd}, the least depths in Theorem \ref{fate}, and unequal cuts except for the binary recurrences.
+Missing are Proposition \ref{junction}, the shaving, the dimension and the waiting times of the white blocks in Section \ref{sec:geom}, the comparison with the Sierpi\'nski carpet, the exact shares other than $\frac{17}{40}$, Proposition \ref{odd}, the least depths in Theorem \ref{fate}, unequal cuts except for the binary recurrences, and Theorem \ref{allcuts} except for most of Steps 1 and 2 of its proof.
 
 \subsection*{Cubes, weights and orders}
 Uriel proved Theorem \ref{cubes} without the two fractions (folders \texttt{11-cyclic-lean} and \texttt{12-grid-threshold}, Lean 4.37, no Mathlib). Its main statements are \texttt{Gasket.Grid.critical} and \texttt{Gasket.Grid.coexistence}. Claude rebuilt it, and the export of the second folder passed the hardened Lean kernel and four other checkers, with the three standard axioms. The folder \texttt{13-memory-and-weights} proves Theorem \ref{oddweights} (\texttt{Gasket.Odd.block}, \texttt{sync}, \texttt{bound}, \texttt{both}); it was rebuilt and checked in the same way. The file \texttt{3-checks/GridCylinders.lean} adds that the boxes of the second kind can be chosen so that no box inside them is ever white. Theorem \ref{order} is in the folder \texttt{22-cut-order}, which Claude wrote on Uriel's model of the grid (\texttt{part\_a}, \texttt{part\_a\_never}, \texttt{part\_b}, \texttt{part\_c}, and the test \texttt{fills} with \texttt{fills\_volume}, all in \texttt{Gasket.CutOrder}). Its export passed the hardened Lean kernel and the same four other checkers, with the three standard axioms.

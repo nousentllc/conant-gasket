@@ -1,7 +1,7 @@
 e4fd992169d578058bc56ba26545915cdeebf0afaea1eed6913ac2f0bcb864c1  ./.gitignore
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./.nojekyll
-ec567cceb908f16f0aba7aadebeb6abe8268e7961e30ccdcc163cf9e6e4960a0  ./0-paper/conant_gasket_complete.pdf
-7477bb3751db5219fe1c9d79cdca833436383a8853fabc57005fc9e854707268  ./0-paper/conant_gasket_complete.tex
+bca8b20fbe71cdf6802dffc621c29327f107cb008290c49d704b26156b23ea90  ./0-paper/conant_gasket_complete.pdf
+063e8c44e5aed72ec7a427b9904bb62e506b327e6d9811166ea6e574e1c92553  ./0-paper/conant_gasket_complete.tex
 0c36ed6dd522b2b83c0e777d719c73645e51c2b469de8ac2622df0a0f0dfb60e  ./0-paper/conant_gasket_supplement.pdf
 047a510bc37553ac4ce411f8c9bb8a88184bdbc902f9ed6117609e9a5cf05f5e  ./0-paper/conant_gasket_supplement.tex
 d24ffbcb7b393f06f5cf9a87ca865522c334a9b097e040482cefbddca5c32735  ./0-paper/figures/bubbles.png
@@ -964,7 +964,7 @@ a33d4afd3d38b10d3fa6716befea05399e9b7919af63e05a19cb373f6d772ed4  ./3-checks/ver
 c95ba1f078b3de1c97a755e0e0ae2d5adc716c7861324ebe6ef0461b5af1bd4d  ./3-checks/verify_unequal.py
 c84703d6d0b8b51883e94f158c482b54c081c648f110e0064b6cf6c49792d8fd  ./3-checks/verify_unequal_fill.py
 d07c45e61ecb58a29e643e2a9bfc917e6e649c4adea3eb33928639157105ede5  ./3-checks/verify_unequal_powers.py
-13f678b0317ee925138dc851d458c4219244f411dddc291ec63088202abeffa6  ./3-checks/verify_unequal_proof.py
+566c5092d25dfe830f477a4c4815b195a9886c5629a44dd2b37891844f4017bd  ./3-checks/verify_unequal_proof.py
 f3941c9c81bf8e2318bdd10d23492b0661df5e5afa4ef46d6af374c27a17451c  ./3-checks/verify_vanishing.py
 dad4b8f7029b86cc4b191ece99678328bc1ae6f423bbc7bbfce363c5d48a2978  ./3-checks/verify_wave2.py
 cd61b73bbf1693d640a7efb72054d7de7dda83ab33ec5b947cfbf014376e736d  ./30-area-review/DepthLimit.lean
