@@ -1,0 +1,136 @@
+Export SHA256 d769c80c519e3afe601c69767876e22cda0d58cce123f4ac005cd5db2209a780
+118 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+AllCuts.band
+AllCuts.constantDvd
+AllCuts.diagonal
+AllCuts.linearDvd
+AllCuts.lower
+AllCuts.monoWt
+AllCuts.rowTwo
+AllCuts.substitution
+AllCuts.superOdd
+AllCuts.superdiag
+AllCuts.zeroCoeff
+Cut.a0
+Cut.aSolve
+Cut.axis
+Cut.boundP
+Cut.boundT
+Cut.decays
+Cut.divX
+Cut.epsB
+Cut.epsBound
+Cut.epsEq
+Cut.epsilonLaw
+Cut.fixed
+Cut.goesZero
+Cut.l0
+Cut.lCoeff
+Cut.linearX
+Cut.localP
+Cut.majorant
+Cut.noX
+Cut.normB
+Cut.normBeta
+Cut.polynomial
+Cut.powerCoeff
+Cut.preserve
+Cut.pzero
+Cut.rawEq
+Cut.rootB
+Cut.rootEq
+Cut.rootLaw
+Cut.shifted
+Cut.solve
+Cut.tailB
+Cut.triangular
+Cut.unique
+Cut.unit
+Cut.z0
+Cut.zSolve
+CutEq.bridge
+CutEq.corrected
+CutEq.delay
+CutEq.doubleLaw
+CutEq.entry
+CutEq.halfLaw
+CutEq.minus
+CutEq.nextEntry
+CutEq.only
+CutEq.plus
+CutEq.rotA
+CutEq.rotProd
+CutEq.rotRead
+CutEq.rotSub
+CutEq.same
+CutEq.times
+CutEq.triHalf
+CutEq.triTwo
+CutEq.turn
+CutEq.twice
+CutEq.uniqueHalf
+CutOps.E0
+CutOps.binom
+CutOps.expandDrop
+CutOps.g0
+CutOps.jBasis
+CutOps.jBasis0
+CutOps.jDiff
+CutOps.jLaw
+CutOps.liftBeta
+CutOps.liftE
+CutOps.liftH
+CutOps.liftPow
+CutOps.liftProd
+CutOps.matrixJ
+CutOps.matrixS
+CutOps.rawJ
+CutOps.rawSuper
+CutOps.sBasis
+CutOps.sDiff
+CutOps.scale
+CutOps.scaleLow
+CutOps.shift
+CutOps.subX
+CutOps.weight
+CutShift.boundary
+CutShift.child
+CutShift.clearJ
+CutShift.colour
+CutShift.epsPull
+CutShift.gNZ
+CutShift.liftX
+CutShift.onAxis
+CutShift.pull
+CutShift.reg
+CutShift.star
+CutShift.swA
+CutShift.swAdd
+CutShift.swD
+CutShift.swProd
+CutShift.swSub
+CutShift.undo
+CutShift.undoRoot
+CutShift.undoTwo
+CutShift.undoY
+CutShift.xOnly
+CutShift.xRule
+CutShift.xS
+CutShift.yRule
+CutShift.yS
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+checked 21494 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.5s (index 0.0s), check 8.4s
+con-leche: stats: check (one worker): 8.401s wall, 1 worker, 21498 records, busy 8.393s (99.9%)
+con-leche: accepted 21497 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 21497 declarations (--verified)
+con-ron exit 0

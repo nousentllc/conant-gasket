@@ -132,7 +132,7 @@ for b in range(6,38,4):
         ok&=all(y%2==0 for x in out for y in x) and (sum(out[0][2:])-sum(out[1][2:]))%4==2
 report('the seven pairs of words, b = 6..34 (the period needed is 16)',ok)
 
-# 4. tau: divisible by 2^(max(p,q)-3), for every b
+# 4. tau: divisible by 2^(max(p,q)-3), for every b.  This is now proved, in a stronger form, by hand and in Lean (46-all-cuts, Uriel)
 bound=lambda p,q:ceil(Q(c2(p)+c2(q)-2*p-q+2)-Q(p*q,2))
 short=[(p,q) for p in range(1,80) for q in range(80) if max(p,q)>=4 and bound(p,q)<max(p,q)-3]
 report(f'the bound on the denominators leaves {len(short)} pairs',len(short)==56 and max(map(max,short))==10)

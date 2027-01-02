@@ -4,7 +4,7 @@ Two commands, from the top folder:
 
 | Command | What it does | Time here (2 cores) |
 |---|---|---|
-| `python3 reproduce/build_lean.py` | compiles the Lean files behind the paper in order and prints 76 headline theorems with their axioms | about 25 minutes, after Mathlib is there |
+| `python3 reproduce/build_lean.py` | compiles the Lean files behind the paper in order and prints 80 headline theorems with their axioms | about 25 minutes, after Mathlib is there |
 | `python3 reproduce/run_checks.py` | runs the programs in `3-checks` and compares their output | about 40 minutes |
 
 **Once, before the first:** install [elan](https://github.com/leanprover/elan), then `cd 2-lean/ConantGasket && lake exe cache get && lake build`. This fetches Mathlib (about 8 GB).

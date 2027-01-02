@@ -1,0 +1,21 @@
+lean --version
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+lean -j2 -DwarningAsError=true -o Entries.olean Entries.lean
+'AllCuts.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllCuts.superdiag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllCuts.superOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllCuts.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllCuts.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllCuts.substitution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllCuts.rowTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j2 -DwarningAsError=true -o CutRoot.olean CutRoot.lean
+lean -j2 -DwarningAsError=true -o CutSeries.olean CutSeries.lean
+lean -j2 -DwarningAsError=true -o CutTau.olean CutTau.lean
+lean -j2 -DwarningAsError=true -o CutEquation.olean CutEquation.lean
+lean -j2 -DwarningAsError=true -o CutOperators.olean CutOperators.lean
+lean -j2 -DwarningAsError=true -o CutLink.olean CutLink.lean
+lean -j2 -DwarningAsError=true -o CutShift.olean CutShift.lean
+lean -j2 -DwarningAsError=true -o CutTransfer.olean CutTransfer.lean
+/Library/Frameworks/Python.framework/Versions/3.13/bin/python3 -I Audit46.py
+Audited 118 roots
+Clean build complete

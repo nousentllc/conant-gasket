@@ -1328,7 +1328,7 @@ Let $b\equiv2\pmod4$, $b\ge6$.
 \end{enumerate}
 \end{theorem}
 
-The plan and almost all of the proof are Gemini's. Claude checked it and closed two gaps: the bound \eqref{taub} for every $b$, and what happens to a line beyond its cut-off in Step 3. Uriel then refereed the written proof. It corrected a statement about the number of levels in Step 3, supplied the argument for the parity in Step 6 and the constants in Step 8, and recomputed the finite part of Step 1 from another equation. The script \texttt{verify\_all\_cuts.py} does the finite checks.
+The plan and almost all of the proof are Gemini's. Claude checked it and closed two gaps: a bound on $\tau$ for every $b$, and what happens to a line beyond its cut-off in Step 3. Uriel then refereed the written proof. It corrected a statement about the number of levels in Step 3 and supplied the argument for the parity in Step 6 and the constants in Step 8. It also replaced the bound on $\tau$, which had needed a computation, by the stronger \eqref{taub} with a proof. Most of Steps 1 and 2 is in Lean for every $b=4q+2$ (folder \texttt{46-all-cuts}, Uriel): the series $\tau$ with \eqref{taub}, the rule $\varphi'=T_{e,f}\varphi$, and the entries of the operators. Not in Lean are the link from the pen rule to the formulas for $\mathbf R'$ and $\mathbf P'$, the bound $|T_{e,f}|\le1$, the bound with $pq/2$, the dependence on $b$, and Steps 3 to 9. The script \texttt{verify\_all\_cuts.py} does the finite checks.
 
 \begin{proof}
 \emph{Step 1: the series.} Put $\kappa(x)=\frac1{x-1}-\frac1{x^b-1}$ and $S_eF(x)=x^eF(x^b)$, and for $0\le e<b$
@@ -1343,11 +1343,21 @@ The sizes are those for $b=2$. Since $b/2$ is odd, $\binom{1/b}k$ has the same p
 \]
 A term of degree $m\ge2$ with $n\ge1$ factors $w$ has the factor $2^{n+1}$ and a denominator of at most $2^{2(m-1)+n}$. So the $m$th coefficient of $\varepsilon$ has at most $2^{2m-3}$ in the denominator. Only these bounds enter the proofs of Lemma \ref{sizes}(b) and Lemma \ref{halfstep}. Hence $|\tau|\le1$ and $|T_{e,f}|\le1$, and the coefficient of $\tau$ at $\lambda^p\mu^q$ has at most $2^{2p+q-2+pq/2}$ in the denominator.
 
-\emph{The dependence on $b$.} If $b'\equiv b\pmod{2^{j+1}}$, then the scaled coefficients of $\tau$ for $b$ and for $b'$ agree modulo $2^j$. Indeed $\binom{1/b}k=\prod_{r<k}(1-rb)/(b^kk!)$. So the change from $b$ to $b'$ multiplies every product in the estimates above by a factor $\equiv1\pmod{2^j}$, and moves the right side of \eqref{tau}, with $b$th roots in place of square roots, by at most $2^{-j}$ on the unit ball. (The estimates hold for each product separately, so nothing depends on cancellation.) That right side contracts distances by the factor $\frac14$, so its fixed point moves by at most $2^{-j}$. We claim that for all $p\ge1$, $q\ge0$
+\emph{The dependence on $b$.} If $b'\equiv b\pmod{2^{j+1}}$, then the scaled coefficients of $\tau$ for $b$ and for $b'$ agree modulo $2^j$. Indeed $\binom{1/b}k=\prod_{r<k}(1-rb)/(b^kk!)$. So the change from $b$ to $b'$ multiplies every product in the estimates above by a factor $\equiv1\pmod{2^j}$, and moves the right side of \eqref{tau}, with $b$th roots in place of square roots, by at most $2^{-j}$ on the unit ball. (The estimates hold for each product separately, so nothing depends on cancellation.) That right side contracts distances by the factor $\frac14$, so its fixed point moves by at most $2^{-j}$.
+
+\emph{A gain in both directions.} For all $p,q\ge0$
 \begin{equation}\label{taub}\tag{T}
-\text{the scaled coefficient $\tau_{pq}$ is divisible by }2^{\max(p,q)-3}\text{ if }\max(p,q)\ge4 .
+\text{the scaled coefficient $\tau_{pq}$ is divisible by }2^{\max(0,p-3)+\max(0,q-3)} .
 \end{equation}
-The bound on the denominators proves this except for $56$ pairs with $p,q\le10$, for which at most $2^7$ is needed. For these it is enough to look at the $64$ residues of $b$ modulo $256$, which is a finite check. (The four residues modulo $16$ would settle divisibility by $8$ only.)
+This is due to Uriel, with the following proof and in Lean. Say that a coefficient \emph{costs} at most $n$ if it has at most $2^n$ in the denominator. Put $c(n)=\binom n2-\max(0,n-3)$; we show that the coefficient of $\tau$ at $\lambda^p\mu^q$ costs at most $c(p)+c(q)$. The differences $c(n+1)-c(n)$ are $0,1,2,2,3,4,5,\dots$ and never decrease, so $c(m)+c(n)\le c(m+n)$. By the above the $n$th coefficient of $\varepsilon$ costs at most $c(n)$, because $2n-3\le c(n)$ for $n\ge2$. Moreover, for $p\ge2$ and $1\le i\le k$,
+\[
+c(p+k)-c(p)\ge\tbinom k2+k\ge c(i)+2k-i .
+\]
+Use the equation of $\tau$ twice, and write $\varepsilon'$ for $\varepsilon(y)$. Then
+\[
+\tau=\varepsilon-\varepsilon'\bigl(\varepsilon\,\tau+(\tau-\varepsilon)\,\tau(x^{1/b},y^{1/b})\bigr),
+\]
+and $\tau-\varepsilon$ has only terms $\lambda^p\mu^s$ with $p\ge2$ and $s\ge1$. Now use induction on the total degree. For $\varepsilon$ and $\varepsilon'\varepsilon\tau$ the claim follows at once. In the last product take the degrees $(p,s)$ from $\tau-\varepsilon$, $l\ge1$ from $\varepsilon'$, and $(k,m)$ from a term $(x^{1/b}-1)^i(y^{1/b}-1)^j$ of the last factor. The first two cost at most $c(p)+c(s+l)$, with $p\ge2$ and $s+l\ge2$, and the third at most $c(i)+2k-i+c(j)+2m-j$. By the last inequality, used in both directions, the product costs at most $c(p+k)+c(s+l+m)$.
 
 \emph{Step 2: the entries.} Write $J_e[a,k]$ for the scaled coefficient of $J_eb_k$ at $b_a$, in the same way $S_e[a,k]$, and $G=(1+\lambda)^b-1$. Then $S_e\lambda^k=(1+\lambda)^eG^k$, $J_e\lambda^k=(1+\lambda)^e\bigl(\frac G\lambda-1\bigr)G^{k-1}$ for $k\ge1$, and $J_e1=\frac{(1+\lambda)^e-1}\lambda$. Therefore:
 \begin{enumerate}
@@ -1417,7 +1427,7 @@ $b=10$: & $(0,6),(3,0),(9,5)$\\
 $b=14$: & $(4,10),(7,2),(5,1)$.
 \end{tabular}
 \end{center}
-They are rare, about one in a million random steps in Gemini's runs, and an earlier version of this text, based on fewer steps, had seen none. We have confirmed them with the series and on drawings made directly from the pen rule. Rises can also follow one another: we have seen $10$, $12$ and $23$ in a row for these three $b$. A rise by $4$ has not turned up, neither in Gemini's searches nor in more than $14$ million steps of our own for each of the three, which were steered towards runs of rises. Any bound on the rises, not only $3$, would give exponential decay by (c). We do not know whether there is one.
+They are rare, about one in a million random steps in Gemini's runs, and an earlier version of this text, based on fewer steps, had seen none. Claude and Uriel have confirmed them with the series. Drawings made directly from the pen rule agree as far as they go: one or two levels further down, all colours in these cells are divisible by $8$, while the cells before them contain odd ones. Rises can also follow one another: we have seen $10$, $12$ and $23$ in a row for these three $b$. A rise by $4$ has not turned up, neither in Gemini's searches nor in more than $14$ million steps of our own for each of the three, which were steered towards runs of rises. Any bound on the rises, not only $3$, would give exponential decay by (c). We do not know whether there is one.
 
 \section{What a white block decides}\label{sec:fate}
 
@@ -1884,7 +1894,7 @@ Blank page not automatic, \ref{blank} & Gemini's proof & \textbf{Lean}; Claude; 
 Groups, \ref{groups} & Uriel: finite exact computation & Claude, from drawings; \textbf{Lean} for the same points \\
 Twins, \ref{twins} & Proof by hand from \ref{fill} & \textbf{Lean}; Claude and Gemini; the relation between the labels drawn to level $9$ \\
 Cubes, \ref{cubes} & Threshold: proof in the text; shares: exact computation & \textbf{Lean} for the threshold (Uriel); the steps of the text run on the rule by Claude; Claude for the two shares \\
-The cuts $b=6,10,\dots$, \ref{allcuts} & Proof by hand with finite checks (Gemini) & Claude: every step, two gaps closed, and all finite parts from the pen rule with a program of its own. Uriel: every step of the written proof, one statement corrected, the coefficients of $\tau$ from another equation. The entries of Step 2, (i)--(iii), are in \textbf{Lean} as statements about coefficients (Uriel) \\
+The cuts $b=6,10,\dots$, \ref{allcuts} & Proof by hand with finite checks (Gemini) & Claude: every step, two gaps closed, and all finite parts from the pen rule with a program of its own. Uriel: every step of the written proof, one statement corrected, a new proof of \eqref{taub}. Most of Steps 1 and 2 is in \textbf{Lean} (Uriel) \\
 Fragility, \ref{fragile} & \textbf{Lean} (Claude) & Found and computed exactly by Gemini; Claude also numerically, from the rule \\
 Odd weights, \ref{oddweights} & Proof & \textbf{Lean}, box by box; Claude by simulation \\
 Order of the cuts, \ref{order} & \textbf{Lean}; also by hand & Found by Co-Scientist; all orders for $D\le4$ enumerated; the rule in the plane compared with drawn rays \\
