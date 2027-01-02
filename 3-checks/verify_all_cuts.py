@@ -191,9 +191,10 @@ for b in range(2,38,4):
 report('modulo 2 the 4x4 square is closed and the parity is conserved',ok); report('digits 0 and 1: the same matrices as for b = 2',ok2)
 report('the address of eight levels kills every state with even parity',ok3)
 
-# 7. v can rise by 2
-for b,w in ((6,[(1,2),(0,0),(3,1)]),(6,[(5,0),(3,1),(2,4),(0,1)]),(10,[(6,3),(8,9),(5,0)]),(14,[(2,5),(11,12),(1,1)])):
+# 7. v can rise by 2 and by 3 (the rises by 3 are Gemini's)
+for b,w,d in ((6,[(1,2),(0,0),(3,1)],2),(6,[(5,0),(3,1),(2,4),(0,1)],2),(10,[(6,3),(8,9),(5,0)],2),(14,[(2,5),(11,12),(1,1)],2),
+              (6,[(1,4),(2,2),(4,2),(3,3),(1,1)],3),(10,[(0,6),(3,0),(9,5)],3),(14,[(4,10),(7,2),(5,1)],3)):
     N=12; r=Rule(b,N); F=[row[:] for row in r.tau()]; F[0][0]+=1; v=[0]
-    for e,f in w: F=T(r,e,f,F); v.append(min(v2(F[i][j]) for i in range(N-4) for j in range(N-4)))
-    report(f'b={b}, digits {w}: v = {v}',v[-1]-v[-2]==2)
+    for e,f in w: F=T(r,e,f,F); v.append(min(v2(F[i][j]) for i in range(N-len(w)) for j in range(N-len(w))))
+    report(f'b={b}, digits {w}: v = {v}',v[-1]-v[-2]==d)
 print('all checks passed' if not bad else f'FAILED: {bad}'); sys.exit(bool(bad))

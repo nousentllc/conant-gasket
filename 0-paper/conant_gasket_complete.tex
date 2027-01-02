@@ -1409,7 +1409,15 @@ Step 7 then gives, with $A=1+\lceil2B/c\rceil$, the bound $\mu_k\le(1-\frac c2)^
 \emph{Step 9: part (c).} Let $M=J+t+4$, and for $r\ge0$ let $E_r$ be the event that $v_n\ge rM$ for some $n$. At the first such $n$ we have $v_n<rM+J$, and by (a) $v$ then stays below $(r+1)M$ with probability at least $c$, whatever happened before. So $P(E_{r+1})\le(1-c)P(E_r)$.
 \end{proof}
 
-For the blank page the bound $J=1$ of Theorem \ref{unit} is special to halving. For $b=6$ the digit pairs $(1,2),(0,0),(3,1)$ lead to $v=0,0,2$, and for $b=10$ and $b=14$ there are rises by $2$ as well. In more than $600\,000$ steps for each of these three $b$ we have seen no rise by $3$. If there is none, (c) gives exponential decay.
+For the blank page the bound $J=1$ of Theorem \ref{unit} is special to halving. For $b=6$ the digit pairs $(1,2),(0,0),(3,1)$ lead to $v=0,0,2$. Gemini has found rises by $3$, from $v=0$ to $v=3$ in the last level of
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+$b=6$: & $(1,4),(2,2),(4,2),(3,3),(1,1)$\\
+$b=10$: & $(0,6),(3,0),(9,5)$\\
+$b=14$: & $(4,10),(7,2),(5,1)$.
+\end{tabular}
+\end{center}
+They are rare, about one in a million random steps in Gemini's runs, and an earlier version of this text, based on fewer steps, had seen none. We have confirmed them with the series and on drawings made directly from the pen rule. Rises can also follow one another: we have seen $10$, $12$ and $23$ in a row for these three $b$. A rise by $4$ has not turned up, neither in Gemini's searches nor in more than $14$ million steps of our own for each of the three, which were steered towards runs of rises. Any bound on the rises, not only $3$, would give exponential decay by (c). We do not know whether there is one.
 
 \section{What a white block decides}\label{sec:fate}
 
@@ -1782,7 +1790,7 @@ Part (c) says that in the plane the order brings nothing new. Any sequence of ha
 Several questions that earlier drafts left open have been answered since: bubbles for every number of colours (Theorem \ref{exist}), the conserved parity (Theorem \ref{parity}), the count on the blank page (Theorem \ref{blank}), the vanishing of the share (Theorem \ref{vanish}), trains (Section \ref{sec:trains}), unequal cuts (Theorems \ref{unequalall} and \ref{unequalpower}), the common white area of several groups (Theorem \ref{twins}), why the fate law is special to halving (Section \ref{sec:fate}), the gaps along the edges (Section \ref{sec:geom}), and the formula for the depth in the fate law, which is false (Section \ref{sec:fate}). These remain.
 
 \begin{enumerate}
-\item For $b=2$ the share of the bubbles with $2^k$ colours tends to $0$ (Theorem \ref{vanish}). How fast? The numbers suggest $0.8553\cdot2^{-(k-2)}$, and simulations by Gemini agree up to $k=8$ (Plate~S6 of the supplement). Proved is exponential decay with a tiny rate (Theorem \ref{unit}). What is the true rate, and does the constant exist? Uriel proves the lower bound $0.86\cdot4^{-(k-2)}$ for large $k$, far below that. For $b=6,10,\dots$ the share tends to $0$ too (Theorem \ref{allcuts}). Does $v$ never rise by more than $2$ there? Then the decay is exponential.
+\item For $b=2$ the share of the bubbles with $2^k$ colours tends to $0$ (Theorem \ref{vanish}). How fast? The numbers suggest $0.8553\cdot2^{-(k-2)}$, and simulations by Gemini agree up to $k=8$ (Plate~S6 of the supplement). Proved is exponential decay with a tiny rate (Theorem \ref{unit}). What is the true rate, and does the constant exist? Uriel proves the lower bound $0.86\cdot4^{-(k-2)}$ for large $k$, far below that. For $b=6,10,\dots$ the share tends to $0$ too (Theorem \ref{allcuts}). Is there a bound on how much $v$ can rise in one level there? Then the decay is exponential. Rises by $3$ occur; none by $4$ is known.
 \item What is the depth $D(j)$ in Theorem \ref{fate} for every $j$?
 \item Which aspect ratios can maximal symmetric patches have (Section \ref{sec:trains})?
 \item Theorem \ref{unequalpower} says when unequal cuts fill the page. In the exceptional cases, are there bubbles for \emph{every} power of the prime, and does their share tend to $0$?
@@ -2122,7 +2130,7 @@ Program & What it checks \\
 \texttt{verify\_unequal\_proof.py} & \ref{unequalpower}: the rule for the sums against drawn rays, and every address in the proof \\
 \texttt{verify\_exist\_short.py} & \ref{exist} and \ref{strict}: the short proof followed step by step \\
 \texttt{verify\_mod4\_bases.py} & the fifteen sums for $b=2,6,10,14$ in the remark after \ref{escape} \\
-\texttt{verify\_all\_cuts.py} & \ref{allcuts}: every finite step, and the rises by $2$ \\
+\texttt{verify\_all\_cuts.py} & \ref{allcuts}: every finite step, and the rises by $2$ and $3$ \\
 \texttt{verify\_limit\_share.py} & the limit share and the $151$ states in Section \ref{sec:exc} \\
 \texttt{verify\_referee.py} & the recurrence against drawings, \ref{weights}, the step in \ref{exception} and \ref{fate} about odd orders, \ref{strict} \\
 \texttt{verify\_power\_law.py} & \ref{halfstep}, \ref{power}: the half-step rule for $\tau$, its denominators, the drift inequality for all entries with indices up to $16$, the square modulo $2$ and the constants \\

@@ -1,7 +1,7 @@
 e4fd992169d578058bc56ba26545915cdeebf0afaea1eed6913ac2f0bcb864c1  ./.gitignore
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./.nojekyll
-83880ee10d395bb6fc376fed9ce2a57d0adfe75ce964ec9fa4c1740780414ff9  ./0-paper/conant_gasket_complete.pdf
-b0cc9e5c4cf3bdcdfe50b3a7675dff8e8d380029f33a2babde103ea8aa588e80  ./0-paper/conant_gasket_complete.tex
+fca3184fe963980176d2ee79c14e1efb4dee54952317326f693acadfd4218a75  ./0-paper/conant_gasket_complete.pdf
+f6f9363b5046bd1b6c376aee0fc880c18e2272361c3daa86f618d84eaf80d306  ./0-paper/conant_gasket_complete.tex
 0c36ed6dd522b2b83c0e777d719c73645e51c2b469de8ac2622df0a0f0dfb60e  ./0-paper/conant_gasket_supplement.pdf
 047a510bc37553ac4ce411f8c9bb8a88184bdbc902f9ed6117609e9a5cf05f5e  ./0-paper/conant_gasket_supplement.tex
 d24ffbcb7b393f06f5cf9a87ca865522c334a9b097e040482cefbddca5c32735  ./0-paper/figures/bubbles.png
@@ -894,7 +894,7 @@ b834243e6925683bb96fd5a0d1b055bbc48796dc1681619e9c50656d13a464f9  ./3-checks/exp
 e7bd3cb078ec3ab5e4bd4d3f7cb3769f421fdafdac6768b671bd20df1a2c7085  ./3-checks/expected-output/share_2_16.txt
 4108d165f8549298974438c15a177770e48842a2dd2282e1e93273e12083baba  ./3-checks/expected-output/share_6_8.txt
 d40d2124527391851d713a1226dfb15d60774cf4371c8bcc000dea81317dcfaa  ./3-checks/expected-output/survey_g15.txt
-6d29084785f9f3aff8d1d5d738e147d68e071985ab418d45f3676364ba7b47e8  ./3-checks/expected-output/verify_all_cuts.txt
+230578d20bd7d75a76c8774104c488be277865ae1d78b1808bf781735402931c  ./3-checks/expected-output/verify_all_cuts.txt
 f4c2786dce17d314dafa81c3fbba836a422e3c4049375a0209311187af1ce3cb  ./3-checks/expected-output/verify_attacks.txt
 c69828832a476b722cc071e45c7a95b081e3443a422cec2d806ebb6afe858faa  ./3-checks/expected-output/verify_bubbles.txt
 e2db83039b606c76fac82b0f72df4d7ab0817a7f501f0b71b86a06989f0bd79e  ./3-checks/expected-output/verify_classification.txt
@@ -933,7 +933,7 @@ b53cfb64a1a8eb011c746212468fc0afb114bc3bc1353e48883430ba052e983a  ./3-checks/mak
 f49f8079675b32809cd0a09199d919a594aa80e8bcb2027ffd92181c55952078  ./3-checks/make_plates.py
 76978b65448a0ed8d8388a2270e4e716afbd0e6470c2deb090e6d7bbc7fd85f3  ./3-checks/plate_twins_map.csv
 54e10fd08a6172cb559ffad0f40afcc1860f0b37c6c1fa7e2a45a09e288a41de  ./3-checks/survey_g15.c
-69a2d337ab17bca245e18a84639572ff95645b660209c74e3c8d0753992f2a6c  ./3-checks/verify_all_cuts.py
+57a36370a4393d9b4c2d02029a9f88ccd2fb76752d77bbefea7e98fc385a9901  ./3-checks/verify_all_cuts.py
 a44c76197fa470c486ef4b12a8fb87dfb67b0bed80a44822d71ac52367d472b8  ./3-checks/verify_attacks.py
 f9825073f9ccf64fd4fe427a81cff0cd52ab488c76b72dbafb7b12550bf9932b  ./3-checks/verify_bubbles.py
 7f9db6ba875866f4644fbb772c0049a8a9fde88363a4bd959f3fe537ff5d515b  ./3-checks/verify_classification.py
@@ -1726,7 +1726,7 @@ b8d95e0e82b74a029cc6a95320a268e690e8d355a48c2da0586ee3ccb9784fe1  ./9-co-scienti
 c40fcd440e125f453091cd54ea35aa42d48e475961486f26fa9a5f6e6effd7fd  ./9-co-scientist-review/sources/replay_cosci.txt
 43eeea3f683d6beb80e1ae0ad774d101a889721e26684a0b56aa18ec3d9edba5  ./9-co-scientist-review/sources/verify_all_k_theorems.py
 ce45e9e6f43c6f5d1ff19890874619e75dcdf8141a73c4b4e87fa3964a49df41  ./CLAUDE-HANDOFF.md
-f410f6405aaaeee2ef04b898a53aceff8ec6e15b6f3ebb949794efe0d78829e0  ./README.md
+43a24ce318f2ac2328bcbe141ec14c20c73f6e7cdd608bcd445a9ea5b253cbc9  ./README.md
 413d7f0ab8da7d5b27ca04bc4e16922eb959f24f455fe459dff551db8b87cde3  ./index.html
 c6ef1c3509d5bff1042a15041d37f2cedd35da77a869e841673ce5cb2fbcc904  ./landing/clay.webp
 6312298b4ba18e0345dfe4502b0c09049d860c75823699f531d9482cd76c87d1  ./landing/corners.webp
