@@ -42,8 +42,8 @@ def index():
 
 read = lambda p: (ROOT / p).read_bytes()
 archive("conant-gasket-reproducibility", {p: read(p) for p in files if not p.startswith(("4-sources/", PAGES)) or p in OTHERS or p == PAGES + "13_operator_rectangle_phase_atlas.html"})
-archive("conant-gasket-lean", {p: read(p) for p in files if p.startswith(("2-lean/", "reproduce/")) or re.match(r"(1\d|2\d|3[0-5])-", p) and not p.startswith("18-companion")})
+archive("conant-gasket-lean", {p: read(p) for p in files if p.startswith(("2-lean/", "reproduce/")) or re.match(r"([1-4]\d)-", p) and not p.startswith("18-companion")})
 rows = index(); t = io.StringIO(); w = csv.writer(t); w.writerow(["file", "used in", "made by", "caption (LaTeX)"]); w.writerows(rows)
-pics = {p: read(p) for p in files if re.match(r"(0-paper|18-companion)/figures/", p) or p.startswith(PAGES)}
+pics = {p: read(p) for p in files if re.match(r"(0-paper|18-companion)/figures/", p) or p.startswith((PAGES, "play/"))}
 missing = [r[0] for r in rows if r[0] not in pics]; assert not missing, missing
 archive("conant-gasket-images", {**pics, "INDEX.csv": t.getvalue().encode("utf-8-sig")}); print(len(rows), "pictures in the index")
