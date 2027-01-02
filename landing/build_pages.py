@@ -57,7 +57,7 @@ S = [('The rule and the running sums', [
  ('8.6','L','From four colours on, every doubling of the colours loses white area.',L34),
  ('8.7','L','With halves and eight colours, white covers exactly 17/40 of the page.',L2),
  ('8.8','C','Exact shares for 6, 10 and 14 parts with eight colours, and for halves with sixteen: fractions with up to 206 digits.','exact_shares.py'),
- ('8.9','H','In the long run, remainders with the same power of 2 are equally likely.','verify_attacks.py'),
+ ('8.9','L','In the long run, remainders with the same power of 2 are equally likely.','44-odd-residues'),
  ('8.10','L','For halves, the white share tends to 0 as the colours double again and again.','30-area-review'),
  ('8.11','L','All sums of a cell fit into one power series, and one round is one operation on it.',L36),
  ('8.12','H','Size bounds for these operations, used in the first proof of 8.10.','verify_vanishing.py'),

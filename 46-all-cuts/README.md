@@ -19,7 +19,7 @@ All files here are Uriel's, of 1 and 2 January 2027, except this page and `recei
 ## Also here
 
 - `Unequal*.lean`: Lemma 8.1 for two different cuts, from a pen rule with two cuts (`Unequal.lemma81`). One ingredient of Theorem 6.7, not the theorem.
-- `Odd*.lean`: the general part of Proposition 8.9 (`OddWalk.cellLimit`). It assumes conditions on the matrices that have **not** been checked for the gasket, so 8.9 is still a proof by hand.
+- `Odd*.lean`: the general part of Proposition 8.9 (`OddWalk.cellLimit`). It assumes conditions on the matrices; `44-odd-residues` checks them for the gasket and completes the proposition.
 
 `THEOREM-MAP.md` says what each of the 153 theorems of the second delivery states. `README-Steps12.md` is Uriel's own description, `receipts-steps12` its record of the five checkers.
 Claude rebuilt all 24 files against this repository and read the definitions. `reproduce/build_lean.py` rebuilds them too.

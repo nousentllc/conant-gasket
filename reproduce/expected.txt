@@ -41,7 +41,7 @@
 # Cut.dependence: Theorem 8.23, Step 1: how tau depends on b
 # CutLine.shellL: Theorem 8.23, Step 2: equation (L)
 # Unequal.lemma81: Theorem 6.7: Lemma 8.1 for unequal cuts
-# OddWalk.cellLimit: Proposition 8.9, the general part only, under conditions not yet checked for the gasket
+# OddGasket.oddResidues: Proposition 8.9
 # CutOps.matrixJ: Theorem 8.23, Step 2: the entries of J
 # Printed.power818: Theorem 8.18 by the second proof
 # Conant.Doubling.area_strict: Corollary 8.6
@@ -274,24 +274,15 @@ CutLine.shellL : ∀ (row : Bool) (q e f : ℕ) (x : Reach.F),
       IsUnit (↑b - 1) →
         IsUnit (↑d - 1) → Unequal.Bubble b d s p q → Unequal.At b d s p q 2 fun v => ↑b * ↑d * v.p 2 2 = 0
 'Unequal.lemma81' depends on axioms: [propext, Classical.choice, Quot.sound]
-@OddWalk.cellLimit : ∀ {X : Type} [inst : AddCommGroup X] {A : Type} [inst_1 : CommRing A] {b : ℕ}
-  {d : OddWalk.Digits b → X →+ X} {s : X} {G : X → Prop} {F : X →+ X} {ev : Conant.St A → X →+ A} [NeZero b]
-  {n m l : ℕ},
-  OddWalk.Dual d s ev →
-    OddWalk.Reset F s G →
-      (∀ (t : X), 2 ^ (n + 1) • t = 0) →
-        (∀ (i : OddWalk.Digits b) (v : X), G v → G ((d i) v)) →
-          (∀ (v : X), OddWalk.Path d m v (F v)) →
-            (∀ c ∈ {1, 3, 7}, OddWalk.Test d F s l c) →
-              (∀ (k : ℕ), Odd k → G (k • s)) →
-                ∀ (pic : Conant.Pic A) (x y : ℕ) (g : A → ℝ),
-                  (∀ (z : A), 0 ≤ g z ∧ g z ≤ 1) →
-                    ∃ c,
-                      ∀ (k : ℕ),
-                        Odd k →
-                          Filter.Tendsto (fun n => OddWalk.cellMean b (fun z => g (k • z)) n pic x y) Filter.atTop
-                            (nhds c)
-'OddWalk.cellLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddGasket.oddResidues : ∀ {b : ℕ},
+  b % 4 = 2 →
+    ∀ (r : ℕ) (pic : Conant.Pic (ZMod (2 ^ r))) (x y : ℕ),
+      ∃ μ,
+        (∀ (c : ZMod (2 ^ r)),
+            Filter.Tendsto (fun n => ↑(OddGasket.cellsWith b pic x y n c).card / (↑b ^ n * ↑b ^ n)) Filter.atTop
+              (nhds (μ c))) ∧
+          ∀ (k : ℕ), Odd k → ∀ (c : ZMod (2 ^ r)), μ (↑k * c) = μ c
+'OddGasket.oddResidues' depends on axioms: [propext, Classical.choice, Quot.sound]
 CutOps.matrixJ : ∀ (q e a k : ℕ), CutOps.matrix (CutOps.J q e) a k = ↑(AllCuts.J q e (CutOps.ht q) (CutOps.et e) a k)
 'CutOps.matrixJ' depends on axioms: [propext, Classical.choice, Quot.sound]
 Printed.power818 : ∀ (k : ℕ), (MeasureTheory.volume (Share.region k)).toReal ≤ 3 * ↑(k + 1) ^ (-(7.5 * 10 ^ (-42)))
