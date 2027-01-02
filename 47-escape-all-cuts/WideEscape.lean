@@ -246,4 +246,3 @@ theorem escape {q : ℕ} (hq : 1 ≤ q) (x : F) (ne : x ≠ 0) : Hold q (‖x‖
   · rw [ite_eq_right g]; split <;> norm_num
 end
 end Wide
-#print axioms Wide.escape

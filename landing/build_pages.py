@@ -73,7 +73,7 @@ S = [('The rule and the running sums', [
  ('8.20','L','A faster rate under an assumption about how much one round can add.','33-power-law'),
  ('8.21','L','For halves one round never adds more than one factor of 2. So the white share falls exponentially, if slowly.','38-unit-jump'),
  ('8.22','L','How fragile a point’s fate is: the exact chance that flipped digits change it.','42-fragility'),
- ('8.23','H','The white share tends to 0 for 6, 10, 14, … parts too. The first two of nine steps are in Lean.','46-all-cuts')]),
+ ('8.23','L','The white share tends to 0 for 6, 10, 14, … parts too, at least as fast as a tiny power.','47-escape-all-cuts')]),
 ('What a white block decides', [
  ('9.1','L','A white block decides what happens there when the number of colours doubles.','40-fate-law'),
  ('9.2','L','With eight colours each white block of the original fills with white (17/40 of the page) or has none at all (23/40).','40-fate-law')]),
@@ -119,7 +119,6 @@ def results(mine):
         out.append(f'<section><h2>{sec}</h2><ul class="rows">')
         for n, k, t, u in rows:
             url, lab = (u, 'Their repository') if u.startswith('http') else (TREE + u, 'Lean files') if (ROOT/u).is_dir() else (BLOB + '3-checks/' + u, 'Check program')
-            if n == '8.23': lab = 'Lean so far'
             if n in ('4.2','6.10','8.8'): lab = 'Program'
             out.append(f'<li id="{rid(n)}" data-k="{k}"><b class="n">{n}</b><span class="t">{t}</span><span class="k {k}"><i></i>{NAMES[k]}</span><a href="{url}">{lab}</a></li>')
         out.append('</ul></section>')

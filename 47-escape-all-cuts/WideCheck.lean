@@ -88,8 +88,8 @@ theorem jForm (q e a k : ℕ) (he : e < 4) (ha : a < 5) (hk : k < 5) : Jm q e a 
         (interval_cases e <;>
          simp [Jm,jn,AllCuts.J,AllCuts.raw,AllCuts.prod,AllCuts.powE,AllCuts.betaH,AllCuts.H,AllCuts.E,AllCuts.wt,
            AllCuts.width,CutOps.et,List.range_succ,Nat.choose,j8] <;>
-         (try generalize (CutOps.ht q 0 : ZMod 8) = x at *) <;> (generalize (q : ZMod 8) = r at *) <;>
-         (try revert x) <;> revert r <;> decide)
+         generalize (CutOps.ht q 0 : ZMod 8) = x at * <;> generalize (q : ZMod 8) = r at * <;>
+         revert x <;> revert r <;> decide)
   · subst h
     rw [Jm,jn,AllCuts.superdiag]
     interval_cases a <;> simp [j8]
@@ -98,11 +98,14 @@ theorem jForm (q e a k : ℕ) (he : e < 4) (ha : a < 5) (hk : k < 5) : Jm q e a 
 theorem sForm (q e a k : ℕ) (he : e < 2) (ha : a < 5) (hk : k < 5) : Sm q e a k = s8 q e a k := by
   by_cases h3 : 3 ≤ a
   · by_cases h : k ≤ a
-    · rw [sHigh _ _ _ _ h3 h]; interval_cases a <;> interval_cases k <;> rfl
-    · rw [sBand _ _ _ _ (by omega)]; interval_cases a <;> interval_cases k <;> rfl
+    · rw [sHigh _ _ _ _ h3 h]
+      interval_cases a <;> interval_cases k <;> rfl
+    · rw [sBand _ _ _ _ (by omega)]
+      obtain ⟨rfl,rfl⟩ : a = 3 ∧ k = 4 := by omega
+      rfl
   by_cases h : a < k
   · rw [sBand _ _ _ _ h]; interval_cases a <;> interval_cases k <;> first | omega | rfl
-  interval_cases a <;> interval_cases k <;> first | omega |
+  interval_cases a <;> interval_cases k <;>
     (interval_cases e <;>
       simp [Sm,sn,AllCuts.S,AllCuts.prod,AllCuts.powE,AllCuts.H,AllCuts.E,AllCuts.wt,
         AllCuts.width,CutOps.et,List.range_succ,s8])

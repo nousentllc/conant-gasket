@@ -14,7 +14,7 @@ All files here are Uriel's, of 1 and 2 January 2027, except this page and `recei
 | the entries of the operators, (i)-(iv) of Step 2 | `CutOps.matrixJ`, `matrixS`, `jDiff`, `sDiff`, `AllCuts.*` |
 | equation (L) for rows and columns, with the cut-offs | `CutLine.shellL` |
 
-**Not in Lean: Steps 3 to 9.** So Theorem 8.23 itself is still a proof by hand with finite checks.
+Steps 3 to 9 are in `47-escape-all-cuts` (Claude). Together the two folders prove Theorem 8.23.
 
 ## Also here
 

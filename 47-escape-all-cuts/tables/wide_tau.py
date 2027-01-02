@@ -1,6 +1,6 @@
-from num import *
-import num
-num.N=7
+from series import *
+import series
+series.N=7
 from fractions import Fraction as Fr
 def rows(b):
     rt=binf(Fr(1,b))[:7]; root=[Fr(0)]+rt[1:6]

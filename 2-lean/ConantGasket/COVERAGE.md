@@ -94,6 +94,7 @@ Folder `33-power-law` (Uriel; rebuilt by Claude). `Share.region (K-1)` is the re
 | Theorem 5.2 | every region is a rectangle; the six shapes with both sides at least 3, and the thin ones; the class missing from McIlroy's list occurs | `Facets.shapes`, `Facets.regions_are_facets`, `Facets.sixth_class` in `45-facets` |
 | Theorem 5.3 | exactly one large facet follows, in the same class with `k+1` (or 4 x 5 after 3 x 3); the infinite family | `Facets.families`, `Facets.endless` in `45-facets` |
 | Proposition 8.9 | for b = 2 mod 4, any doodle and any cell, the share of each residue of X²Y²P converges, and odd multiples of a residue have the same limit | `OddGasket.oddResidues` in `44-odd-residues`, on `OddWalk.cellLimit` in `46-all-cuts` |
+| Theorem 8.23 | b = 6, 10, 14, ...: (a) from every state at least the share b^(-51) of all addresses keeps an eighth of the size; (b) at every level at most the share 2 k^(-δ) of the cells of the blank page are bubbles for 2^k colours; (c) exponential decay if v never rises by more than J | `Wide.size823`, `Wide.power823`, `Wide.exponential823` in `47-escape-all-cuts`; the series tau, the child rule from the pen rule (`CutCells.weightedChild`), the operators and equation (L) (`CutLine.shellL`) in `46-all-cuts` (Uriel) |
 | Theorem 8.21(b) from (a) | exponential decay, if no step raises `v` by more than 1 | `unitExponential` in `R18Rate.lean`, hypothesis `UnitJump` |
 
 Folder `35-power-law-second-proof` (Claude): the local facts again, by another route (`Local.localData`), and `3 K^-d` with `d = 7.5e-42` (`Printed.power818`).
@@ -131,7 +132,6 @@ rate that comes near the observed one.
 - Proposition 2.5 and Theorem 3.3.
 - Section 4 apart from the area and Theorem 4.3.
 - In Section 5 the count of regions, Theorem 5.1, which others proved in Lean (Open Math Agents); the surveys; the remarks on aspect ratios.
-- Theorem 8.23 (the cuts b = 6, 10, 14, ...), apart from Steps 1 and 2 of its proof, which are in `46-all-cuts` (Uriel) for every b = 4q+2 and every starting picture: the series tau, its uniqueness and its sizes (`CutEq.uniqueHalf`, `Cut.decays`, `Cut.denominator`), how it depends on b (`Cut.dependence`), the child rule from the pen rule (`CutCells.cellSums`, `weightedChild`, `weightedColour`), the operators never increase size (`CutNorm.concrete`), their entries (`CutOps.matrixJ`, `matrixS`, `AllCuts.*`), and equation (L) (`CutLine.shellL`). Steps 3 to 9 are missing.
 - 6.5, 6.6 and 6.10; Theorem 6.7 apart from its binary recurrences (`21-unequal`) and Lemma 8.1 for unequal cuts (`Unequal.lemma81` in `46-all-cuts`).
 - 8.8 (the other exact shares). Corollary 8.20 only under its assumption.
 - In Section 9 the least depths, the remarks on other `b`, and the examples for unequal cuts and other doodles.

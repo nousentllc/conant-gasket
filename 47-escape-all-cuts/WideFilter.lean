@@ -131,7 +131,7 @@ theorem dd11 (q e f : ℕ) (x : F) : dd q e f x (1,1) =
   have h1 := djTop q e 1; have h2 := djTop q f 1; have h3 := djTop q e 0
   have s1 := dsStop q e 1 2 (by decide); have s2 := dsStop q f 1 2 (by decide)
   simp only [zero_add] at h1 h2 h3
-  simp only [Kernel.run,pair,Finset.sum_product,Finset.sum_range_succ,Finset.sum_range_zero,dj00,h1,h2,h3,ds0,dj10,dj11,
+  simp only [Kernel.run,pair,Finset.sum_product,Finset.sum_range_succ,Finset.sum_range_zero,dj00,h1,h2,h3,dj10,dj11,
     ds10,dsDiag,s1,s2]
   simp only [β]; ring
 

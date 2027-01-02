@@ -195,7 +195,6 @@ theorem clock (hq : 1 ≤ q) : Clock (4*q+2) (val q) (pot q) (lock q) (share q) 
       rw [e]
       refine m.trans (le_of_eq ?_)
       rw [value u hu]
-      change dy _ * dy _ = dy _ * dy _
       unfold dy; rw [← pow_add,← pow_add]; congr 1; omega
   settle := by
     intro u hu p0
@@ -326,7 +325,6 @@ theorem bubbleSmall (k : ℕ) (u : Word) (hu : Below (4*q+2) u)
     have dv := (ZMod.intCast_zmod_eq_zero_iff_dvd _ (2^k)).mp c
     rw [Nat.cast_pow,← Padic.norm_int_le_pow_iff_dvd] at dv
     refine dv.trans (le_of_eq ?_)
-    change _ = dy k
     rw [zpow_neg,zpow_natCast,dy,one_div,inv_pow,Nat.cast_ofNat]
   rw [value u hu] at small
   by_contra! g
@@ -411,4 +409,3 @@ theorem exponential823 (hq : 1 ≤ q) (J : ℕ) (hJ : 1 ≤ J)
   exact (countLe k n).trans (mul_le_mul_of_nonneg_right ((motion hq).exponential valStart J hJ jump k n) b0.le)
 end
 end Wide
-#print axioms Wide.size823

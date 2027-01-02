@@ -284,7 +284,7 @@ theorem Clock.epoch (h : Clock b val pot lock c) {P L A : ℕ} (s : Scale b val 
       exact le_of_mul_le_mul_left this (mul_pos Apos npos)
     refine (up N (t+N) u hu (Nat.le_add_left _ _)).trans (a.trans ?_)
     rw [pow_succ]
-    exact mul_le_mul_of_nonneg_left (by change _ + _ ≤ _; linarith) (pow_nonneg q0 r)
+    exact mul_le_mul_of_nonneg_left (by linarith) (pow_nonneg q0 r)
 
 /-- **Theorem 8.23(b)**, abstract form, with the exponent. -/
 theorem Clock.power (h : Clock b val pot lock c) {P L A : ℕ} (s : Scale b val pot P L) (start : val [] = 0)
