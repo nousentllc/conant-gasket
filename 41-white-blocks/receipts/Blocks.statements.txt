@@ -1,0 +1,153 @@
+Blocks.tab_ok :
+  ((List.range 256).all fun s =>
+      (Blocks.kid 0 0 s).beq (Fate.enc 2 (Blocks.sC 0 0 (Fate.dec 2 8 s))) &&
+        ((Blocks.kid 0 1 s).beq (Fate.enc 2 (Blocks.sC 0 1 (Fate.dec 2 8 s))) &&
+          ((Blocks.kid 1 0 s).beq (Fate.enc 2 (Blocks.sC 1 0 (Fate.dec 2 8 s))) &&
+            (Blocks.kid 1 1 s).beq (Fate.enc 2 (Blocks.sC 1 1 (Fate.dec 2 8 s)))))) =
+    true
+Blocks.kid_eq {e f s : ℕ} (he : e < 2) (hf : f < 2) (hs : s < 256) :
+  Blocks.kid e f s = Fate.enc 2 (Blocks.sC e f (Fate.dec 2 8 s))
+Blocks.kid_lt (e f s : ℕ) : Blocks.kid e f s < 256
+Blocks.state_lt (n x y : ℕ) : Blocks.state n x y < 256
+Blocks.sC_cast (n e : ℕ) :
+  e < 2 →
+    ∀ f < 2, Blocks.sC e f (List.map Nat.cast (Fate.dec 2 8 n)) = List.map Nat.cast (Blocks.sC e f (Fate.dec 2 8 n))
+Blocks.state_spec (n x y : ℕ) :
+  Conant.Inside 2 n 0 0 x y →
+    Blocks.gC ((Fate.page2 n).v x y) ((Fate.page2 n).h x y) (Conant.st (Fate.page2 n) x y) =
+      List.map Nat.cast (Fate.dec 2 8 (Blocks.state n x y))
+Blocks.cast_zero_iff {a : ℕ} : ↑(a % 2) = 0 ↔ a % 2 = 0
+Blocks.white_iff {n x y : ℕ} (hin : Conant.Inside 2 n 0 0 x y) : Fate.White n x y ↔ Blocks.state n x y < 4
+Blocks.v_iff {n x y : ℕ} (hin : Conant.Inside 2 n 0 0 x y) : (Fate.page2 n).v x y = 0 ↔ Blocks.state n x y % 2 = 0
+Blocks.h_iff {n x y : ℕ} (hin : Conant.Inside 2 n 0 0 x y) : (Fate.page2 n).h x y = 0 ↔ Blocks.state n x y / 2 % 2 = 0
+Blocks.inside_iff {n x y : ℕ} : Conant.Inside 2 n 0 0 x y ↔ x < 2 ^ n ∧ y < 2 ^ n
+Blocks.shutR : Blocks.shut Blocks.neverR 1 0 1 1 = true
+Blocks.shutL : Blocks.shut Blocks.neverL 0 0 0 1 = true
+Blocks.shutB : Blocks.shut Blocks.neverB 0 1 1 1 = true
+Blocks.shutT : Blocks.shut Blocks.neverT 0 0 1 0 = true
+Blocks.shut_ge {t : Fate.T} {a b c d s : ℕ} (h : Blocks.shut t a b c d = true) (hs : t.mem s = true) : 4 ≤ s
+Blocks.shut_kid {t : Fate.T} {a b c d s : ℕ} (h : Blocks.shut t a b c d = true) (hs : t.mem s = true) :
+  t.mem (Blocks.kid a b s) = true ∧ t.mem (Blocks.kid c d s) = true
+Blocks.opt_succ (n A B : ℕ) :
+  Blocks.opt (n + 1) A B = Blocks.kopt (A % 2) (B % 2) (Blocks.opt n (A / 2 + 1) (B / 2 + 1))
+Blocks.sub_win (n x y I J : ℕ) (hI : I < 6) (hJ : J < 6) :
+  Blocks.opt (n + 1) (2 * x + I) (2 * y + J) = Blocks.sub (Blocks.win n x y) I J
+Blocks.win_succ (n x y : ℕ) {e f : ℕ} (he : e < 2) (hf : f < 2) :
+  Blocks.win (n + 1) (2 * x + e) (2 * y + f) = Blocks.wkid e f (Blocks.win n x y)
+Blocks.opt_lt (n A B : ℕ) : Blocks.opt n A B < 512
+Blocks.dec_win (n x y : ℕ) : Fate.dec 512 9 (Fate.enc 512 (Blocks.win n x y)) = Blocks.win n x y
+Blocks.closedN :
+  Fate.T.all
+      (fun k =>
+        Blocks.TN.mem (Fate.enc 512 (Blocks.wkid 0 0 (Fate.dec 512 9 k))) &&
+          (Blocks.TN.mem (Fate.enc 512 (Blocks.wkid 0 1 (Fate.dec 512 9 k))) &&
+            (Blocks.TN.mem (Fate.enc 512 (Blocks.wkid 1 0 (Fate.dec 512 9 k))) &&
+              Blocks.TN.mem (Fate.enc 512 (Blocks.wkid 1 1 (Fate.dec 512 9 k))))))
+      Blocks.TN =
+    true
+Blocks.rootN : Blocks.TN.mem (Fate.enc 512 [0, 0, 0, 0, 327, 0, 0, 0, 0]) = true
+Blocks.has_win (n x y : ℕ) : x < 2 ^ n → y < 2 ^ n → Blocks.TN.mem (Fate.enc 512 (Blocks.win n x y)) = true
+Blocks.newborn :
+  Fate.T.all
+      (fun k =>
+        ((Fate.dec 512 9 k).getD 4 0).blt 260 ||
+          [(0, 0), (0, 1), (1, 0), (1, 1)].all fun d =>
+            Nat.ble 260 (Blocks.sub (Fate.dec 512 9 k) (d.1 + 2) (d.2 + 2)) ||
+              Blocks.found (Blocks.sub (Fate.dec 512 9 k)) d.1 d.2)
+      Blocks.TN =
+    true
+Blocks.v_later (n k X y : ℕ) : (Fate.page2 (n + k)).v (2 ^ k * X) y = (Fate.page2 n).v X (y / 2 ^ k)
+Blocks.h_later (n k x Y : ℕ) : (Fate.page2 (n + k)).h x (2 ^ k * Y) = (Fate.page2 n).h (x / 2 ^ k) Y
+Blocks.white_in {n x y : ℕ} (h : Fate.White n x y) : x < 2 ^ n ∧ y < 2 ^ n
+Blocks.white_later {n k x y : ℕ} (h : Fate.White n (x / 2 ^ k) (y / 2 ^ k)) : Fate.White (n + k) x y
+Blocks.white_inner {n k x y : ℕ} (h : Fate.White n (x / 2 ^ k) (y / 2 ^ k)) :
+  (x % 2 ^ k ≠ 0 → (Fate.page2 (n + k)).v x y = 0) ∧ (y % 2 ^ k ≠ 0 → (Fate.page2 (n + k)).h x y = 0)
+Blocks.never_later {t : Fate.T} {a b c d : ℕ} (h : Blocks.shut t a b c d = true) {n X Y : ℕ}
+  (hs : t.mem (Blocks.state n X Y) = true) (k x y : ℕ) :
+  x / 2 ^ k = X →
+    y / 2 ^ k = Y →
+      (∀ i < k, x / 2 ^ i % 2 = a ∧ y / 2 ^ i % 2 = b ∨ x / 2 ^ i % 2 = c ∧ y / 2 ^ i % 2 = d) →
+        t.mem (Blocks.state (n + k) x y) = true
+Blocks.last_digits {k X i : ℕ} (hi : i < k) : (2 ^ k * X + (2 ^ k - 1)) / 2 ^ i % 2 = 1
+Blocks.first_digits {k X i : ℕ} (hi : i < k) : 2 ^ k * X / 2 ^ i % 2 = 0
+Blocks.last_div (k X : ℕ) : (2 ^ k * X + (2 ^ k - 1)) / 2 ^ k = X
+Blocks.first_div (k X : ℕ) : 2 ^ k * X / 2 ^ k = X
+Blocks.bit (z : ℕ) : z % 2 = 0 ∨ z % 2 = 1
+Blocks.beq_iff (a b : ℕ) : a.beq b = true ↔ a = b
+Blocks.ble_iff (a b : ℕ) : a.ble b = true ↔ a ≤ b
+Blocks.good_iff {o : ℕ → ℕ → ℕ} {X Y w h : ℕ} (g : Blocks.good o X Y w h = true) : Blocks.Good o X Y w h
+Blocks.Good.shift {o o' : ℕ → ℕ → ℕ} {u v X Y w h : ℕ} (e : ∀ (I J : ℕ), I < 6 → J < 6 → o' (u + I) (v + J) = o I J)
+  (hx : X + 1 + w < 6) (hy : Y + 1 + h < 6) (g : Blocks.Good o X Y w h) : Blocks.Good o' (u + X) (v + Y) w h
+Blocks.opt_in {n x y : ℕ} (hx : x < 2 ^ n) (hy : y < 2 ^ n) : Blocks.opt n (x + 2) (y + 2) = 256 + Blocks.state n x y
+Blocks.opt_ne {n A B : ℕ} (h : 256 ≤ Blocks.opt n A B) : 2 ≤ A ∧ A < 2 ^ n + 2 ∧ 2 ≤ B ∧ B < 2 ^ n + 2
+Blocks.not_mem_zero :
+  Blocks.neverR.mem 0 = false ∧ Blocks.neverL.mem 0 = false ∧ Blocks.neverB.mem 0 = false ∧ Blocks.neverT.mem 0 = false
+Blocks.Good.rect {n X Y w h : ℕ} (w0 : 0 < w) (h0 : 0 < h) (g : Blocks.Good (Blocks.opt n) X Y w h) :
+  ∃ a b, X = a + 1 ∧ Y = b + 1 ∧ Blocks.Rect n a b w h
+Blocks.exists_rect (n x y : ℕ) :
+  Fate.White n x y →
+    ∃ k m a b w h,
+      n = m + k ∧
+        Blocks.Shape w h ∧ Blocks.Rect m a b w h ∧ a ≤ x / 2 ^ k ∧ x / 2 ^ k < a + w ∧ b ≤ y / 2 ^ k ∧ y / 2 ^ k < b + h
+Blocks.no_side_v {n a b w h m c d w' h' Y : ℕ} (r : Blocks.Rect n a b w h) (r' : Blocks.Rect m c d w' h')
+  (e : 2 ^ m * (a + w) = 2 ^ n * c) (h1 : b ≤ Y / 2 ^ m) (h2 : Y / 2 ^ m < b + h) (h3 : d ≤ Y / 2 ^ n)
+  (h4 : Y / 2 ^ n < d + h') : False
+Blocks.no_side_h {n a b w h m c d w' h' X : ℕ} (r : Blocks.Rect n a b w h) (r' : Blocks.Rect m c d w' h')
+  (e : 2 ^ m * (b + h) = 2 ^ n * d) (h1 : a ≤ X / 2 ^ m) (h2 : X / 2 ^ m < a + w) (h3 : c ≤ X / 2 ^ n)
+  (h4 : X / 2 ^ n < c + w') : False
+Blocks.rect_B2 : Blocks.Rect 3 6 7 1 1
+Blocks.rect_C : Blocks.Rect 5 23 26 1 2
+Blocks.p2 (n : ℕ) : 0 < 2 ^ n
+Blocks.pick (k y : ℕ) {t : ℝ} (h1 : ↑y ≤ t) (h2 : t ≤ ↑y + 1) : ∃ q, q / 2 ^ k = y ∧ ↑q ≤ t * 2 ^ k ∧ t * 2 ^ k ≤ ↑q + 1
+Blocks.row {b h : ℕ} (h0 : 0 < h) {t : ℝ} (h1 : ↑b ≤ t) (h2 : t ≤ ↑(b + h)) :
+  ∃ y, b ≤ y ∧ y < b + h ∧ ↑y ≤ t ∧ t ≤ ↑y + 1
+Blocks.mem_sideV {n x y : ℕ} {z : ℝ × ℝ} :
+  z ∈ Blocks.sideV n x y ↔ z.1 * 2 ^ n = ↑x ∧ ↑y ≤ z.2 * 2 ^ n ∧ z.2 * 2 ^ n ≤ ↑y + 1
+Blocks.mem_sideH {n x y : ℕ} {z : ℝ × ℝ} :
+  z ∈ Blocks.sideH n x y ↔ z.2 * 2 ^ n = ↑y ∧ ↑x ≤ z.1 * 2 ^ n ∧ z.1 * 2 ^ n ≤ ↑x + 1
+Blocks.mem_O {n a b w h : ℕ} {z : ℝ × ℝ} :
+  z ∈ Blocks.O n a b w h ↔ (↑a < z.1 * 2 ^ n ∧ z.1 * 2 ^ n < ↑(a + w)) ∧ ↑b < z.2 * 2 ^ n ∧ z.2 * 2 ^ n < ↑(b + h)
+Blocks.sub_K : Blocks.drawn ⊆ Blocks.K
+Blocks.lineV {n x y : ℕ} (hin : Conant.Inside 2 n 0 0 x y) (hv : (Fate.page2 n).v x y ≠ 0) {z : ℝ × ℝ}
+  (h1 : z.1 * 2 ^ n = ↑x) (h2 : ↑y ≤ z.2 * 2 ^ n) (h3 : z.2 * 2 ^ n ≤ ↑y + 1) : z ∈ Blocks.drawn
+Blocks.lineH {n x y : ℕ} (hin : Conant.Inside 2 n 0 0 x y) (hv : (Fate.page2 n).h x y ≠ 0) {z : ℝ × ℝ}
+  (h1 : z.2 * 2 ^ n = ↑y) (h2 : ↑x ≤ z.1 * 2 ^ n) (h3 : z.1 * 2 ^ n ≤ ↑x + 1) : z ∈ Blocks.drawn
+Blocks.drawn_in {n x y : ℕ} (hin : Conant.Inside 2 n 0 0 x y) (h : ¬Fate.White n x y) :
+  ∃ z ∈ Blocks.drawn, Blocks.In n x y z
+Blocks.mem_K {z : ℝ × ℝ} (n : ℕ)
+  (H : ∀ (k : ℕ), ∃ x y, Conant.Inside 2 (n + k) 0 0 x y ∧ ¬Fate.White (n + k) x y ∧ Blocks.In (n + k) x y z) :
+  z ∈ Blocks.K
+Blocks.off_K {z : ℝ × ℝ} (hz : z ∈ Blocks.square) (h : z ∉ Blocks.K) : ∃ n x y, Fate.White n x y ∧ Blocks.In n x y z
+Blocks.Rect.le {n a b w h : ℕ} (r : Blocks.Rect n a b w h) : a + w ≤ 2 ^ n ∧ b + h ≤ 2 ^ n
+Blocks.side_left {n a b w h : ℕ} (r : Blocks.Rect n a b w h) {z : ℝ × ℝ} (h1 : z.1 * 2 ^ n = ↑a) (h2 : ↑b ≤ z.2 * 2 ^ n)
+  (h3 : z.2 * 2 ^ n ≤ ↑(b + h)) : z ∈ Blocks.K
+Blocks.side_right {n a b w h : ℕ} (r : Blocks.Rect n a b w h) {z : ℝ × ℝ} (h1 : z.1 * 2 ^ n = ↑(a + w))
+  (h2 : ↑b ≤ z.2 * 2 ^ n) (h3 : z.2 * 2 ^ n ≤ ↑(b + h)) : z ∈ Blocks.K
+Blocks.side_top {n a b w h : ℕ} (r : Blocks.Rect n a b w h) {z : ℝ × ℝ} (h1 : z.2 * 2 ^ n = ↑b) (h2 : ↑a ≤ z.1 * 2 ^ n)
+  (h3 : z.1 * 2 ^ n ≤ ↑(a + w)) : z ∈ Blocks.K
+Blocks.side_bottom {n a b w h : ℕ} (r : Blocks.Rect n a b w h) {z : ℝ × ℝ} (h1 : z.2 * 2 ^ n = ↑(b + h))
+  (h2 : ↑a ≤ z.1 * 2 ^ n) (h3 : z.1 * 2 ^ n ≤ ↑(a + w)) : z ∈ Blocks.K
+Blocks.O_square {n a b w h : ℕ} (r : Blocks.Rect n a b w h) : Blocks.O n a b w h ⊆ Blocks.square
+Blocks.O_drawn {n a b w h : ℕ} (r : Blocks.Rect n a b w h) : Disjoint (Blocks.O n a b w h) Blocks.drawn
+Blocks.O_open {n a b w h : ℕ} (r : Blocks.Rect n a b w h) : IsOpen (Blocks.O n a b w h)
+Blocks.O_K {n a b w h : ℕ} (r : Blocks.Rect n a b w h) : Disjoint (Blocks.O n a b w h) Blocks.K
+Blocks.O_closure {n a b w h : ℕ} (r : Blocks.Rect n a b w h) :
+  closure (Blocks.O n a b w h) = Set.Icc (↑a / 2 ^ n) (↑(a + w) / 2 ^ n) ×ˢ Set.Icc (↑b / 2 ^ n) (↑(b + h) / 2 ^ n)
+Blocks.mem_closure_O {n a b w h : ℕ} (r : Blocks.Rect n a b w h) {z : ℝ × ℝ} :
+  z ∈ closure (Blocks.O n a b w h) ↔
+    (↑a ≤ z.1 * 2 ^ n ∧ z.1 * 2 ^ n ≤ ↑(a + w)) ∧ ↑b ≤ z.2 * 2 ^ n ∧ z.2 * 2 ^ n ≤ ↑(b + h)
+Blocks.border {n a b w h : ℕ} (r : Blocks.Rect n a b w h) {z : ℝ × ℝ} (hz : z ∈ closure (Blocks.O n a b w h))
+  (hn : z ∉ Blocks.O n a b w h) : z ∈ Blocks.K
+Blocks.component {n a b w h : ℕ} (r : Blocks.Rect n a b w h) {z : ℝ × ℝ} (hz : z ∈ Blocks.O n a b w h) :
+  connectedComponentIn (Blocks.square \ Blocks.K) z = Blocks.O n a b w h
+Blocks.isBlock {n a b w h : ℕ} (r : Blocks.Rect n a b w h) : Blocks.IsBlock (Blocks.O n a b w h)
+Blocks.shapes {U : Set (ℝ × ℝ)} (hU : Blocks.IsBlock U) :
+  ∃ n a b w h, Blocks.Shape w h ∧ Blocks.Rect n a b w h ∧ U = Blocks.O n a b w h
+Blocks.contacts {U V : Set (ℝ × ℝ)} (hU : Blocks.IsBlock U) (hV : Blocks.IsBlock V) (hne : U ≠ V) :
+  (closure U ∩ closure V).Subsingleton
+Blocks.corner :
+  Blocks.IsBlock (Set.Ioo (3 / 4) (7 / 8) ×ˢ Set.Ioo (7 / 8) 1) ∧
+    Blocks.IsBlock (Set.Ioo (23 / 32) (3 / 4) ×ˢ Set.Ioo (13 / 16) (7 / 8)) ∧
+      closure (Set.Ioo (3 / 4) (7 / 8) ×ˢ Set.Ioo (7 / 8) 1) ∩
+          closure (Set.Ioo (23 / 32) (3 / 4) ×ˢ Set.Ioo (13 / 16) (7 / 8)) =
+        {(3 / 4, 7 / 8)}

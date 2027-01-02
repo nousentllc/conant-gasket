@@ -1,0 +1,103 @@
+Export SHA256 f6e0ecbababde9b0f57e2ceb8b274f9c25147930d075c60feadee972d3353543
+79 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Blocks.Good.rect
+Blocks.Good.shift
+Blocks.O_K
+Blocks.O_closure
+Blocks.O_drawn
+Blocks.O_open
+Blocks.O_square
+Blocks.Rect.le
+Blocks.beq_iff
+Blocks.bit
+Blocks.ble_iff
+Blocks.border
+Blocks.cast_zero_iff
+Blocks.closedN
+Blocks.component
+Blocks.contacts
+Blocks.corner
+Blocks.dec_win
+Blocks.drawn_in
+Blocks.exists_rect
+Blocks.first_digits
+Blocks.first_div
+Blocks.good_iff
+Blocks.h_iff
+Blocks.h_later
+Blocks.has_win
+Blocks.inside_iff
+Blocks.isBlock
+Blocks.kid_eq
+Blocks.kid_lt
+Blocks.last_digits
+Blocks.last_div
+Blocks.lineH
+Blocks.lineV
+Blocks.mem_K
+Blocks.mem_O
+Blocks.mem_closure_O
+Blocks.mem_sideH
+Blocks.mem_sideV
+Blocks.never_later
+Blocks.newborn
+Blocks.no_side_h
+Blocks.no_side_v
+Blocks.not_mem_zero
+Blocks.off_K
+Blocks.opt_in
+Blocks.opt_lt
+Blocks.opt_ne
+Blocks.opt_succ
+Blocks.p2
+Blocks.pick
+Blocks.rect_B2
+Blocks.rect_C
+Blocks.rootN
+Blocks.row
+Blocks.sC_cast
+Blocks.shapes
+Blocks.shutB
+Blocks.shutL
+Blocks.shutR
+Blocks.shutT
+Blocks.shut_ge
+Blocks.shut_kid
+Blocks.side_bottom
+Blocks.side_left
+Blocks.side_right
+Blocks.side_top
+Blocks.state_lt
+Blocks.state_spec
+Blocks.sub_K
+Blocks.sub_win
+Blocks.tab_ok
+Blocks.v_iff
+Blocks.v_later
+Blocks.white_iff
+Blocks.white_in
+Blocks.white_inner
+Blocks.white_later
+Blocks.win_succ
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+[anonymous]:thmDecl KaehlerDifferential.mvPolynomialEquiv._proof_1: lean4lean took 1349
+[anonymous]:thmDecl Blocks.tab_ok._proof_1_1: lean4lean took 2276
+[anonymous]:thmDecl Blocks.newborn._proof_1_1: lean4lean took 4382
+[anonymous]:thmDecl Blocks.closedN._proof_1_1: lean4lean took 25070
+checked 28673 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.9s (index 0.1s), check 50.2s
+con-leche: stats: check (one worker): 50.287s wall, 1 worker, 28676 records, busy 50.255s (99.9%)
+con-leche: stats: slowest checks: 20.265s theorem Blocks.closedN._proof_1_1 (#9069)
+con-leche: stats: peak RSS 2.40 GiB
+con-leche: accepted 28676 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 28676 declarations (--verified)
+con-ron exit 0

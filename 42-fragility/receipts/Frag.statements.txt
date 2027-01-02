@@ -1,0 +1,318 @@
+Frag.B_mono {A : Type} [Fintype A] [DecidableEq A] (C : A → Frag.Dg → A) {φ ψ : A → ℝ} (h : ∀ (a : A), φ a ≤ ψ a)
+  (a : A) : Frag.B C φ a ≤ Frag.B C ψ a
+Frag.B_iter_mono {A : Type} [Fintype A] [DecidableEq A] (C : A → Frag.Dg → A) {φ ψ : A → ℝ} (h : ∀ (a : A), φ a ≤ ψ a)
+  (n : ℕ) (a : A) : (Frag.B C)^[n] φ a ≤ (Frag.B C)^[n] ψ a
+Frag.B_smul {A : Type} [Fintype A] [DecidableEq A] (C : A → Frag.Dg → A) (k : ℝ) (φ : A → ℝ) :
+  (Frag.B C fun a => k * φ a) = fun a => k * Frag.B C φ a
+Frag.B_iter_smul {A : Type} [Fintype A] [DecidableEq A] (C : A → Frag.Dg → A) (k : ℝ) (φ : A → ℝ) (n : ℕ) :
+  ((Frag.B C)^[n] fun a => k * φ a) = fun a => k * (Frag.B C)^[n] φ a
+Frag.B_add {A : Type} [Fintype A] [DecidableEq A] (C : A → Frag.Dg → A) (φ ψ : A → ℝ) :
+  (Frag.B C fun a => φ a + ψ a) = fun a => Frag.B C φ a + Frag.B C ψ a
+Frag.B_iter_add {A : Type} [Fintype A] [DecidableEq A] (C : A → Frag.Dg → A) (φ ψ : A → ℝ) (n : ℕ) :
+  ((Frag.B C)^[n] fun a => φ a + ψ a) = fun a => (Frag.B C)^[n] φ a + (Frag.B C)^[n] ψ a
+Frag.B_const {A : Type} [Fintype A] [DecidableEq A] (C : A → Frag.Dg → A) (k : ℝ) : (Frag.B C fun x => k) = fun x => k
+Frag.B_iter_const {A : Type} [Fintype A] [DecidableEq A] (C : A → Frag.Dg → A) (k : ℝ) (n : ℕ) :
+  ((Frag.B C)^[n] fun x => k) = fun x => k
+Frag.nS_nonneg {A : Type} [Fintype A] [DecidableEq A] {S : A → Prop} [DecidablePred S] (a : A) : 0 ≤ Frag.nS S a
+Frag.nS_le {A : Type} [Fintype A] [DecidableEq A] {S : A → Prop} [DecidablePred S] (a : A) : Frag.nS S a ≤ 1
+Frag.B_settled {A : Type} [Fintype A] [DecidableEq A] {C : A → Frag.Dg → A} {S : A → Prop} [DecidablePred S]
+  (hS : ∀ (a : A), S a → ∀ (d : Frag.Dg), C a d = a) {φ : A → ℝ} {a : A} (h : S a) : Frag.B C φ a = φ a
+Frag.B_iter_settled {A : Type} [Fintype A] [DecidableEq A] {C : A → Frag.Dg → A} {S : A → Prop} [DecidablePred S]
+  (hS : ∀ (a : A), S a → ∀ (d : Frag.Dg), C a d = a) {φ : A → ℝ} {a : A} (h : S a) (n : ℕ) : (Frag.B C)^[n] φ a = φ a
+Frag.reach {A : Type} [Fintype A] [DecidableEq A] {C : A → Frag.Dg → A} {S : A → Prop} [DecidablePred S]
+  (hS : ∀ (a : A), S a → ∀ (d : Frag.Dg), C a d = a) {rk : A → ℕ} {dir : A → Frag.Dg}
+  (hr : ∀ (a : A), ¬S a → rk (C a (dir a)) < rk a) (r : ℕ) (a : A) :
+  rk a ≤ r → (Frag.B C)^[r] (Frag.nS S) a ≤ 1 - (1 / 4) ^ r
+Frag.settles {A : Type} [Fintype A] [DecidableEq A] {C : A → Frag.Dg → A} {S : A → Prop} [DecidablePred S]
+  (hS : ∀ (a : A), S a → ∀ (d : Frag.Dg), C a d = a) {rk : A → ℕ} {dir : A → Frag.Dg} {L : ℕ} (hL : ∀ (a : A), rk a ≤ L)
+  (hr : ∀ (a : A), ¬S a → rk (C a (dir a)) < rk a) (a : A) :
+  Filter.Tendsto (fun n => (Frag.B C)^[n] (Frag.nS S) a) Filter.atTop (nhds 0)
+Frag.om_sum (ε : ℝ) (s : Fin 2) : ∑ t, Frag.om ε s t = 1
+Frag.om_sum' (ε : ℝ) (t : Fin 2) : ∑ s, Frag.om ε s t = 1
+Frag.om_nonneg {ε : ℝ} (h0 : 0 ≤ ε) (h1 : ε ≤ 1) (s t : Fin 2) : 0 ≤ Frag.om ε s t
+Frag.M_mono {A : Type} [Fintype A] [DecidableEq A] {C : A → Frag.Dg → A} {ε : ℝ} (h0 : 0 ≤ ε) (h1 : ε ≤ 1)
+  {φ ψ : A × A → ℝ} (h : ∀ (p : A × A), φ p ≤ ψ p) (p : A × A) : Frag.M C ε φ p ≤ Frag.M C ε ψ p
+Frag.M_iter_mono {A : Type} [Fintype A] [DecidableEq A] {C : A → Frag.Dg → A} {ε : ℝ} (h0 : 0 ≤ ε) (h1 : ε ≤ 1)
+  {φ ψ : A × A → ℝ} (h : ∀ (p : A × A), φ p ≤ ψ p) (n : ℕ) (p : A × A) : (Frag.M C ε)^[n] φ p ≤ (Frag.M C ε)^[n] ψ p
+Frag.M_lin {A : Type} [Fintype A] [DecidableEq A] {C : A → Frag.Dg → A} {ε : ℝ} (k : ℝ) (φ ψ : A × A → ℝ) :
+  (Frag.M C ε fun p => k * φ p + ψ p) = fun p => k * Frag.M C ε φ p + Frag.M C ε ψ p
+Frag.M_iter_lin {A : Type} [Fintype A] [DecidableEq A] {C : A → Frag.Dg → A} {ε : ℝ} (k : ℝ) (φ ψ : A × A → ℝ) (n : ℕ) :
+  ((Frag.M C ε)^[n] fun p => k * φ p + ψ p) = fun p => k * (Frag.M C ε)^[n] φ p + (Frag.M C ε)^[n] ψ p
+Frag.M_fst {A : Type} [Fintype A] [DecidableEq A] {C : A → Frag.Dg → A} {ε : ℝ} (φ : A → ℝ) :
+  (Frag.M C ε fun p => φ p.1) = fun p => Frag.B C φ p.1
+Frag.M_snd {A : Type} [Fintype A] [DecidableEq A] {C : A → Frag.Dg → A} {ε : ℝ} (φ : A → ℝ) :
+  (Frag.M C ε fun p => φ p.2) = fun p => Frag.B C φ p.2
+Frag.M_iter_marg {A : Type} [Fintype A] [DecidableEq A] {C : A → Frag.Dg → A} {ε : ℝ} (φ : A → ℝ) (n : ℕ) :
+  ((Frag.M C ε)^[n] fun p => φ p.1 + φ p.2) = fun p => (Frag.B C)^[n] φ p.1 + (Frag.B C)^[n] φ p.2
+Frag.kill {A : Type} [Fintype A] [DecidableEq A] {C : A → Frag.Dg → A} {S : A → Prop} [DecidablePred S] {ε : ℝ}
+  (h0 : 0 ≤ ε) (h1 : ε ≤ 1)
+  (hB : ∀ (a : A), Filter.Tendsto (fun n => (Frag.B C)^[n] (Frag.nS S) a) Filter.atTop (nhds 0)) {φ : A × A → ℝ}
+  (hφ : ∀ (p : A × A), S p.1 → S p.2 → φ p = 0) (p : A × A) :
+  Filter.Tendsto (fun n => (Frag.M C ε)^[n] φ p) Filter.atTop (nhds 0)
+Frag.conv {A : Type} [Fintype A] [DecidableEq A] {C : A → Frag.Dg → A} {S : A → Prop} [DecidablePred S] {ε : ℝ}
+  (h0 : 0 ≤ ε) (h1 : ε ≤ 1)
+  (hB : ∀ (a : A), Filter.Tendsto (fun n => (Frag.B C)^[n] (Frag.nS S) a) Filter.atTop (nhds 0)) {φ x : A × A → ℝ}
+  (hx : Frag.M C ε x = x) (hφ : ∀ (p : A × A), S p.1 → S p.2 → φ p = x p) (p : A × A) :
+  Filter.Tendsto (fun n => (Frag.M C ε)^[n] φ p) Filter.atTop (nhds (x p))
+Frag.uniq {A : Type} [Fintype A] [DecidableEq A] {C : A → Frag.Dg → A} {S : A → Prop} [DecidablePred S] {ε : ℝ}
+  (h0 : 0 ≤ ε) (h1 : ε ≤ 1)
+  (hB : ∀ (a : A), Filter.Tendsto (fun n => (Frag.B C)^[n] (Frag.nS S) a) Filter.atTop (nhds 0)) {x y : A × A → ℝ}
+  (hx : Frag.M C ε x = x) (hy : Frag.M C ε y = y) (h : ∀ (p : A × A), S p.1 → S p.2 → x p = y p) : x = y
+Frag.omP_eval (ε : ℝ) (s t : Fin 2) : Polynomial.eval ε (Frag.omP s t) = Frag.om ε s t
+Frag.sys_mulVec {A : Type} [Fintype A] [DecidableEq A] {C : A → Frag.Dg → A} {S : A → Prop} [DecidablePred S]
+  (v : A × A → Polynomial ℝ) (p : A × A) (ε : ℝ) :
+  Polynomial.eval ε ((Frag.sys C S).mulVec v p) =
+    Polynomial.eval ε (v p) - if S p.1 ∧ S p.2 then 0 else Frag.M C ε (fun q => Polynomial.eval ε (v q)) p
+Frag.rows {A : Type} [Fintype A] [DecidableEq A] {C : A → Frag.Dg → A} {S : A → Prop} [DecidablePred S] (Φ : A × A → ℝ)
+  (p : A × A) (ε : ℝ) :
+  (Polynomial.eval ε (Frag.Pp C S Φ p) -
+      if S p.1 ∧ S p.2 then 0 else Frag.M C ε (fun q => Polynomial.eval ε (Frag.Pp C S Φ q)) p) =
+    Polynomial.eval ε (Frag.Qp C S) * if S p.1 ∧ S p.2 then Φ p else 0
+Frag.M_settled {A : Type} [Fintype A] [DecidableEq A] {C : A → Frag.Dg → A} {S : A → Prop} [DecidablePred S]
+  (hS : ∀ (a : A), S a → ∀ (d : Frag.Dg), C a d = a) {ε : ℝ} {φ : A × A → ℝ} {p : A × A} (h1 : S p.1) (h2 : S p.2) :
+  Frag.M C ε φ p = φ p
+Frag.Fx_settled {A : Type} [Fintype A] [DecidableEq A] {C : A → Frag.Dg → A} {S : A → Prop} [DecidablePred S]
+  {Φ : A × A → ℝ} {ε : ℝ} (hq : Polynomial.eval ε (Frag.Qp C S) ≠ 0) {p : A × A} (h1 : S p.1) (h2 : S p.2) :
+  Frag.Fx Φ ε p = Φ p
+Frag.Fx_harm {A : Type} [Fintype A] [DecidableEq A] {C : A → Frag.Dg → A} {S : A → Prop} [DecidablePred S]
+  (hS : ∀ (a : A), S a → ∀ (d : Frag.Dg), C a d = a) {Φ : A × A → ℝ} {ε : ℝ}
+  (hq : Polynomial.eval ε (Frag.Qp C S) ≠ 0) : Frag.M C ε (Frag.Fx Φ ε) = Frag.Fx Φ ε
+Frag.Q_ne {A : Type} [Fintype A] [DecidableEq A] {C : A → Frag.Dg → A} {S : A → Prop} [DecidablePred S]
+  (hS : ∀ (a : A), S a → ∀ (d : Frag.Dg), C a d = a)
+  (hB : ∀ (a : A), Filter.Tendsto (fun n => (Frag.B C)^[n] (Frag.nS S) a) Filter.atTop (nhds 0)) {ε : ℝ} (h0 : 0 ≤ ε)
+  (h1 : ε ≤ 1) : Polynomial.eval ε (Frag.Qp C S) ≠ 0
+Frag.Fx_lim {A : Type} [Fintype A] [DecidableEq A] {C : A → Frag.Dg → A} {S : A → Prop} [DecidablePred S]
+  (hS : ∀ (a : A), S a → ∀ (d : Frag.Dg), C a d = a)
+  (hB : ∀ (a : A), Filter.Tendsto (fun n => (Frag.B C)^[n] (Frag.nS S) a) Filter.atTop (nhds 0)) {Φ : A × A → ℝ} {ε : ℝ}
+  (h0 : 0 ≤ ε) (h1 : ε ≤ 1) (p : A × A) :
+  Filter.Tendsto (fun n => (Frag.M C ε)^[n] Φ p) Filter.atTop (nhds (Frag.Fx Φ ε p))
+Frag.Fx_eq {A : Type} [Fintype A] [DecidableEq A] {C : A → Frag.Dg → A} {S : A → Prop} [DecidablePred S]
+  (hS : ∀ (a : A), S a → ∀ (d : Frag.Dg), C a d = a)
+  (hB : ∀ (a : A), Filter.Tendsto (fun n => (Frag.B C)^[n] (Frag.nS S) a) Filter.atTop (nhds 0)) {Φ : A × A → ℝ} {ε : ℝ}
+  (h0 : 0 ≤ ε) (h1 : ε ≤ 1) {y : A × A → ℝ} (hy : Frag.M C ε y = y) (h : ∀ (p : A × A), S p.1 → S p.2 → y p = Φ p) :
+  Frag.Fx Φ ε = y
+Frag.M_zero {A : Type} [Fintype A] [DecidableEq A] {C : A → Frag.Dg → A} (φ : A × A → ℝ) (p : A × A) :
+  Frag.M C 0 φ p = ∑ d, φ (C p.1 d, C p.2 d) / 4
+Frag.diag {A : Type} [Fintype A] [DecidableEq A] {C : A → Frag.Dg → A} {Φ : A × A → ℝ} (h : ∀ (a : A), Φ (a, a) = 0)
+  (n : ℕ) (a : A) : (Frag.M C 0)^[n] Φ (a, a) = 0
+Frag.Fx_diag {A : Type} [Fintype A] [DecidableEq A] {C : A → Frag.Dg → A} {S : A → Prop} [DecidablePred S]
+  (hS : ∀ (a : A), S a → ∀ (d : Frag.Dg), C a d = a)
+  (hB : ∀ (a : A), Filter.Tendsto (fun n => (Frag.B C)^[n] (Frag.nS S) a) Filter.atTop (nhds 0)) {Φ : A × A → ℝ}
+  (hΦ : ∀ (a : A), Φ (a, a) = 0) (a : A) : Frag.Fx Φ 0 (a, a) = 0
+Frag.Fx_diff {A : Type} [Fintype A] [DecidableEq A] {C : A → Frag.Dg → A} {S : A → Prop} [DecidablePred S]
+  (hS : ∀ (a : A), S a → ∀ (d : Frag.Dg), C a d = a)
+  (hB : ∀ (a : A), Filter.Tendsto (fun n => (Frag.B C)^[n] (Frag.nS S) a) Filter.atTop (nhds 0)) (Φ : A × A → ℝ)
+  (p : A × A) : DifferentiableAt ℝ (fun ε => Frag.Fx Φ ε p) 0
+Frag.om_deriv (s t : Fin 2) : HasDerivAt (fun ε => Frag.om ε s t) (if s = t then -1 else 1) 0
+Frag.deriv_row {A : Type} [Fintype A] [DecidableEq A] {C : A → Frag.Dg → A} {S : A → Prop} [DecidablePred S]
+  (hS : ∀ (a : A), S a → ∀ (d : Frag.Dg), C a d = a)
+  (hB : ∀ (a : A), Filter.Tendsto (fun n => (Frag.B C)^[n] (Frag.nS S) a) Filter.atTop (nhds 0)) {Φ : A × A → ℝ}
+  (hΦ : ∀ (a : A), Φ (a, a) = 0) (a : A) (ha : ¬S a) :
+  deriv (fun ε => Frag.Fx Φ ε (a, a)) 0 =
+    ∑ d, deriv (fun ε => Frag.Fx Φ ε (C a d, C a d)) 0 / 4 + Frag.cost C (Frag.Fx Φ 0) 0 a +
+      Frag.cost C (Frag.Fx Φ 0) 1 a
+Frag.uniq_one {A : Type} [Fintype A] [DecidableEq A] {C : A → Frag.Dg → A} {S : A → Prop} [DecidablePred S]
+  (hS : ∀ (a : A), S a → ∀ (d : Frag.Dg), C a d = a)
+  (hB : ∀ (a : A), Filter.Tendsto (fun n => (Frag.B C)^[n] (Frag.nS S) a) Filter.atTop (nhds 0)) {x y f : A → ℝ}
+  (hx : ∀ (a : A), ¬S a → x a = Frag.B C x a + f a) (hy : ∀ (a : A), ¬S a → y a = Frag.B C y a + f a)
+  (h : ∀ (a : A), S a → x a = y a) : x = y
+Frag.deriv_eq {A : Type} [Fintype A] [DecidableEq A] {C : A → Frag.Dg → A} {S : A → Prop} [DecidablePred S]
+  (hS : ∀ (a : A), S a → ∀ (d : Frag.Dg), C a d = a)
+  (hB : ∀ (a : A), Filter.Tendsto (fun n => (Frag.B C)^[n] (Frag.nS S) a) Filter.atTop (nhds 0)) {Φ : A × A → ℝ}
+  (hΦ : ∀ (a : A), Φ (a, a) = 0) {I : A → ℝ}
+  (hI : ∀ (a : A), ¬S a → I a = Frag.B C I a + (Frag.cost C (Frag.Fx Φ 0) 0 a + Frag.cost C (Frag.Fx Φ 0) 1 a))
+  (h0 : ∀ (a : A), S a → I a = 0) (a : A) : HasDerivAt (fun ε => Frag.Fx Φ ε (a, a)) (I a) 0
+Frag.infl_sum {A : Type} [Fintype A] [DecidableEq A] {C : A → Frag.Dg → A} {S : A → Prop} [DecidablePred S]
+  (hS : ∀ (a : A), S a → ∀ (d : Frag.Dg), C a d = a)
+  (hB : ∀ (a : A), Filter.Tendsto (fun n => (Frag.B C)^[n] (Frag.nS S) a) Filter.atTop (nhds 0)) {g : A × A → ℝ}
+  (hg : ∀ (p : A × A), 0 ≤ g p) {I : A → ℝ}
+  (hI : ∀ (a : A), ¬S a → I a = Frag.B C I a + (Frag.cost C g 0 a + Frag.cost C g 1 a)) (h0 : ∀ (a : A), S a → I a = 0)
+  (hg0 : ∀ (a : A), g (a, a) = 0) (a : A) : HasSum (Frag.infl C g a) (I a)
+Frag.ok_C :
+  ((List.range Frag.N).all fun a =>
+      (Frag.cN 0 0 a).blt Frag.N &&
+        ((Frag.cN 0 1 a).blt Frag.N && ((Frag.cN 1 0 a).blt Frag.N && (Frag.cN 1 1 a).blt Frag.N))) =
+    true
+Frag.ok_S (a : Fin Frag.N) : Frag.S a → ∀ (d : Frag.Dg), Frag.C a d = a
+Frag.ok_R (a : Fin Frag.N) :
+  Frag.rN ↑a ≤ 3 ∧ (¬Frag.S a → Frag.rN ↑(Frag.C a (⟨Frag.dN ↑a / 2 % 2, ⋯⟩, ⟨Frag.dN ↑a % 2, ⋯⟩)) < Frag.rN ↑a)
+Frag.ok_U :
+  ((List.range Frag.N).all fun a =>
+      (4 * Frag.uN a).beq
+          (Frag.uN (Frag.cN 0 0 a) + Frag.uN (Frag.cN 0 1 a) + Frag.uN (Frag.cN 1 0 a) + Frag.uN (Frag.cN 1 1 a)) &&
+        (Frag.uN a).ble 40) =
+    true
+Frag.ok_O :
+  ((List.range Frag.N).all fun a =>
+      (List.range Frag.N).all fun b =>
+        (4 * Frag.oN a b).beq
+          (Frag.oN (Frag.cN 0 0 a) (Frag.cN 1 1 b) + Frag.oN (Frag.cN 0 1 a) (Frag.cN 1 0 b) +
+              Frag.oN (Frag.cN 1 0 a) (Frag.cN 0 1 b) +
+            Frag.oN (Frag.cN 1 1 a) (Frag.cN 0 0 b))) =
+    true
+Frag.ok_G :
+  ((List.range Frag.N).all fun a =>
+      (List.range Frag.N).all fun b =>
+        (4 * Frag.gN a b).beq
+          (Frag.gN (Frag.cN 0 0 a) (Frag.cN 0 0 b) + Frag.gN (Frag.cN 0 1 a) (Frag.cN 0 1 b) +
+              Frag.gN (Frag.cN 1 0 a) (Frag.cN 1 0 b) +
+            Frag.gN (Frag.cN 1 1 a) (Frag.cN 1 1 b))) =
+    true
+Frag.ok_I :
+  ((List.range Frag.N).all fun a =>
+      a.blt 2 ||
+        (4 * Frag.iN a).beq
+          (Frag.iN (Frag.cN 0 0 a) + Frag.iN (Frag.cN 0 1 a) + Frag.iN (Frag.cN 1 0 a) + Frag.iN (Frag.cN 1 1 a) +
+            2 * (Frag.f0 a + Frag.f1 a))) =
+    true
+Frag.ends :
+  Frag.uN 0 = 40 ∧
+    Frag.uN 1 = 0 ∧
+      Frag.oN 0 0 = 0 ∧
+        Frag.oN 0 1 = 120 ∧
+          Frag.oN 1 0 = 120 ∧
+            Frag.oN 1 1 = 0 ∧
+              Frag.gN 0 0 = 0 ∧ Frag.gN 0 1 = 120 ∧ Frag.gN 1 0 = 120 ∧ Frag.gN 1 1 = 0 ∧ Frag.iN 0 = 0 ∧ Frag.iN 1 = 0
+Frag.ok_diag (a : Fin Frag.N) : Frag.gN ↑a ↑a = 0
+Frag.at_root : Frag.uN Frag.rootN = 17 ∧ Frag.oN Frag.rootN Frag.rootN = 66 ∧ Frag.iN Frag.rootN = 5903
+Frag.C_val (a : Fin Frag.N) (d : Frag.Dg) : ↑(Frag.C a d) = Frag.cN ↑d.1 ↑d.2 ↑a
+Frag.settled (a : Fin Frag.N) : Filter.Tendsto (fun n => (Frag.B Frag.C)^[n] (Frag.nS Frag.S) a) Filter.atTop (nhds 0)
+Frag.sum4 (F : Frag.Dg → ℝ) : ∑ d, F d = F (0, 0) + F (0, 1) + F (1, 0) + F (1, 1)
+Frag.uR_harm : Frag.B Frag.C Frag.uR = Frag.uR
+Frag.M_one (φ : Fin Frag.N × Fin Frag.N → ℝ) (p : Fin Frag.N × Fin Frag.N) :
+  Frag.M Frag.C 1 φ p = ∑ d, φ (Frag.C p.1 d, Frag.C p.2 (d.1 + 1, d.2 + 1)) / 4
+Frag.oR_harm : Frag.M Frag.C 1 Frag.oR = Frag.oR
+Frag.gR_harm : Frag.M Frag.C 0 Frag.gR = Frag.gR
+Frag.two_cases {a : Fin Frag.N} (h : Frag.S a) : ↑a = 0 ∨ ↑a = 1
+Frag.oR_end (p : Fin Frag.N × Fin Frag.N) (h1 : Frag.S p.1) (h2 : Frag.S p.2) : Frag.oR p = Frag.Φ p
+Frag.gR_end (p : Fin Frag.N × Fin Frag.N) (h1 : Frag.S p.1) (h2 : Frag.S p.2) : Frag.gR p = Frag.Φ p
+Frag.half_harm :
+  (Frag.M Frag.C (1 / 2) fun p => Frag.uR p.1 * (1 - Frag.uR p.2) + (1 - Frag.uR p.1) * Frag.uR p.2) = fun p =>
+    Frag.uR p.1 * (1 - Frag.uR p.2) + (1 - Frag.uR p.1) * Frag.uR p.2
+Frag.half_end (p : Fin Frag.N × Fin Frag.N) (h1 : Frag.S p.1) (h2 : Frag.S p.2) :
+  Frag.uR p.1 * (1 - Frag.uR p.2) + (1 - Frag.uR p.1) * Frag.uR p.2 = Frag.Φ p
+Frag.Φ_diag (a : Fin Frag.N) : Frag.Φ (a, a) = 0
+Frag.F_zero : Frag.F 0 = 0
+Frag.F_half : Frag.F (1 / 2) = 391 / 800
+Frag.F_one : Frag.F 1 = 11 / 20
+Frag.Fx_gR : Frag.Fx Frag.Φ 0 = Frag.gR
+Frag.cost0 (a : Fin Frag.N) : Frag.cost Frag.C Frag.gR 0 a = ↑(Frag.f0 ↑a) / 480
+Frag.cost1 (a : Fin Frag.N) : Frag.cost Frag.C Frag.gR 1 a = ↑(Frag.f1 ↑a) / 480
+Frag.iR_row (a : Fin Frag.N) (ha : ¬Frag.S a) :
+  Frag.iR a = Frag.B Frag.C Frag.iR a + (Frag.cost Frag.C Frag.gR 0 a + Frag.cost Frag.C Frag.gR 1 a)
+Frag.iR_end (a : Fin Frag.N) (ha : Frag.S a) : Frag.iR a = 0
+Frag.F_deriv : HasDerivAt Frag.F (5903 / 240) 0
+Frag.infl_total : HasSum (Frag.infl Frag.C Frag.gR Frag.rt) (5903 / 240)
+Frag.B_bN (φ : ℕ → ℕ) (k : ℝ) : (Frag.B Frag.C fun a => ↑(φ ↑a) / k) = fun a => ↑(Frag.bN φ ↑a) / (4 * k)
+Frag.six_nat :
+  Frag.f0 Frag.rootN = 176 ∧
+    Frag.f1 Frag.rootN = 208 ∧
+      Frag.bN Frag.f0 Frag.rootN = 840 ∧
+        Frag.bN Frag.f1 Frag.rootN = 832 ∧
+          Frag.bN (Frag.bN Frag.f0) Frag.rootN = 3328 ∧ Frag.bN (Frag.bN Frag.f1) Frag.rootN = 3520
+Frag.first_six :
+  Frag.infl Frag.C Frag.gR Frag.rt 0 = 11 / 30 ∧
+    Frag.infl Frag.C Frag.gR Frag.rt 1 = 13 / 30 ∧
+      Frag.infl Frag.C Frag.gR Frag.rt 2 = 7 / 16 ∧
+        Frag.infl Frag.C Frag.gR Frag.rt 3 = 13 / 30 ∧
+          Frag.infl Frag.C Frag.gR Frag.rt 4 = 13 / 30 ∧ Frag.infl Frag.C Frag.gR Frag.rt 5 = 11 / 24
+Frag.closedTC :
+  Fate.T.all
+      (fun k =>
+        (k % 128).blt Frag.N &&
+          (Frag.TC.mem (Fate.enc 2 (Fate.sA 0 0 (Fate.dec 2 18 (k / 128))) * 128 + Frag.cN 0 0 (k % 128)) &&
+            (Frag.TC.mem (Fate.enc 2 (Fate.sA 0 1 (Fate.dec 2 18 (k / 128))) * 128 + Frag.cN 0 1 (k % 128)) &&
+              (Frag.TC.mem (Fate.enc 2 (Fate.sA 1 0 (Fate.dec 2 18 (k / 128))) * 128 + Frag.cN 1 0 (k % 128)) &&
+                Frag.TC.mem (Fate.enc 2 (Fate.sA 1 1 (Fate.dec 2 18 (k / 128))) * 128 + Frag.cN 1 1 (k % 128))))))
+      Frag.TC =
+    true
+Frag.startTC : Frag.TC.mem (513 * 128 + Frag.rootN) = true
+Frag.zeroTC :
+  Fate.T.all
+      (fun k =>
+        match Fate.dec 2 18 (k / 128) with
+        |
+        [p00, p01, head, p10, p11, p12, head_1, p21, p22, r00, r01, head_2, head_3, head_4, head_5, head_6, head_7,
+            head_8] =>
+          (bif (p00 + p01 + p10 + p11 + r00 + r01).beq 0 && ((p22 + p12 + p21) % 2).beq 0 then 0 else 1).beq
+            (bif (k % 128).beq 0 then 0 else 1)
+        | x => false)
+      Frag.TC =
+    true
+Frag.cls_spec (n x y : ℕ) :
+  Conant.Inside 2 n 0 0 x y →
+    ∃ k,
+      Frag.TC.mem k = true ∧
+        k % 128 = ↑(Frag.cls n x y) ∧
+          Fate.gA (Conant.st (Fate.page2 n) x y) = List.map Nat.cast (Fate.dec 2 18 (k / 128))
+Frag.cls_zero {n x y : ℕ} (hin : Conant.Inside 2 n 0 0 x y) :
+  ↑(Frag.cls n x y) = 0 ↔ Fate.White n x y ∧ Even (Fate.key n x y)
+Frag.split (n : ℕ) (F : ℕ → ℝ) : ∑ x ∈ Finset.range (2 ^ (n + 1)), F x = ∑ x ∈ Finset.range (2 ^ n), ∑ e, F (2 * x + ↑e)
+Frag.G_succ (n : ℕ) (F : ℕ → ℕ → ℝ) : Frag.G (n + 1) F = Frag.G n fun x y => ∑ d, F (2 * x + ↑d.1) (2 * y + ↑d.2)
+Frag.G_sum (n : ℕ) (F : Frag.Dg → ℕ → ℕ → ℝ) : (Frag.G n fun x y => ∑ d, F d x y) = ∑ d, Frag.G n (F d)
+Frag.G_mono (n : ℕ) {F F' : ℕ → ℕ → ℝ} (h : ∀ x < 2 ^ n, ∀ y < 2 ^ n, F x y ≤ F' x y) : Frag.G n F ≤ Frag.G n F'
+Frag.G_congr (n : ℕ) {F F' : ℕ → ℕ → ℝ} (h : ∀ x < 2 ^ n, ∀ y < 2 ^ n, F x y = F' x y) : Frag.G n F = Frag.G n F'
+Frag.G_add (n : ℕ) (F F' : ℕ → ℕ → ℝ) : (Frag.G n fun x y => F x y + F' x y) = Frag.G n F + Frag.G n F'
+Frag.G_mul (n : ℕ) (k : ℝ) (F : ℕ → ℕ → ℝ) : (Frag.G n fun x y => k * F x y) = k * Frag.G n F
+Frag.dig_le (n x x' : ℕ) : Frag.dig n x x' ≤ n
+Frag.dig_succ (n x x' : ℕ) (e e' : Fin 2) :
+  Frag.dig (n + 1) (2 * x + ↑e) (2 * x' + ↑e') = Frag.dig n x x' + if e = e' then 0 else 1
+Frag.wt_succ (n : ℕ) (ε : ℝ) (x x' : ℕ) (e e' : Fin 2) :
+  Frag.wt (n + 1) ε (2 * x + ↑e) (2 * x' + ↑e') = Frag.wt n ε x x' * Frag.om ε e e'
+Frag.wt_nonneg {ε : ℝ} (h0 : 0 ≤ ε) (h1 : ε ≤ 1) (n x x' : ℕ) : 0 ≤ Frag.wt n ε x x'
+Frag.cls_part (n x y : ℕ) (d : Frag.Dg) : Frag.cls (n + 1) (2 * x + ↑d.1) (2 * y + ↑d.2) = Frag.C (Frag.cls n x y) d
+Frag.E_cls (ε : ℝ) (n : ℕ) (φ : Fin Frag.N × Fin Frag.N → ℝ) :
+  (Frag.E n ε fun x y x' y' => φ (Frag.cls n x y, Frag.cls n x' y')) = (Frag.M Frag.C ε)^[n] φ (Frag.rt, Frag.rt)
+Frag.dig_comm (n x x' : ℕ) : Frag.dig n x x' = Frag.dig n x' x
+Frag.wt_sum (ε : ℝ) (n x : ℕ) : ∑ x' ∈ Finset.range (2 ^ n), Frag.wt n ε x x' = 1
+Frag.G_prod (n : ℕ) (f g : ℕ → ℝ) :
+  (Frag.G n fun x y => f x * g y) = (∑ x ∈ Finset.range (2 ^ n), f x) * ∑ y ∈ Finset.range (2 ^ n), g y
+Frag.G_comm (n : ℕ) (F : ℕ → ℕ → ℕ → ℕ → ℝ) :
+  (Frag.G n fun x y => Frag.G n fun x' y' => F x y x' y') = Frag.G n fun x' y' => Frag.G n fun x y => F x y x' y'
+Frag.E_fst (ε : ℝ) (n : ℕ) (f : ℕ → ℕ → ℝ) : (Frag.E n ε fun x y x_1 x_2 => f x y) = (1 / 4) ^ n * Frag.G n f
+Frag.E_snd (ε : ℝ) (n : ℕ) (f : ℕ → ℕ → ℝ) : (Frag.E n ε fun x x_1 x' y' => f x' y') = (1 / 4) ^ n * Frag.G n f
+Frag.E_mono {ε : ℝ} (h0 : 0 ≤ ε) (h1 : ε ≤ 1) (n : ℕ) {φ ψ : ℕ → ℕ → ℕ → ℕ → ℝ}
+  (h : ∀ x < 2 ^ n, ∀ y < 2 ^ n, ∀ x' < 2 ^ n, ∀ y' < 2 ^ n, φ x y x' y' ≤ ψ x y x' y') : Frag.E n ε φ ≤ Frag.E n ε ψ
+Frag.E_lin (ε : ℝ) (n : ℕ) (k : ℝ) (φ ψ : ℕ → ℕ → ℕ → ℕ → ℝ) :
+  (Frag.E n ε fun x y x' y' => φ x y x' y' + k * ψ x y x' y') = Frag.E n ε φ + k * Frag.E n ε ψ
+Frag.bub_cls {n x y : ℕ} (hin : Conant.Inside 2 n 0 0 x y) (h : Frag.Bub n x y) : ↑(Frag.cls n x y) = 0
+Frag.late_lim : Filter.Tendsto (fun n => (1 / 4) ^ n * Frag.G n (Frag.late n)) Filter.atTop (nhds 0)
+Frag.out_cls {n x y x' y' : ℕ} (h : Conant.Inside 2 n 0 0 x y) (h' : Conant.Inside 2 n 0 0 x' y') :
+  |(if Frag.Bub n x y ↔ Frag.Bub n x' y' then 0 else 1) - Frag.Φ (Frag.cls n x y, Frag.cls n x' y')| ≤
+    Frag.late n x y + Frag.late n x' y'
+Frag.D_eq (n : ℕ) (ε : ℝ) : Frag.D n ε = Frag.E n ε fun x y x' y' => if Frag.Bub n x y ↔ Frag.Bub n x' y' then 0 else 1
+Frag.D_lim {ε : ℝ} (h0 : 0 ≤ ε) (h1 : ε ≤ 1) : Filter.Tendsto (fun n => Frag.D n ε) Filter.atTop (nhds (Frag.F ε))
+Frag.fragile_a :
+  ∃ P Q,
+    (∀ ε ∈ Set.Icc 0 1,
+        Polynomial.eval ε Q ≠ 0 ∧
+          Filter.Tendsto (fun n => Frag.D n ε) Filter.atTop (nhds (Polynomial.eval ε P / Polynomial.eval ε Q))) ∧
+      Polynomial.eval 0 P / Polynomial.eval 0 Q = 0 ∧
+        Polynomial.eval (1 / 2) P / Polynomial.eval (1 / 2) Q = 391 / 800 ∧
+          Polynomial.eval 1 P / Polynomial.eval 1 Q = 11 / 20 ∧
+            HasDerivAt (fun ε => Polynomial.eval ε P / Polynomial.eval ε Q) (5903 / 240) 0
+Frag.flip_lt (m n x : ℕ) : m < n → x < 2 ^ n → Frag.flip m x < 2 ^ n
+Frag.flip_flip (m x : ℕ) : Frag.flip m (Frag.flip m x) = x
+Frag.flip_sum (n m : ℕ) (hm : m < n) (f : ℕ → ℝ) :
+  ∑ x ∈ Finset.range (2 ^ n), f (Frag.flip m x) = ∑ x ∈ Finset.range (2 ^ n), f x
+Frag.fc_lt {i m n x y : ℕ} (hm : m < n) (hx : x < 2 ^ n) (hy : y < 2 ^ n) :
+  (Frag.fc i m x y).1 < 2 ^ n ∧ (Frag.fc i m x y).2 < 2 ^ n
+Frag.fc_sum (i : ℕ) {n m : ℕ} (hm : m < n) (f : ℕ → ℕ → ℝ) :
+  (Frag.G n fun x y => f (Frag.fc i m x y).1 (Frag.fc i m x y).2) = Frag.G n f
+Frag.single (k : ℕ) (ψ : Fin Frag.N → ℝ) :
+  ((1 / 4) ^ k * Frag.G k fun x y => ψ (Frag.cls k x y)) = (Frag.B Frag.C)^[k] ψ Frag.rt
+Frag.flip_cls (i : Fin 2) (k m : ℕ) (φ : Fin Frag.N × Fin Frag.N → ℝ) :
+  ((1 / 4) ^ (k + 1 + m) *
+      Frag.G (k + 1 + m) fun x y =>
+        φ (Frag.cls (k + 1 + m) x y, Frag.cls (k + 1 + m) (Frag.fc (↑i) m x y).1 (Frag.fc (↑i) m x y).2)) =
+    (Frag.B Frag.C)^[k] (Frag.cost Frag.C ((Frag.M Frag.C 0)^[m] φ) i) Frag.rt
+Frag.B_lim {ψ : ℕ → Fin Frag.N → ℝ} {χ : Fin Frag.N → ℝ}
+  (h : ∀ (a : Fin Frag.N), Filter.Tendsto (fun m => ψ m a) Filter.atTop (nhds (χ a))) (k : ℕ) (a : Fin Frag.N) :
+  Filter.Tendsto (fun m => (Frag.B Frag.C)^[k] (ψ m) a) Filter.atTop (nhds ((Frag.B Frag.C)^[k] χ a))
+Frag.flip_lim (i : ℕ) :
+  Filter.Tendsto (fun n => Frag.flipShare n i) Filter.atTop (nhds (Frag.infl Frag.C Frag.gR Frag.rt i))
+Frag.fragile_b :
+  ∃ J,
+    (∀ (i : ℕ), Filter.Tendsto (fun n => Frag.flipShare n i) Filter.atTop (nhds (J i))) ∧
+      HasSum J (5903 / 240) ∧
+        J 0 = 11 / 30 ∧ J 1 = 13 / 30 ∧ J 2 = 7 / 16 ∧ J 3 = 13 / 30 ∧ J 4 = 13 / 30 ∧ J 5 = 11 / 24

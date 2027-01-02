@@ -1,0 +1,156 @@
+Export SHA256 2744d812cc1733183a819911882f908f2d247d018da4787e0378d2a913c51709
+123 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Frag.B_add
+Frag.B_bN
+Frag.B_const
+Frag.B_iter_add
+Frag.B_iter_const
+Frag.B_iter_mono
+Frag.B_iter_settled
+Frag.B_iter_smul
+Frag.B_lim
+Frag.B_mono
+Frag.B_settled
+Frag.B_smul
+Frag.C_val
+Frag.D_eq
+Frag.D_lim
+Frag.E_cls
+Frag.E_fst
+Frag.E_lin
+Frag.E_mono
+Frag.E_snd
+Frag.F_deriv
+Frag.F_half
+Frag.F_one
+Frag.F_zero
+Frag.Fx_diag
+Frag.Fx_diff
+Frag.Fx_eq
+Frag.Fx_gR
+Frag.Fx_harm
+Frag.Fx_lim
+Frag.Fx_settled
+Frag.G_add
+Frag.G_comm
+Frag.G_congr
+Frag.G_mono
+Frag.G_mul
+Frag.G_prod
+Frag.G_succ
+Frag.G_sum
+Frag.M_fst
+Frag.M_iter_lin
+Frag.M_iter_marg
+Frag.M_iter_mono
+Frag.M_lin
+Frag.M_mono
+Frag.M_one
+Frag.M_settled
+Frag.M_snd
+Frag.M_zero
+Frag.Q_ne
+Frag.at_root
+Frag.bub_cls
+Frag.closedTC
+Frag.cls_part
+Frag.cls_spec
+Frag.cls_zero
+Frag.conv
+Frag.cost0
+Frag.cost1
+Frag.deriv_eq
+Frag.deriv_row
+Frag.diag
+Frag.dig_comm
+Frag.dig_le
+Frag.dig_succ
+Frag.ends
+Frag.fc_lt
+Frag.fc_sum
+Frag.first_six
+Frag.flip_cls
+Frag.flip_flip
+Frag.flip_lim
+Frag.flip_lt
+Frag.flip_sum
+Frag.fragile_a
+Frag.fragile_b
+Frag.gR_end
+Frag.gR_harm
+Frag.half_end
+Frag.half_harm
+Frag.iR_end
+Frag.iR_row
+Frag.infl_sum
+Frag.infl_total
+Frag.kill
+Frag.late_lim
+Frag.nS_le
+Frag.nS_nonneg
+Frag.oR_end
+Frag.oR_harm
+Frag.ok_C
+Frag.ok_G
+Frag.ok_I
+Frag.ok_O
+Frag.ok_R
+Frag.ok_S
+Frag.ok_U
+Frag.ok_diag
+Frag.omP_eval
+Frag.om_deriv
+Frag.om_nonneg
+Frag.om_sum
+Frag.om_sum'
+Frag.out_cls
+Frag.reach
+Frag.rows
+Frag.settled
+Frag.settles
+Frag.single
+Frag.six_nat
+Frag.split
+Frag.startTC
+Frag.sum4
+Frag.sys_mulVec
+Frag.two_cases
+Frag.uR_harm
+Frag.uniq
+Frag.uniq_one
+Frag.wt_nonneg
+Frag.wt_succ
+Frag.wt_sum
+Frag.zeroTC
+Frag.Φ_diag
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+[anonymous]:thmDecl Conant.exists_address_prime: lean4lean took 2051
+[anonymous]:thmDecl Conant.four_check._proof_1_1: lean4lean took 8670
+[anonymous]:thmDecl Conant.Eight.settle_check._proof_1_1: lean4lean took 3025
+[anonymous]:thmDecl Frag.closedTC._proof_1_1: lean4lean took 10329
+[anonymous]:thmDecl Frag.zeroTC._proof_1_1: lean4lean took 1979
+[anonymous]:thmDecl Fate.closed4._proof_1_1: lean4lean took 45787
+[anonymous]:thmDecl Fate.zero4._proof_1_1: lean4lean took 4769
+[anonymous]:thmDecl Conant.Eight.check_tr._proof_1_1: lean4lean took 20180
+[anonymous]:thmDecl Conant.Eight.check_wt._proof_1_1: lean4lean took 2421
+[anonymous]:thmDecl Frag.ok_G._proof_1_1: lean4lean took 2025
+[anonymous]:thmDecl Frag.ok_O._proof_1_1: lean4lean took 2066
+checked 29669 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: stats: phases: parse 1.2s (index 0.1s), check 103.0s
+con-leche: stats: check (one worker): 103.025s wall, 1 worker, 29672 records, busy 103.006s (99.9%)
+con-leche: stats: slowest checks: 35.739s theorem Fate.closed4._proof_1_1 (#27256); 23.699s theorem Conant.Eight.check_tr._proof_1_1 (#28212)
+con-leche: stats: peak RSS 4.54 GiB
+con-leche: accepted 29672 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: accepted 29672 declarations (--verified)
+con-ron exit 0

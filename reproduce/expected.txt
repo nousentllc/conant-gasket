@@ -25,6 +25,11 @@
 # Fate.block_same: Corollary 9.2, one kind for each block
 # Fate.areas: Corollary 9.2, 17/40 and 23/40
 # Fate.crossed_both: Corollary 9.2, last sentence
+# Blocks.shapes: Theorem 4.3, shapes
+# Blocks.contacts: Theorem 4.3, contacts
+# Blocks.corner: Theorem 4.3, the example
+# Frag.fragile_a: Proposition 8.22(a)
+# Frag.fragile_b: Proposition 8.22(b)
 # Printed.power818: Theorem 8.18 by the second proof
 # Conant.Doubling.area_strict: Corollary 8.6
 # Conant.Waiting.line_within: Corollary 6.3
@@ -171,6 +176,31 @@ Fate.areas : Filter.Tendsto (fun n => ↑(Fate.evens 0 0 0 n).card / (2 ^ n) ^ 2
             Filter.Tendsto (fun n => ↑(Fate.evens N p q n).card / (2 ^ n) ^ 2) Filter.atTop (nhds t) ∧
               Filter.Tendsto (fun n => ↑(Fate.odds N p q n).card / (2 ^ n) ^ 2) Filter.atTop (nhds (1 - t))
 'Fate.crossed_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Blocks.shapes : ∀ {U : Set (ℝ × ℝ)},
+  Blocks.IsBlock U → ∃ n a b w h, Blocks.Shape w h ∧ Blocks.Rect n a b w h ∧ U = Blocks.O n a b w h
+'Blocks.shapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Blocks.contacts : ∀ {U V : Set (ℝ × ℝ)},
+  Blocks.IsBlock U → Blocks.IsBlock V → U ≠ V → (closure U ∩ closure V).Subsingleton
+'Blocks.contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Blocks.corner : Blocks.IsBlock (Set.Ioo (3 / 4) (7 / 8) ×ˢ Set.Ioo (7 / 8) 1) ∧
+  Blocks.IsBlock (Set.Ioo (23 / 32) (3 / 4) ×ˢ Set.Ioo (13 / 16) (7 / 8)) ∧
+    closure (Set.Ioo (3 / 4) (7 / 8) ×ˢ Set.Ioo (7 / 8) 1) ∩
+        closure (Set.Ioo (23 / 32) (3 / 4) ×ˢ Set.Ioo (13 / 16) (7 / 8)) =
+      {(3 / 4, 7 / 8)}
+'Blocks.corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frag.fragile_a : ∃ P Q,
+  (∀ ε ∈ Set.Icc 0 1,
+      Polynomial.eval ε Q ≠ 0 ∧
+        Filter.Tendsto (fun n => Frag.D n ε) Filter.atTop (nhds (Polynomial.eval ε P / Polynomial.eval ε Q))) ∧
+    Polynomial.eval 0 P / Polynomial.eval 0 Q = 0 ∧
+      Polynomial.eval (1 / 2) P / Polynomial.eval (1 / 2) Q = 391 / 800 ∧
+        Polynomial.eval 1 P / Polynomial.eval 1 Q = 11 / 20 ∧
+          HasDerivAt (fun ε => Polynomial.eval ε P / Polynomial.eval ε Q) (5903 / 240) 0
+'Frag.fragile_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+Frag.fragile_b : ∃ J,
+  (∀ (i : ℕ), Filter.Tendsto (fun n => Frag.flipShare n i) Filter.atTop (nhds (J i))) ∧
+    HasSum J (5903 / 240) ∧ J 0 = 11 / 30 ∧ J 1 = 13 / 30 ∧ J 2 = 7 / 16 ∧ J 3 = 13 / 30 ∧ J 4 = 13 / 30 ∧ J 5 = 11 / 24
+'Frag.fragile_b' depends on axioms: [propext, Classical.choice, Quot.sound]
 Printed.power818 : ∀ (k : ℕ), (MeasureTheory.volume (Share.region k)).toReal ≤ 3 * ↑(k + 1) ^ (-(7.5 * 10 ^ (-42)))
 'Printed.power818' depends on axioms: [propext, Classical.choice, Quot.sound]
 @Conant.Doubling.area_strict : ∀ {b k : ℕ},
