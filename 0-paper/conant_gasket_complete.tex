@@ -53,7 +53,7 @@ Here $b$ is the number of parts into which each gap is cut and $m$ the number of
 \item[(B)] \emph{Geometry.} The white blocks have total area $1$, the gasket has dimension $1.9446\ldots$, every white block is a square or an upright $1\times2$ rectangle, two of them never share a piece of an edge but some meet at corners, and a random point waits $\frac{1097}{38}$ levels on average to land in one (Section \ref{sec:geom}).
 \item[(C)] \emph{Facets.} McIlroy's list of the shapes of the regions is incomplete. We give the complete list and show that every facet with both sides at least $3$ starts an infinite family. The symmetric patches and trains he observed come from three linear maps (Section \ref{sec:facets}).
 \item[(D)] \emph{Classification.} From a blank page, white blocks never occur if some prime of $m$ does not divide $b$. Otherwise they fill the page, except when $8\mid m$ and $b\equiv2\pmod4$. We also settle unequal cuts across and down for a prime number of colours (Section \ref{sec:class}).
-\item[(E)] \emph{The exceptional family.} There white blocks always occur and never fill the page. A single number attached to each small cell decides, and a parity that no subdivision changes tells its fate at each doubling of the colours. For $b=2$, $m=8$ the white part is $\frac{17}{40}$, and for four other rules we give the exact fraction as well. For $b=2$ the white part shrinks at every doubling and tends to $0$, exponentially in the number of doublings, though we prove it only with a tiny rate (Corollary \ref{strict}, Theorems \ref{vanish}, \ref{power} and \ref{unit}). With eight colours a random point has on average $24.6$ binary digits that decide its fate, in the sense that flipping any one of them reverses it (Proposition \ref{fragile}; Section \ref{sec:exc}).
+\item[(E)] \emph{The exceptional family.} There white blocks always occur and never fill the page. A single number attached to each small cell decides, and a parity that no subdivision changes tells its fate at each doubling of the colours. For $b=2$, $m=8$ the white part is $\frac{17}{40}$, and for four other rules we give the exact fraction as well. For $b=2$ the white part shrinks at every doubling and tends to $0$, exponentially in the number of doublings, though we prove it only with a tiny rate (Corollary \ref{strict}, Theorems \ref{vanish}, \ref{power} and \ref{unit}). It tends to $0$ for $b=6,10,14,\dots$ too (Theorem \ref{allcuts}). With eight colours a random point has on average $24.6$ binary digits that decide its fate, in the sense that flipping any one of them reverses it (Proposition \ref{fragile}; Section \ref{sec:exc}).
 \item[(F)] \emph{Fate.} For $b=2$, small cells inside a block left white with $2^j$ colours already decide what happens there with $2^{j+1}$ and $2^{j+2}$ colours (Section \ref{sec:fate}).
 \item[(G)] \emph{Independent colours.} If a prime $\ell$ does not divide $b(b-1)$, the colours seen after $k$ subdivisions of a blank page span exactly $k^2+k+2$ functions modulo $\ell$. So no finite automaton computes the picture from the base-$b$ digits of the cell (Section \ref{sec:indep}).
 \item[(H)] \emph{Cut and paste.} In the gasket, any pattern of cells can be made permanently white by changing lines only within one cell of it (Section \ref{sec:graft}).
@@ -67,7 +67,7 @@ Every numbered statement carries a mark.
 \item \mk{By hand} The proof is in the text. With \emph{finite check}, a program verifies finitely many cases that the proof names.
 \item \mk{Computed} The statement is the result of a computation, in exact arithmetic unless the mark says otherwise.
 \end{itemize}
-Mixed marks say which part is which. Of the 63 numbered statements, 46 are in Lean and 3 more in part, 3 are computed, and 11 are proved by hand. No person has checked our proofs yet. Table \ref{ledger} says who examined what.
+Mixed marks say which part is which. Of the 64 numbered statements, 46 are in Lean and 3 more in part, 3 are computed, and 12 are proved by hand. No person has checked our proofs yet. Table \ref{ledger} says who examined what.
 
 The classification (D), the persistence and area statements in (A) and (B), the value $\frac{17}{40}$, the dichotomy behind (E) and cut and paste (H) have been proved in Lean~4 with Mathlib, starting from the pen rule itself. A second project, without Mathlib, works with cubes: it proves the threshold $2^{D+1}$, also with odd weights on the sheets, and what the order of the cuts changes. Appendix \ref{app:lean} says exactly what is covered and what is not. Theorem \ref{vanish}, the longest proof here, is now covered too, and so are the power of $k$ in Theorem \ref{power}, the exponential decay in Theorem \ref{unit}, the twins of Theorem \ref{twins}, the fate law (Theorem \ref{fate}), the shapes of the white blocks (Theorem \ref{shape}), the conserved parity of Theorem \ref{parity}, the count of independent colours (Theorem \ref{indep}) and the fact that the blank page is not automatic (Theorem \ref{blank}). The main gap is the facets (Theorem \ref{shapes}). Some other results rest on finite computations. The text says which, and Table \ref{ledger} lists the support for each result. ``Gemini'' and ``Co-Scientist'' both mean Google's AI Co-Scientist, which runs on Gemini; ``Uriel'' means OpenAI's ChatGPT through Uriel (Section \ref{sec:how}); and ``the script'' means the program named in Appendix \ref{app:prog}. What single cells remember of their past, and what can be reconstructed from samples of cells, is the subject of a companion paper \cite{memory}. The number of regions and the machine with $81$ states were settled first by others (Section \ref{sec:facets}). How our results on colours and groups compare with the work of Terlep and Conant is set out under ``Earlier work'' in Section \ref{sec:how}. We have not reviewed any unreleased work, and we claim no priority for these results.
 
@@ -1283,7 +1283,7 @@ The ideas came from all three systems. Uriel had shown that a larger rise needs 
 The exponent in (b) is again absurdly small. It proves the form of the law and not its rate.
 
 \begin{remark}
-The first proof uses compactness three times. The second uses none. It gives a number for $c$, and with Theorem \ref{unit} exponential decay. The numbers suggest that the share is close to $0.8553\cdot2^{-(k-2)}$. For $b=6,10,\dots$ the same plan should work, but we have not carried it out. One part is known to carry over. The fifteen sums $X^iY^jP$ with $i,j\le2$ and $X^iY^jR$ with $i\le1$, $j\le2$ are closed modulo $2$, and for digits $0$ and $1$ their matrices are the same for $b=2,6,10,14$ (Gemini). The larger digits only help: for $b=6,10,14$ all but $16$ of the $2^{15}$ states are sent to $0$ with a chance between $\frac{b-2}{4(b-1)}$ and $\frac{3b-2}{4(b-1)}$, while for $b=2$ there are $256$ exceptions and the chance lies between $\frac14$ and $\frac34$. What is missing there for an exponential rate is a bound on how often a cell returns to the exceptional states.
+The first proof uses compactness three times. The second uses none. It gives a number for $c$, and with Theorem \ref{unit} exponential decay. The numbers suggest that the share is close to $0.8553\cdot2^{-(k-2)}$. For $b=6,10,\dots$ a shorter proof works (Theorem \ref{allcuts}). An earlier observation already pointed that way. The fifteen sums $X^iY^jP$ with $i,j\le2$ and $X^iY^jR$ with $i\le1$, $j\le2$ are closed modulo $2$, and for digits $0$ and $1$ their matrices are the same for $b=2,6,10,14$ (Gemini). The larger digits only help: for $b=6,10,14$ all but $16$ of the $2^{15}$ states are sent to $0$ with a chance between $\frac{b-2}{4(b-1)}$ and $\frac{3b-2}{4(b-1)}$, while for $b=2$ there are $256$ exceptions and the chance lies between $\frac14$ and $\frac34$. 
 \end{remark}
 
 \subsection{How fragile the outcome is}\label{sec:fragile}
@@ -1313,6 +1313,97 @@ The proposition is \texttt{Frag.fragile\_a} and \texttt{Frag.fragile\_b} in the 
 \end{figure}
 
 If each digit is flipped with a chance of one in a hundred, $17\,\%$ of all points already change their outcome (Figure \ref{fig:fragile}). Flipping every digit reflects the point in the centre of the page. Since $\frac{11}{20}>\frac{391}{800}$, a point and its mirror image in the centre disagree more often than two unrelated points do.
+
+\subsection{The other cuts: $b=6,10,14,\dots$}\label{sec:allcuts}
+Let $b\equiv2\pmod4$ and $b\ge6$, and put $t=v_2(b-2)\ge2$. Here the share of the bubbles tends to $0$ as well, and the proof is shorter than for halving. For $b=2$ two series of one variable die, $1$ and $1/x$, and this cost most of the work in Lemma \ref{reach}. For $b\ge6$ the digits $2$ and $3$ are there too, and no series dies. As before, $\mu_k$ is the area of the bubbles for $2^k$ colours and $|\varphi_n|=2^{-v_n}$.
+
+\begin{theorem}[Gemini]\label{allcuts}\mk{By hand, finite check}
+Let $b\equiv2\pmod4$, $b\ge6$.
+\begin{enumerate}
+\item[(a)] There is $c>0$ such that for every $\varphi\ne0$ in $\mathcal F$, with probability at least $c$, all $\varphi_n$ have size at least $2^{-(t+4)}|\varphi|$. One can take $c=1/\bigl(2\,b^{3+2(14+\ell)}(4b^2)^{t+8}\bigr)$ with $\ell=4$ if $b\equiv6\pmod8$ and $\ell=5$ if $b\equiv2\pmod8$.
+\item[(b)] On the blank page $\mu_k\le2k^{-\delta}$ for all $k\ge1$, with some $\delta>0$ that depends on $b$. In particular $\mu_k\to0$.
+\item[(c)] If on the blank page $v$ never rises by more than $J$ in one level, then $\mu_k\le(1-c)^{\lfloor k/(J+t+4)\rfloor}$.
+\end{enumerate}
+\end{theorem}
+
+The plan and almost all of the proof are Gemini's. Claude checked it and closed two gaps: the bound \eqref{taub} for every $b$, and what happens to a line beyond its cut-off in Step 3. The script \texttt{verify\_all\_cuts.py} does the finite checks.
+
+\begin{proof}
+\emph{Step 1: the series.} Put $\kappa(x)=\frac1{x-1}-\frac1{x^b-1}$ and $S_eF(x)=x^eF(x^b)$, and for $0\le e<b$
+\[
+J_eF(x)=x^e\kappa(x)F(x^b)-F(1)\Bigl(\frac1{x-1}-\frac{x^e}{x^b-1}\Bigr).
+\]
+Then $Q=S^x_e\mathbf R+J^x_e\mathbf P$, $\mathbf R'=S^y_fQ$ and $\mathbf P'=S^y_fS^x_e\mathbf P+J^y_fQ$. Let $\varepsilon(x)=1/\kappa(x^{1/b})$ and let $\tau$ be the only series with $\tau=\varepsilon(x)/\bigl(1+\varepsilon(x)\,\tau(y,x^{1/b})\bigr)$. Used twice, this equation gives $1/\tau(x^b,y^b)=\kappa(x)+1/(\kappa(y)+\tau(x,y))$. As in Lemma \ref{series} it follows that $\varphi=\mathbf P+\tau\mathbf R$ has $\varphi'=T_{e,f}\varphi$ with $T_{e,f}=J^y_fJ^x_e+S^y_fS^x_e+\tau\,S^y_fJ^x_e$, and that $P=\varphi(1,1)$.
+
+The sizes are those for $b=2$. Since $b/2$ is odd, $\binom{1/b}k$ has the same power of $2$ in the denominator as $\binom{1/2}k$, at most $2^{2k-1}$. So the $k$th coefficient of $(x^{1/b}-1)^i$ has at most $2^{2k-i}$. With $g=\frac b{b-1}$, which is divisible by $2$ exactly once, and $w=\sum_{r\ge2}\binom{1/b}r\lambda^{r-1}$,
+\[
+\varepsilon=\frac\lambda{b-1}+\lambda\,\frac{g^2w}{1-gw}.
+\]
+A term of degree $m\ge2$ with $n\ge1$ factors $w$ has the factor $2^{n+1}$ and a denominator of at most $2^{2(m-1)+n}$. So the $m$th coefficient of $\varepsilon$ has at most $2^{2m-3}$ in the denominator. Only these bounds enter the proofs of Lemma \ref{sizes}(b) and Lemma \ref{halfstep}. Hence $|\tau|\le1$ and $|T_{e,f}|\le1$, and the coefficient of $\tau$ at $\lambda^p\mu^q$ has at most $2^{2p+q-2+pq/2}$ in the denominator.
+
+\emph{The dependence on $b$.} If $b'\equiv b\pmod{2^{j+1}}$, then the scaled coefficients of $\tau$ for $b$ and for $b'$ agree modulo $2^j$. Indeed $\binom{1/b}k=\prod_{r<k}(1-rb)/(b^kk!)$. So the change from $b$ to $b'$ multiplies every product in the estimates above by a factor $\equiv1\pmod{2^j}$, and moves the right side of \eqref{tau}, with $b$th roots in place of square roots, by at most $2^{-j}$ on the unit ball. That right side contracts distances by the factor $\frac14$, so its fixed point moves by at most $2^{-j}$. We claim that for all $p\ge1$, $q\ge0$
+\begin{equation}\label{taub}\tag{T}
+\text{the scaled coefficient $\tau_{pq}$ is divisible by }2^{\max(p,q)-3}\text{ if }\max(p,q)\ge4 .
+\end{equation}
+The bound on the denominators proves this except for $56$ pairs with $p,q\le10$, for which at most $2^7$ is needed. For these it is enough to look at the $64$ residues of $b$ modulo $256$, which is a finite check. (The four residues modulo $16$ would settle divisibility by $8$ only.)
+
+\emph{Step 2: the entries.} Write $J_e[a,k]$ for the scaled coefficient of $J_eb_k$ at $b_a$, in the same way $S_e[a,k]$, and $G=(1+\lambda)^b-1$. Then $S_e\lambda^k=(1+\lambda)^eG^k$, $J_e\lambda^k=(1+\lambda)^e\bigl(\frac G\lambda-1\bigr)G^{k-1}$ for $k\ge1$, and $J_e1=\frac{(1+\lambda)^e-1}\lambda$. Therefore:
+\begin{enumerate}
+\item[(i)] $J_e[a,k]=0$ for $k>a+1$, and $J_e[a,a+1]=(b-1)(b/2)^a$ is odd and does not depend on $e$.
+\item[(ii)] Let $a\ge3$ and $k\le a$. Then $2^{a-2}$ divides $J_e[a,k]$, for $k<a$ even $2^{a-1}$ does, and $2^a$ divides $S_e[a,k]$.
+\item[(iii)] Modulo $2$ the row $J_e[2,\cdot]$ is $(0,0,1,1,0,\dots)$.
+\item[(iv)] $J_1F-J_0F=\lambda J_0F+F(1)$ and $S_1F-S_0F=\lambda S_0F$.
+\end{enumerate}
+For (ii) the scaling alone contributes $2^{\binom a2-\binom k2}$, at least $2^{a-1}$ for $k=a-1$ and $2^{2a-3}$ for $k\le a-2$. The coefficient of $(1+\lambda)^eG^{a-1}$ at $\lambda^a$ is $eb^{a-1}+(a-1)b^{a-2}\binom b2$, which is divisible by $2^{a-2}$. This gives the cases $k=a$ for $J_e$ and $k=a-1$ for $S_e$, and $S_e[a,a]=b^a$. In (iii) the entry $[2,2]$ is $\equiv\binom b2$, hence odd, and those at $k=0,1$ are even by the scaling.
+
+So everything in Step 1 of the proof of Lemma \ref{reach} holds for $b$, by \eqref{taub} with $\Lambda(3)=6$: for every $|\psi|\le1$ and $n\ge11$
+\begin{equation}\label{shellb}\tag{L}
+\Pi_nT_{e,f}\psi\equiv u_n\,A\,\Pi_{n+1}\psi\pmod8,\qquad u_n=(b-1)(b/2)^n,
+\end{equation}
+where $A$ is the operator $J$ along the line and both sides are cut off as there.
+
+\emph{Step 3: down a line.} Let $|\varphi|=1$. We show that after some number of levels that depends only on $\varphi$, with probability at least $b^{-3}$, there is a coefficient of size at least $\frac12$ with both indices at most $14$. If $\varphi$ itself has an odd one there, nothing is to be done. Otherwise some line with number $N\ge15$ has an odd coefficient. Let $s$ be the vector of its scaled coefficients. As long as the line has a number of at least $11$, each level replaces $s$ by an odd multiple of $J_es$ modulo $8$, by \eqref{shellb}. Cutting off does no harm. The kept coefficients do not use the others, and a coefficient that is dropped only reads coefficients beyond the old cut-off, which are $0$, and others with a factor $8$, by (ii).
+
+Let $\Sigma(s)=\sum_{k\ge2}s_k$. By (i)--(iii) $\Sigma(J_es)\equiv\Sigma(s)\pmod2$. If $\Sigma(s)$ is odd, the line has an odd coefficient when it arrives at the number $14$. Let $\Sigma(s)$ be even. By (i) and (ii) every digit lowers the largest index $m$ of an odd coefficient by one, as long as $m\ge4$. If the line arrives at $14$ before $m\le3$, we are done. Otherwise its number is still at least $15$ when the odd coefficients have indices at most $3$. As $\Sigma$ is even, $(s_0,s_1,s_2,s_3)$ modulo $2$ is one of seven vectors. For each of them take the two words
+\begin{center}\small
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+$0100$ & $0111$ & $1000$ & $1100$ & $0011$ & $1011$ & $1111$\\
+\midrule
+$01,\ 21$ & $00,\ 11$ & $201,\ 221$ & $301,\ 321$ & $001,\ 021$ & $001,\ 021$ & $101,\ 121$\\
+\bottomrule
+\end{tabular}
+\end{center}
+of digits along the line, and let $J_w,J_{w'}$ be their operators. Applied to the vector of zeros and ones itself, both give only even coefficients, and their two values of $\Sigma$ differ by $2$ modulo $4$. This is a finite check: the entries modulo $4$ that occur depend only on $b$ modulo $16$. The rest of $s$ is $2s'$ with an integral $s'$, and $\Sigma(J_w2s')\equiv2\Sigma(s')\equiv\Sigma(J_{w'}2s')\pmod4$. So both words make $s$ even, and for one of them half of the result has an odd $\Sigma$. That half is known modulo $4$, so its $\Sigma$ stays odd on the way down. The line, now at a number of at least $12$, goes on until its number is at most $14$, and there it has a coefficient of size $\frac12$.
+
+\emph{Step 4: to the constant term.} The first part of the proof of the corner lemma uses only (i), (iv) and $\lambda\mid\tau$. So there is a word $u$ of $14$ digit pairs from $\{0,1\}^2$ such that $\psi=T_u\varphi_{t_1}$, where $t_1$ is the level of Step 3, has $|\psi_{00}|\ge\frac12|\varphi|$, and hence $|\psi|\le2|\psi_{00}|$.
+
+\emph{Step 5: a filter.} Let $D=T_{1,1}-T_{1,0}-T_{0,1}+T_{0,0}$ and $\beta=b-1$. By (iv) $D$ never lowers an index. On series whose coefficients with $i,j\le1$ vanish it halves sizes. Modulo these series
+\[
+D1=1+\tfrac b{b-1}\lambda\mu,\qquad D\lambda=\beta\lambda,\qquad D\mu=\beta\mu,\qquad D(\lambda\mu)=\beta^2\lambda\mu .
+\]
+So there is exactly one integral series $\psi^*$ with $D\psi^*=\psi^*$ that begins with $(b-2)-\frac1{b-1}\lambda\mu$: the two equations for $i,j\le1$ hold because $\beta^2-1=b(b-2)$, and the limit of $D^n$ applied to this beginning gives the rest. The operator $(D-\beta)(D-\beta^2)$ kills $\lambda$, $\mu$ and $\lambda\mu$ and sends $1$ to $b(b-2)$ times the beginning of $\psi^*$. Hence $(D-\beta)(D-\beta^2)\psi-b(b-2)\psi_{00}\psi^*$ vanishes for $i,j\le1$. Its size is at most $2|\psi_{00}|$, and so
+\[
+\bigl|D^{t+6}(D-\beta)(D-\beta^2)\psi-b(b-2)\psi_{00}\psi^*\bigr|\le2^{-(t+5)}|\psi_{00}| .
+\]
+
+\emph{Step 6: the finite check.} Let $w_0$ consist of the digit pairs $(0,1)$, $(0,1)$, $(1,1)$, $(1,0)$ if $b\equiv6\pmod8$, and of $(0,1)$, $(0,1)$, $(1,1)$, $(0,1)$, $(1,1)$ if $b\equiv2\pmod8$. Then every scaled coefficient of $T_{w_0}\psi^*$ is divisible by $4$, and the sum of those with $i,j\ge2$ is not divisible by $8$. By \eqref{taub} and (ii) the coefficients with an index above $5$ are divisible by $8$ at every stage, so this concerns $36$ numbers modulo $8$. They depend only on $b$ modulo $16$: for $\tau$ this was shown in Step 1, and for the entries of $J_e$ and $S_e$ with $e\le1$ it is a check over the period $32$ of $\binom bk$ modulo $8$, $k\le7$. So there are four cases. The parity $\Phi$ of Lemma \ref{sizes}(c) is conserved for $b$ too, by (ii), \eqref{taub} and a finite check modulo $2$. So $|T_vT_{w_0}\psi^*|=\frac14$ for every address $v$. As $b(b-2)$ is divisible by $2^{t+1}$ and not by $2^{t+2}$, we get for every $v$
+\[
+\bigl|T_vT_{w_0}D^{t+6}(D-\beta)(D-\beta^2)\psi\bigr|=2^{-(t+3)}|\psi_{00}|\ge2^{-(t+4)}|\varphi| .
+\]
+
+\emph{Step 7: part (a).} The operator $D^{t+6}(D-\beta)(D-\beta^2)$ is an integral combination of operators $T_{w'}$ with words of $t+6$, $t+7$ or $t+8$ digit pairs from $\{0,1\}^2$. So for every $v$ one of the words $w=u\,w'\,w_0$ has $|T_vT_w\varphi_{t_1}|\ge2^{-(t+4)}|\varphi|$. As in the second proof of Proposition \ref{escape}, the probabilities that the size stays above this bound after $w$ add up to at least $1$, and
+\[
+\sum_wb^{2|w|}\le b^{2(14+\ell)}\sum_{i=t+6}^{t+8}(4b^2)^i\le2\,b^{2(14+\ell)}(4b^2)^{t+8}.
+\]
+With the factor $b^{-3}$ from Step 3 this is (a). Before that the sizes are no smaller, because they never increase.
+
+\emph{Step 8: part (b).} If a point lies in a bubble for $2^k$ colours, then $v_n\ge k$ for some $n$: otherwise, at the level where the bubble begins, the first part of the corner lemma would lead to a later colour in it that is not $0$ modulo $2^k$. So $\mu_k$ is at most the probability that $v_n\ge k$ for some $n$. Now follow the proof of Theorem \ref{power}. Its Steps 1 and 2 use only (i), (ii) and \eqref{taub}. In Step 3 the matrices modulo $2$ on the square $0\le a,c\le3$ for the digits $0$ and $1$ are those for $b=2$, and the parity is conserved for all digits, so the same address of $8$ levels works, with probability $b^{-16}$. In Step 4 one level multiplies the largest value of $\mathbf P$ and $\mathbf R$ on the page by at most $b^{2n+2}$, so $P\le b^{n^2+n}$ and $v_n\le(n^2+n)\log_2b$, and $S_n$ is at most a constant times $n$. Step 5 is replaced by (a), with the constant $t+4$ in place of $H_n$. In Step 6 the expected waiting time is at most $S_n+t+5+8b^{16}(t+5)\le Bn$ with a constant $B$. Step 7 then gives, with $A=1+\lceil2B/c\rceil$, the bound $\mu_k\le(1-\frac c2)^r$ whenever $4A^{2r}\log_2b\le k$, and this is a power of $k$. The constant $2$ is enough because $c$ is tiny.
+
+\emph{Step 9: part (c).} Let $M=J+t+4$, and for $r\ge0$ let $E_r$ be the event that $v_n\ge rM$ for some $n$. At the first such $n$ we have $v_n<rM+J$, and by (a) $v$ then stays below $(r+1)M$ with probability at least $c$, whatever happened before. So $P(E_{r+1})\le(1-c)P(E_r)$.
+\end{proof}
+
+For the blank page the bound $J=1$ of Theorem \ref{unit} is special to halving. For $b=6$ the digit pairs $(1,2),(0,0),(3,1)$ lead to $v=0,0,2$, and for $b=10$ and $b=14$ there are rises by $2$ as well. In more than $600\,000$ steps for each of these three $b$ we have seen no rise by $3$. If there is none, (c) gives exponential decay.
 
 \section{What a white block decides}\label{sec:fate}
 
@@ -1685,7 +1776,7 @@ Part (c) says that in the plane the order brings nothing new. Any sequence of ha
 Several questions that earlier drafts left open have been answered since: bubbles for every number of colours (Theorem \ref{exist}), the conserved parity (Theorem \ref{parity}), the count on the blank page (Theorem \ref{blank}), the vanishing of the share (Theorem \ref{vanish}), trains (Section \ref{sec:trains}), unequal cuts (Theorems \ref{unequalall} and \ref{unequalpower}), the common white area of several groups (Theorem \ref{twins}), why the fate law is special to halving (Section \ref{sec:fate}), the gaps along the edges (Section \ref{sec:geom}), and the formula for the depth in the fate law, which is false (Section \ref{sec:fate}). These remain.
 
 \begin{enumerate}
-\item For $b=2$ the share of the bubbles with $2^k$ colours tends to $0$ (Theorem \ref{vanish}). How fast? The numbers suggest $0.8553\cdot2^{-(k-2)}$, and simulations by Gemini agree up to $k=8$ (Plate~S6 of the supplement). Proved is exponential decay with a tiny rate (Theorem \ref{unit}). What is the true rate, and does the constant exist? Uriel proves the lower bound $0.86\cdot4^{-(k-2)}$ for large $k$, far below that. Does the share also tend to $0$ for $b=6,10,\dots$?
+\item For $b=2$ the share of the bubbles with $2^k$ colours tends to $0$ (Theorem \ref{vanish}). How fast? The numbers suggest $0.8553\cdot2^{-(k-2)}$, and simulations by Gemini agree up to $k=8$ (Plate~S6 of the supplement). Proved is exponential decay with a tiny rate (Theorem \ref{unit}). What is the true rate, and does the constant exist? Uriel proves the lower bound $0.86\cdot4^{-(k-2)}$ for large $k$, far below that. For $b=6,10,\dots$ the share tends to $0$ too (Theorem \ref{allcuts}). Does $v$ never rise by more than $2$ there? Then the decay is exponential.
 \item What is the depth $D(j)$ in Theorem \ref{fate} for every $j$?
 \item Which aspect ratios can maximal symmetric patches have (Section \ref{sec:trains})?
 \item Theorem \ref{unequalpower} says when unequal cuts fill the page. In the exceptional cases, are there bubbles for \emph{every} power of the prime, and does their share tend to $0$?
@@ -1780,6 +1871,7 @@ Blank page not automatic, \ref{blank} & Gemini's proof & \textbf{Lean}; Claude; 
 Groups, \ref{groups} & Uriel: finite exact computation & Claude, from drawings; \textbf{Lean} for the same points \\
 Twins, \ref{twins} & Proof by hand from \ref{fill} & \textbf{Lean}; Claude and Gemini; the relation between the labels drawn to level $9$ \\
 Cubes, \ref{cubes} & Threshold: proof in the text; shares: exact computation & \textbf{Lean} for the threshold (Uriel); the steps of the text run on the rule by Claude; Claude for the two shares \\
+The cuts $b=6,10,\dots$, \ref{allcuts} & Proof by hand with finite checks (Gemini) & Claude: every step, two gaps closed, and all finite parts from the pen rule with a program of its own. Uriel has not seen it yet \\
 Fragility, \ref{fragile} & \textbf{Lean} (Claude) & Found and computed exactly by Gemini; Claude also numerically, from the rule \\
 Odd weights, \ref{oddweights} & Proof & \textbf{Lean}, box by box; Claude by simulation \\
 Order of the cuts, \ref{order} & \textbf{Lean}; also by hand & Found by Co-Scientist; all orders for $D\le4$ enumerated; the rule in the plane compared with drawn rays \\
@@ -1833,7 +1925,7 @@ This paper is the product of a human--AI collaboration between the author and th
 
 In separate sessions, OpenAI's ChatGPT through Uriel started from Gemini's findings and the files of the repository. It attacked the results with programs of its own, extended them, repaired the proofs of Lemmas \ref{nozero} and \ref{reach}, found Theorem \ref{oddweights}, proved Theorem \ref{unequalpower} (the exact shares and conserved quantities there are Gemini's), contributed most of Section \ref{sec:beyond}, and wrote the Lean proofs for Theorems \ref{cubes} and \ref{oddweights}. For Theorem \ref{vanish} it found the route that Lean follows and wrote most of the Lean files. Claude wrote a second version of the last estimate, the step from addresses to area, and the Lean proof of Proposition \ref{escape} for every state. For Theorem \ref{power} it proposed the blocks of eight levels and wrote the Lean proof as printed, with those of Lemma \ref{halfstep} and Corollary \ref{stretched}; Claude wrote the proof by hand and a second Lean proof of the local facts. Theorem \ref{unit} and its proof are Uriel's; Claude simplified Step 1, checked the finite part with other programs and wrote the Lean proof of (a).
 
-\emph{What was checked, and what was not.} Of the $63$ numbered statements, $46$ are proved in Lean and $3$ more in part, $3$ rest on finite computation and $11$ on proofs by hand; the mark on each statement and Table \ref{ledger} say which. A proof assistant checks that a stated theorem follows from its definitions. Whether those definitions and statements say what the text says has been reviewed only by AI systems. The refereeing by Gemini and Uriel is AI criticism, not human review or peer review. In general the checks cannot be counted as independent: the systems were often given one another's work, and Claude often checked proofs that it had written itself. The author recalls that some cross-checks between Uriel and Co-Scientist were blind, but the record does not show, case by case, which inputs were withheld. The one finding claimed here as made separately is the gap in the first proof of Theorem \ref{shapes}, which Gemini and Claude each found before seeing the other's. No person has checked any of the mathematics, and the paper has not been peer reviewed. Exact model versions were not recorded for all of the work, so none are given.
+\emph{What was checked, and what was not.} Of the $64$ numbered statements, $46$ are proved in Lean and $3$ more in part, $3$ rest on finite computation and $12$ on proofs by hand; the mark on each statement and Table \ref{ledger} say which. A proof assistant checks that a stated theorem follows from its definitions. Whether those definitions and statements say what the text says has been reviewed only by AI systems. The refereeing by Gemini and Uriel is AI criticism, not human review or peer review. In general the checks cannot be counted as independent: the systems were often given one another's work, and Claude often checked proofs that it had written itself. The author recalls that some cross-checks between Uriel and Co-Scientist were blind, but the record does not show, case by case, which inputs were withheld. The one finding claimed here as made separately is the gap in the first proof of Theorem \ref{shapes}, which Gemini and Claude each found before seeing the other's. No person has checked any of the mathematics, and the paper has not been peer reviewed. Exact model versions were not recorded for all of the work, so none are given.
 
 Justin Candler retains responsibility for contributor attribution, interpretation, the final claims, and release.
 
@@ -2023,6 +2115,7 @@ Program & What it checks \\
 \texttt{verify\_unequal\_proof.py} & \ref{unequalpower}: the rule for the sums against drawn rays, and every address in the proof \\
 \texttt{verify\_exist\_short.py} & \ref{exist} and \ref{strict}: the short proof followed step by step \\
 \texttt{verify\_mod4\_bases.py} & the fifteen sums for $b=2,6,10,14$ in the remark after \ref{escape} \\
+\texttt{verify\_all\_cuts.py} & \ref{allcuts}: every finite step, and the rises by $2$ \\
 \texttt{verify\_limit\_share.py} & the limit share and the $151$ states in Section \ref{sec:exc} \\
 \texttt{verify\_referee.py} & the recurrence against drawings, \ref{weights}, the step in \ref{exception} and \ref{fate} about odd orders, \ref{strict} \\
 \texttt{verify\_power\_law.py} & \ref{halfstep}, \ref{power}: the half-step rule for $\tau$, its denominators, the drift inequality for all entries with indices up to $16$, the square modulo $2$ and the constants \\

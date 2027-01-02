@@ -1,0 +1,19 @@
+ok   b=6: constant terms are the colours drawn by the pen rule
+ok   b=10: constant terms are the colours drawn by the pen rule
+ok   entries of J and S, b = 6..34, all digits, indices up to 11
+ok   the seven pairs of words, b = 6..34 (the period needed is 16)
+ok   the bound on the denominators leaves 56 pairs
+ok   those pairs, for the 64 residues of b modulo 256
+ok   b = b' mod 2^(j+1) gives the same tau mod 2^j, j = 2..7
+ok   D on the corner; it never lowers an index and halves the rest
+ok   the fixed series psi*
+ok   the finite check of Step 6, b = 6..34 (the period needed is 32)
+ok   Gemini's certificate agrees in every entry
+ok   modulo 2 the 4x4 square is closed and the parity is conserved
+ok   digits 0 and 1: the same matrices as for b = 2
+ok   the address of eight levels kills every state with even parity
+ok   b=6, digits [(1, 2), (0, 0), (3, 1)]: v = [0, 0, 0, 2]
+ok   b=6, digits [(5, 0), (3, 1), (2, 4), (0, 1)]: v = [0, 0, 0, 0, 2]
+ok   b=10, digits [(6, 3), (8, 9), (5, 0)]: v = [0, 0, 1, 3]
+ok   b=14, digits [(2, 5), (11, 12), (1, 1)]: v = [0, 0, 1, 3]
+all checks passed
