@@ -130,9 +130,9 @@ rate that comes near the observed one.
 - Proposition 2.5 and Theorem 3.3.
 - Section 4 apart from the area and Theorem 4.3.
 - In Section 5 the count of regions, Theorem 5.1, which others proved in Lean (Open Math Agents); the surveys; the remarks on aspect ratios.
-- Theorem 8.23 (the cuts b = 6, 10, 14, ...), apart from most of Steps 1 and 2 of its proof (`46-all-cuts`, Uriel, for every b = 4q+2): the series tau, its uniqueness and its size (`CutEq.halfLaw`, `CutEq.uniqueHalf`, `Cut.decays`), the rule for `phi` under the formulas for `R'` and `P'` (`CutShift.child`, `CutShift.colour`), and the entries of the operators (`CutOps.matrixJ`, `CutOps.matrixS`, `CutOps.jDiff`, `AllCuts.diagonal`, `AllCuts.substitution`, `AllCuts.rowTwo`). Missing there: that the operators T have size at most 1, the bound on the denominators with pq/2, how tau depends on b, and the derivation of the formulas for `R'` and `P'` from the pen rule for general b.
-- 6.5, 6.6 and 6.10; Theorem 6.7 apart from its binary recurrences (`21-unequal`).
-- 8.8 (the other exact shares) and 8.9. Corollary 8.20 only under its assumption.
+- Theorem 8.23 (the cuts b = 6, 10, 14, ...), apart from Steps 1 and 2 of its proof, which are in `46-all-cuts` (Uriel) for every b = 4q+2 and every starting picture: the series tau, its uniqueness and its sizes (`CutEq.uniqueHalf`, `Cut.decays`, `Cut.denominator`), how it depends on b (`Cut.dependence`), the child rule from the pen rule (`CutCells.cellSums`, `weightedChild`, `weightedColour`), the operators never increase size (`CutNorm.concrete`), their entries (`CutOps.matrixJ`, `matrixS`, `AllCuts.*`), and equation (L) (`CutLine.shellL`). Steps 3 to 9 are missing.
+- 6.5, 6.6 and 6.10; Theorem 6.7 apart from its binary recurrences (`21-unequal`) and Lemma 8.1 for unequal cuts (`Unequal.lemma81` in `46-all-cuts`).
+- 8.8 (the other exact shares) and 8.9. For 8.9 the general argument is in Lean under conditions on the matrices (`OddWalk.cellLimit` in `46-all-cuts`); that our matrices meet them is not. Corollary 8.20 only under its assumption.
 - In Section 9 the least depths, the remarks on other `b`, and the examples for unequal cuts and other doodles.
 - The value of the area in Theorem 11.1 (six white cells are in `10-open-problems/lean`), and the two fractions of Theorem 11.3.
 

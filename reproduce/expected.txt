@@ -36,6 +36,12 @@
 # CutEq.uniqueHalf: Theorem 8.23, Step 1: exactly one tau for b = 4q+2
 # Cut.decays: Theorem 8.23, Step 1: the bound (T)
 # CutShift.child: Theorem 8.23, Step 1: the child rule
+# CutCells.weightedChild: Theorem 8.23, Step 1: the child rule for cells of the pen rule
+# CutNorm.concrete: Theorem 8.23, Step 1: the operators never increase size
+# Cut.dependence: Theorem 8.23, Step 1: how tau depends on b
+# CutLine.shellL: Theorem 8.23, Step 2: equation (L)
+# Unequal.lemma81: Theorem 6.7: Lemma 8.1 for unequal cuts
+# OddWalk.cellLimit: Proposition 8.9, the general part only, under conditions not yet checked for the gasket
 # CutOps.matrixJ: Theorem 8.23, Step 2: the entries of J
 # Printed.power818: Theorem 8.18 by the second proof
 # Conant.Doubling.area_strict: Corollary 8.6
@@ -241,6 +247,51 @@ Cut.decays : ∀ (q : ℕ) (p : Reach.Grid), ‖Cut.sc q p‖ ≤ Reach.dy (p.1 
 CutShift.child : ∀ (q e f : ℕ) (p r : Mult.Series),
   CutShift.phi q (CutShift.nextP q e f p r) (CutShift.nextR q e f p r) = CutShift.transfer q e f (CutShift.phi q p r)
 'CutShift.child' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CutCells.weightedChild : ∀ {q e f : ℕ},
+  e < Cut.b q →
+    f < Cut.b q →
+      ∀ (s : Conant.Pic ℤ) (x y : ℕ),
+        CutCells.state q (Conant.st (Conant.step (Cut.b q) s) (Cut.b q * x + e) (Cut.b q * y + f)) =
+          (CutNorm.T q e f) (CutCells.state q (Conant.st s x y))
+'CutCells.weightedChild' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutNorm.concrete : ∀ (q e f : ℕ) (x : Reach.F), ‖(CutNorm.T q e f) x‖ ≤ ‖x‖
+'CutNorm.concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Cut.dependence : ∀ {q r j : ℕ},
+  Cut.b q ≡ Cut.b r [MOD 2 ^ (j + 1)] → ∀ (p : Reach.Grid), ‖Cut.sc q p - Cut.sc r p‖ ≤ Reach.dy j
+'Cut.dependence' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutLine.shellL : ∀ (row : Bool) (q e f : ℕ) (x : Reach.F),
+  ‖x‖ ≤ 1 →
+    ∀ (n k : ℕ),
+      11 ≤ n →
+        Reach.edge row n k →
+          ‖CutLine.line row ((CutNorm.T q e f) x) n k -
+                CutLine.u q n * CutLine.action q (CutLine.digit row e f) (CutLine.line row x (n + 1)) k‖ ≤
+            Reach.dy 3
+'CutLine.shellL' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Unequal.lemma81 : ∀ {A : Type u_1} [inst : CommRing A] {b d : ℕ} {s : Conant.Pic A} {p q : ℕ},
+  2 ≤ b →
+    2 ≤ d →
+      IsUnit (↑b - 1) →
+        IsUnit (↑d - 1) → Unequal.Bubble b d s p q → Unequal.At b d s p q 2 fun v => ↑b * ↑d * v.p 2 2 = 0
+'Unequal.lemma81' depends on axioms: [propext, Classical.choice, Quot.sound]
+@OddWalk.cellLimit : ∀ {X : Type} [inst : AddCommGroup X] {A : Type} [inst_1 : CommRing A] {b : ℕ}
+  {d : OddWalk.Digits b → X →+ X} {s : X} {G : X → Prop} {F : X →+ X} {ev : Conant.St A → X →+ A} [NeZero b]
+  {n m l : ℕ},
+  OddWalk.Dual d s ev →
+    OddWalk.Reset F s G →
+      (∀ (t : X), 2 ^ (n + 1) • t = 0) →
+        (∀ (i : OddWalk.Digits b) (v : X), G v → G ((d i) v)) →
+          (∀ (v : X), OddWalk.Path d m v (F v)) →
+            (∀ c ∈ {1, 3, 7}, OddWalk.Test d F s l c) →
+              (∀ (k : ℕ), Odd k → G (k • s)) →
+                ∀ (pic : Conant.Pic A) (x y : ℕ) (g : A → ℝ),
+                  (∀ (z : A), 0 ≤ g z ∧ g z ≤ 1) →
+                    ∃ c,
+                      ∀ (k : ℕ),
+                        Odd k →
+                          Filter.Tendsto (fun n => OddWalk.cellMean b (fun z => g (k • z)) n pic x y) Filter.atTop
+                            (nhds c)
+'OddWalk.cellLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
 CutOps.matrixJ : ∀ (q e a k : ℕ), CutOps.matrix (CutOps.J q e) a k = ↑(AllCuts.J q e (CutOps.ht q) (CutOps.et e) a k)
 'CutOps.matrixJ' depends on axioms: [propext, Classical.choice, Quot.sound]
 Printed.power818 : ∀ (k : ℕ), (MeasureTheory.volume (Share.region k)).toReal ≤ 3 * ↑(k + 1) ^ (-(7.5 * 10 ^ (-42)))

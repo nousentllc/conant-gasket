@@ -1,0 +1,29 @@
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+All nine 46-all-cuts sources match SHA256SUMS.txt at 902da03.
+lean -j3 -DwarningAsError=true -o Entries.olean Entries.lean
+lean -j3 -DwarningAsError=true -o CutRoot.olean CutRoot.lean
+lean -j3 -DwarningAsError=true -o CutSeries.olean CutSeries.lean
+lean -j3 -DwarningAsError=true -o CutTau.olean CutTau.lean
+lean -j3 -DwarningAsError=true -o CutEquation.olean CutEquation.lean
+lean -j3 -DwarningAsError=true -o CutOperators.olean CutOperators.lean
+lean -j3 -DwarningAsError=true -o CutLink.olean CutLink.lean
+lean -j3 -DwarningAsError=true -o CutShift.olean CutShift.lean
+lean -j3 -DwarningAsError=true -o CutTransfer.olean CutTransfer.lean
+lean -j3 -DwarningAsError=true -o Precision.olean Precision.lean
+lean -j3 -DwarningAsError=true -o CutDependence.olean CutDependence.lean
+lean -j3 -DwarningAsError=true -o CutMatrices.olean CutMatrices.lean
+lean -j3 -DwarningAsError=true -o CutNorm.olean CutNorm.lean
+lean -j3 -DwarningAsError=true -o CutCells.olean CutCells.lean
+lean -j3 -DwarningAsError=true -o CutPrice.olean CutPrice.lean
+lean -j3 -DwarningAsError=true -o CutLine.olean CutLine.lean
+lean -j3 -DwarningAsError=true -o OddLift.olean OddLift.lean
+lean -j3 -DwarningAsError=true -o OddReset.olean OddReset.lean
+lean -j3 -DwarningAsError=true -o OddMix.olean OddMix.lean
+lean -j3 -DwarningAsError=true -o OddCriterion.olean OddCriterion.lean
+lean -j3 -DwarningAsError=true -o OddCells.olean OddCells.lean
+lean -j3 -DwarningAsError=true -o UnequalRule.olean UnequalRule.lean
+lean -j3 -DwarningAsError=true -o UnequalSums.olean UnequalSums.lean
+lean -j3 -DwarningAsError=true -o UnequalZ.olean UnequalZ.lean
+153 theorem roots passed the axiom audit.
+Export SHA256 cf44432fd280c4c1acab3266ad476bbd3a29304e85bfc2efe1a012c7658b3a2e
+All five checkers exited 0.

@@ -1,0 +1,171 @@
+Export SHA256 cf44432fd280c4c1acab3266ad476bbd3a29304e85bfc2efe1a012c7658b3a2e
+153 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Cut.corrCost
+Cut.denominator
+Cut.dependence
+Cut.epsNear
+Cut.extendTail
+Cut.invNear
+Cut.mainCost
+Cut.powersNear
+Cut.rawTau
+Cut.rootNear
+Cut.stepNear
+Cut.subNear
+Cut.tailNear
+CutCells.cellSums
+CutCells.child_rule
+CutCells.colJ
+CutCells.colS
+CutCells.colour
+CutCells.decode
+CutCells.intermediate
+CutCells.intertwine
+CutCells.rowJ
+CutCells.rowS
+CutCells.sumsP
+CutCells.sumsR
+CutCells.unpack
+CutCells.vanishes
+CutCells.weightedChild
+CutCells.weightedColour
+CutLine.actionBound
+CutLine.jDecay
+CutLine.jsSmall
+CutLine.lead
+CutLine.leading
+CutLine.mixSmall
+CutLine.projected
+CutLine.sDecay
+CutLine.shellL
+CutLine.small
+CutLine.ssSmall
+CutLine.tensorAction
+CutNorm.Rows.zero
+CutNorm.concrete
+CutNorm.kapStop
+CutNorm.pairScale
+CutNorm.rawAdd
+CutNorm.rawPair
+CutNorm.rawProd
+CutNorm.transferRaw
+CutOps.asJ
+CutOps.asS
+CutOps.basisJ
+CutOps.basisS
+CutOps.scaleJ
+CutOps.scaleS
+CutOps.shiftJ
+CutOps.smCoeff
+CutOps.truncS
+OddLift.complete
+OddLift.doublePrecision
+OddLift.everyPower
+OddLift.highBit
+OddLift.squareBit
+OddWalk.Dual.reverse
+OddWalk.Path.join
+OddWalk.Path.scale
+OddWalk.Path.stay
+OddWalk.Reset.collapse
+OddWalk.Reset.common
+OddWalk.Reset.good
+OddWalk.Reset.liftRank
+OddWalk.Reset.modEight
+OddWalk.Reset.repeat
+OddWalk.Reset.returnFactor
+OddWalk.Same.map
+OddWalk.Same.refl
+OddWalk.Same.scale
+OddWalk.Same.sym
+OddWalk.Same.trans
+OddWalk.bounds
+OddWalk.cellLimit
+OddWalk.commonTime
+OddWalk.commute
+OddWalk.concat
+OddWalk.criterion
+OddWalk.mix
+OddWalk.oddInvariant
+OddWalk.oneStep
+OddWalk.pathBound
+OddWalk.periodOne
+OddWalk.resetPath
+OddWalk.shrink
+OddWalk.smulMod
+OddWalk.threeFactors
+OddWalk.uniqueClass
+Precision.Near.add
+Precision.Near.mul
+Precision.Near.neg
+Precision.Near.one
+Precision.Near.sym
+Precision.Near.weaken
+Precision.Near.zero
+Precision.chooseAux
+Precision.chooseNear
+Precision.chooseSmall
+Precision.distNat
+Precision.lowerNorm
+Precision.natNorm
+Precision.nearD
+Precision.nearSum
+Unequal.At.and
+Unequal.At.child
+Unequal.At.down
+Unequal.At.later
+Unequal.At.mono
+Unequal.Inside.child
+Unequal.Inside.parent
+Unequal.P_step
+Unequal.R_step
+Unequal.bubble_iff_quiet
+Unequal.cp
+Unequal.cp0
+Unequal.cp1
+Unequal.cr0
+Unequal.cr1
+Unequal.cr2
+Unequal.h_step_pos
+Unequal.h_step_zero
+Unequal.inside_zero
+Unequal.j00
+Unequal.j01
+Unequal.j10
+Unequal.j11
+Unequal.j21
+Unequal.k00
+Unequal.k01
+Unequal.k02
+Unequal.k11
+Unequal.k12
+Unequal.k22
+Unequal.kap_rec
+Unequal.kap_zero_left
+Unequal.lemma81
+Unequal.levels_succ
+Unequal.levels_zero
+Unequal.st_step
+Unequal.sum_h_block
+Unequal.t0
+Unequal.t1
+Unequal.u0
+Unequal.u1
+Unequal.v_step_pos
+Unequal.v_step_zero
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+checked 22733 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.4s (index 0.0s), check 7.8s
+con-leche: stats: check (one worker): 7.842s wall, 1 worker, 22737 records, busy 7.836s (99.9%)
+con-leche: accepted 22736 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 22736 declarations (--verified)
+con-ron exit 0
