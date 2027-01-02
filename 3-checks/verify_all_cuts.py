@@ -3,7 +3,7 @@
 
 Everything is computed from the pen rule in exact arithmetic (fractions for tau, integers modulo 2^90
 for the scaled operators). Written by Claude. all_cuts_certificate.json is Gemini's certificate; the
-last part compares it with the values found here. Standard library only; about ten seconds.
+last part compares it with the values found here. Standard library only; about fifteen seconds.
 Exits nonzero on failure.
 """
 from fractions import Fraction as Q
@@ -79,11 +79,14 @@ def ay(m,F): n=len(F); return [[sum(m[j][k]*F[i][k] for k in range(n) if m[j][k]
 def T(r,e,f,F):
     A=ax(r.J(e),F); B=ay(r.J(f),A); C=ay(r.S(f),ax(r.S(e),F)); D=mul(r.t,ay(r.S(f),A),r.N); n=r.N+1
     return [[(B[i][j]+C[i][j]+D[i][j])%MOD for j in range(n)] for i in range(n)]
+def const(r,e,f,F):                 # the constant term of T(r,e,f,F); tau has none
+    n=r.N+1; J,K,S,U=r.J(e)[0],r.J(f)[0],r.S(e)[0],r.S(f)[0]
+    return sum((J[i]*K[j]+S[i]*U[j])*F[i][j] for i in range(n) for j in range(n))%MOD
 def unit(i,j,N): return [[int((a,c)==(i,j)) for c in range(N+1)] for a in range(N+1)]
 def lin(*L): n=len(L[0][1]); return [[sum(c*F[i][j] for c,F in L)%MOD for j in range(n)] for i in range(n)]
 
 # 1. the operators against the pen rule: all cells two levels below the blank page
-for b in (6,10):
+for b in (6,10,14):
     P=[[1]]; R=[[1]]
     for _ in range(2):
         n=len(P); m=b*n; X=[[0]*n for _ in range(n)]
@@ -100,8 +103,8 @@ for b in (6,10):
     for e in range(b):
         for f in range(b):
             F=T(r,e,f,F0)
-            ok&=all(T(r,g,h,F)[0][0]==P[b*e+g][b*f+h] for g in range(0,b,max(1,b//5)) for h in range(0,b,max(1,b//5)))
-    report(f'b={b}: constant terms are the colours drawn by the pen rule',ok)
+            ok&=all(const(r,g,h,F)==P[b*e+g][b*f+h] for g in range(b) for h in range(b))
+    report(f'b={b}: constant terms are the colours drawn by the pen rule, all {b**4} cells',ok)
 
 # 2. entries of J and S: (i), (ii), (iii), and the factor 4 in row 3 for digits up to 3
 ok=True
@@ -136,7 +139,8 @@ report(f'the bound on the denominators leaves {len(short)} pairs',len(short)==56
 ok=ok2=True; tab={}
 for b in range(6,262,4):                                            # all residues 2 mod 4 modulo 256
     t=Rule(b,10).tau(); ok&=all(v2(t[p][q])>=max(p,q)-3 for p,q in short); tab[b]=t
-for j in range(2,8): ok2&=all((tab[b][p][q]-tab[b+2**(j+1)][p][q])%2**j==0 for b in tab if b+2**(j+1) in tab for p in range(11) for q in range(11))
+for b in range(262,518,4): tab[b]=Rule(b,10).tau()                     # shifts by 256, for j = 7 (Uriel saw that they were missing)
+for j in range(2,8): ok2&=any(b+2**(j+1) in tab for b in tab) and all((tab[b][p][q]-tab[b+2**(j+1)][p][q])%2**j==0 for b in tab if b+2**(j+1) in tab for p in range(11) for q in range(11))
 report('those pairs, for the 64 residues of b modulo 256',ok); report('b = b\' mod 2^(j+1) gives the same tau mod 2^j, j = 2..7',ok2)
 
 # 5. the corner: D, the fixed series psi*, and the finite check, with Gemini's certificate beside it

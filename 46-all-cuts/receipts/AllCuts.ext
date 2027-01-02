@@ -1,0 +1,30 @@
+Export SHA256 85e679afdfc170d54f64c359b0ad708f005ea5dc6aaadda806b3703744f3af44
+11 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+AllCuts.band
+AllCuts.constantDvd
+AllCuts.diagonal
+AllCuts.linearDvd
+AllCuts.lower
+AllCuts.monoWt
+AllCuts.rowTwo
+AllCuts.substitution
+AllCuts.superOdd
+AllCuts.superdiag
+AllCuts.zeroCoeff
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+checked 1517 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.0s (index 0.0s), check 0.3s
+con-leche: stats: check (one worker): 0.338s wall, 1 worker, 1521 records, busy 0.337s (99.7%)
+con-leche: stats: peak RSS 0.03 GiB
+con-leche: accepted 1520 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 1520 declarations (--verified)
+con-ron exit 0

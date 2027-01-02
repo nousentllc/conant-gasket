@@ -1,0 +1,13 @@
+AllCuts.zeroCoeff (q e : Nat) (h d : AllCuts.Series) (k : Nat) : AllCuts.powE q e h d k 0 = AllCuts.width q ^ k
+AllCuts.band (q e : Nat) (h d : AllCuts.Series) (a k : Nat) (hk : a + 1 < k) : AllCuts.J q e h d a k = 0
+AllCuts.superdiag (q e : Nat) (h d : AllCuts.Series) (a : Nat) :
+  AllCuts.J q e h d a (a + 1) = (4 * q + 1) * (2 * q + 1) ^ a
+AllCuts.superOdd (q e : Nat) (h d : AllCuts.Series) (a : Nat) : AllCuts.J q e h d a (a + 1) % 2 = 1
+AllCuts.monoWt {i k : Nat} (h : i ≤ k) : AllCuts.wt i ≤ AllCuts.wt k
+AllCuts.lower (q e : Nat) (h d : AllCuts.Series) (a k : Nat) (hk : k < a) : 2 ^ (a - 1) ∣ AllCuts.J q e h d a k
+AllCuts.constantDvd (q e : Nat) (h d : AllCuts.Series) (k : Nat) : 2 ^ k ∣ AllCuts.powE q e h d k 0
+AllCuts.linearDvd (q e : Nat) (h d : AllCuts.Series) (k : Nat) : 2 ^ (k - 1) ∣ AllCuts.powE q e h d k 1
+AllCuts.diagonal (q e : Nat) (h d : AllCuts.Series) (a : Nat) : 2 ^ (a - 2) ∣ AllCuts.J q e h d a a
+AllCuts.substitution (q e : Nat) (h d : AllCuts.Series) (a k : Nat) (ha : 3 ≤ a) (hk : k ≤ a) :
+  2 ^ a ∣ AllCuts.S q e h d a k
+AllCuts.rowTwo (q e : Nat) (h d : AllCuts.Series) (k : Nat) : AllCuts.J q e h d 2 k % 2 = if k = 2 ∨ k = 3 then 1 else 0

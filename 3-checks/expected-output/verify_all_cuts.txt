@@ -1,5 +1,6 @@
-ok   b=6: constant terms are the colours drawn by the pen rule
-ok   b=10: constant terms are the colours drawn by the pen rule
+ok   b=6: constant terms are the colours drawn by the pen rule, all 1296 cells
+ok   b=10: constant terms are the colours drawn by the pen rule, all 10000 cells
+ok   b=14: constant terms are the colours drawn by the pen rule, all 38416 cells
 ok   entries of J and S, b = 6..34, all digits, indices up to 11
 ok   the seven pairs of words, b = 6..34 (the period needed is 16)
 ok   the bound on the denominators leaves 56 pairs

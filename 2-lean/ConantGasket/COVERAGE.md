@@ -130,7 +130,7 @@ rate that comes near the observed one.
 - Proposition 2.5 and Theorem 3.3.
 - Section 4 apart from the area and Theorem 4.3.
 - In Section 5 the count of regions, Theorem 5.1, which others proved in Lean (Open Math Agents); the surveys; the remarks on aspect ratios.
-- Theorem 8.23 (the cuts b = 6, 10, 14, ...).
+- Theorem 8.23 (the cuts b = 6, 10, 14, ...), apart from the entries in its Step 2, (i)-(iii), as statements about coefficients (`AllCuts.superdiag`, `AllCuts.diagonal`, `AllCuts.substitution`, `AllCuts.rowTwo` in `46-all-cuts`, Uriel).
 - 6.5, 6.6 and 6.10; Theorem 6.7 apart from its binary recurrences (`21-unequal`).
 - 8.8 (the other exact shares) and 8.9. Corollary 8.20 only under its assumption.
 - In Section 9 the least depths, the remarks on other `b`, and the examples for unequal cuts and other doodles.

@@ -1,0 +1,8 @@
+Lean (version 4.37.0, arm64-apple-darwin24.6.0, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+'AllCuts.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllCuts.superdiag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllCuts.superOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllCuts.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllCuts.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllCuts.substitution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllCuts.rowTwo' depends on axioms: [propext, Classical.choice, Quot.sound]

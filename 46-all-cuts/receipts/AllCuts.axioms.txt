@@ -1,0 +1,11 @@
+'AllCuts.zeroCoeff' does not depend on any axioms
+'AllCuts.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllCuts.superdiag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllCuts.superOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllCuts.monoWt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllCuts.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllCuts.constantDvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllCuts.linearDvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllCuts.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllCuts.substitution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllCuts.rowTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
