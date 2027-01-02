@@ -33,6 +33,9 @@
 # Facets.shapes: Theorem 5.2
 # Facets.families: Theorem 5.3
 # Facets.endless: Theorem 5.3, the infinite family
+# Wide.size823: Theorem 8.23(a)
+# Wide.power823: Theorem 8.23(b)
+# Wide.exponential823: Theorem 8.23(c)
 # CutEq.uniqueHalf: Theorem 8.23, Step 1: exactly one tau for b = 4q+2
 # Cut.decays: Theorem 8.23, Step 1: the bound (T)
 # CutShift.child: Theorem 8.23, Step 1: the child rule
@@ -240,6 +243,28 @@ Frag.fragile_b : ∃ J,
                     (f (j + 1)).2.2.2 ∧
                   (f j).2.2.1 < (f (j + 1)).2.2.1 ∧ (f j).2.2.2 < (f (j + 1)).2.2.2
 'Facets.endless' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Wide.size823 : ∀ {q : ℕ},
+  1 ≤ q →
+    ∀ (x : Reach.F),
+      x ≠ 0 →
+        ∀ (n : ℕ),
+          (↑(4 * q + 2) ^ 51)⁻¹ ≤
+            (Wide.sumW (4 * q + 2) n fun w => if ∀ i ≤ n, ‖x‖ / 8 ≤ ‖Wide.walk q x (List.take i w)‖ then 1 else 0) /
+              (↑(4 * q + 2) ^ 2) ^ n
+'Wide.size823' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Wide.power823 : ∀ {b : ℕ},
+  b % 4 = 2 →
+    6 ≤ b → ∃ δ, 0 < δ ∧ ∀ (k : ℕ), 1 ≤ k → ∀ (n : ℕ), ↑(Wide.bubbles b k n).card / ↑b ^ (2 * n) ≤ 2 * ↑k ^ (-δ)
+'Wide.power823' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Wide.exponential823 : ∀ {q : ℕ},
+  1 ≤ q →
+    ∀ (J : ℕ),
+      1 ≤ J →
+        (∀ (u : Wide.Word) (d : ℕ × ℕ),
+            Wide.Below (4 * q + 2) u → d.1 < 4 * q + 2 → d.2 < 4 * q + 2 → Wide.val q (u ++ [d]) ≤ Wide.val q u + J) →
+          ∀ (k n : ℕ),
+            ↑(Wide.bubbles (4 * q + 2) k n).card / ↑(4 * q + 2) ^ (2 * n) ≤ (1 - (↑(4 * q + 2) ^ 51)⁻¹) ^ (k / (J + 4))
+'Wide.exponential823' depends on axioms: [propext, Classical.choice, Quot.sound]
 @CutEq.uniqueHalf : ∀ {u : Mult.Series} (q : ℕ), u = CutEq.half q u → u = Cut.coeff q
 'CutEq.uniqueHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
 Cut.decays : ∀ (q : ℕ) (p : Reach.Grid), ‖Cut.sc q p‖ ≤ Reach.dy (p.1 - 3 + (p.2 - 3))

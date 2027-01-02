@@ -1319,7 +1319,7 @@ If each digit is flipped with a chance of one in a hundred, $17\,\%$ of all poin
 \subsection{The other cuts: $b=6,10,14,\dots$}\label{sec:allcuts}
 Let $b\equiv2\pmod4$ and $b\ge6$. Here the share of the bubbles tends to $0$ as well, and the proof is shorter than for halving. For $b=2$ two series of one variable die, $1$ and $1/x$, and this cost most of the work in Lemma \ref{reach}. For $b\ge6$ the digits $2$ and $3$ are there too, and no series dies. As before, $\mu_k$ is the area of the bubbles for $2^k$ colours and $|\varphi_n|=2^{-v_n}$.
 
-\begin{theorem}\label{allcuts}\mk{\textbf{Lean}; also by hand, finite check}
+\begin{theorem}[Gemini]\label{allcuts}\mk{\textbf{Lean}; also by hand, finite check}
 Let $b\equiv2\pmod4$, $b\ge6$, and $c=b^{-51}$.
 \begin{enumerate}
 \item[(a)] For every $\varphi\ne0$ in $\mathcal F$, with probability at least $c$, all $\varphi_n$ have size at least $\frac18|\varphi|$.
@@ -1981,7 +1981,7 @@ Justin Candler retains responsibility for contributor attribution, interpretatio
 \appendix
 
 \section{The machine-checked core}\label{app:lean}
-One command, \texttt{python3 reproduce/build\_lean.py}, compiles the files behind this appendix from source and prints the statements and axioms of $59$ headline theorems; \texttt{reproduce/expected.txt} holds them.
+One command, \texttt{python3 reproduce/build\_lean.py}, compiles the files behind this appendix from source and prints the statements and axioms of $89$ headline theorems; \texttt{reproduce/expected.txt} holds them.
 
 
 The main project and the two earlier files are in the folder \texttt{2-lean} of the repository. The projects of Uriel have folders of their own.
