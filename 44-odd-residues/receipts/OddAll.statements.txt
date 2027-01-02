@@ -1,0 +1,165 @@
+OddGasket.eval_lin {A : Type} [CommRing A] {n : ℕ} (α : OddGasket.Row n A) (x : A) (u w : Conant.St A) :
+  OddGasket.eval α (Conant.St.lin x u w) = x * OddGasket.eval α u + OddGasket.eval α w
+OddGasket.eval_low {A : Type} [CommRing A] {n : ℕ} (α : OddGasket.Row n A) {m : ℕ} (h : n ≤ m + 1) {v : Conant.St A}
+  (hv : Conant.St.Low m v) : OddGasket.eval α v = 0
+OddGasket.eval_unitP {A : Type} [CommRing A] {n : ℕ} (α : OddGasket.Row n A) (l i : Fin n) :
+  OddGasket.eval α (OddGasket.unitP ↑l ↑i) = (α l i).1
+OddGasket.eval_unitR {A : Type} [CommRing A] {n : ℕ} (α : OddGasket.Row n A) (l i : Fin n) :
+  OddGasket.eval α (OddGasket.unitR ↑l ↑i) = (α l i).2
+OddGasket.mk_un {A : Type} (v : Conant.St A) : OddGasket.mk (OddGasket.un v) = v
+OddGasket.expand {A : Type} [CommRing A] {n : ℕ} (φ : Conant.St A → A)
+  (lin : ∀ (x : A) (u w : Conant.St A), φ (Conant.St.lin x u w) = x * φ u + φ w)
+  (low : ∀ (w : Conant.St A), (∀ a < n, ∀ c < n, w.p a c = 0 ∧ w.r a c = 0) → φ w = 0) (v : Conant.St A) :
+  φ v = OddGasket.eval (fun l i => (φ (OddGasket.unitP ↑l ↑i), φ (OddGasket.unitR ↑l ↑i))) v
+OddGasket.eval_act {A : Type} [CommRing A] {n b R : ℕ} (h2 : 2 ∣ b) (h0 : ↑2 ^ R = 0) (hn : R < n) (e f : ℕ)
+  (α : OddGasket.Row n A) (v : Conant.St A) :
+  OddGasket.eval ((OddGasket.act b e f) α) v = OddGasket.eval α (Conant.St.child b e f v)
+OddGasket.eval_pull {A : Type} [CommRing A] {n b R : ℕ} (h2 : 2 ∣ b) (h0 : ↑2 ^ R = 0) (hn : R < n) (ds : List (ℕ × ℕ))
+  (α : OddGasket.Row n A) (v : Conant.St A) :
+  OddGasket.eval ((OddGasket.pull b ds) α) v = OddGasket.eval α (Conant.St.go b ds v)
+OddGasket.pull_path {A : Type} [CommRing A] {n b : ℕ} (d₀ : OddWalk.Digits b → OddGasket.Row n A →+ OddGasket.Row n A)
+  (hd : ∀ (i : OddWalk.Digits b), d₀ i = OddGasket.act b ↑i.1 ↑i.2) (ds : List (ℕ × ℕ)) (h : Conant.Digits b ds)
+  (α : OddGasket.Row n A) : OddWalk.Path d₀ ds.length α ((OddGasket.pull b ds) α)
+OddGasket.child_unitP {A : Type} [CommRing A] (b e f l i a c : ℕ) :
+  (Conant.St.child b e f (OddGasket.unitP l i)).p a c =
+      ↑(Conant.kap b f i c) * ↑(Conant.kap b e l a) + ↑(Conant.jap b f i c) * ↑(Conant.jap b e l a) ∧
+    (Conant.St.child b e f (OddGasket.unitP l i)).r a c = ↑(Conant.kap b f i c) * ↑(Conant.jap b e l a)
+OddGasket.child_unitR {A : Type} [CommRing A] (b e f l i a c : ℕ) :
+  (Conant.St.child b e f (OddGasket.unitR l i)).p a c = ↑(Conant.jap b f i c) * ↑(Conant.kap b e l a) ∧
+    (Conant.St.child b e f (OddGasket.unitR l i)).r a c = ↑(Conant.kap b f i c) * ↑(Conant.kap b e l a)
+OddTab.settle_ok (q : ℕ) : q < 8 → OddTab.settleOK q = true
+OddTab.test1 (q : ℕ) : q < 8 → OddTab.testOK OddTab.a1 OddTab.a2 0 0 1 q = true
+OddTab.test3 (q : ℕ) : q < 8 → OddTab.testOK OddTab.b1 OddTab.b2 0 1 3 q = true
+OddTab.test7 (q : ℕ) : q < 8 → OddTab.testOK OddTab.c1 OddTab.c2 1 0 7 q = true
+OddTab.ch_eq (q k : ℕ) : k ≤ 4 → k ≠ 0 → ↑((4 * q + 2).choose k) = OddTab.ch (↑q) k
+OddTab.kq_eq (q e i j : ℕ) : j ≤ 4 → ↑(Conant.kap (4 * q + 2) e i j) = OddTab.kq (↑q) e i j
+OddTab.table (q : Fin 8) (e : Fin 2) (i j : Fin 5) : OddTab.kq ↑↑q ↑e ↑i ↑j = ↑(OddTab.K ↑q ↑e ↑i ↑j)
+OddTab.K_eq {q e i j : ℕ} (he : e < 2) (hi : i < 5) (hj : j < 5) :
+  ↑(Conant.kap (4 * q + 2) e i j) = ↑(OddTab.K (q % 8) e i j)
+OddTab.J_eq {q e i j : ℕ} (he : e < 2) (hi : i < 4) (hj : j < 4) :
+  ↑(Conant.jap (4 * q + 2) e i j) = ↑(OddTab.J (q % 8) e i j)
+OddTab.cast_s4 (f : ℕ → ℕ) : ↑(OddTab.s4 f) = ∑ a, ↑(f ↑a)
+OddTab.st1_zero (Q e f : ℕ) (r : OddTab.R) (l i : ℕ) :
+  ↑(OddTab.st1 Q e f r 0 l i) =
+    ∑ c,
+      ((∑ a, ↑(r 0 ↑a ↑c) * ↑(OddTab.K Q e l ↑a)) * ↑(OddTab.K Q f i ↑c) +
+          (∑ a, ↑(r 0 ↑a ↑c) * ↑(OddTab.J Q e l ↑a)) * ↑(OddTab.J Q f i ↑c) +
+        (∑ a, ↑(r 1 ↑a ↑c) * ↑(OddTab.J Q e l ↑a)) * ↑(OddTab.K Q f i ↑c))
+OddTab.st1_one (Q e f : ℕ) (r : OddTab.R) (l i : ℕ) :
+  ↑(OddTab.st1 Q e f r 1 l i) =
+    ∑ c,
+      ((∑ a, ↑(r 0 ↑a ↑c) * ↑(OddTab.K Q e l ↑a)) * ↑(OddTab.J Q f i ↑c) +
+        (∑ a, ↑(r 1 ↑a ↑c) * ↑(OddTab.K Q e l ↑a)) * ↑(OddTab.K Q f i ↑c))
+OddTab.act_row {q e f : ℕ} (he : e < 2) (hf : f < 2) (r : OddTab.R) :
+  (OddGasket.act (4 * q + 2) e f) (OddTab.rowOf r) = OddTab.rowOf (OddTab.st1 (q % 8) e f r)
+OddTab.row_same {r s : OddTab.R} (h : OddTab.same r s = true) : OddTab.rowOf r = OddTab.rowOf s
+OddTab.pull_cons {A : Type} [CommRing A] {n b : ℕ} (d : ℕ × ℕ) (ds : List (ℕ × ℕ)) (α : OddGasket.Row n A) :
+  (OddGasket.pull b (d :: ds)) α = (OddGasket.act b d.1 d.2) ((OddGasket.pull b ds) α)
+OddTab.pull_wd {q : ℕ} (ds : List (ℕ × ℕ)) (h : ∀ d ∈ ds, d.1 < 2 ∧ d.2 < 2) (r : OddTab.R) :
+  (OddGasket.pull (4 * q + 2) ds) (OddTab.rowOf r) = OddTab.rowOf (OddTab.wd (q % 8) ds r)
+OddTab.W_bits (d : ℕ × ℕ) : d ∈ OddTab.W → d.1 < 2 ∧ d.2 < 2
+OddTab.pull_append {A : Type} [CommRing A] {n b : ℕ} (x y : List (ℕ × ℕ)) (α : OddGasket.Row n A) :
+  (OddGasket.pull b (x ++ y)) α = (OddGasket.pull b x) ((OddGasket.pull b y) α)
+OddTab.settled_rows {q : ℕ} :
+  (OddGasket.pull (4 * q + 2) (OddTab.W ++ OddTab.W ++ OddTab.W)) (OddTab.rowOf OddTab.z) = OddTab.ρ q ∧
+    (OddGasket.pull (4 * q + 2) OddTab.W) (OddTab.ρ q) = OddTab.ρ q
+OddTab.test_rows {q : ℕ} {A B : List (List ℕ)} {e f m : ℕ} (he : e < 2) (hf : f < 2)
+  (ht : ∀ q < 8, OddTab.testOK A B e f m q = true) :
+  (OddGasket.pull (4 * q + 2) (OddTab.W ++ OddTab.W ++ OddTab.W)) ((OddGasket.act (4 * q + 2) e f) (OddTab.ρ q)) =
+    m • OddTab.ρ q
+OddTab.eval_nsmul {A : Type} [CommRing A] {n : ℕ} (m : ℕ) (α : OddGasket.Row n A) (v : Conant.St A) :
+  OddGasket.eval (m • α) v = ↑m * OddGasket.eval α v
+OddTab.eval_z (w : Conant.St (ZMod 8)) : OddGasket.eval (OddTab.rowOf OddTab.z) w = w.p 2 2
+OddTab.eight0 : ↑2 ^ 3 = 0
+OddTab.rep_add (S T : ℕ) : OddTab.rep (S + T) = OddTab.rep S ++ OddTab.rep T
+OddTab.rep_three : OddTab.rep 3 = OddTab.W ++ OddTab.W ++ OddTab.W
+OddTab.rep_succ (T : ℕ) : OddTab.rep (T + 1) = OddTab.W ++ OddTab.rep T
+OddTab.rep_succ' (T : ℕ) : OddTab.rep (T + 1) = OddTab.rep T ++ OddTab.W
+OddTab.two_b {q : ℕ} : 2 ∣ 4 * q + 2
+OddTab.z_rep {q : ℕ} (T : ℕ) (w : Conant.St (ZMod 8)) :
+  (Conant.St.go (4 * q + 2) (OddTab.rep (T + 3)) w).p 2 2 = OddGasket.eval (OddTab.ρ q) w
+OddTab.ρ_rep {q : ℕ} (T : ℕ) (w : Conant.St (ZMod 8)) :
+  OddGasket.eval (OddTab.ρ q) (Conant.St.go (4 * q + 2) (OddTab.rep T) w) = OddGasket.eval (OddTab.ρ q) w
+OddTab.z_test {q : ℕ} {A B : List (List ℕ)} {e f m : ℕ} (he : e < 2) (hf : f < 2)
+  (ht : ∀ q < 8, OddTab.testOK A B e f m q = true) (T T' : ℕ) (w : Conant.St (ZMod 8)) :
+  (Conant.St.go (4 * q + 2) (OddTab.rep (T' + 3))
+          (Conant.St.child (4 * q + 2) e f (Conant.St.go (4 * q + 2) (OddTab.rep (T + 3)) w))).p
+      2 2 =
+    ↑m * (Conant.St.go (4 * q + 2) (OddTab.rep (T + 3)) w).p 2 2
+OddGasket.red_zero {R m : ℕ} (hm : m ∣ 2 ^ R) {u : ZMod (2 ^ R)} (h : (OddGasket.red hm) u = 0) : ∃ t, u = ↑m * t
+OddGasket.same_of {R m : ℕ} (hm : m ∣ 2 ^ R) {n : ℕ} {x y : OddGasket.Row n (ZMod (2 ^ R))}
+  (h :
+    ∀ (w : Conant.St (ZMod (2 ^ R))),
+      (OddGasket.red hm) (OddGasket.eval x w) = (OddGasket.red hm) (OddGasket.eval y w)) :
+  OddWalk.Same m x y
+OddGasket.same_eval {R m : ℕ} (hm : m ∣ 2 ^ R) {n : ℕ} {x y : OddGasket.Row n (ZMod (2 ^ R))} (h : OddWalk.Same m x y)
+  (w : Conant.St (ZMod (2 ^ R))) : (OddGasket.red hm) (OddGasket.eval x w) = (OddGasket.red hm) (OddGasket.eval y w)
+OddGasket.kap_two0 {A : Type} [CommRing A] {b : ℕ} (h2 : 2 ∣ b) (hA : ↑2 = 0) (e : ℕ) {i j : ℕ} (h : j < 2 * i) :
+  ↑(Conant.kap b e i j) = 0
+OddGasket.low_grow {A : Type} [CommRing A] {b : ℕ} (h2 : 2 ∣ b) (hA : ↑2 = 0) {N : ℕ} (hN : 2 ≤ N) {v : Conant.St A}
+  (h : Conant.St.Low N v) (e f : ℕ) : Conant.St.Low (N + 1) (Conant.St.child b e f v)
+OddGasket.low_grow_go {A : Type} [CommRing A] {b : ℕ} (h2 : 2 ∣ b) (hA : ↑2 = 0) (ds : List (ℕ × ℕ)) {N : ℕ} :
+  2 ≤ N → ∀ {v : Conant.St A}, Conant.St.Low N v → Conant.St.Low (N + ds.length) (Conant.St.go b ds v)
+OddGasket.low2_iff (w : Conant.St (ZMod 2)) : Conant.low w = Conant.Eight.zero2 ↔ Conant.St.Low 2 w
+OddGasket.settled_sub (w : Conant.St (ZMod 2)) (h : Conant.low w = Conant.settled) :
+  Conant.St.Low 2 (Conant.St.lin (-1) (OddGasket.unitP 2 2) w)
+OddGasket.settled_unit : Conant.low (OddGasket.unitP 2 2) = Conant.settled
+OddGasket.two_dvd {b : ℕ} (hb : b % 4 = 2) : 2 ∣ b
+OddGasket.zero_pow_two {R : ℕ} : ↑2 ^ R = 0
+OddGasket.d2 {R : ℕ} (hR : 3 ≤ R) : 2 ∣ 2 ^ R
+OddGasket.d8 {R : ℕ} (hR : 3 ≤ R) : 8 ∣ 2 ^ R
+OddGasket.two_zero : ↑2 = 0
+OddGasket.lt3 {R : ℕ} (hR : 3 ≤ R) : 2 < R + 1
+OddGasket.eval_ez {R : ℕ} (hR : 3 ≤ R) (v : Conant.St (ZMod (2 ^ R))) : OddGasket.eval (OddGasket.ez hR) v = v.p 2 2
+OddGasket.m2_lin {R : ℕ} (hR : 3 ≤ R) (x : ZMod (2 ^ R)) (u w : Conant.St (ZMod (2 ^ R))) :
+  OddGasket.m2 hR (Conant.St.lin x u w) = Conant.St.lin ((OddGasket.red ⋯) x) (OddGasket.m2 hR u) (OddGasket.m2 hR w)
+OddGasket.m2_unit {R : ℕ} (hR : 3 ≤ R) : OddGasket.m2 hR (OddGasket.unitP 2 2) = OddGasket.unitP 2 2
+OddGasket.Good.one {R : ℕ} (hR : 3 ≤ R) {α : OddGasket.Row (R + 1) (ZMod (2 ^ R))} (h : OddGasket.Good hR α)
+  {w : Conant.St (ZMod (2 ^ R))} (hw : Conant.low (OddGasket.m2 hR w) = Conant.settled) :
+  (OddGasket.red ⋯) (OddGasket.eval α w) = 1
+OddGasket.good_ez {R : ℕ} (hR : 3 ≤ R) : OddGasket.Good hR (OddGasket.ez hR)
+OddGasket.good_nsmul {R : ℕ} (hR : 3 ≤ R) {α : OddGasket.Row (R + 1) (ZMod (2 ^ R))} (h : OddGasket.Good hR α) {k : ℕ}
+  (hk : Odd k) : OddGasket.Good hR (k • α)
+OddGasket.good_act {b R : ℕ} (hb : b % 4 = 2) (hR : 3 ≤ R) {α : OddGasket.Row (R + 1) (ZMod (2 ^ R))}
+  (h : OddGasket.Good hR α) (e f : ℕ) : OddGasket.Good hR ((OddGasket.act b e f) α)
+OddGasket.eval_F {b R : ℕ} (hb : b % 4 = 2) (α : OddGasket.Row (R + 1) (ZMod (2 ^ R))) (w : Conant.St (ZMod (2 ^ R))) :
+  OddGasket.eval ((OddGasket.F b R) α) w = OddGasket.eval α (Conant.St.go b (OddTab.rep (R + 3)) w)
+OddGasket.word_two {b : ℕ} (hb : b % 4 = 2) (w : Conant.St (ZMod 2)) :
+  Conant.St.Low 2 (Conant.St.go b OddTab.W w) ∨ Conant.low (Conant.St.go b OddTab.W w) = Conant.settled
+OddGasket.low_keep {b : ℕ} (hb : b % 4 = 2) {w : Conant.St (ZMod 2)} (h : Conant.St.Low 2 w) (ds : List (ℕ × ℕ)) :
+  Conant.St.Low 2 (Conant.St.go b ds w)
+OddGasket.settled_keep {b : ℕ} (hb : b % 4 = 2) {w : Conant.St (ZMod 2)} (h : Conant.low w = Conant.settled)
+  (ds : List (ℕ × ℕ)) : Conant.low (Conant.St.go b ds w) = Conant.settled
+OddGasket.good_pull {b R : ℕ} (hb : b % 4 = 2) (hR : 3 ≤ R) {α : OddGasket.Row (R + 1) (ZMod (2 ^ R))}
+  (h : OddGasket.Good hR α) (ds : List (ℕ × ℕ)) : OddGasket.Good hR ((OddGasket.pull b ds) α)
+OddGasket.form {b : ℕ} (hb : b % 4 = 2) : b = 4 * (b / 4) + 2
+OddGasket.F8 {b R : ℕ} (hb : b % 4 = 2) (hR : 3 ≤ R) (w : Conant.St (ZMod (2 ^ R))) (T : ℕ) :
+  (OddGasket.red ⋯) ((Conant.St.go b (OddTab.rep (T + 3)) w).p 2 2) =
+    OddGasket.eval (OddTab.ρ (b / 4)) (OddGasket.m8 hR w)
+OddGasket.pivot (q : ℕ) : q < 8 → OddTab.lit OddTab.r3 q 0 2 2 % 2 = 1
+OddGasket.cancel8 (x y u : ZMod 8) : u.val % 2 = 1 → x * u = y * u → x = y
+OddGasket.reset {b R : ℕ} (hb : b % 4 = 2) (hR : 3 ≤ R) :
+  OddWalk.Reset (OddGasket.F b R) (OddGasket.ez hR) (OddGasket.Good hR)
+OddGasket.rep_digits {b : ℕ} (hb : b % 4 = 2) (T : ℕ) : Conant.Digits b (OddTab.rep T)
+OddGasket.testOf {b R : ℕ} (hb : b % 4 = 2) (hR : 3 ≤ R) {A B : List (List ℕ)} {e f m : ℕ} (he : e < 2) (hf : f < 2)
+  (ht : ∀ q < 8, OddTab.testOK A B e f m q = true) :
+  OddWalk.Test (OddGasket.dr b R) (OddGasket.F b R) (OddGasket.ez hR) 1 m
+OddGasket.dual {b R : ℕ} (hb : b % 4 = 2) (hR : 3 ≤ R) :
+  OddWalk.Dual (OddGasket.dr b R) (OddGasket.ez hR) (OddGasket.evr R)
+OddGasket.meanLimit {b R : ℕ} (hb : b % 4 = 2) (hR : 3 ≤ R) (pic : Conant.Pic (ZMod (2 ^ R))) (x y : ℕ)
+  (g : ZMod (2 ^ R) → ℝ) (hg : ∀ (z : ZMod (2 ^ R)), 0 ≤ g z ∧ g z ≤ 1) :
+  ∃ c,
+    ∀ (k : ℕ), Odd k → Filter.Tendsto (fun n => OddWalk.cellMean b (fun z => g (k • z)) n pic x y) Filter.atTop (nhds c)
+OddGasket.sum_block (f : ℕ → ℝ) (b m : ℕ) :
+  ∑ i ∈ Finset.range (b * m), f i = ∑ e ∈ Finset.range b, ∑ i ∈ Finset.range m, f (m * e + i)
+OddGasket.cellMean_eq {A : Type} [CommRing A] {b : ℕ} (h : A → ℝ) (n : ℕ) (pic : Conant.Pic A) (x y : ℕ) :
+  OddWalk.cellMean b h n pic x y =
+    (∑ i ∈ Finset.range (b ^ n),
+        ∑ j ∈ Finset.range (b ^ n), h ((Conant.st (Conant.levels b pic n) (b ^ n * x + i) (b ^ n * y + j)).p 2 2)) /
+      (↑b ^ n * ↑b ^ n)
+OddGasket.oddResidues {b : ℕ} (hb : b % 4 = 2) (r : ℕ) (pic : Conant.Pic (ZMod (2 ^ r))) (x y : ℕ) :
+  ∃ μ,
+    (∀ (c : ZMod (2 ^ r)),
+        Filter.Tendsto (fun n => ↑(OddGasket.cellsWith b pic x y n c).card / (↑b ^ n * ↑b ^ n)) Filter.atTop
+          (nhds (μ c))) ∧
+      ∀ (k : ℕ), Odd k → ∀ (c : ZMod (2 ^ r)), μ (↑k * c) = μ c

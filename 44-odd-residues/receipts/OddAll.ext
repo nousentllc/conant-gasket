@@ -1,0 +1,106 @@
+Export SHA256 d0b8188b61bbb78806ecd2af0bf24b9a6cab87604d1859e5586bae3e634a36f6
+81 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+OddGasket.F8
+OddGasket.Good.one
+OddGasket.cancel8
+OddGasket.cellMean_eq
+OddGasket.child_unitP
+OddGasket.child_unitR
+OddGasket.d2
+OddGasket.d8
+OddGasket.dual
+OddGasket.eval_F
+OddGasket.eval_act
+OddGasket.eval_ez
+OddGasket.eval_lin
+OddGasket.eval_low
+OddGasket.eval_pull
+OddGasket.eval_unitP
+OddGasket.eval_unitR
+OddGasket.expand
+OddGasket.form
+OddGasket.good_act
+OddGasket.good_ez
+OddGasket.good_nsmul
+OddGasket.good_pull
+OddGasket.kap_two0
+OddGasket.low2_iff
+OddGasket.low_grow
+OddGasket.low_grow_go
+OddGasket.low_keep
+OddGasket.lt3
+OddGasket.m2_lin
+OddGasket.m2_unit
+OddGasket.meanLimit
+OddGasket.mk_un
+OddGasket.oddResidues
+OddGasket.pivot
+OddGasket.pull_path
+OddGasket.red_zero
+OddGasket.rep_digits
+OddGasket.reset
+OddGasket.same_eval
+OddGasket.same_of
+OddGasket.settled_keep
+OddGasket.settled_sub
+OddGasket.settled_unit
+OddGasket.sum_block
+OddGasket.testOf
+OddGasket.two_dvd
+OddGasket.two_zero
+OddGasket.word_two
+OddGasket.zero_pow_two
+OddTab.J_eq
+OddTab.K_eq
+OddTab.W_bits
+OddTab.act_row
+OddTab.cast_s4
+OddTab.ch_eq
+OddTab.eight0
+OddTab.eval_nsmul
+OddTab.eval_z
+OddTab.kq_eq
+OddTab.pull_append
+OddTab.pull_cons
+OddTab.pull_wd
+OddTab.rep_add
+OddTab.rep_succ
+OddTab.rep_succ'
+OddTab.rep_three
+OddTab.row_same
+OddTab.settle_ok
+OddTab.settled_rows
+OddTab.st1_one
+OddTab.st1_zero
+OddTab.table
+OddTab.test1
+OddTab.test3
+OddTab.test7
+OddTab.test_rows
+OddTab.two_b
+OddTab.z_rep
+OddTab.z_test
+OddTab.ρ_rep
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+[anonymous]:thmDecl OddTab.table._proof_1_1: lean4lean took 2959
+[anonymous]:thmDecl OddTab.test3._proof_1_1: lean4lean took 6243
+[anonymous]:thmDecl Conant.Eight.settle_check._proof_1_1: lean4lean took 3002
+[anonymous]:thmDecl OddTab.settle_ok._proof_1_1: lean4lean took 6492
+[anonymous]:thmDecl OddTab.test1._proof_1_1: lean4lean took 4758
+[anonymous]:thmDecl OddTab.test7._proof_1_1: lean4lean took 4554
+checked 18920 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.4s (index 0.0s), check 21.8s
+con-leche: stats: check (one worker): 21.819s wall, 1 worker, 18923 records, busy 21.811s (99.9%)
+con-leche: stats: peak RSS 0.59 GiB
+con-leche: accepted 18923 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 18923 declarations (--verified)
+con-ron exit 0
