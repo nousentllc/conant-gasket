@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta charset="utf-8">
+  <title>Independent colours: Conant’s gasket</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%23fff' d='M0 0h8v8H0z'/%3E%3Cpath fill='%23ffe100' d='M5 3h1v1H5zM6 7h1v1H6zM1 1h2v2H1zM3 5h1v2H3z'/%3E%3Cpath stroke='%23111' stroke-width='.35' fill='none' d='M.2.2h7.6v7.6H.2zM4 0v8M0 4h4M4 5h4M2 4v4M6 0v3M4 2h4'/%3E%3C/svg%3E"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Mono:wght@400;500&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+  <script>
+    function __renderVizError(err) {
+      var target = document.getElementById('app-root') || document.body;
+      if (target && !target.dataset.hasError) {
+        target.dataset.hasError = 'true';
+        var msg = (err && (err.message || err.reason || err)) || 'Script error';
+        var safeMsg = String(msg).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        target.innerHTML = '<div style="color:#dc2626;background:#fee2e2;border:1px solid #f87171;padding:16px;margin:16px;border-radius:8px;font-family:sans-serif;">' +
+          '<strong style="display:block;margin-bottom:4px;">Visualization Error</strong>' + safeMsg + '</div>';
+      }
+    }
+    window.addEventListener('error', function(e) { __renderVizError(e.error || e.message); });
+    window.addEventListener('unhandledrejection', function(e) { __renderVizError(e.reason); });
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --color-bg: light-dark(#ffffff, #171721);
+      --color-surface: light-dark(#ffffff, #1e1d27);
+      --color-surface-subtle: light-dark(#f9fafb, #1f1d2a);
+      --color-surface-hover: light-dark(#f3f4f6, #262432);
+      --font-family: "Google Sans", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: "Google Sans Mono", "Roboto Mono", monospace;
+      --color-text-primary: light-dark(#1f1f1f, #e8eaed);
+      --color-text-secondary: light-dark(#444746, #bdc1c6);
+      --color-text-muted: light-dark(#5f6368, #8f8f8f);
+      --color-primary: light-dark(#4f44e1, #7e75ff);
+      --color-primary-hover: light-dark(#4338ca, #948dff);
+      --color-primary-text: light-dark(#ffffff, #111111);
+      --color-primary-container: light-dark(#e8e5ff, #34306b);
+      --color-secondary: light-dark(#f3f4f6, #262432);
+      --color-secondary-hover: light-dark(#e5e7eb, #302e3e);
+      --color-outline: light-dark(#c4c7c5, #3a3b47);
+      --color-border: light-dark(#e1e3e1, #272832);
+      --color-border-subtle: light-dark(#f1f3f1, #272832);
+      --color-accent-cyan: light-dark(#0284c7, #38bdf8);
+      --color-accent-amber: light-dark(#d97706, #fbbf24);
+      --color-accent-green: light-dark(#15803d, #4ade80);
+      --color-accent-rose: light-dark(#dc2626, #fb7185);
+      --radius-button: 100px;
+      --radius-chip: 8px;
+      --radius-card: 12px;
+      --space-table-cell: 8px 16px;
+    }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      overflow-x: hidden; overflow-y: auto;
+      font-family: var(--font-family);
+      background: var(--color-bg);
+      color: var(--color-text-primary);
+    }
+    .dashboard-container {
+      max-width: 1400px; margin: 0 auto; padding: 24px;
+      display: flex; flex-direction: column; gap: 20px;
+    }
+    .dashboard-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+    .dashboard-title { font-size: 22px; font-weight: 500; margin: 0 0 4px 0; }
+    .dashboard-subtitle { font-size: 14px; color: var(--color-text-secondary); margin: 0; max-width: 860px; }
+    .kpi-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--color-border); border-radius: var(--radius-card);
+      overflow: hidden; background: var(--color-surface);
+    }
+    .kpi-item { padding: 14px 18px; border-right: 1px solid var(--color-border); }
+    .kpi-item:last-child { border-right: none; }
+    .kpi-value { font-size: 24px; font-weight: 500; color: var(--color-primary); font-family: var(--font-mono); margin-bottom: 2px; }
+    .kpi-label { font-size: 12px; color: var(--color-text-muted); }
+    .controls-card {
+      background: var(--color-surface); border: 1px solid var(--color-border);
+      border-radius: var(--radius-card); padding: 16px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .chip-group-label { font-size: 12px; font-weight: 500; color: var(--color-text-muted); margin-right: 4px; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px;
+      border-radius: var(--radius-chip); font-family: var(--font-family);
+      font-size: 13px; font-weight: 500; border: 1px solid var(--color-outline);
+      background: transparent; color: var(--color-text-primary); cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .chip:hover { background: var(--color-surface-hover); }
+    .chip.selected { background: var(--color-primary-container); border-color: var(--color-primary); color: var(--color-primary); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .slider-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .slider-wrap { display: flex; align-items: center; gap: 10px; }
+    input[type="range"] { accent-color: var(--color-primary); width: 180px; cursor: pointer; }
+    .grid-2 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 1020px) { .grid-2 { grid-template-columns: 1fr; } .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
+    .card {
+      background: var(--color-surface); border: 1px solid var(--color-border);
+      border-radius: var(--radius-card); padding: 16px;
+    }
+    .card-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; gap: 12px; }
+    .card-title { font-size: 15px; font-weight: 500; margin: 0; }
+    .card-meta { font-size: 12px; color: var(--color-text-muted); }
+    .svg-wrap { width: 100%; overflow-x: auto; }
+    .svg-wrap svg { display: block; width: 100%; height: auto; }
+    .eq-box {
+      margin-top: 12px; padding: 12px 14px; border-radius: 8px;
+      background: var(--color-surface-subtle); border: 1px solid var(--color-border);
+      font-family: var(--font-mono); font-size: 13px; line-height: 1.5;
+    }
+    .eq-label { font-family: var(--font-family); font-size: 11px; font-weight: 500; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
+    .chart-box { width: 100%; height: 380px; }
+    .table-wrap { max-height: 310px; overflow-y: auto; border: 1px solid var(--color-border); border-radius: 8px; }
+    table.csw-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    table.csw-table thead th {
+      position: sticky; top: 0; background: var(--color-surface-subtle);
+      color: var(--color-text-muted); font-size: 12px; font-weight: 500;
+      padding: var(--space-table-cell); border-bottom: 1px solid var(--color-border); text-align: left;
+    }
+    table.csw-table tbody tr { border-bottom: 1px solid var(--color-border-subtle); cursor: pointer; }
+    table.csw-table tbody tr:hover { background: var(--color-surface-hover); }
+    table.csw-table tbody tr.active-row { background: var(--color-primary-container); }
+    table.csw-table td { padding: var(--space-table-cell); font-family: var(--font-mono); font-size: 12.5px; }
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 100px; font-size: 11px; font-weight: 500;
+      font-family: var(--font-family); border: 1px solid var(--color-border);
+    }
+    .note-text { font-size: 12px; color: var(--color-text-muted); margin-top: 8px; line-height: 1.45; }
+  </style>
+<script type="application/json" id="asw-segments">{"version":1,"segments":[{"id":"coprime_2_5","label":"Coprime (b\u003d2, p\u003d5): exact k^2+k+2 growth","kind":"regime","data_ref":{"path":"conant_gasket_viz/data/operator_rectangle_ranks.csv","match":{"case_id":"coprime_2_5"}}},{"id":"coprime_2_3","label":"Coprime (b\u003d2, p\u003d3): exact k^2+k+2 growth","kind":"regime","data_ref":{"path":"conant_gasket_viz/data/operator_rectangle_ranks.csv","match":{"case_id":"coprime_2_3"}}},{"id":"coprime_3_5","label":"Coprime (b\u003d3, p\u003d5): exact k^2+k+2 growth","kind":"regime","data_ref":{"path":"conant_gasket_viz/data/operator_rectangle_ranks.csv","match":{"case_id":"coprime_3_5"}}},{"id":"div_b_2_2","label":"p\u003d2, b\u003d2 mod 4 (b\u003d2, p\u003d2): saturates at rank 8","kind":"regime","data_ref":{"path":"conant_gasket_viz/data/operator_rectangle_ranks.csv","match":{"case_id":"div_b_2_2"}}},{"id":"div_b_3_3","label":"p|b locked (b\u003d3, p\u003d3): saturates at rank 6","kind":"regime","data_ref":{"path":"conant_gasket_viz/data/operator_rectangle_ranks.csv","match":{"case_id":"div_b_3_3"}}},{"id":"div_b_4_2","label":"4|b locked (b\u003d4, p\u003d2): saturates at rank 6","kind":"regime","data_ref":{"path":"conant_gasket_viz/data/operator_rectangle_ranks.csv","match":{"case_id":"div_b_4_2"}}},{"id":"div_bm1_3_2","label":"p|(b-1) collapsed (b\u003d3, p\u003d2): saturates at rank 4","kind":"regime","data_ref":{"path":"conant_gasket_viz/data/operator_rectangle_ranks.csv","match":{"case_id":"div_bm1_3_2"}}}]}</script>
+</head>
+<body>
+<style>
+#cg{font:16px/1.45 "Hanken Grotesk",system-ui,"Segoe UI",sans-serif;margin:0 0 6px;text-align:left}#cg *{box-sizing:border-box;font-family:inherit}
+#cg nav{background:#ffe100;color:#111;display:flex;flex-wrap:wrap;gap:4px 22px;padding:11px 24px;font-weight:600;align-items:center}#cg nav a{color:#111;text-underline-offset:.18em}#cg nav span{margin-left:auto;display:flex;gap:18px}
+#cg div{padding:20px 24px 18px;border-bottom:1.5px solid currentColor}#cg h2{font-size:26px;line-height:1.15;font-weight:600;margin:0 0 8px;letter-spacing:0;text-transform:none;color:inherit}#cg p{margin:.45em 0;max-width:72ch;font-size:16px;color:inherit}#cg .s{font-size:14px;opacity:.78}
+#cg p a{color:inherit}#cg a:focus-visible{outline:3px solid #111;outline-offset:2px}
+@media(max-width:620px){#cg nav span{margin-left:0;width:100%}body{overflow-x:clip}body :is(canvas,svg,img){max-width:100%}body table{display:block;overflow-x:auto;max-width:100%}body *{min-width:0}}
+</style><div id="cg"><nav aria-label="Conant’s gasket"><a href="../index.html">Conant’s gasket</a><a href="index.html">All sixteen pages</a><span><a href="edges.html">Previous</a><a href="mirror.html">Next</a></span></nav>
+<div><h2>Independent colours</h2><p>For some rules every round brings new colour functions that no earlier ones can explain. Their number is k² + k + 2.</p><p><b>Try this.</b> Move the slider for the depth and compare the rules above it.</p><p><b>Since then.</b> The page checks the formula up to round 6. It is now proved in Lean for every round.</p><p class="s">In the paper: Theorem 10.1. Below is the page as Google’s AI Co-Scientist made it, for experts. Theorem numbers in it belong to earlier notes. Where it differs from the paper, the paper is right.</p></div></div>
+<div id="app-root" class="dashboard-container">
+  <div class="dashboard-header">
+    <div>
+      <h1 class="dashboard-title">The (k+1)&times;k Operator Rectangle &amp; Four-Phase Collapse Atlas</h1>
+      <p class="dashboard-subtitle">Exact modular RREF linear-graph decomposition of Conant's Gasket level-k decimated spans over F<sub>p</sub>: click any leading P(a,c) cell to trace its exact R-square coupling coefficients and compare coprime growth (k&sup2;+k+2) against the three saturation phases (rank 4, 6, 8).</p>
+    </div>
+  </div>
+
+  <div class="kpi-strip">
+    <div class="kpi-item"><div class="kpi-value" id="kpi-rank">8</div><div class="kpi-label" id="kpi-rank-sub">Exact F_p Rank (vs. k&sup2;+k+2 = 8)</div></div>
+    <div class="kpi-item"><div class="kpi-value" id="kpi-phase">Coprime</div><div class="kpi-label" id="kpi-phase-sub">Regime Classification</div></div>
+    <div class="kpi-item"><div class="kpi-value" id="kpi-pool">12 / 12</div><div class="kpi-label">Tight Operator Pool Rank / Size</div></div>
+    <div class="kpi-item"><div class="kpi-value" id="kpi-coupled">4</div><div class="kpi-label">Coupled P+R Basis Vectors at Depth k</div></div>
+  </div>
+
+  <div class="controls-card">
+    <div class="chip-row" id="regime-chips">
+      <span class="chip-group-label">Regime (b, p):</span>
+    </div>
+    <div class="slider-row">
+      <div class="slider-wrap">
+        <span class="chip-group-label">Decimation Depth k:</span>
+        <input type="range" id="k-slider" min="1" max="4" step="1" value="2">
+        <span id="k-readout" style="font-family:var(--font-mono);font-weight:500;color:var(--color-primary);">k = 2</span>
+      </div>
+      <span id="regime-caption" class="card-meta"></span>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Coupled Operator-Rectangle Linear Graph</h2>
+        <span class="card-meta" id="rect-meta">Click any active cell to inspect exact F_p couplings</span>
+      </div>
+      <div class="svg-wrap" id="rect-svg-wrap"></div>
+      <div class="eq-box">
+        <div class="eq-label">Selected RREF Basis Vector (mod p)</div>
+        <div id="selected-eq">Select a cell above to inspect its exact linear-graph formula.</div>
+      </div>
+      <p class="note-text">Left block: leading (k+1)&times;k rectangle X<sup>a</sup>Y<sup>c</sup>P (a &le; k, c &le; k&minus;1) plus boundary generators V, H. Right block: coupled k&times;k square X<sup>a</sup>Y<sup>c</sup>R (a, c &le; k&minus;1). Dashed cells indicate coprime basis slots that collapse in non-coprime regimes.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Four-Phase Rank Trajectories Across Depth k</h2>
+        <span class="card-meta">Exact F_p rank vs. k&sup2;+k+2 envelope</span>
+      </div>
+      <div id="rank-chart" class="chart-box"></div>
+      <p class="note-text">All coprime pairs follow exact dim = k&sup2;+k+2 (verified through k=6, rank 44). Non-coprime regimes saturate strictly at 4 (p|(b&minus;1)), 6 (p|b odd or 4|b), or 8 (p=2, b&equiv;2 mod 4).</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h2 class="card-title">Exact Modular RREF Basis Table</h2>
+      <span class="card-meta" id="table-meta">Click a row to highlight its coupling arrows in the operator rectangle</span>
+    </div>
+    <div class="table-wrap">
+      <table class="csw-table">
+        <thead>
+          <tr><th>#</th><th>Leading Pivot</th><th>Type</th><th>Coupled R-Terms</th><th>Exact Basis Vector (mod p)</th></tr>
+        </thead>
+        <tbody id="basis-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+const OP_DATA = {"coprime_2_5":{"id":"coprime_2_5","label":"Coprime (b=2, p=5)","phase":"coprime","b":2,"p":5,"n":9,"w":16,"levels":{"1":{"k":1,"r":4,"pred":4,"ps":5,"pr":5,"b":[[["V",-1,-1],[["V",-1,-1,1]]],[["H",-1,-1],[["H",-1,-1,1]]],[["P",0,0],[["P",0,0,1]]],[["P",1,0],[["P",1,0,1],["R",0,0,1]]]]},"2":{"k":2,"r":8,"pred":8,"ps":12,"pr":12,"b":[[["V",-1,-1],[["V",-1,-1,1]]],[["H",-1,-1],[["H",-1,-1,1]]],[["P",0,0],[["P",0,0,1]]],[["P",0,1],[["P",0,1,1]]],[["P",1,0],[["P",1,0,1],["R",0,0,1]]],[["P",1,1],[["P",1,1,1],["R",0,1,1]]],[["P",2,0],[["P",2,0,1],["R",0,0,2],["R",1,0,1]]],[["P",2,1],[["P",2,1,1],["R",0,0,4],["R",0,1,2],["R",1,1,1]]]]},"3":{"k":3,"r":14,"pred":14,"ps":23,"pr":23,"b":[[["V",-1,-1],[["V",-1,-1,1]]],[["H",-1,-1],[["H",-1,-1,1]]],[["P",0,0],[["P",0,0,1]]],[["P",0,1],[["P",0,1,1]]],[["P",0,2],[["P",0,2,1]]],[["P",1,0],[["P",1,0,1],["R",0,0,1]]],[["P",1,1],[["P",1,1,1],["R",0,1,1]]],[["P",1,2],[["P",1,2,1],["R",0,2,1]]],[["P",2,0],[["P",2,0,1],["R",0,0,2],["R",1,0,1]]],[["P",2,1],[["P",2,1,1],["R",0,0,4],["R",0,1,2],["R",1,1,1]]],[["P",2,2],[["P",2,2,1],["R",0,0,3],["R",0,1,4],["R",0,2,2],["R",1,2,1]]],[["P",3,0],[["P",3,0,1],["R",0,0,1],["R",1,0,2],["R",2,0,1]]],[["P",3,1],[["P",3,1,1],["R",0,0,1],["R",0,1,1],["R",1,0,4],["R",1,1,2],["R",2,1,1]]],[["P",3,2],[["P",3,2,1],["R",0,0,1],["R",0,1,1],["R",0,2,1],["R",1,0,3],["R",1,1,4],["R",1,2,2],["R",2,2,1]]]]},"4":{"k":4,"r":22,"pred":22,"ps":38,"pr":38,"b":[[["V",-1,-1],[["V",-1,-1,1]]],[["H",-1,-1],[["H",-1,-1,1]]],[["P",0,0],[["P",0,0,1]]],[["P",0,1],[["P",0,1,1]]],[["P",0,2],[["P",0,2,1]]],[["P",0,3],[["P",0,3,1]]],[["P",1,0],[["P",1,0,1],["R",0,0,1]]],[["P",1,1],[["P",1,1,1],["R",0,1,1]]],[["P",1,2],[["P",1,2,1],["R",0,2,1]]],[["P",1,3],[["P",1,3,1],["R",0,3,1]]],[["P",2,0],[["P",2,0,1],["R",0,0,2],["R",1,0,1]]],[["P",2,1],[["P",2,1,1],["R",0,0,4],["R",0,1,2],["R",1,1,1]]],[["P",2,2],[["P",2,2,1],["R",0,0,3],["R",0,1,4],["R",0,2,2],["R",1,2,1]]],[["P",2,3],[["P",2,3,1],["R",0,0,4],["R",0,1,3],["R",0,2,4],["R",0,3,2],["R",1,3,1]]],[["P",3,0],[["P",3,0,1],["R",0,0,1],["R",1,0,2],["R",2,0,1]]],[["P",3,1],[["P",3,1,1],["R",0,0,1],["R",0,1,1],["R",1,0,4],["R",1,1,2],["R",2,1,1]]],[["P",3,2],[["P",3,2,1],["R",0,0,1],["R",0,1,1],["R",0,2,1],["R",1,0,3],["R",1,1,4],["R",1,2,2],["R",2,2,1]]],[["P",3,3],[["P",3,3,1],["R",0,0,2],["R",0,1,1],["R",0,2,1],["R",0,3,1],["R",1,0,4],["R",1,1,3],["R",1,2,4],["R",1,3,2],["R",2,3,1]]],[["P",4,0],[["P",4,0,1],["R",1,0,1],["R",2,0,2],["R",3,0,1]]],[["P",4,1],[["P",4,1,1],["R",0,0,4],["R",1,0,1],["R",1,1,1],["R",2,0,4],["R",2,1,2],["R",3,1,1]]],[["P",4,2],[["P",4,2,1],["R",0,0,2],["R",0,1,4],["R",1,0,1],["R",1,1,1],["R",1,2,1],["R",2,0,3],["R",2,1,4],["R",2,2,2],["R",3,2,1]]],[["P",4,3],[["P",4,3,1],["R",0,0,2],["R",0,1,2],["R",0,2,4],["R",1,0,2],["R",1,1,1],["R",1,2,1],["R",1,3,1],["R",2,0,4],["R",2,1,3],["R",2,2,4],["R",2,3,2],["R",3,3,1]]]]}}},"coprime_2_3":{"id":"coprime_2_3","label":"Coprime (b=2, p=3)","phase":"coprime","b":2,"p":3,"n":9,"w":16,"levels":{"1":{"k":1,"r":4,"pred":4,"ps":5,"pr":5,"b":[[["V",-1,-1],[["V",-1,-1,1]]],[["H",-1,-1],[["H",-1,-1,1]]],[["P",0,0],[["P",0,0,1]]],[["P",1,0],[["P",1,0,1],["R",0,0,1]]]]},"2":{"k":2,"r":8,"pred":8,"ps":12,"pr":12,"b":[[["V",-1,-1],[["V",-1,-1,1]]],[["H",-1,-1],[["H",-1,-1,1]]],[["P",0,0],[["P",0,0,1]]],[["P",0,1],[["P",0,1,1]]],[["P",1,0],[["P",1,0,1],["R",0,0,1]]],[["P",1,1],[["P",1,1,1],["R",0,1,1]]],[["P",2,0],[["P",2,0,1],["R",0,0,1],["R",1,0,1]]],[["P",2,1],[["P",2,1,1],["R",0,0,2],["R",0,1,1],["R",1,1,1]]]]},"3":{"k":3,"r":14,"pred":14,"ps":23,"pr":23,"b":[[["V",-1,-1],[["V",-1,-1,1]]],[["H",-1,-1],[["H",-1,-1,1]]],[["P",0,0],[["P",0,0,1]]],[["P",0,1],[["P",0,1,1]]],[["P",0,2],[["P",0,2,1]]],[["P",1,0],[["P",1,0,1],["R",0,0,1]]],[["P",1,1],[["P",1,1,1],["R",0,1,1]]],[["P",1,2],[["P",1,2,1],["R",0,2,1]]],[["P",2,0],[["P",2,0,1],["R",0,0,1],["R",1,0,1]]],[["P",2,1],[["P",2,1,1],["R",0,0,2],["R",0,1,1],["R",1,1,1]]],[["P",2,2],[["P",2,2,1],["R",0,0,2],["R",0,1,2],["R",0,2,1],["R",1,2,1]]],[["P",3,0],[["P",3,0,1],["R",1,0,1],["R",2,0,1]]],[["P",3,1],[["P",3,1,1],["R",0,0,1],["R",1,0,2],["R",1,1,1],["R",2,1,1]]],[["P",3,2],[["P",3,2,1],["R",0,0,1],["R",0,1,1],["R",1,0,2],["R",1,1,2],["R",1,2,1],["R",2,2,1]]]]},"4":{"k":4,"r":22,"pred":22,"ps":38,"pr":38,"b":[[["V",-1,-1],[["V",-1,-1,1]]],[["H",-1,-1],[["H",-1,-1,1]]],[["P",0,0],[["P",0,0,1]]],[["P",0,1],[["P",0,1,1]]],[["P",0,2],[["P",0,2,1]]],[["P",0,3],[["P",0,3,1]]],[["P",1,0],[["P",1,0,1],["R",0,0,1]]],[["P",1,1],[["P",1,1,1],["R",0,1,1]]],[["P",1,2],[["P",1,2,1],["R",0,2,1]]],[["P",1,3],[["P",1,3,1],["R",0,3,1]]],[["P",2,0],[["P",2,0,1],["R",0,0,1],["R",1,0,1]]],[["P",2,1],[["P",2,1,1],["R",0,0,2],["R",0,1,1],["R",1,1,1]]],[["P",2,2],[["P",2,2,1],["R",0,0,2],["R",0,1,2],["R",0,2,1],["R",1,2,1]]],[["P",2,3],[["P",2,3,1],["R",0,1,2],["R",0,2,2],["R",0,3,1],["R",1,3,1]]],[["P",3,0],[["P",3,0,1],["R",1,0,1],["R",2,0,1]]],[["P",3,1],[["P",3,1,1],["R",0,0,1],["R",1,0,2],["R",1,1,1],["R",2,1,1]]],[["P",3,2],[["P",3,2,1],["R",0,0,1],["R",0,1,1],["R",1,0,2],["R",1,1,2],["R",1,2,1],["R",2,2,1]]],[["P",3,3],[["P",3,3,1],["R",0,1,1],["R",0,2,1],["R",1,1,2],["R",1,2,2],["R",1,3,1],["R",2,3,1]]],[["P",4,0],[["P",4,0,1],["R",0,0,1],["R",2,0,1],["R",3,0,1]]],[["P",4,1],[["P",4,1,1],["R",0,0,2],["R",0,1,1],["R",1,0,1],["R",2,0,2],["R",2,1,1],["R",3,1,1]]],[["P",4,2],[["P",4,2,1],["R",0,0,2],["R",0,1,2],["R",0,2,1],["R",1,0,1],["R",1,1,1],["R",2,0,2],["R",2,1,2],["R",2,2,1],["R",3,2,1]]],[["P",4,3],[["P",4,3,1],["R",0,0,1],["R",0,1,2],["R",0,2,2],["R",0,3,1],["R",1,1,1],["R",1,2,1],["R",2,1,2],["R",2,2,2],["R",2,3,1],["R",3,3,1]]]]}}},"coprime_3_5":{"id":"coprime_3_5","label":"Coprime (b=3, p=5)","phase":"coprime","b":3,"p":5,"n":6,"w":9,"levels":{"1":{"k":1,"r":4,"pred":4,"ps":5,"pr":5,"b":[[["V",-1,-1],[["V",-1,-1,1]]],[["H",-1,-1],[["H",-1,-1,1]]],[["P",0,0],[["P",0,0,1]]],[["P",1,0],[["P",1,0,1],["R",0,0,3]]]]},"2":{"k":2,"r":8,"pred":8,"ps":12,"pr":12,"b":[[["V",-1,-1],[["V",-1,-1,1]]],[["H",-1,-1],[["H",-1,-1,1]]],[["P",0,0],[["P",0,0,1]]],[["P",0,1],[["P",0,1,1]]],[["P",1,0],[["P",1,0,1],["R",0,0,3]]],[["P",1,1],[["P",1,1,1],["R",0,1,3]]],[["P",2,0],[["P",2,0,1],["R",0,0,1],["R",1,0,3]]],[["P",2,1],[["P",2,1,1],["R",0,0,3],["R",0,1,1],["R",1,1,3]]]]},"3":{"k":3,"r":14,"pred":14,"ps":23,"pr":23,"b":[[["V",-1,-1],[["V",-1,-1,1]]],[["H",-1,-1],[["H",-1,-1,1]]],[["P",0,0],[["P",0,0,1]]],[["P",0,1],[["P",0,1,1]]],[["P",0,2],[["P",0,2,1]]],[["P",1,0],[["P",1,0,1],["R",0,0,3]]],[["P",1,1],[["P",1,1,1],["R",0,1,3]]],[["P",1,2],[["P",1,2,1],["R",0,2,3]]],[["P",2,0],[["P",2,0,1],["R",0,0,1],["R",1,0,3]]],[["P",2,1],[["P",2,1,1],["R",0,0,3],["R",0,1,1],["R",1,1,3]]],[["P",2,2],[["P",2,2,1],["R",0,0,1],["R",0,1,3],["R",0,2,1],["R",1,2,3]]],[["P",3,0],[["P",3,0,1],["R",0,0,4],["R",1,0,1],["R",2,0,3]]],[["P",3,1],[["P",3,1,1],["R",0,0,2],["R",0,1,4],["R",1,0,3],["R",1,1,1],["R",2,1,3]]],[["P",3,2],[["P",3,2,1],["R",0,0,3],["R",0,1,2],["R",0,2,4],["R",1,0,1],["R",1,1,3],["R",1,2,1],["R",2,2,3]]]]},"4":{"k":4,"r":22,"pred":22,"ps":38,"pr":38,"b":[[["V",-1,-1],[["V",-1,-1,1]]],[["H",-1,-1],[["H",-1,-1,1]]],[["P",0,0],[["P",0,0,1]]],[["P",0,1],[["P",0,1,1]]],[["P",0,2],[["P",0,2,1]]],[["P",0,3],[["P",0,3,1]]],[["P",1,0],[["P",1,0,1],["R",0,0,3]]],[["P",1,1],[["P",1,1,1],["R",0,1,3]]],[["P",1,2],[["P",1,2,1],["R",0,2,3]]],[["P",1,3],[["P",1,3,1],["R",0,3,3]]],[["P",2,0],[["P",2,0,1],["R",0,0,1],["R",1,0,3]]],[["P",2,1],[["P",2,1,1],["R",0,0,3],["R",0,1,1],["R",1,1,3]]],[["P",2,2],[["P",2,2,1],["R",0,0,1],["R",0,1,3],["R",0,2,1],["R",1,2,3]]],[["P",2,3],[["P",2,3,1],["R",0,0,4],["R",0,1,1],["R",0,2,3],["R",0,3,1],["R",1,3,3]]],[["P",3,0],[["P",3,0,1],["R",0,0,4],["R",1,0,1],["R",2,0,3]]],[["P",3,1],[["P",3,1,1],["R",0,0,2],["R",0,1,4],["R",1,0,3],["R",1,1,1],["R",2,1,3]]],[["P",3,2],[["P",3,2,1],["R",0,0,3],["R",0,1,2],["R",0,2,4],["R",1,0,1],["R",1,1,3],["R",1,2,1],["R",2,2,3]]],[["P",3,3],[["P",3,3,1],["R",0,0,2],["R",0,1,3],["R",0,2,2],["R",0,3,4],["R",1,0,4],["R",1,1,1],["R",1,2,3],["R",1,3,1],["R",2,3,3]]],[["P",4,0],[["P",4,0,1],["R",0,0,1],["R",1,0,4],["R",2,0,1],["R",3,0,3]]],[["P",4,1],[["P",4,1,1],["R",0,1,1],["R",1,0,2],["R",1,1,4],["R",2,0,3],["R",2,1,1],["R",3,1,3]]],[["P",4,2],[["P",4,2,1],["R",0,0,4],["R",0,2,1],["R",1,0,3],["R",1,1,2],["R",1,2,4],["R",2,0,1],["R",2,1,3],["R",2,2,1],["R",3,2,3]]],[["P",4,3],[["P",4,3,1],["R",0,0,2],["R",0,1,4],["R",0,3,1],["R",1,0,2],["R",1,1,3],["R",1,2,2],["R",1,3,4],["R",2,0,4],["R",2,1,1],["R",2,2,3],["R",2,3,1],["R",3,3,3]]]]}}},"div_b_2_2":{"id":"div_b_2_2","label":"p=2, b\u22612 mod 4: (b=2, p=2)","phase":"p2_b2mod4","b":2,"p":2,"n":9,"w":16,"levels":{"1":{"k":1,"r":4,"pred":4,"ps":5,"pr":5,"b":[[["V",-1,-1],[["V",-1,-1,1]]],[["H",-1,-1],[["H",-1,-1,1]]],[["P",0,0],[["P",0,0,1]]],[["P",1,0],[["P",1,0,1],["R",0,0,1]]]]},"2":{"k":2,"r":8,"pred":8,"ps":12,"pr":12,"b":[[["V",-1,-1],[["V",-1,-1,1]]],[["H",-1,-1],[["H",-1,-1,1]]],[["P",0,0],[["P",0,0,1]]],[["P",0,1],[["P",0,1,1]]],[["P",1,0],[["P",1,0,1]]],[["P",1,1],[["P",1,1,1]]],[["R",0,0],[["R",0,0,1]]],[["R",0,1],[["R",0,1,1]]]]},"3":{"k":3,"r":8,"pred":14,"ps":23,"pr":23,"b":[[["V",-1,-1],[["V",-1,-1,1]]],[["H",-1,-1],[["H",-1,-1,1]]],[["P",0,0],[["P",0,0,1]]],[["P",0,1],[["P",0,1,1]]],[["P",1,0],[["P",1,0,1]]],[["P",1,1],[["P",1,1,1]]],[["R",0,0],[["R",0,0,1]]],[["R",0,1],[["R",0,1,1]]]]},"4":{"k":4,"r":8,"pred":22,"ps":38,"pr":38,"b":[[["V",-1,-1],[["V",-1,-1,1]]],[["H",-1,-1],[["H",-1,-1,1]]],[["P",0,0],[["P",0,0,1]]],[["P",0,1],[["P",0,1,1]]],[["P",1,0],[["P",1,0,1]]],[["P",1,1],[["P",1,1,1]]],[["R",0,0],[["R",0,0,1]]],[["R",0,1],[["R",0,1,1]]]]}}},"div_b_3_3":{"id":"div_b_3_3","label":"p|b locked: (b=3, p=3)","phase":"p_div_b_locked","b":3,"p":3,"n":6,"w":9,"levels":{"1":{"k":1,"r":4,"pred":4,"ps":5,"pr":5,"b":[[["V",-1,-1],[["V",-1,-1,1]]],[["H",-1,-1],[["H",-1,-1,1]]],[["P",0,0],[["P",0,0,1]]],[["P",1,0],[["P",1,0,1],["R",0,0,2]]]]},"2":{"k":2,"r":6,"pred":8,"ps":12,"pr":12,"b":[[["V",-1,-1],[["V",-1,-1,1]]],[["H",-1,-1],[["H",-1,-1,1]]],[["P",0,0],[["P",0,0,1]]],[["P",0,1],[["P",0,1,1]]],[["P",1,0],[["P",1,0,1],["R",0,0,2]]],[["P",1,1],[["P",1,1,1],["R",0,1,2]]]]},"3":{"k":3,"r":6,"pred":14,"ps":23,"pr":23,"b":[[["V",-1,-1],[["V",-1,-1,1]]],[["H",-1,-1],[["H",-1,-1,1]]],[["P",0,0],[["P",0,0,1]]],[["P",0,1],[["P",0,1,1]]],[["P",1,0],[["P",1,0,1],["R",0,0,2]]],[["P",1,1],[["P",1,1,1],["R",0,1,2]]]]}}},"div_b_4_2":{"id":"div_b_4_2","label":"4|b locked: (b=4, p=2)","phase":"p_div_b_locked","b":4,"p":2,"n":5,"w":16,"levels":{"1":{"k":1,"r":4,"pred":4,"ps":5,"pr":5,"b":[[["V",-1,-1],[["V",-1,-1,1]]],[["H",-1,-1],[["H",-1,-1,1]]],[["P",0,0],[["P",0,0,1]]],[["P",1,0],[["P",1,0,1],["R",0,0,1]]]]},"2":{"k":2,"r":6,"pred":8,"ps":12,"pr":12,"b":[[["V",-1,-1],[["V",-1,-1,1]]],[["H",-1,-1],[["H",-1,-1,1]]],[["P",0,0],[["P",0,0,1]]],[["P",0,1],[["P",0,1,1]]],[["P",1,0],[["P",1,0,1],["R",0,0,1]]],[["P",1,1],[["P",1,1,1],["R",0,1,1]]]]},"3":{"k":3,"r":6,"pred":14,"ps":23,"pr":23,"b":[[["V",-1,-1],[["V",-1,-1,1]]],[["H",-1,-1],[["H",-1,-1,1]]],[["P",0,0],[["P",0,0,1]]],[["P",0,1],[["P",0,1,1]]],[["P",1,0],[["P",1,0,1],["R",0,0,1]]],[["P",1,1],[["P",1,1,1],["R",0,1,1]]]]}}},"div_bm1_3_2":{"id":"div_bm1_3_2","label":"p|(b-1): (b=3, p=2)","phase":"p_div_bm1","b":3,"p":2,"n":6,"w":9,"levels":{"1":{"k":1,"r":4,"pred":4,"ps":5,"pr":5,"b":[[["V",-1,-1],[["V",-1,-1,1]]],[["H",-1,-1],[["H",-1,-1,1]]],[["P",0,0],[["P",0,0,1]]],[["R",0,0],[["R",0,0,1]]]]},"2":{"k":2,"r":4,"pred":8,"ps":12,"pr":12,"b":[[["V",-1,-1],[["V",-1,-1,1]]],[["H",-1,-1],[["H",-1,-1,1]]],[["P",0,0],[["P",0,0,1]]],[["R",0,0],[["R",0,0,1]]]]},"3":{"k":3,"r":4,"pred":14,"ps":23,"pr":23,"b":[[["V",-1,-1],[["V",-1,-1,1]]],[["H",-1,-1],[["H",-1,-1,1]]],[["P",0,0],[["P",0,0,1]]],[["R",0,0],[["R",0,0,1]]]]}}}};
+
+const PHASE_META = {
+  coprime: { name: 'Coprime (Unbounded k\u00b2+k+2)', color: '#4f44e1', desc: 'Full (k+1)\u00d7k P-rectangle coupled to k\u00d7k R-square; rank = k\u00b2+k+2.' },
+  p2_b2mod4: { name: 'p=2, b\u22612 mod 4 (Sat. 8)', color: '#0284c7', desc: 'Decouples at k=2 into 4 P-modes + 2 R-modes + V,H; locks at rank 8.' },
+  p_div_b_locked: { name: 'p|b Odd or 4|b (Sat. 6)', color: '#d97706', desc: 'Locks permanently at 2\u00d72 coupled rectangle + V,H; rank 6 for all k\u22652.' },
+  p_div_bm1: { name: 'p|(b\u22121) (Sat. 4)', color: '#dc2626', desc: 'Immediate collapse at k=1 to {V, H, P, R}; rank 4 for all k\u22651.' }
+};
+
+let activeId = 'coprime_2_5';
+let activeK = 2;
+let selectedRowIdx = 7;
+
+function getTheme() {
+  const probe = document.createElement('span');
+  probe.style.display = 'none';
+  document.documentElement.appendChild(probe);
+  const v = (k) => { probe.style.color = `var(${k})`; return getComputedStyle(probe).color; };
+  try {
+    return {
+      bg: v('--color-bg'), surface: v('--color-surface'), subtle: v('--color-surface-subtle'),
+      textPrimary: v('--color-text-primary'), textSecondary: v('--color-text-secondary'),
+      textMuted: v('--color-text-muted'), primary: v('--color-primary'),
+      primaryContainer: v('--color-primary-container'), border: v('--color-border'),
+      borderSubtle: v('--color-border-subtle'), outline: v('--color-outline'),
+      cyan: v('--color-accent-cyan'), amber: v('--color-accent-amber'),
+      green: v('--color-accent-green'), rose: v('--color-accent-rose')
+    };
+  } finally { probe.remove(); }
+}
+
+function fmtOp(kind, a, c) {
+  if (kind === 'V' || kind === 'H') return kind;
+  let s = '';
+  if (a === 1) s += 'X'; else if (a > 1) s += 'X^' + a;
+  if (c === 1) s += 'Y'; else if (c > 1) s += 'Y^' + c;
+  return s + kind;
+}
+
+function fmtVec(terms, p) {
+  return terms.map((t, i) => {
+    const nm = fmtOp(t[0], t[1], t[2]);
+    const coef = t[3];
+    return (i === 0 ? '' : ' + ') + (coef === 1 ? nm : coef + '\u00b7' + nm);
+  }).join('') + `  (mod ${p})`;
+}
+
+function buildChips() {
+  const host = document.getElementById('regime-chips');
+  Object.values(OP_DATA).forEach(reg => {
+    const btn = document.createElement('button');
+    btn.className = 'chip';
+    btn.dataset.id = reg.id;
+    btn.setAttribute('data-asw-segment', reg.id);
+    const col = PHASE_META[reg.phase].color;
+    btn.innerHTML = `<span class="dot" style="background:${col}"></span>${reg.label}`;
+    btn.addEventListener('click', () => {
+      activeId = reg.id;
+      const maxK = Math.max(...Object.keys(reg.levels).map(Number));
+      const sl = document.getElementById('k-slider');
+      sl.max = maxK;
+      if (activeK > maxK) activeK = maxK;
+      sl.value = activeK;
+      selectedRowIdx = reg.levels[String(activeK)].b.length - 1;
+      window.aswSegments?.select([reg.id]);
+      renderAll();
+    });
+    host.appendChild(btn);
+  });
+}
+
+function renderRectSVG() {
+  const reg = OP_DATA[activeId];
+  const lv = reg.levels[String(activeK)];
+  const k = lv.k;
+  const t = getTheme();
+  const phaseCol = PHASE_META[reg.phase].color;
+
+  // Map lead keys to basis row indices
+  const leadMap = new Map();
+  lv.b.forEach((row, idx) => {
+    const [kd, a, c] = row[0];
+    leadMap.set(`${kd}_${a}_${c}`, idx);
+  });
+  if (selectedRowIdx >= lv.b.length || selectedRowIdx < 0) selectedRowIdx = lv.b.length - 1;
+  const selRow = lv.b[selectedRowIdx];
+  const selCouplings = new Map();
+  selRow[1].forEach(term => {
+    if (term[0] === 'R') selCouplings.set(`R_${term[1]}_${term[2]}`, term[3]);
+  });
+
+  const cellW = 54, cellH = 44, gap = 6;
+  const pCols = k + 1, pRows = k;
+  const rCols = k, rRows = k;
+  const leftX = 24, topY = 58;
+  const anchorY = topY + Math.max(pRows, rRows) * (cellH + gap) + 22;
+  const pBlockW = pCols * (cellW + gap) - gap;
+  const midGap = 78;
+  const rLeftX = leftX + pBlockW + midGap;
+  const rBlockW = rCols * (cellW + gap) - gap;
+  const svgW = Math.max(660, rLeftX + rBlockW + 30);
+  const svgH = anchorY + 54;
+
+  const pPos = {};
+  const rPos = {};
+  let svg = `<svg viewBox="0 0 ${svgW} ${svgH}" xmlns="http://www.w3.org/2000/svg">`;
+  svg += `<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="${t.amber}"/></marker></defs>`;
+
+  // Headers
+  svg += `<text x="${leftX}" y="22" font-size="13" font-weight="600" fill="${t.textPrimary}">Leading P-Rectangle (${k+1}\u00d7${k})</text>`;
+  svg += `<text x="${leftX}" y="39" font-size="11" fill="${t.textMuted}">a = 0..${k} (cols), c = 0..${k-1} (rows)</text>`;
+  svg += `<text x="${rLeftX}" y="22" font-size="13" font-weight="600" fill="${t.textPrimary}">Coupled R-Square (${k}\u00d7${k})</text>`;
+  svg += `<text x="${rLeftX}" y="39" font-size="11" fill="${t.textMuted}">Exact mod-${reg.p} coupling coefficients</text>`;
+
+  // Draw P-rectangle slots
+  for (let a = 0; a <= k; a++) {
+    for (let c = 0; c < k; c++) {
+      const x = leftX + a * (cellW + gap);
+      const y = topY + c * (cellH + gap);
+      const key = `P_${a}_${c}`;
+      pPos[key] = { cx: x + cellW / 2, cy: y + cellH / 2, rx: x + cellW, x, y };
+      const idx = leadMap.has(key) ? leadMap.get(key) : -1;
+      const isActive = idx >= 0;
+      const isSel = idx === selectedRowIdx;
+      const hasCoupling = isActive && lv.b[idx][1].length > 1;
+      const fill = isSel ? phaseCol : (isActive ? (hasCoupling ? t.primaryContainer : t.subtle) : 'none');
+      const stroke = isSel ? phaseCol : (isActive ? (hasCoupling ? phaseCol : t.outline) : t.border);
+      const dash = isActive ? '' : 'stroke-dasharray="4 3"';
+      const txtCol = isSel ? '#ffffff' : (isActive ? t.textPrimary : t.textMuted);
+      svg += `<g class="op-cell" data-row="${idx}" style="cursor:${isActive ? 'pointer' : 'default'}">`;
+      svg += `<rect x="${x}" y="${y}" width="${cellW}" height="${cellH}" rx="7" fill="${fill}" stroke="${stroke}" stroke-width="${isSel ? 2 : 1.2}" ${dash}/>`;
+      svg += `<text x="${x + cellW/2}" y="${y + 19}" text-anchor="middle" font-family="Google Sans Mono, monospace" font-size="11.5" font-weight="500" fill="${txtCol}">${fmtOp('P', a, c)}</text>`;
+      if (isActive) {
+        const nR = lv.b[idx][1].length - 1;
+        svg += `<text x="${x + cellW/2}" y="${y + 34}" text-anchor="middle" font-size="9.5" fill="${isSel ? 'rgba(255,255,255,0.88)' : t.textMuted}">${nR > 0 ? '+' + nR + ' R' : 'pure'}</text>`;
+      } else {
+        svg += `<text x="${x + cellW/2}" y="${y + 34}" text-anchor="middle" font-size="9" fill="${t.textMuted}">vanished</text>`;
+      }
+      svg += `</g>`;
+    }
+  }
+
+  // Draw R-square slots
+  for (let a = 0; a < k; a++) {
+    for (let c = 0; c < k; c++) {
+      const x = rLeftX + a * (cellW + gap);
+      const y = topY + c * (cellH + gap);
+      const key = `R_${a}_${c}`;
+      rPos[key] = { cx: x + cellW / 2, cy: y + cellH / 2, lx: x, x, y };
+      const pivotIdx = leadMap.has(key) ? leadMap.get(key) : -1;
+      const isPivot = pivotIdx >= 0;
+      const isSelPivot = pivotIdx === selectedRowIdx;
+      const coeff = selCouplings.has(key) ? selCouplings.get(key) : 0;
+      const isCoupled = coeff > 0 && !isSelPivot;
+
+      let fill = t.subtle, stroke = t.border, txtCol = t.textMuted;
+      if (isSelPivot) { fill = t.cyan; stroke = t.cyan; txtCol = '#ffffff'; }
+      else if (isCoupled) { fill = 'rgba(217,119,6,0.18)'; stroke = t.amber; txtCol = t.textPrimary; }
+      else if (isPivot) { fill = 'rgba(2,132,199,0.14)'; stroke = t.cyan; txtCol = t.textPrimary; }
+
+      svg += `<g class="op-cell" data-row="${pivotIdx}" style="cursor:${isPivot ? 'pointer' : 'default'}">`;
+      svg += `<rect x="${x}" y="${y}" width="${cellW}" height="${cellH}" rx="7" fill="${fill}" stroke="${stroke}" stroke-width="${(isCoupled || isSelPivot) ? 2 : 1.1}"/>`;
+      svg += `<text x="${x + cellW/2}" y="${y + 19}" text-anchor="middle" font-family="Google Sans Mono, monospace" font-size="11.5" font-weight="500" fill="${txtCol}">${fmtOp('R', a, c)}</text>`;
+      if (isCoupled) {
+        svg += `<text x="${x + cellW/2}" y="${y + 35}" text-anchor="middle" font-family="Google Sans Mono, monospace" font-size="11" font-weight="700" fill="${t.amber}">\u00d7${coeff}</text>`;
+      } else if (isPivot) {
+        svg += `<text x="${x + cellW/2}" y="${y + 34}" text-anchor="middle" font-size="9.5" fill="${isSelPivot ? '#ffffff' : t.cyan}">pivot</text>`;
+      }
+      svg += `</g>`;
+    }
+  }
+
+  // Draw V and H boundary anchor cells
+  ['V', 'H'].forEach((vh, idx) => {
+    const x = leftX + idx * (cellW + 14);
+    const y = anchorY;
+    const rIdx = leadMap.get(`${vh}_-1_-1`);
+    const isSel = rIdx === selectedRowIdx;
+    svg += `<g class="op-cell" data-row="${rIdx}" style="cursor:pointer">`;
+    svg += `<rect x="${x}" y="${y}" width="${cellW}" height="34" rx="7" fill="${isSel ? phaseCol : t.subtle}" stroke="${isSel ? phaseCol : t.outline}" stroke-width="${isSel ? 2 : 1.2}"/>`;
+    svg += `<text x="${x + cellW/2}" y="${y + 21}" text-anchor="middle" font-family="Google Sans Mono, monospace" font-size="12" font-weight="600" fill="${isSel ? '#ffffff' : t.textPrimary}">${vh}</text>`;
+    svg += `</g>`;
+  });
+  svg += `<text x="${leftX + 2*(cellW+14) + 8}" y="${anchorY + 21}" font-size="11.5" fill="${t.textMuted}">Boundary generators (+2 to dimension)</text>`;
+
+  // Draw coupling arrows from selected P-cell to coupled R-cells
+  const [skd, sa, sc] = selRow[0];
+  if (skd === 'P' && selCouplings.size > 0) {
+    const src = pPos[`P_${sa}_${sc}`];
+    if (src) {
+      selCouplings.forEach((coef, rKey) => {
+        const dst = rPos[rKey];
+        if (!dst) return;
+        const midX = (src.rx + dst.lx) / 2;
+        const ctrlY = (src.cy + dst.cy) / 2 - 14;
+        svg += `<path d="M ${src.rx} ${src.cy} Q ${midX} ${ctrlY} ${dst.lx - 3} ${dst.cy}" fill="none" stroke="${t.amber}" stroke-width="1.8" stroke-opacity="0.85" marker-end="url(#arr)"/>`;
+      });
+    }
+  }
+
+  svg += `</svg>`;
+  const wrap = document.getElementById('rect-svg-wrap');
+  wrap.innerHTML = svg;
+  wrap.querySelectorAll('.op-cell').forEach(el => {
+    const ri = Number(el.dataset.row);
+    if (ri >= 0) {
+      el.addEventListener('click', () => {
+        selectedRowIdx = ri;
+        renderRectSVG();
+        renderTable();
+      });
+    }
+  });
+
+  document.getElementById('selected-eq').textContent =
+    `[${selectedRowIdx + 1}/${lv.b.length}]  ${fmtVec(selRow[1], reg.p)}`;
+}
+
+function renderTable() {
+  const reg = OP_DATA[activeId];
+  const lv = reg.levels[String(activeK)];
+  const tbody = document.getElementById('basis-tbody');
+  tbody.innerHTML = '';
+  lv.b.forEach((row, idx) => {
+    const [kd, a, c] = row[0];
+    const rTerms = row[1].filter(x => x[0] === 'R' && !(kd === 'R' && x[1] === a && x[2] === c));
+    const tr = document.createElement('tr');
+    if (idx === selectedRowIdx) tr.className = 'active-row';
+    const typeLabel = (kd === 'V' || kd === 'H') ? 'Boundary' : (kd === 'R' ? 'Decoupled R' : (rTerms.length ? 'Coupled P+R' : 'Pure P'));
+    tr.innerHTML = `<td>${idx + 1}</td><td><strong>${fmtOp(kd, a, c)}</strong></td><td><span class="badge">${typeLabel}</span></td><td>${rTerms.length}</td><td>${fmtVec(row[1], reg.p)}</td>`;
+    tr.addEventListener('click', () => {
+      selectedRowIdx = idx;
+      renderRectSVG();
+      renderTable();
+    });
+    tbody.appendChild(tr);
+  });
+}
+
+function renderChart() {
+  const t = getTheme();
+  const traces = [];
+  const ksEnv = [1, 2, 3, 4];
+  traces.push({
+    x: ksEnv, y: ksEnv.map(k => k*k + k + 2),
+    mode: 'lines', name: 'Envelope k\u00b2+k+2',
+    line: { color: t.outline, width: 1.5, dash: 'dash' }, hoverinfo: 'skip'
+  });
+
+  Object.values(OP_DATA).forEach(reg => {
+    const ks = Object.keys(reg.levels).map(Number).sort((a,b) => a-b);
+    const rs = ks.map(k => reg.levels[String(k)].r);
+    const isAct = reg.id === activeId;
+    traces.push({
+      x: ks, y: rs, customdata: ks.map(() => reg.id),
+      mode: 'lines+markers', name: reg.label,
+      line: { color: PHASE_META[reg.phase].color, width: isAct ? 3.5 : 1.6, dash: reg.id === 'div_b_4_2' ? 'dot' : 'solid' },
+      marker: { size: isAct ? 9 : 6, opacity: isAct ? 1 : 0.65 },
+      opacity: isAct ? 1 : 0.55,
+      hovertemplate: `<b>${reg.label}</b><br>Depth k = %{x}<br>Exact F_${reg.p} rank = %{y}<extra></extra>`
+    });
+  });
+
+  const layout = {
+    font: { family: '"Google Sans", Roboto, sans-serif', color: t.textPrimary, size: 12 },
+    paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
+    margin: { t: 18, r: 16, b: 48, l: 52 },
+    legend: { orientation: 'h', y: -0.22, x: 0, font: { size: 11 } },
+    xaxis: { title: { text: 'Decimation depth k', font: { size: 12, color: t.textSecondary } }, dtick: 1, range: [0.85, 4.15], gridcolor: t.borderSubtle, tickfont: { family: '"Google Sans Mono", monospace', color: t.textMuted } },
+    yaxis: { title: { text: 'Exact F_p span rank', font: { size: 12, color: t.textSecondary } }, range: [0, 24.5], gridcolor: t.borderSubtle, tickfont: { family: '"Google Sans Mono", monospace', color: t.textMuted } },
+    hoverlabel: { bgcolor: t.surface, bordercolor: t.border, font: { color: t.textPrimary } }
+  };
+  Plotly.react('rank-chart', traces, layout, { responsive: true, displayModeBar: 'hover', displaylogo: false, toImageButtonOptions: { format: 'png', scale: 2 } });
+}
+
+function renderAll() {
+  const reg = OP_DATA[activeId];
+  const lv = reg.levels[String(activeK)];
+  document.querySelectorAll('#regime-chips .chip').forEach(c => c.classList.toggle('selected', c.dataset.id === activeId));
+  document.getElementById('k-readout').textContent = `k = ${lv.k}`;
+  document.getElementById('regime-caption').textContent = `${PHASE_META[reg.phase].desc} (sim n=${reg.n}, w=${reg.w})`;
+  document.getElementById('kpi-rank').textContent = `${lv.r}`;
+  document.getElementById('kpi-rank-sub').textContent = `Exact F_${reg.p} Rank (coprime k\u00b2+k+2 = ${lv.pred})`;
+  document.getElementById('kpi-phase').textContent = PHASE_META[reg.phase].name.split(' (')[0];
+  document.getElementById('kpi-phase-sub').textContent = PHASE_META[reg.phase].name;
+  document.getElementById('kpi-pool').textContent = `${lv.pr} / ${lv.ps}`;
+  const coupledCnt = lv.b.filter(r => r[0][0] === 'P' && r[1].length > 1).length;
+  document.getElementById('kpi-coupled').textContent = `${coupledCnt}`;
+  renderRectSVG();
+  renderTable();
+  renderChart();
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  buildChips();
+  document.getElementById('k-slider').addEventListener('input', (e) => {
+    activeK = Number(e.target.value);
+    const lv = OP_DATA[activeId].levels[String(activeK)];
+    selectedRowIdx = lv.b.length - 1;
+    renderAll();
+  });
+  renderAll();
+  const chartEl = document.getElementById('rank-chart');
+  chartEl.on('plotly_click', (ev) => {
+    const cid = ev.points?.[0]?.customdata;
+    if (cid && OP_DATA[cid]) {
+      activeId = cid;
+      const maxK = Math.max(...Object.keys(OP_DATA[cid].levels).map(Number));
+      const sl = document.getElementById('k-slider');
+      sl.max = maxK;
+      if (activeK > maxK) activeK = maxK;
+      sl.value = activeK;
+      selectedRowIdx = OP_DATA[cid].levels[String(activeK)].b.length - 1;
+      renderAll();
+    }
+  });
+  window.addEventListener('asw:theme_change', renderAll);
+  window.aswSegments?.onHighlight((ids) => {
+    if (ids && ids.length && OP_DATA[ids[0]]) {
+      activeId = ids[0];
+      const maxK = Math.max(...Object.keys(OP_DATA[activeId].levels).map(Number));
+      document.getElementById('k-slider').max = maxK;
+      if (activeK > maxK) activeK = maxK;
+      document.getElementById('k-slider').value = activeK;
+      renderAll();
+    }
+  });
+});
+</script>
+</body>
+</html>

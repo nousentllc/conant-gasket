@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Which small patterns occur?: Conant’s gasket</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%23fff' d='M0 0h8v8H0z'/%3E%3Cpath fill='%23ffe100' d='M5 3h1v1H5zM6 7h1v1H6zM1 1h2v2H1zM3 5h1v2H3z'/%3E%3Cpath stroke='%23111' stroke-width='.35' fill='none' d='M.2.2h7.6v7.6H.2zM4 0v8M0 4h4M4 5h4M2 4v4M6 0v3M4 2h4'/%3E%3C/svg%3E"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Google+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+window.onerror = function(msg, src, line) {
+  var b = document.getElementById('err-banner');
+  if (!b) { b = document.createElement('div'); b.id = 'err-banner'; b.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:9999;padding:10px 14px;background:#b3261e;color:#fff;font:13px/1.4 monospace;'; document.body && document.body.prepend(b); }
+  b.textContent = 'Runtime error: ' + msg + ' (line ' + line + ')';
+  return false;
+};
+</script>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f8f9fb, #0e1015);
+  --surface: light-dark(#ffffff, #151821);
+  --surface-2: light-dark(#f1f3f8, #1c202c);
+  --border: light-dark(#dde1ea, #2a3040);
+  --text: light-dark(#181c24, #eceff6);
+  --muted: light-dark(#5a6375, #9aa4b8);
+  --accent: light-dark(#6750a4, #b69df8);
+  --accent-soft: light-dark(rgba(103,80,164,0.12), rgba(182,157,248,0.16));
+  --amber: light-dark(#c77700, #f6b73c);
+  --cyan: light-dark(#007b8f, #4ad8eb);
+  --emerald: light-dark(#1b7f4c, #4fd18b);
+  --rose: light-dark(#b3261e, #f28b82);
+  --mono: 'Google Sans Mono', ui-monospace, monospace;
+  --sans: 'Google Sans', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 20px 24px 28px; font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.45; }
+.header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+.header h1 { margin: 0; font-size: 21px; font-weight: 600; }
+.header p { margin: 4px 0 0; font-size: 13px; color: var(--muted); max-width: 860px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; cursor: pointer; }
+.kpi:hover { border-color: var(--accent); }
+.kpi-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.kpi-val { font-family: var(--mono); font-size: 19px; font-weight: 600; margin: 4px 0 2px; }
+.kpi-sub { font-size: 12px; color: var(--muted); }
+.grid-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 16px; margin-bottom: 16px; }
+@media (max-width: 1000px) { .grid-2 { grid-template-columns: 1fr; } }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; }
+.card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+.card-title { margin: 0; font-size: 15px; font-weight: 600; }
+.card-sub { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+.controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.btn { font-family: var(--sans); font-size: 12px; font-weight: 500; padding: 5px 10px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; }
+.btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.verdict { padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); margin-top: 12px; font-family: var(--mono); font-size: 12.5px; }
+.verdict.ok { border-color: var(--emerald); background: light-dark(rgba(27,127,76,0.08), rgba(79,209,139,0.12)); }
+.verdict.no { border-color: var(--rose); background: light-dark(rgba(179,38,30,0.08), rgba(242,139,130,0.12)); }
+svg#motif-svg { width: 100%; max-width: 280px; margin: 4px auto; display: block; user-select: none; }
+canvas#cv-wit { width: 100%; max-width: 360px; aspect-ratio: 1 / 1; margin: 0 auto; border-radius: 8px; border: 1px solid var(--border); display: block; image-rendering: pixelated; }
+.mat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 720px) { .mat-grid { grid-template-columns: 1fr; } }
+.mat-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-family: var(--mono); font-size: 11px; overflow-x: auto; }
+.mat-box h3 { margin: 0 0 6px; font-size: 12px; color: var(--accent); }
+.bit1 { color: var(--accent); font-weight: 600; }
+.bit0 { color: var(--muted); opacity: 0.45; }
+.motif-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 6px; max-height: 220px; overflow-y: auto; padding: 4px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); }
+.m-chip { padding: 5px 4px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); font-family: var(--mono); font-size: 10.5px; text-align: center; cursor: pointer; }
+.m-chip:hover, .m-chip.sel { border-color: var(--accent); background: var(--accent-soft); }
+.statbar { margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border); font-family: var(--mono); font-size: 11.5px; }
+</style>
+<script type="application/json" id="asw-segments">{"version":1,"segments":[{"id":"M_000","label":"All-blank 2x2 motif M_000 (first at L4 p\u003d3, q\u003d10; 6 blocks)","kind":"motif","data_ref":{"path":"conant_gasket_viz/data/pattern_decider_motifs.csv","match":{"motif_mask":"M_000"}}},{"id":"M_240","label":"Deepest motif M_240 (11110000, first at L5 p\u003d6, q\u003d23; 12 blocks)","kind":"motif","data_ref":{"path":"conant_gasket_viz/data/pattern_decider_motifs.csv","match":{"motif_mask":"M_240"}}},{"id":"M_188","label":"Deepest motif M_188 (10111100, first at L5 p\u003d13, q\u003d23; 12 blocks)","kind":"motif","data_ref":{"path":"conant_gasket_viz/data/pattern_decider_motifs.csv","match":{"motif_mask":"M_188"}}},{"id":"M_167","label":"Deepest motif M_167 (10100111, first at L5 p\u003d4, q\u003d23; 10 blocks)","kind":"motif","data_ref":{"path":"conant_gasket_viz/data/pattern_decider_motifs.csv","match":{"motif_mask":"M_167"}}},{"id":"M_093","label":"Occurring motif M_093 (01011101, first at L4 p\u003d8, q\u003d5; 10 blocks)","kind":"motif","data_ref":{"path":"conant_gasket_viz/data/pattern_decider_motifs.csv","match":{"motif_mask":"M_093"}}},{"id":"M_204","label":"Occurring motif M_204 (11001100, first at L4 p\u003d7, q\u003d13; 19 blocks)","kind":"motif","data_ref":{"path":"conant_gasket_viz/data/pattern_decider_motifs.csv","match":{"motif_mask":"M_204"}}},{"id":"occurring_52","label":"All 52 occurring 2x2 edge motifs in the infinite Conant Gasket","kind":"cohort","data_ref":{"path":"conant_gasket_viz/data/pattern_decider_motifs.csv","match":{"occurs":"1"}}},{"id":"forbidden_204","label":"All 204 forever-forbidden 2x2 edge motifs (proven impossible)","kind":"cohort","data_ref":{"path":"conant_gasket_viz/data/pattern_decider_motifs.csv","match":{"occurs":"0"}}}]}</script>
+</head>
+<body>
+<style>
+#cg{font:16px/1.45 "Hanken Grotesk",system-ui,"Segoe UI",sans-serif;margin:-20px -24px 22px;text-align:left}#cg *{box-sizing:border-box;font-family:inherit}
+#cg nav{background:#ffe100;color:#111;display:flex;flex-wrap:wrap;gap:4px 22px;padding:11px 24px;font-weight:600;align-items:center}#cg nav a{color:#111;text-underline-offset:.18em}#cg nav span{margin-left:auto;display:flex;gap:18px}
+#cg div{padding:20px 24px 18px;border-bottom:1.5px solid currentColor}#cg h2{font-size:26px;line-height:1.15;font-weight:600;margin:0 0 8px;letter-spacing:0;text-transform:none;color:inherit}#cg p{margin:.45em 0;max-width:72ch;font-size:16px;color:inherit}#cg .s{font-size:14px;opacity:.78}
+#cg p a{color:inherit}#cg a:focus-visible{outline:3px solid #111;outline-offset:2px}
+@media(max-width:620px){#cg nav span{margin-left:0;width:100%}body{overflow-x:clip}body :is(canvas,svg,img){max-width:100%}body table{display:block;overflow-x:auto;max-width:100%}body *{min-width:0}}
+</style><div id="cg"><nav aria-label="Conant’s gasket"><a href="../index.html">Conant’s gasket</a><a href="index.html">All sixteen pages</a><span><a href="count.html">Previous</a><a href="edges.html">Next</a></span></nav>
+<div><h2>Which small patterns occur?</h2><p>Draw a pattern of lines on two by two cells. The page tells whether it ever occurs in the gasket, and where first. 52 of 256 do.</p><p><b>Try this.</b> Click the eight edges of the small square.</p><p class="s">In the paper: Section 4. Below is the page as Google’s AI Co-Scientist made it, for experts. Theorem numbers in it belong to earlier notes. Where it differs from the paper, the paper is right.</p></div></div>
+<div class="header">
+  <div>
+    <h1>The Binary-Digit Matrix Machine &amp; First-Order 2&times;2 Pattern Decider</h1>
+    <p>Exact Bruy&egrave;re&ndash;Hansel&ndash;Michaux&ndash;Villemaire decidability for Conant's Gasket (<em>conant_bubbles.tex</em> Lemma 1 &amp; <em>conant_odd.tex</em> &sect;5): click any edge of the 2&times;2 motif to query the infinite gasket via exact BFS over all 552 reachable 2&times;2 cell-state blocks.</p>
+  </div>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi" data-asw-segment="occurring_52" onclick="loadMask(240)">
+    <div class="kpi-label">Occurring 2&times;2 Motifs</div>
+    <div class="kpi-val">52 / 256 (20.3%)</div>
+    <div class="kpi-sub">All 52 already appear by level L = 5</div>
+  </div>
+  <div class="kpi" data-asw-segment="forbidden_204" onclick="loadMask(170)">
+    <div class="kpi-label">Proven Forbidden Forever</div>
+    <div class="kpi-val">204 / 256 (79.7%)</div>
+    <div class="kpi-sub">Zero reachable states among 552 infinite-gasket 2&times;2 blocks</div>
+  </div>
+  <div class="kpi" data-asw-segment="M_240" onclick="loadMask(240)">
+    <div class="kpi-label">Deepest First Appearance</div>
+    <div class="kpi-val">Level 5 (3 motifs)</div>
+    <div class="kpi-sub">Masks 240, 188, 167 first appear at row q = 23</div>
+  </div>
+  <div class="kpi" data-asw-segment="M_000" onclick="loadMask(0)">
+    <div class="kpi-label">All-Blank 2&times;2 Void (M_000)</div>
+    <div class="kpi-val">First at L4 (3, 10)</div>
+    <div class="kpi-sub">Realized by 6 distinct 2&times;2 automaton state-blocks</div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Interactive 2&times;2 Local Motif Oracle</h2>
+        <div class="card-sub">Click any of the 8 vertical/horizontal segments to toggle drawn (1) vs. blank (0)</div>
+      </div>
+      <div class="controls">
+        <button class="btn" onclick="loadMask(0)">All-Blank (0)</button>
+        <button class="btn" onclick="loadMask(240)">Deepest (240)</button>
+        <button class="btn" onclick="loadMask(188)">Deepest (188)</button>
+        <button class="btn" onclick="loadMask(170)">Forbidden (170)</button>
+        <button class="btn" onclick="loadMask(255)">All-Drawn (255)</button>
+      </div>
+    </div>
+    <svg id="motif-svg" viewBox="0 0 260 260"></svg>
+    <div class="verdict ok" id="oracle-verdict">Running 552-block automaton BFS...</div>
+    <div class="statbar" id="digit-path">Binary-digit matrix product path appears here for every occurring motif.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Smallest Dyadic Witness in Situ (L5 = 32&times;32 Spotlight)</h2>
+        <div class="card-sub">Amber box marks the exact smallest (p, q) witness at its first-occurrence level</div>
+      </div>
+    </div>
+    <canvas id="cv-wit" width="352" height="352"></canvas>
+    <div class="statbar" id="wit-caption">Click any motif in the 52-motif catalog below or paint edges at left.</div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">All 52 Occurring 2&times;2 Edge Motifs (Complete Infinite-Gasket Alphabet)</h2>
+        <div class="card-sub">Sorted by first-occurrence level; click any chip to inspect witness &amp; matrix word</div>
+      </div>
+    </div>
+    <div class="motif-strip" id="motif-strip"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Exact 8&times;8 F<sub>2</sub> Lemma 1 Transfer Matrices M<sub>e,f</sub></h2>
+        <div class="card-sub">State vector s = (v, h, P, R, Q, W, A, B)<sup>T</sup>; s(p,q) = M<sub>e_n,f_n</sub> &cdots; M<sub>e_1,f_1</sub> s<sub>0</sub></div>
+      </div>
+    </div>
+    <div class="mat-grid" id="mat-grid"></div>
+  </div>
+</div>
+
+<script>
+function stepState(st, e, f) {
+  const [v, h, P, R, Q, W, A, B] = st;
+  const eb = 1 - e, fb = 1 - f;
+  const T = (R + Q + eb * P) & 1;
+  return [
+    (eb * v + e * P) & 1,
+    (fb * h + f * T) & 1,
+    (P + W + B + eb * A + fb * T) & 1,
+    T,
+    e === 1 ? ((B + fb * Q) & 1) : ((P + W + fb * R) & 1),
+    (fb * T) & 1,
+    f === 1 ? ((W + B + eb * A) & 1) : P,
+    f === 1 ? ((e * B + eb * W) & 1) : ((eb * P) & 1)
+  ];
+}
+
+// Build 81 states and exact 552 reachable 2x2 state-blocks in browser (~5ms)
+const s0 = [1,1,1,1,1,1,1,1];
+const states = [s0], stMap = new Map([['11111111', 0]]), trans = [];
+for (let i = 0; i < states.length; i++) {
+  const tr = [0,0,0,0];
+  for (let e = 0; e < 2; e++) for (let f = 0; f < 2; f++) {
+    const nxt = stepState(states[i], e, f);
+    const k = nxt.join('');
+    let j = stMap.get(k);
+    if (j === undefined) { j = states.length; states.push(nxt); stMap.set(k, j); }
+    tr[f * 2 + e] = j;
+  }
+  trans.push(tr);
+}
+
+// Exact BFS of 2x2 state-blocks
+const initBlk = [trans[0][0], trans[0][1], trans[0][2], trans[0][3]];
+const bKey = b => b.join(',');
+const seen2 = new Map([[bKey(initBlk), { lvl: 1, p: 0, q: 0, blk: initBlk }]]);
+const queue = [initBlk];
+for (let qi = 0; qi < queue.length; qi++) {
+  const blk = queue[qi];
+  const info = seen2.get(bKey(blk));
+  const src = [[blk[0], blk[1]], [blk[2], blk[3]]];
+  const c = [[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]];
+  for (let cy = 0; cy < 2; cy++) for (let cx = 0; cx < 2; cx++)
+    for (let f = 0; f < 2; f++) for (let e = 0; e < 2; e++)
+      c[2*cy + f][2*cx + e] = trans[src[cy][cx]][f * 2 + e];
+  for (let dy = 0; dy < 3; dy++) for (let dx = 0; dx < 3; dx++) {
+    const nb = [c[dy][dx], c[dy][dx+1], c[dy+1][dx], c[dy+1][dx+1]];
+    const nk = bKey(nb);
+    if (!seen2.has(nk)) {
+      seen2.set(nk, { lvl: info.lvl + 1, p: 2 * info.p + dx, q: 2 * info.q + dy, blk: nb });
+      queue.push(nb);
+    }
+  }
+}
+
+const motifWit = new Map();
+const motifCnt = new Int32Array(256);
+for (const info of seen2.values()) {
+  let msk = 0;
+  for (let i = 0; i < 4; i++) {
+    const s = states[info.blk[i]];
+    msk |= (s[0] << (2 * i)) | (s[1] << (2 * i + 1));
+  }
+  motifCnt[msk]++;
+  const cur = motifWit.get(msk);
+  if (!cur || info.lvl < cur.lvl || (info.lvl === cur.lvl && (info.p < cur.p || (info.p === cur.p && info.q < cur.q)))) {
+    motifWit.set(msk, info);
+  }
+}
+
+// Precompute L1..L5 state grids for instant witness spotlight
+const grids = [new Uint8Array([0])];
+for (let lvl = 1; lvl <= 5; lvl++) {
+  const prev = grids[lvl - 1], P = 1 << (lvl - 1), N = 1 << lvl;
+  const g = new Uint8Array(N * N);
+  for (let q = 0; q < P; q++) for (let p = 0; p < P; p++) {
+    const st = prev[q * P + p];
+    g[(2*q)*N + 2*p] = trans[st][0];
+    g[(2*q)*N + 2*p+1] = trans[st][1];
+    g[(2*q+1)*N + 2*p] = trans[st][2];
+    g[(2*q+1)*N + 2*p+1] = trans[st][3];
+  }
+  grids.push(g);
+}
+
+let activeMask = 240;
+
+function drawMotifSVG() {
+  const svg = document.getElementById('motif-svg');
+  // 8 clickable edges for cells (0,0), (1,0), (0,1), (1,1):
+  // bit 0: v00 (left of 0,0), bit 1: h00 (top of 0,0)
+  // bit 2: v10 (left of 1,0), bit 3: h10 (top of 1,0)
+  // bit 4: v01 (left of 0,1), bit 5: h01 (top of 0,1)
+  // bit 6: v11 (left of 1,1), bit 7: h11 (top of 1,1)
+  const edges = [
+    { bit: 0, x1: 40, y1: 40, x2: 40, y2: 130, lbl: 'v00' },
+    { bit: 1, x1: 40, y1: 40, x2: 130, y2: 40, lbl: 'h00' },
+    { bit: 2, x1: 130, y1: 40, x2: 130, y2: 130, lbl: 'v10' },
+    { bit: 3, x1: 130, y1: 40, x2: 220, y2: 40, lbl: 'h10' },
+    { bit: 4, x1: 40, y1: 130, x2: 40, y2: 220, lbl: 'v01' },
+    { bit: 5, x1: 40, y1: 130, x2: 130, y2: 130, lbl: 'h01' },
+    { bit: 6, x1: 130, y1: 130, x2: 130, y2: 220, lbl: 'v11' },
+    { bit: 7, x1: 130, y1: 130, x2: 220, y2: 130, lbl: 'h11' }
+  ];
+  let html = `<rect x="40" y="40" width="90" height="90" fill="none" stroke="var(--border)" stroke-dasharray="3,3"/>
+    <rect x="130" y="40" width="90" height="90" fill="none" stroke="var(--border)" stroke-dasharray="3,3"/>
+    <rect x="40" y="130" width="90" height="90" fill="none" stroke="var(--border)" stroke-dasharray="3,3"/>
+    <rect x="130" y="130" width="90" height="90" fill="none" stroke="var(--border)" stroke-dasharray="3,3"/>
+    <text x="85" y="90" text-anchor="middle" fill="var(--muted)" font-size="11" font-family="var(--mono)">(0,0)</text>
+    <text x="175" y="90" text-anchor="middle" fill="var(--muted)" font-size="11" font-family="var(--mono)">(1,0)</text>
+    <text x="85" y="180" text-anchor="middle" fill="var(--muted)" font-size="11" font-family="var(--mono)">(0,1)</text>
+    <text x="175" y="180" text-anchor="middle" fill="var(--muted)" font-size="11" font-family="var(--mono)">(1,1)</text>`;
+  edges.forEach(e => {
+    const on = (activeMask >> e.bit) & 1;
+    const col = on ? 'var(--accent)' : 'var(--border)';
+    const w = on ? 7 : 4;
+    const dash = on ? '' : 'stroke-dasharray="5,5"';
+    html += `<line x1="${e.x1}" y1="${e.y1}" x2="${e.x2}" y2="${e.y2}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" ${dash} style="cursor:pointer" onclick="toggleBit(${e.bit})"/>`;
+    // Invisible wide hit target
+    html += `<line x1="${e.x1}" y1="${e.y1}" x2="${e.x2}" y2="${e.y2}" stroke="transparent" stroke-width="22" style="cursor:pointer" onclick="toggleBit(${e.bit})"/>`;
+  });
+  svg.innerHTML = html;
+}
+
+function drawWitness(wit) {
+  const cv = document.getElementById('cv-wit');
+  const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  const dark = document.documentElement.dataset.theme === 'dark' || (!document.documentElement.dataset.theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  ctx.fillStyle = dark ? '#0b0d12' : '#fafbfd';
+  ctx.fillRect(0, 0, W, H);
+  const lvl = wit ? wit.lvl : 5;
+  const N = 1 << lvl;
+  const g = grids[lvl];
+  const cell = W / N;
+  ctx.strokeStyle = dark ? '#9aa4b8' : '#334155';
+  ctx.lineWidth = Math.max(1, cell * 0.12);
+  for (let q = 0; q < N; q++) {
+    for (let p = 0; p < N; p++) {
+      const s = states[g[q * N + p]];
+      if (s[0]) { ctx.beginPath(); ctx.moveTo(p*cell, q*cell); ctx.lineTo(p*cell, (q+1)*cell); ctx.stroke(); }
+      if (s[1]) { ctx.beginPath(); ctx.moveTo(p*cell, q*cell); ctx.lineTo((p+1)*cell, q*cell); ctx.stroke(); }
+    }
+  }
+  if (wit) {
+    ctx.fillStyle = 'rgba(246,183,60,0.22)';
+    ctx.fillRect(wit.p * cell, wit.q * cell, 2 * cell, 2 * cell);
+    ctx.strokeStyle = '#f59e0b';
+    ctx.lineWidth = 2.5;
+    ctx.strokeRect(wit.p * cell, wit.q * cell, 2 * cell, 2 * cell);
+    // Highlight the actual 2x2 motif edges in purple
+    ctx.strokeStyle = dark ? '#b69df8' : '#6750a4';
+    ctx.lineWidth = Math.max(2.5, cell * 0.25);
+    for (let dy = 0; dy < 2; dy++) for (let dx = 0; dx < 2; dx++) {
+      const s = states[g[(wit.q + dy) * N + (wit.p + dx)]];
+      if (s[0]) { ctx.beginPath(); ctx.moveTo((wit.p+dx)*cell, (wit.q+dy)*cell); ctx.lineTo((wit.p+dx)*cell, (wit.q+dy+1)*cell); ctx.stroke(); }
+      if (s[1]) { ctx.beginPath(); ctx.moveTo((wit.p+dx)*cell, (wit.q+dy)*cell); ctx.lineTo((wit.p+dx+1)*cell, (wit.q+dy)*cell); ctx.stroke(); }
+    }
+  }
+}
+
+function updateOracle() {
+  drawMotifSVG();
+  const wit = motifWit.get(activeMask);
+  const bits = Array.from({length:8}, (_, i) => (activeMask >> i) & 1).join('');
+  const vEl = document.getElementById('oracle-verdict');
+  const pEl = document.getElementById('digit-path');
+  const wEl = document.getElementById('wit-caption');
+  if (wit) {
+    vEl.className = 'verdict ok';
+    vEl.innerHTML = `<strong>OCCURS (Mask M_${String(activeMask).padStart(3,'0')}, bits ${bits}):</strong> First witness at <strong>Level ${wit.lvl}</strong>, cell <strong>(p=${wit.p}, q=${wit.q})</strong> of ${1<<wit.lvl}&times;${1<<wit.lvl} &middot; Realized by <strong>${motifCnt[activeMask]}</strong> reachable 2&times;2 state-blocks.`;
+    // Show exact binary-digit matrix word for top-left cell (p, q)
+    const words = [];
+    for (let k = wit.lvl - 1; k >= 0; k--) {
+      const e = (wit.p >> k) & 1, f = (wit.q >> k) & 1;
+      words.push(`M<sub>${e}${f}</sub>`);
+    }
+    pEl.innerHTML = `Top-left cell (p=${wit.p}, q=${wit.q}) digit word: <strong>${words.reverse().join(' &middot; ')} &middot; s<sub>0</sub></strong> &rarr; state [${states[wit.blk[0]].join('')}]`;
+    wEl.innerHTML = `Highlighted 2&times;2 block at <strong>[${wit.p}/${1<<wit.lvl}, ${(wit.p+2)}/${1<<wit.lvl}] &times; [${wit.q}/${1<<wit.lvl}, ${(wit.q+2)}/${1<<wit.lvl}]</strong> (Level ${wit.lvl}).`;
+  } else {
+    vEl.className = 'verdict no';
+    vEl.innerHTML = `<strong>FORBIDDEN FOREVER (Mask M_${String(activeMask).padStart(3,'0')}, bits ${bits}):</strong> Proven impossible anywhere in the infinite Conant Gasket (0 of 552 reachable 2&times;2 automaton state-blocks match).`;
+    pEl.innerHTML = `Finite obstruction certificate: BFS over the closed 81-state transition graph exhausts all 552 reachable 2&times;2 blocks without hitting mask ${activeMask}.`;
+    wEl.innerHTML = `No witness exists at any level n &ge; 1 (showing L5 gasket without highlight).`;
+  }
+  drawWitness(wit);
+  document.querySelectorAll('.m-chip').forEach(c => c.classList.toggle('sel', parseInt(c.dataset.mask, 10) === activeMask));
+}
+
+function toggleBit(b) { activeMask ^= (1 << b); updateOracle(); }
+function loadMask(m) {
+  activeMask = m;
+  updateOracle();
+  const key = 'M_' + String(m).padStart(3, '0');
+  if (window.aswSegments && ['M_000','M_240','M_188','M_167','M_093','M_204'].includes(key)) {
+    window.aswSegments.select([key]);
+  }
+}
+
+function initStripAndMatrices() {
+  const strip = document.getElementById('motif-strip');
+  const occ = Array.from(motifWit.entries()).sort((a, b) => b[1].lvl - a[1].lvl || a[0] - b[0]);
+  occ.forEach(([msk, wit]) => {
+    const div = document.createElement('div');
+    div.className = 'm-chip';
+    div.dataset.mask = msk;
+    div.innerHTML = `<strong>M_${String(msk).padStart(3,'0')}</strong><br>L${wit.lvl} (${wit.p},${wit.q})`;
+    div.onclick = () => loadMask(msk);
+    strip.appendChild(div);
+  });
+
+  const mg = document.getElementById('mat-grid');
+  const labels = ['v','h','P','R','Q','W','A','B'];
+  [[0,0],[1,0],[0,1],[1,1]].forEach(([e, f]) => {
+    const cols = [];
+    for (let c = 0; c < 8; c++) {
+      const basis = [0,0,0,0,0,0,0,0]; basis[c] = 1;
+      cols.push(stepState(basis, e, f));
+    }
+    let html = `<div class="mat-box"><h3>M<sub>${e}${f}</sub> (e=${e}, f=${f})</h3>`;
+    for (let r = 0; r < 8; r++) {
+      html += `<span style="color:var(--muted)">${labels[r]}'</span> [ `;
+      for (let c = 0; c < 8; c++) {
+        const val = cols[c][r];
+        html += `<span class="${val ? 'bit1' : 'bit0'}">${val}</span> `;
+      }
+      html += `]<br>`;
+    }
+    html += `</div>`;
+    mg.innerHTML += html;
+  });
+}
+
+window.addEventListener('message', ev => {
+  if (ev.data && ev.data.type === 'asw:theme_change') {
+    document.documentElement.dataset.theme = ev.data.theme;
+    updateOracle();
+  }
+});
+initStripAndMatrices();
+updateOracle();
+</script>
+</body>
+</html>

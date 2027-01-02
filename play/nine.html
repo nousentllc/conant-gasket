@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta charset="utf-8">
+  <title>77 kinds of cell, really nine: Conant’s gasket</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%23fff' d='M0 0h8v8H0z'/%3E%3Cpath fill='%23ffe100' d='M5 3h1v1H5zM6 7h1v1H6zM1 1h2v2H1zM3 5h1v2H3z'/%3E%3Cpath stroke='%23111' stroke-width='.35' fill='none' d='M.2.2h7.6v7.6H.2zM4 0v8M0 4h4M4 5h4M2 4v4M6 0v3M4 2h4'/%3E%3C/svg%3E"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Mono:wght@400;500&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+  <script>
+    function __renderVizError(err) {
+      var target = document.getElementById('app-root') || document.body;
+      if (target && !target.dataset.hasError) {
+        target.dataset.hasError = 'true';
+        var msg = (err && (err.message || err.reason || err)) || 'Script error';
+        var safeMsg = String(msg).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        target.innerHTML = '<div style="color:#dc2626;background:#fee2e2;border:1px solid #f87171;padding:16px;margin:16px;border-radius:8px;font-family:sans-serif;">' +
+          '<strong style="display:block;margin-bottom:4px;">Visualization Error</strong>' + safeMsg + '</div>';
+      }
+    }
+    window.addEventListener('error', function(e) { __renderVizError(e.error || e.message); });
+    window.addEventListener('unhandledrejection', function(e) { __renderVizError(e.reason); });
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --color-bg: light-dark(#ffffff, #171721);
+      --color-surface: light-dark(#ffffff, #1e1d27);
+      --color-surface-subtle: light-dark(#f9fafb, #1f1d2a);
+      --color-surface-hover: light-dark(#f3f4f6, #262432);
+      --font-family: "Google Sans", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: "Google Sans Mono", "Roboto Mono", monospace;
+      --color-text-primary: light-dark(#1f1f1f, #e8eaed);
+      --color-text-secondary: light-dark(#444746, #bdc1c6);
+      --color-text-muted: light-dark(#5f6368, #8f8f8f);
+      --color-primary: light-dark(#4f44e1, #7e75ff);
+      --color-primary-hover: light-dark(#4338ca, #948dff);
+      --color-primary-text: light-dark(#ffffff, #111111);
+      --color-primary-container: light-dark(#e8e5ff, #34306b);
+      --color-secondary: light-dark(#f3f4f6, #262432);
+      --color-secondary-hover: light-dark(#e5e7eb, #302e3e);
+      --color-outline: light-dark(#c4c7c5, #3a3b47);
+      --color-border: light-dark(#e1e3e1, #272832);
+      --color-border-subtle: light-dark(#f1f3f1, #272832);
+      --radius-button: 100px;
+      --radius-chip: 8px;
+      --radius-card: 12px;
+      --space-table-cell: 8px 14px;
+    }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      overflow-x: hidden; overflow-y: auto;
+      font-family: var(--font-family);
+      background: var(--color-bg);
+      color: var(--color-text-primary);
+    }
+    .dashboard-container { max-width: 1400px; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 20px; }
+    .dashboard-title { font-size: 22px; font-weight: 500; margin: 0 0 4px 0; }
+    .dashboard-subtitle { font-size: 14px; color: var(--color-text-secondary); margin: 0; max-width: 900px; }
+    .kpi-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--color-border); border-radius: var(--radius-card);
+      overflow: hidden; background: var(--color-surface);
+    }
+    .kpi-item { padding: 14px 18px; border-right: 1px solid var(--color-border); }
+    .kpi-item:last-child { border-right: none; }
+    .kpi-value { font-size: 24px; font-weight: 500; color: var(--color-primary); font-family: var(--font-mono); margin-bottom: 2px; }
+    .kpi-label { font-size: 12px; color: var(--color-text-muted); }
+    .grid-2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 1040px) { .grid-2 { grid-template-columns: 1fr; } .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
+    .card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: 16px; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+    .card-title { font-size: 15px; font-weight: 500; margin: 0; }
+    .card-meta { font-size: 12px; color: var(--color-text-muted); }
+    .control-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; padding: 10px 12px; background: var(--color-surface-subtle); border: 1px solid var(--color-border); border-radius: 8px; }
+    .btn-filled {
+      background: var(--color-primary); color: var(--color-primary-text); border: none;
+      border-radius: var(--radius-button); padding: 6px 16px; font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer;
+    }
+    .btn-tonal {
+      background: var(--color-secondary); color: var(--color-text-primary); border: none;
+      border-radius: var(--radius-button); padding: 6px 14px; font-family: inherit; font-size: 12.5px; font-weight: 500; cursor: pointer;
+    }
+    .btn-tonal:hover { background: var(--color-secondary-hover); }
+    input[type="range"] { accent-color: var(--color-primary); width: 170px; cursor: pointer; }
+    .mono { font-family: var(--font-mono); }
+    .svg-wrap svg { display: block; width: 100%; height: auto; }
+    .chart-box { width: 100%; height: 420px; }
+    .small-chart { width: 100%; height: 320px; }
+    .inspector {
+      margin-top: 10px; padding: 12px; border-radius: 8px;
+      background: var(--color-surface-subtle); border: 1px solid var(--color-border);
+      font-size: 12.5px; line-height: 1.5;
+    }
+    .fiber-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .fiber-pill {
+      padding: 3px 8px; border-radius: 6px; font-family: var(--font-mono); font-size: 11px;
+      border: 1px solid var(--color-border); background: var(--color-surface);
+    }
+    .table-wrap { max-height: 330px; overflow-y: auto; border: 1px solid var(--color-border); border-radius: 8px; }
+    table.csw-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    table.csw-table thead th {
+      position: sticky; top: 0; background: var(--color-surface-subtle); color: var(--color-text-muted);
+      font-size: 12px; font-weight: 500; padding: var(--space-table-cell); border-bottom: 1px solid var(--color-border); text-align: left;
+    }
+    table.csw-table tbody tr { border-bottom: 1px solid var(--color-border-subtle); cursor: pointer; }
+    table.csw-table tbody tr:hover { background: var(--color-surface-hover); }
+    table.csw-table tbody tr.active-row { background: var(--color-primary-container); }
+    table.csw-table td { padding: var(--space-table-cell); font-family: var(--font-mono); font-size: 12.5px; }
+    .swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 6px; vertical-align: middle; }
+    .note-text { font-size: 12px; color: var(--color-text-muted); margin-top: 8px; line-height: 1.45; }
+  </style>
+<script type="application/json" id="asw-segments">{"version":1,"segments":[{"id":"Q9_C0","label":"Q9 Class C0: tau\u003d555/38, fiber\u003d6, exits\u003d2","kind":"quotient_class","data_ref":{"path":"conant_gasket_viz/data/q9_quotient_classes.csv","match":{"tau_exact":"555/38"}}},{"id":"Q9_C1","label":"Q9 Class C1: tau\u003d819/38, fiber\u003d8, exits\u003d1","kind":"quotient_class","data_ref":{"path":"conant_gasket_viz/data/q9_quotient_classes.csv","match":{"tau_exact":"819/38"}}},{"id":"Q9_C2","label":"Q9 Class C2: tau\u003d490/19, fiber\u003d10, exits\u003d0","kind":"quotient_class","data_ref":{"path":"conant_gasket_viz/data/q9_quotient_classes.csv","match":{"tau_exact":"490/19"}}},{"id":"Q9_C3","label":"Q9 Class C3: tau\u003d517/19, fiber\u003d14, max/min pi\u003d15.72x","kind":"quotient_class","data_ref":{"path":"conant_gasket_viz/data/q9_quotient_classes.csv","match":{"tau_exact":"517/19"}}},{"id":"Q9_C4","label":"Q9 Class C4: tau\u003d55/2, fiber\u003d4, symmetric pi","kind":"quotient_class","data_ref":{"path":"conant_gasket_viz/data/q9_quotient_classes.csv","match":{"tau_exact":"55/2"}}},{"id":"Q9_C5","label":"Q9 Class C5: tau\u003d528/19, fiber\u003d16, max/min pi\u003d11.25x","kind":"quotient_class","data_ref":{"path":"conant_gasket_viz/data/q9_quotient_classes.csv","match":{"tau_exact":"528/19"}}},{"id":"Q9_C6","label":"Q9 Class C6: tau\u003d530/19, fiber\u003d6, exits\u003d0","kind":"quotient_class","data_ref":{"path":"conant_gasket_viz/data/q9_quotient_classes.csv","match":{"tau_exact":"530/19"}}},{"id":"Q9_C7","label":"Q9 Class C7: tau\u003d536/19, fiber\u003d4, all children C3","kind":"quotient_class","data_ref":{"path":"conant_gasket_viz/data/q9_quotient_classes.csv","match":{"tau_exact":"536/19"}}},{"id":"Q9_C8","label":"Q9 Class C8: tau\u003d1097/38, fiber\u003d9, contains root s76","kind":"quotient_class","data_ref":{"path":"conant_gasket_viz/data/q9_quotient_classes.csv","match":{"tau_exact":"1097/38"}}}]}</script>
+</head>
+<body>
+<style>
+#cg{font:16px/1.45 "Hanken Grotesk",system-ui,"Segoe UI",sans-serif;margin:0 0 6px;text-align:left}#cg *{box-sizing:border-box;font-family:inherit}
+#cg nav{background:#ffe100;color:#111;display:flex;flex-wrap:wrap;gap:4px 22px;padding:11px 24px;font-weight:600;align-items:center}#cg nav a{color:#111;text-underline-offset:.18em}#cg nav span{margin-left:auto;display:flex;gap:18px}
+#cg div{padding:20px 24px 18px;border-bottom:1.5px solid currentColor}#cg h2{font-size:26px;line-height:1.15;font-weight:600;margin:0 0 8px;letter-spacing:0;text-transform:none;color:inherit}#cg p{margin:.45em 0;max-width:72ch;font-size:16px;color:inherit}#cg .s{font-size:14px;opacity:.78}
+#cg p a{color:inherit}#cg a:focus-visible{outline:3px solid #111;outline-offset:2px}
+@media(max-width:620px){#cg nav span{margin-left:0;width:100%}body{overflow-x:clip}body :is(canvas,svg,img){max-width:100%}body table{display:block;overflow-x:auto;max-width:100%}body *{min-width:0}}
+</style><div id="cg"><nav aria-label="Conant’s gasket"><a href="../index.html">Conant’s gasket</a><a href="index.html">All sixteen pages</a><span><a href="shapes.html">Previous</a><a href="clay.html">Next</a></span></nav>
+<div><h2>77 kinds of cell, really nine</h2><p>Each dot is one kind of cell that lines still cross. Kinds that wait equally long for a white block belong together, and there are only nine such groups.</p><p><b>Try this.</b> Press “Animate Collapse” and watch 77 dots become nine.</p><p class="s">In the paper: Theorem 4.2. Below is the page as Google’s AI Co-Scientist made it, for experts. Theorem numbers in it belong to earlier notes. Where it differs from the paper, the paper is right.</p></div></div>
+<div id="app-root" class="dashboard-container">
+  <div>
+    <h1 class="dashboard-title">The A<sub>77</sub> &twoheadrightarrow; Q<sub>9</sub> Fiber-Bundle &amp; Spectral Folding Explorer</h1>
+    <p class="dashboard-subtitle">Exact 9-class forward Markov bisimulation quotient of the 77-state (b=2, m=2) live automaton: morph between individual gauge fibers and the 9-state quotient, and animate the exact Barker-to-quotient squaring identity &minus;p(x)p(&minus;x) &equiv; q<sub>7</sub>(x&sup2;).</p>
+  </div>
+
+  <div class="kpi-strip">
+    <div class="kpi-item"><div class="kpi-value">77 &rarr; 9</div><div class="kpi-label">Exact Forward Bisimulation Quotient</div></div>
+    <div class="kpi-item"><div class="kpi-value">3.849377</div><div class="kpi-label">&lambda;<sub>PF</sub> = &alpha;&sup2; (dim<sub>H</sub> = log<sub>2</sub>&lambda; = 1.944625)</div></div>
+    <div class="kpi-item"><div class="kpi-value">68 modes</div><div class="kpi-label">Exact Gauge Spectrum Peeled Off</div></div>
+    <div class="kpi-item"><div class="kpi-value">15.72&times;</div><div class="kpi-label">Max Within-Fiber &pi;<sub>77</sub> Asymmetry (Class 3)</div></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Fiber-Bundle Collapse Morph (77 States &rarr; 9 Quotient Classes)</h2>
+        <span class="card-meta">Node area &prop; stationary weight &pi;<sub>77</sub></span>
+      </div>
+      <div class="control-bar">
+        <button class="btn-filled" id="btn-morph-anim">Animate Collapse</button>
+        <span class="card-meta">Morph t:</span>
+        <input type="range" id="morph-slider" min="0" max="1" step="0.01" value="0.15">
+        <span class="mono" id="morph-val" style="font-size:12.5px;color:var(--color-primary);">0.15 (Fibers)</span>
+      </div>
+      <div class="svg-wrap" id="fiber-svg-wrap"></div>
+      <div class="inspector" id="fiber-inspector"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Complex Spectral Folding: z &mapsto; z&sup2;</h2>
+        <span class="card-meta">&minus;p(x)p(&minus;x) = q<sub>7</sub>(x&sup2;)</span>
+      </div>
+      <div class="control-bar">
+        <button class="btn-filled" id="btn-sq-anim">Animate z &rarr; z&sup2;</button>
+        <span class="card-meta">Fold s:</span>
+        <input type="range" id="sq-slider" min="0" max="1" step="0.01" value="1.0">
+        <span class="mono" id="sq-val" style="font-size:12.5px;color:var(--color-primary);">1.00 (q<sub>7</sub> plane)</span>
+        <label style="font-size:12px;display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
+          <input type="checkbox" id="chk-gauge" checked> Show 68 gauge modes
+        </label>
+      </div>
+      <div id="spec-chart" class="chart-box"></div>
+      <p class="note-text">At s=0: Barker's 7 roots of p(x) (and &minus;p(&minus;x) reflections). Sliding s&rarr;1 applies z &mapsto; r<sup>1+s</sup>e<sup>i(1+s)&theta;</sup>, folding &plusmn;&alpha; (&plusmn;1.961983) onto &lambda; = 3.849377 and collapsing all 7 conjugate/real pairs identically onto q<sub>7</sub>(y). Toggle the 68 quotient-peeled gauge modes of &chi;<sub>A77</sub>/&chi;<sub>Q9</sub> = y<sup>32</sup>(y&minus;2)<sup>6</sup>(y&minus;1)<sup>14</sup>(y+1)<sup>8</sup>(y&sup2;&minus;2)<sup>2</sup>(y&sup2;&minus;2y&minus;2)<sup>2</sup>.</p>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">9-Class Bisimulation Fibers &amp; Backward Weight Asymmetry</h2>
+        <span class="card-meta">Click any class row to highlight its fiber above</span>
+      </div>
+      <div class="table-wrap">
+        <table class="csw-table">
+          <thead>
+            <tr><th>Class</th><th>Exact &tau;</th><th>|Fiber|</th><th>Exits</th><th>&Sigma;&pi;<sub>77</sub> (%)</th><th>Max/Min &pi;</th><th>Child Classes</th></tr>
+          </thead>
+          <tbody id="class-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2 class="card-title">Exact 9&times;9 Quotient Matrix Q<sub>9</sub></h2>
+        <span class="card-meta">Row sums = 4 &minus; bubble exits; Nullity(Q<sub>9</sub>) = 2</span>
+      </div>
+      <div id="q9-heatmap" class="small-chart"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const Q9_DATA = {"lam":3.849376920744,"root":76,"Q":[[0,0,0,2,0,0,0,0,0],[0,0,0,2,0,1,0,0,0],[1,0,0,0,0,1,1,0,1],[0,1,0,2,0,0,0,0,1],[0,1,0,0,0,2,0,0,1],[0,0,2,0,0,2,0,0,0],[0,0,2,0,0,1,0,1,0],[0,0,0,4,0,0,0,0,0],[0,0,0,1,1,0,1,0,1]],"classes":[[0,"555/38",14.605263,6,2,[-1,-1,3,3],3.8017,0.3184,0.9504,2.985,0],[1,"819/38",21.552632,8,1,[-1,3,3,5],7.4589,0.2443,1.8647,7.633,0],[2,"490/19",25.789474,10,0,[0,5,6,8],14.6342,0.4793,3.1419,6.555,0],[3,"517/19",27.210526,14,0,[1,3,3,8],24.7601,0.3036,4.7731,15.721,0],[4,"55/2",27.5,4,0,[1,5,5,8],3.952,0.988,0.988,1.0,0],[5,"528/19",27.789474,16,0,[2,2,5,5],20.4126,0.4506,5.0711,11.255,0],[6,"530/19",27.894737,6,0,[2,2,5,7],7.7537,0.75,1.9384,2.584,0],[7,"536/19",28.210526,4,0,[3,3,3,3],2.0143,0.5036,0.5036,1.0,0],[8,"1097/38",28.868421,9,0,[3,4,6,8],15.2125,0.4982,3.8031,7.633,1]],"states":[[0,"00000011",0,0.632,2,[-1,-1,5,6],0],[1,"00001001",5,0.4844,0,[3,23,3,26],0],[2,"00001010",5,0.632,0,[3,23,7,12],0],[3,"00010100",5,2.4472,0,[3,26,3,23],0],[4,"00100010",3,0.9403,0,[8,17,39,37],0],[5,"00101000",3,2.12,0,[6,5,35,69],0],[6,"00101011",3,2.6815,0,[6,5,44,59],0],[7,"00111100",2,0.4793,0,[8,13,32,29],0],[8,"00111111",8,0.4982,0,[8,13,39,41],0],[9,"01000011",0,0.632,2,[-1,-1,21,6],0],[10,"01001000",5,0.4844,0,[24,12,27,12],0],[11,"01001011",5,0.632,0,[24,12,14,26],0],[12,"01010000",5,5.0711,0,[27,12,24,12],0],[13,"01010011",6,1.1884,0,[27,12,18,26],0],[14,"01010100",5,2.6239,0,[14,26,14,23],0],[15,"01010111",6,1.1884,0,[14,26,27,16],0],[16,"01011001",7,0.5036,0,[21,4,20,6],0],[17,"01011010",1,0.2443,1,[21,4,10,-1],0],[18,"01011100",7,0.5036,0,[20,6,21,4],0],[19,"01011111",1,0.2443,1,[20,6,-1,1],0],[20,"01100000",3,0.9403,0,[19,25,64,37],0],[21,"01101000",3,0.8651,0,[22,5,61,69],0],[22,"01101011",3,0.3036,0,[22,5,72,59],0],[23,"01110010",2,2.4328,0,[9,2,55,69],0],[24,"01110100",2,2.4328,0,[11,0,72,52],0],[25,"01111000",8,1.4327,0,[15,25,67,37],0],[26,"01111011",2,3.1419,0,[15,25,46,33],0],[27,"01111100",2,2.6626,0,[28,13,49,29],0],[28,"01111111",8,0.9344,0,[28,13,64,41],0],[29,"10000010",0,0.9504,2,[37,39,-1,-1],0],[30,"10000011",0,0.3184,2,[-1,-1,5,6],0],[31,"10001001",5,0.4844,0,[34,70,3,26],0],[32,"10001010",5,1.2129,0,[34,70,7,12],0],[33,"10001011",5,1.8449,0,[43,51,3,26],0],[34,"10010100",5,0.5957,0,[34,74,3,23],0],[35,"10011110",1,1.24,1,[-1,31,5,4],0],[36,"10011111",1,1.24,1,[37,42,-1,1],0],[37,"10100000",3,4.7731,0,[36,73,39,37],0],[38,"10100001",4,0.988,0,[45,58,32,33],0],[39,"10100010",3,4.236,0,[45,58,39,37],0],[40,"10101000",3,2.6532,0,[42,40,35,69],0],[41,"10101001",4,0.988,0,[33,32,44,59],0],[42,"10101011",3,2.4948,0,[42,40,44,59],0],[43,"10110100",2,0.4793,0,[33,30,44,52],0],[44,"10110110",8,2.3316,0,[42,38,44,52],0],[45,"10111111",8,1.8334,0,[45,53,39,41],0],[46,"11000010",0,0.9504,2,[63,39,-1,-1],0],[47,"11000011",0,0.3184,2,[-1,-1,21,6],0],[48,"11001000",5,0.4844,0,[71,51,27,12],0],[49,"11001010",5,1.0826,0,[54,70,27,12],0],[50,"11001011",5,0.4506,0,[71,51,14,26],0],[51,"11010000",5,1.2389,0,[75,51,24,12],0],[52,"11010010",6,1.9384,0,[60,70,24,12],0],[53,"11010011",6,0.75,0,[75,51,18,26],0],[54,"11010100",5,0.6432,0,[54,74,14,23],0],[55,"11010110",6,1.9384,0,[71,57,14,23],0],[56,"11010111",6,0.75,0,[54,74,27,16],0],[57,"11011001",7,0.5036,0,[66,39,20,6],0],[58,"11011010",1,1.6204,1,[66,39,10,-1],0],[59,"11011011",1,1.8647,1,[48,-1,20,6],0],[60,"11011100",7,0.5036,0,[63,42,21,4],0],[61,"11011110",1,0.6247,1,[-1,31,21,4],0],[62,"11011111",1,0.3805,1,[63,42,-1,1],0],[63,"11100000",3,0.4766,0,[62,73,64,37],0],[64,"11100010",3,1.0137,0,[76,58,64,37],0],[65,"11100011",4,0.988,0,[62,73,49,33],0],[66,"11101000",3,0.5518,0,[68,40,61,69],0],[67,"11101010",4,0.988,0,[50,32,61,69],0],[68,"11101011",3,0.7101,0,[68,40,72,59],0],[69,"11110000",8,3.8031,0,[65,40,55,69],0],[70,"11110010",2,1.2257,0,[47,32,55,69],0],[71,"11110100",2,0.7465,0,[50,30,72,52],0],[72,"11110110",8,1.4715,0,[68,38,72,52],0],[73,"11111000",8,2.3705,0,[56,73,67,37],0],[74,"11111011",2,0.5167,0,[56,73,46,33],0],[75,"11111100",2,0.5167,0,[76,53,49,29],0],[76,"11111111",8,0.5371,0,[76,53,64,41],1]],"p_roots":[[-1.512786,0.0,2.288522,-0.0],[-1.147656,0.0,1.317114,-0.0],[1.961983,0.0,3.849377,0.0],[0.132713,-1.223187,-1.478573,-0.324666],[0.132713,1.223187,-1.478573,0.324666],[0.716516,-0.512181,0.251066,-0.733972],[0.716516,0.512181,0.251066,0.733972]],"q7_roots":[[1.317114,0.0],[2.288522,0.0],[3.849377,0.0],[-1.478573,-0.324666],[-1.478573,0.324666],[0.251066,-0.733972],[0.251066,0.733972]],"gauge":[["y",32,0,"",[[0.0,0.0]]],["y - 2",6,1,"x^2 - 2",[[2.0,0.0]]],["y - 1",14,1,"x^4 - 1",[[1.0,0.0]]],["y + 1",8,1,"x^4 - 1",[[-1.0,0.0]]],["y^2 - 2",2,0,"",[[1.414214,0.0],[-1.414214,0.0]]],["y^2 - 2y - 2",2,0,"",[[2.732051,0.0],[-0.732051,0.0]]]]};
+
+const CLASS_COLS = ['#f43f5e','#f97316','#eab308','#22c55e','#14b8a6','#0ea5e9','#6366f1','#8b5cf6','#c084fc'];
+
+let selectedClass = 3;
+let morphT = 0.15;
+let foldS = 1.0;
+let morphAnimId = null;
+let sqAnimId = null;
+
+function getTheme() {
+  const probe = document.createElement('span');
+  probe.style.display = 'none';
+  document.documentElement.appendChild(probe);
+  const v = (k) => { probe.style.color = `var(${k})`; return getComputedStyle(probe).color; };
+  try {
+    return {
+      bg: v('--color-bg'), surface: v('--color-surface'), subtle: v('--color-surface-subtle'),
+      textPrimary: v('--color-text-primary'), textSecondary: v('--color-text-secondary'),
+      textMuted: v('--color-text-muted'), primary: v('--color-primary'),
+      border: v('--color-border'), borderSubtle: v('--color-border-subtle'), outline: v('--color-outline')
+    };
+  } finally { probe.remove(); }
+}
+
+// Compute 9 class anchor positions on a clean circle
+const W = 620, H = 430, CX = 310, CY = 216, R_RING = 148;
+const classCenters = Q9_DATA.classes.map((c, i) => {
+  const ang = -Math.PI/2 + (2 * Math.PI * i) / 9;
+  return { x: CX + R_RING * Math.cos(ang), y: CY + R_RING * Math.sin(ang), ang };
+});
+
+// Group states per class
+const statesByClass = Array.from({length: 9}, () => []);
+Q9_DATA.states.forEach(st => statesByClass[st[2]].push(st));
+statesByClass.forEach(arr => arr.sort((a,b) => b[3] - a[3]));
+
+function renderFiberSVG() {
+  const t = getTheme();
+  const s = morphT; // 0 = expanded fibers, 1 = collapsed Q9 nodes
+  let svg = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
+  svg += `<defs><marker id="qarr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="${t.outline}"/></marker></defs>`;
+
+  // Draw Q9 quotient transitions (become stronger as s -> 1 or when incident to selectedClass)
+  for (let i = 0; i < 9; i++) {
+    for (let j = 0; j < 9; j++) {
+      const mult = Q9_DATA.Q[i][j];
+      if (!mult) continue;
+      const isInc = (i === selectedClass || j === selectedClass);
+      const op = isInc ? (0.35 + 0.55 * s) : (0.08 + 0.25 * s);
+      const sw = (isInc ? 1.2 : 0.7) + 0.45 * mult;
+      const p1 = classCenters[i], p2 = classCenters[j];
+      if (i === j) {
+        const lx = p1.x + Math.cos(p1.ang) * 34;
+        const ly = p1.y + Math.sin(p1.ang) * 34;
+        svg += `<circle cx="${lx}" cy="${ly}" r="${12 + 3*mult}" fill="none" stroke="${isInc ? CLASS_COLS[i] : t.outline}" stroke-opacity="${op}" stroke-width="${sw}"/>`;
+      } else {
+        const dx = p2.x - p1.x, dy = p2.y - p1.y;
+        const dist = Math.hypot(dx, dy);
+        const nx = -dy / dist, ny = dx / dist;
+        const mx = (p1.x + p2.x)/2 + nx * 18, my = (p1.y + p2.y)/2 + ny * 18;
+        const rPad = 24;
+        const sx = p1.x + (dx/dist)*rPad, sy = p1.y + (dy/dist)*rPad;
+        const ex = p2.x - (dx/dist)*rPad, ey = p2.y - (dy/dist)*rPad;
+        svg += `<path d="M ${sx.toFixed(1)} ${sy.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}" fill="none" stroke="${isInc ? CLASS_COLS[i] : t.outline}" stroke-opacity="${op}" stroke-width="${sw}" marker-end="url(#qarr)"/>`;
+      }
+    }
+  }
+
+  // Draw fiber envelopes & 77 states morphing into class centers
+  Q9_DATA.classes.forEach((cls, cid) => {
+    const ctr = classCenters[cid];
+    const col = CLASS_COLS[cid];
+    const isSel = cid === selectedClass;
+    const members = statesByClass[cid];
+    const ringR = (20 + Math.sqrt(members.length) * 8.5) * (1 - s);
+
+    // Fiber halo ring
+    svg += `<g class="q9-class-node" data-cid="${cid}" data-asw-segment="Q9_C${cid}" style="cursor:pointer">`;
+    svg += `<circle cx="${ctr.x.toFixed(1)}" cy="${ctr.y.toFixed(1)}" r="${(ringR + 16).toFixed(1)}" fill="${col}" fill-opacity="${isSel ? 0.16 : 0.06}" stroke="${col}" stroke-opacity="${isSel ? 0.95 : 0.45}" stroke-width="${isSel ? 2.2 : 1.1}" stroke-dasharray="${s > 0.85 ? '' : '4 3'}"/>`;
+
+    // Individual 77 states in fiber
+    members.forEach((st, idx) => {
+      const a = (2 * Math.PI * idx) / members.length - Math.PI/2;
+      const sx = ctr.x + ringR * Math.cos(a);
+      const sy = ctr.y + ringR * Math.sin(a);
+      const rad = (2.8 + Math.sqrt(st[3]) * 2.9) * (1 - 0.65 * s);
+      svg += `<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="${rad.toFixed(1)}" fill="${col}" fill-opacity="${0.92 - 0.45*s}" stroke="${st[6] ? '#ffffff' : t.surface}" stroke-width="${st[6] ? 2 : 0.8}"><title>s${st[0]} (${st[1]}) | Class C${cid} | pi77=${st[3]}%${st[6]?' [ROOT]':''}</title></circle>`;
+    });
+
+    // Quotient super-node core (appears smoothly as s -> 1)
+    const coreR = 11 + Math.sqrt(cls[6]) * 2.4 * s;
+    svg += `<circle cx="${ctr.x.toFixed(1)}" cy="${ctr.y.toFixed(1)}" r="${coreR.toFixed(1)}" fill="${col}" fill-opacity="${0.18 + 0.78*s}" stroke="${isSel ? t.textPrimary : col}" stroke-width="${isSel ? 2 : 1.2}"/>`;
+    svg += `<text x="${ctr.x.toFixed(1)}" y="${(ctr.y + 4).toFixed(1)}" text-anchor="middle" font-family="Google Sans Mono, monospace" font-size="11.5" font-weight="700" fill="${s > 0.45 ? '#ffffff' : t.textPrimary}">C${cid}</text>`;
+
+    // Outer label
+    const lx = ctr.x + Math.cos(ctr.ang) * (ringR + 30);
+    const ly = ctr.y + Math.sin(ctr.ang) * (ringR + 30);
+    svg += `<text x="${lx.toFixed(1)}" y="${(ly + 3).toFixed(1)}" text-anchor="middle" font-family="Google Sans Mono, monospace" font-size="10.5" font-weight="${isSel ? 700 : 500}" fill="${isSel ? t.textPrimary : t.textMuted}">\u03c4=${cls[1]} (n=${cls[3]})</text>`;
+    svg += `</g>`;
+  });
+
+  svg += `</svg>`;
+  const wrap = document.getElementById('fiber-svg-wrap');
+  wrap.innerHTML = svg;
+  wrap.querySelectorAll('.q9-class-node').forEach(el => {
+    el.addEventListener('click', () => {
+      selectedClass = Number(el.dataset.cid);
+      window.aswSegments?.select(['Q9_C' + selectedClass]);
+      renderFiberSVG();
+      renderInspector();
+      renderTable();
+    });
+  });
+}
+
+function renderInspector() {
+  const cls = Q9_DATA.classes[selectedClass];
+  const members = statesByClass[selectedClass];
+  const childStr = cls[5].map(c => c < 0 ? 'BUBBLE' : 'C' + c).join(', ');
+  const pills = members.map(st =>
+    `<span class="fiber-pill" style="border-color:${st[6] ? CLASS_COLS[selectedClass] : 'var(--color-border)'}">s${st[0]} (${st[1]}): <b>${st[3].toFixed(2)}%</b>${st[6] ? ' \u2605ROOT' : ''}</span>`
+  ).join('');
+  document.getElementById('fiber-inspector').innerHTML =
+    `<div><span class="swatch" style="background:${CLASS_COLS[selectedClass]}"></span><strong>Quotient Class C${cls[0]}</strong> &mdash; Exact survival expectation <span class="mono">\u03c4 = ${cls[1]} \u2248 ${cls[2].toFixed(3)}</span> | Fiber size <span class="mono">${cls[3]}</span> | Total &pi;<sub>77</sub> = <span class="mono">${cls[6].toFixed(2)}%</span> | Max/Min &pi; ratio = <span class="mono">${cls[9].toFixed(2)}&times;</span> | Children: <span class="mono">[${childStr}]</span></div>` +
+    `<div class="fiber-pills">${pills}</div>`;
+}
+
+function foldPoint(re, im, s) {
+  const r = Math.hypot(re, im);
+  const th = Math.atan2(im, re);
+  const rn = Math.pow(r, 1 + s);
+  const thn = th * (1 + s);
+  return [rn * Math.cos(thn), rn * Math.sin(thn)];
+}
+
+function renderSpectrum() {
+  const t = getTheme();
+  const s = foldS;
+  const showGauge = document.getElementById('chk-gauge').checked;
+  const traces = [];
+
+  // Unit circle & radius-lambda reference circles
+  const angs = Array.from({length: 91}, (_, i) => (2 * Math.PI * i) / 90);
+  traces.push({
+    x: angs.map(a => Math.cos(a)), y: angs.map(a => Math.sin(a)),
+    mode: 'lines', line: { color: t.border, width: 1, dash: 'dot' }, name: '|z| = 1', hoverinfo: 'skip', showlegend: false
+  });
+
+  // Folding trails from s=0 to s=1 for p(x) roots
+  Q9_DATA.p_roots.forEach((pr, idx) => {
+    const xs = [], ys = [];
+    for (let k = 0; k <= 24; k++) {
+      const [rx, ry] = foldPoint(pr[0], pr[1], k / 24);
+      xs.push(rx); ys.push(ry);
+    }
+    traces.push({
+      x: xs, y: ys, mode: 'lines',
+      line: { color: 'rgba(126,117,255,0.30)', width: 1.5 },
+      hoverinfo: 'skip', showlegend: false
+    });
+  });
+
+  // Moving +p(x) roots under z -> z^(1+s)
+  const pX = [], pY = [], pTxt = [];
+  const mX = [], mY = [], mTxt = [];
+  Q9_DATA.p_roots.forEach(pr => {
+    const [fx, fy] = foldPoint(pr[0], pr[1], s);
+    pX.push(fx); pY.push(fy);
+    pTxt.push(`p(x) root: ${pr[0].toFixed(4)} ${pr[1]>=0?'+':'-'} ${Math.abs(pr[1]).toFixed(4)}i \u2192 q7: ${pr[2].toFixed(4)} ${pr[3]>=0?'+':'-'} ${Math.abs(pr[3]).toFixed(4)}i`);
+    const [mx, my] = foldPoint(-pr[0], -pr[1], s);
+    mX.push(mx); mY.push(my);
+    mTxt.push(`\u2212p(\u2212x) mirror root \u2192 same q7 root`);
+  });
+
+  traces.push({
+    x: mX, y: mY, mode: 'markers', name: 'Mirror \u2212p(\u2212x) roots',
+    marker: { size: 9, color: '#0ea5e9', symbol: 'circle-open', line: { width: 2, color: '#0ea5e9' } },
+    text: mTxt, hovertemplate: '%{text}<br>Current: (%{x:.4f}, %{y:.4f}i)<extra></extra>'
+  });
+  traces.push({
+    x: pX, y: pY, mode: 'markers', name: 'Barker p(x) \u2192 q\u2087(y)',
+    marker: { size: 11, color: '#7e75ff', symbol: 'circle', line: { width: 1.5, color: '#ffffff' } },
+    text: pTxt, hovertemplate: '%{text}<br>Current: (%{x:.4f}, %{y:.4f}i)<extra></extra>'
+  });
+
+  // Target q7(y) anchors
+  traces.push({
+    x: Q9_DATA.q7_roots.map(r => r[0]), y: Q9_DATA.q7_roots.map(r => r[1]),
+    mode: 'markers', name: 'Exact q\u2087(y) targets',
+    marker: { size: 14, color: '#f59e0b', symbol: 'diamond-open', line: { width: 2, color: '#f59e0b' } },
+    hovertemplate: 'q\u2087(y) root: (%{x:.5f}, %{y:.5f}i)<extra></extra>'
+  });
+
+  if (showGauge) {
+    const gx = [], gy = [], gs = [], gt = [], gc = [];
+    Q9_DATA.gauge.forEach(g => {
+      g[4].forEach(rt => {
+        gx.push(rt[0]); gy.push(rt[1]);
+        gs.push(7 + Math.sqrt(g[1]) * 2.4);
+        gc.push(g[2] ? '#10b981' : '#f43f5e');
+        gt.push(`Gauge factor (${g[0]})^${g[1]}${g[2] ? ' [Barker shared: ' + g[3] + ']' : ' [Internal gauge mode]'}`);
+      });
+    });
+    traces.push({
+      x: gx, y: gy, mode: 'markers', name: '68 Gauge Eigenmodes (size \u221d mult.)',
+      marker: { size: gs, color: gc, symbol: 'x', line: { width: 1.5 } },
+      text: gt, hovertemplate: '%{text}<br>y = %{x:.4f} + %{y:.4f}i<extra></extra>'
+    });
+  }
+
+  const layout = {
+    font: { family: '"Google Sans", Roboto, sans-serif', color: t.textPrimary, size: 12 },
+    paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
+    margin: { t: 14, r: 16, b: 48, l: 50 },
+    legend: { orientation: 'h', y: -0.20, x: 0, font: { size: 11 } },
+    xaxis: { title: { text: 'Re(z)', font: { size: 12, color: t.textSecondary } }, range: [-2.3, 4.3], gridcolor: t.borderSubtle, zerolinecolor: t.outline, tickfont: { family: '"Google Sans Mono", monospace', color: t.textMuted } },
+    yaxis: { title: { text: 'Im(z)', font: { size: 12, color: t.textSecondary } }, range: [-1.8, 1.8], scaleanchor: 'x', scaleratio: 1, gridcolor: t.borderSubtle, zerolinecolor: t.outline, tickfont: { family: '"Google Sans Mono", monospace', color: t.textMuted } },
+    hoverlabel: { bgcolor: t.surface, bordercolor: t.border, font: { color: t.textPrimary } }
+  };
+  Plotly.react('spec-chart', traces, layout, { responsive: true, displayModeBar: 'hover', displaylogo: false, toImageButtonOptions: { format: 'png', scale: 2 } });
+}
+
+function renderTable() {
+  const tbody = document.getElementById('class-tbody');
+  tbody.innerHTML = '';
+  Q9_DATA.classes.forEach(cls => {
+    const tr = document.createElement('tr');
+    tr.setAttribute('data-asw-segment', 'Q9_C' + cls[0]);
+    if (cls[0] === selectedClass) tr.className = 'active-row';
+    const kids = cls[5].map(c => c < 0 ? 'B' : 'C'+c).join(',');
+    tr.innerHTML = `<td><span class="swatch" style="background:${CLASS_COLS[cls[0]]}"></span>C${cls[0]}${cls[10] ? ' \u2605' : ''}</td><td>${cls[1]}</td><td>${cls[3]}</td><td>${cls[4]}</td><td>${cls[6].toFixed(2)}%</td><td>${cls[9].toFixed(2)}&times;</td><td>[${kids}]</td>`;
+    tr.addEventListener('click', () => {
+      selectedClass = cls[0];
+      window.aswSegments?.select(['Q9_C' + selectedClass]);
+      renderFiberSVG();
+      renderInspector();
+      renderTable();
+    });
+    tbody.appendChild(tr);
+  });
+}
+
+function renderQ9Heatmap() {
+  const t = getTheme();
+  const labels = Q9_DATA.classes.map(c => `C${c[0]}`);
+  const trace = {
+    z: Q9_DATA.Q, x: labels, y: labels, type: 'heatmap',
+    colorscale: [[0, 'rgba(126,117,255,0.04)'], [0.25, '#6366f1'], [0.5, '#0ea5e9'], [1, '#f59e0b']],
+    zmin: 0, zmax: 4, showscale: true,
+    colorbar: { title: 'Transitions', thickness: 12, tickfont: { family: '"Google Sans Mono", monospace', size: 10, color: t.textMuted } },
+    text: Q9_DATA.Q.map(r => r.map(v => v > 0 ? String(v) : '')),
+    texttemplate: '%{text}',
+    textfont: { family: '"Google Sans Mono", monospace', size: 12, color: '#ffffff' },
+    hovertemplate: 'From %{y} \u2192 %{x}: %{z} children<extra></extra>'
+  };
+  const layout = {
+    font: { family: '"Google Sans", Roboto, sans-serif', color: t.textPrimary, size: 12 },
+    paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
+    margin: { t: 10, r: 20, b: 44, l: 46 },
+    xaxis: { title: { text: 'Child Quotient Class', font: { size: 11.5, color: t.textSecondary } }, tickfont: { family: '"Google Sans Mono", monospace', color: t.textMuted } },
+    yaxis: { title: { text: 'Parent Quotient Class', font: { size: 11.5, color: t.textSecondary } }, autorange: 'reversed', tickfont: { family: '"Google Sans Mono", monospace', color: t.textMuted } },
+    hoverlabel: { bgcolor: t.surface, bordercolor: t.border, font: { color: t.textPrimary } }
+  };
+  Plotly.react('q9-heatmap', [trace], layout, { responsive: true, displayModeBar: 'hover', displaylogo: false, toImageButtonOptions: { format: 'png', scale: 2 } });
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  const mSl = document.getElementById('morph-slider');
+  const sSl = document.getElementById('sq-slider');
+  mSl.addEventListener('input', () => {
+    morphT = parseFloat(mSl.value);
+    document.getElementById('morph-val').textContent = `${morphT.toFixed(2)} (${morphT < 0.3 ? 'Fibers' : morphT > 0.75 ? 'Q9 Quotient' : 'Collapsing'})`;
+    renderFiberSVG();
+  });
+  sSl.addEventListener('input', () => {
+    foldS = parseFloat(sSl.value);
+    document.getElementById('sq-val').innerHTML = `${foldS.toFixed(2)} (${foldS < 0.2 ? 'p(x) plane' : foldS > 0.85 ? 'q<sub>7</sub> plane' : 'Folding z\u2192z\u00b2'})`;
+    renderSpectrum();
+  });
+  document.getElementById('chk-gauge').addEventListener('change', renderSpectrum);
+
+  document.getElementById('btn-morph-anim').addEventListener('click', () => {
+    if (morphAnimId) { cancelAnimationFrame(morphAnimId); morphAnimId = null; return; }
+    const target = morphT > 0.5 ? 0 : 1;
+    const start = morphT, t0 = performance.now(), dur = 1200;
+    function step(now) {
+      const p = Math.min(1, (now - t0) / dur);
+      const ease = p < 0.5 ? 2*p*p : 1 - Math.pow(-2*p+2, 2)/2;
+      morphT = start + (target - start) * ease;
+      mSl.value = morphT.toFixed(2);
+      document.getElementById('morph-val').textContent = `${morphT.toFixed(2)} (${morphT < 0.3 ? 'Fibers' : morphT > 0.75 ? 'Q9 Quotient' : 'Collapsing'})`;
+      renderFiberSVG();
+      if (p < 1) morphAnimId = requestAnimationFrame(step); else morphAnimId = null;
+    }
+    morphAnimId = requestAnimationFrame(step);
+  });
+
+  document.getElementById('btn-sq-anim').addEventListener('click', () => {
+    if (sqAnimId) { cancelAnimationFrame(sqAnimId); sqAnimId = null; return; }
+    const target = foldS > 0.5 ? 0 : 1;
+    const start = foldS, t0 = performance.now(), dur = 1400;
+    function step(now) {
+      const p = Math.min(1, (now - t0) / dur);
+      const ease = p < 0.5 ? 2*p*p : 1 - Math.pow(-2*p+2, 2)/2;
+      foldS = start + (target - start) * ease;
+      sSl.value = foldS.toFixed(2);
+      document.getElementById('sq-val').innerHTML = `${foldS.toFixed(2)} (${foldS < 0.2 ? 'p(x) plane' : foldS > 0.85 ? 'q<sub>7</sub> plane' : 'Folding z\u2192z\u00b2'})`;
+      renderSpectrum();
+      if (p < 1) sqAnimId = requestAnimationFrame(step); else sqAnimId = null;
+    }
+    sqAnimId = requestAnimationFrame(step);
+  });
+
+  renderFiberSVG();
+  renderInspector();
+  renderSpectrum();
+  renderTable();
+  renderQ9Heatmap();
+
+  window.addEventListener('asw:theme_change', () => {
+    renderFiberSVG(); renderSpectrum(); renderQ9Heatmap();
+  });
+  window.aswSegments?.onHighlight((ids) => {
+    if (ids && ids.length && /^Q9_C(\d)$/.test(ids[0])) {
+      selectedClass = Number(ids[0].slice(4));
+      renderFiberSVG(); renderInspector(); renderTable();
+    }
+  });
+});
+</script>
+</body>
+</html>

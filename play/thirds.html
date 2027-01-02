@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cut into thirds: Conant’s gasket</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%23fff' d='M0 0h8v8H0z'/%3E%3Cpath fill='%23ffe100' d='M5 3h1v1H5zM6 7h1v1H6zM1 1h2v2H1zM3 5h1v2H3z'/%3E%3Cpath stroke='%23111' stroke-width='.35' fill='none' d='M.2.2h7.6v7.6H.2zM4 0v8M0 4h4M4 5h4M2 4v4M6 0v3M4 2h4'/%3E%3C/svg%3E"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Mono:wght@400;500&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <script>
+    function __renderVizError(err) {
+      var target = document.getElementById('app-root') || document.body;
+      if (target && !target.dataset.hasError) {
+        target.dataset.hasError = 'true';
+        var msg = (err && (err.message || err.reason || err)) || 'Script error';
+        var safeMsg = String(msg).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        var d = document.createElement('div');
+        d.style.cssText = 'color:#dc2626;background:#fee2e2;border:1px solid #f87171;padding:16px;margin:16px;border-radius:10px;font-family:sans-serif;';
+        d.innerHTML = '<strong>Visualization Error</strong>: ' + safeMsg;
+        target.prepend(d);
+      }
+    }
+    window.addEventListener('error', function(e) { __renderVizError(e.error || e.message); });
+    window.addEventListener('unhandledrejection', function(e) { __renderVizError(e.reason); });
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --color-bg: light-dark(#f6f7fb, #0c0d16);
+      --color-surface: light-dark(#ffffff, #141624);
+      --color-surface-subtle: light-dark(#f1f3f9, #1a1d2e);
+      --color-surface-hover: light-dark(#e9ecf5, #23273d);
+      --font-family: "Google Sans", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: "Google Sans Mono", "Roboto Mono", monospace;
+      --color-text-primary: light-dark(#1a1c28, #e8ecf8);
+      --color-text-secondary: light-dark(#424659, #b2b8cf);
+      --color-text-muted: light-dark(#5f657c, #8188a6);
+      --color-primary: light-dark(#4f44e1, #8b82ff);
+      --color-primary-container: light-dark(#e8e5ff, #27225c);
+      --color-outline: light-dark(#c5cadb, #313652);
+      --color-border: light-dark(#dce0ed, #23273f);
+      --color-border-subtle: light-dark(#eceff7, #1c2036);
+      --radius-card: 12px;
+      --radius-chip: 8px;
+    }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; min-height: 100%;
+      font-family: var(--font-family); background: var(--color-bg); color: var(--color-text-primary);
+      overflow-x: hidden; overflow-y: auto;
+    }
+    .shell { max-width: 1480px; margin: 0 auto; padding: 20px 22px 28px; display: flex; flex-direction: column; gap: 16px; }
+    .header h1 { font-size: 22px; font-weight: 500; margin: 0 0 4px 0; }
+    .header p { font-size: 13px; color: var(--color-text-secondary); margin: 0; }
+    .kpi-strip {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      border: 1px solid var(--color-border); border-radius: var(--radius-card);
+      background: var(--color-surface); overflow: hidden;
+    }
+    .kpi-item { padding: 12px 16px; border-right: 1px solid var(--color-border); }
+    .kpi-item:last-child { border-right: none; }
+    .kpi-val { font-family: var(--font-mono); font-size: 19px; font-weight: 500; color: var(--color-primary); }
+    .kpi-lbl { font-size: 11.5px; color: var(--color-text-muted); margin-top: 2px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1.05fr 1.15fr; gap: 16px; }
+    .card {
+      background: var(--color-surface); border: 1px solid var(--color-border);
+      border-radius: var(--radius-card); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0;
+    }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .card-title { font-size: 14px; font-weight: 500; margin: 0; }
+    .card-meta { font-family: var(--font-mono); font-size: 11px; color: var(--color-text-muted); }
+    .chip-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .chip {
+      padding: 5px 10px; border-radius: var(--radius-chip); border: 1px solid var(--color-outline);
+      background: transparent; color: var(--color-text-primary); font-family: var(--font-mono);
+      font-size: 11px; font-weight: 500; cursor: pointer;
+    }
+    .chip.selected { background: var(--color-primary-container); border-color: var(--color-primary); color: var(--color-primary); }
+
+    .canvas-box {
+      position: relative; width: 100%; aspect-ratio: 1 / 1; max-height: 440px; margin: 0 auto;
+      background: #070914; border: 1px solid #2b3152; border-radius: 10px; overflow: hidden; cursor: crosshair;
+    }
+    .canvas-box canvas { display: block; width: 100%; height: 100%; }
+    .hud-tag {
+      position: absolute; top: 8px; left: 8px; background: rgba(7,9,20,0.86);
+      border: 1px solid rgba(34,211,238,0.45); color: #e8ecf8; padding: 4px 8px;
+      border-radius: 6px; font-family: var(--font-mono); font-size: 10.5px; pointer-events: none;
+    }
+    .cf-box {
+      background: var(--color-surface-subtle); border: 1px solid var(--color-border);
+      border-radius: 10px; padding: 12px 14px; font-family: var(--font-mono); font-size: 12px; line-height: 1.65;
+    }
+    .cf-box .hi { color: #22d3ee; font-weight: 700; }
+    .cf-box .am { color: #f59e0b; font-weight: 700; }
+    table.step-tbl { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 11.5px; }
+    table.step-tbl th { padding: 6px 8px; background: var(--color-surface-subtle); color: var(--color-text-muted); border-bottom: 1px solid var(--color-border); text-align: left; }
+    table.step-tbl td { padding: 6px 8px; border-bottom: 1px solid var(--color-border-subtle); }
+    .orbit-svg { width: 100%; height: 260px; background: var(--color-surface-subtle); border: 1px solid var(--color-border-subtle); border-radius: 10px; }
+    @media (max-width: 1040px) { .grid-2 { grid-template-columns: 1fr; } .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+<script type="application/json" id="asw-segments">{"version":1,"segments":[{"id":"b3_m2","label":"Thirds No-Bubble Shear Regime (b\u003d3, m\u003d2): Lean 4 Verified","kind":"regime","data_ref":{"path":"conant_gasket_viz/conant_gasket_metrics.csv","match":{"id":"b3_m2"}}},{"id":"cf_identity","label":"Continued-Fraction Numerator Corollary (m | b-1)","kind":"theorem","data":{"recurrence":"R\u0027\u003dR+eP, P\u0027\u003dP+fR\u0027","determinant":1,"isolated_fixed_point":[0,0]}}]}</script>
+</head>
+<body>
+<style>
+#cg{font:16px/1.45 "Hanken Grotesk",system-ui,"Segoe UI",sans-serif;margin:0 0 6px;text-align:left}#cg *{box-sizing:border-box;font-family:inherit}
+#cg nav{background:#ffe100;color:#111;display:flex;flex-wrap:wrap;gap:4px 22px;padding:11px 24px;font-weight:600;align-items:center}#cg nav a{color:#111;text-underline-offset:.18em}#cg nav span{margin-left:auto;display:flex;gap:18px}
+#cg div{padding:20px 24px 18px;border-bottom:1.5px solid currentColor}#cg h2{font-size:26px;line-height:1.15;font-weight:600;margin:0 0 8px;letter-spacing:0;text-transform:none;color:inherit}#cg p{margin:.45em 0;max-width:72ch;font-size:16px;color:inherit}#cg .s{font-size:14px;opacity:.78}
+#cg p a{color:inherit}#cg a:focus-visible{outline:3px solid #111;outline-offset:2px}
+@media(max-width:620px){#cg nav span{margin-left:0;width:100%}body{overflow-x:clip}body :is(canvas,svg,img){max-width:100%}body table{display:block;overflow-x:auto;max-width:100%}body *{min-width:0}}
+</style><div id="cg"><nav aria-label="Conant’s gasket"><a href="../index.html">Conant’s gasket</a><a href="index.html">All sixteen pages</a><span><a href="tapestry.html">Previous</a><a href="paste.html">Next</a></span></nav>
+<div><h2>Cut into thirds</h2><p>With thirds nothing stays white. The colour of every line can be read off a continued fraction built from its position.</p><p><b>Try this.</b> Click any cell of the drawing.</p><p class="s">In the paper: Theorem 6.2 and Corollary 6.4. Below is the page as Google’s AI Co-Scientist made it, for experts. Theorem numbers in it belong to earlier notes. Where it differs from the paper, the paper is right.</p></div></div>
+  <div id="app-root" class="shell">
+    <div class="header">
+      <h1>SL₂(ℤ/mℤ) Shear &amp; Continued-Fraction Explorer (m | b − 1)</h1>
+      <p>Visualizing Theorem 5 &amp; the Continued-Fractions Corollary (<em>Odd extensions of the Conant gasket</em> §3): whenever m | b-1, the recurrence collapses to the determinant-1 shear R' = R + eP,  P' = P + fR', keeping (P,R) ≠ (0,0) forever and turning every cell's color into the exact numerator of a finite continued fraction.</p>
+    </div>
+
+    <div class="kpi-strip">
+      <div class="kpi-item" data-asw-segment="b3_m2"><div class="kpi-val">det = 1</div><div class="kpi-lbl">Unimodular Shear Matrix<br>[[1, f],[0, 1]] · [[1, 0],[e, 1]] ∈ SL₂(ℤ)</div></div>
+      <div class="kpi-item"><div class="kpi-val" id="kpi-states">3 Nonzero</div><div class="kpi-lbl">Active (P, R) Orbit in (ℤ/mℤ)² \ {(0,0)}<br>Never hits absorbing (0, 0) from (1, 1)</div></div>
+      <div class="kpi-item"><div class="kpi-val" id="kpi-drawn">66.7%</div><div class="kpi-lbl">Limit Drawn Share (b=3, m=2: 2/3)<br>Live grid drawn density: <span id="kpi-live-dens">--</span></div></div>
+      <div class="kpi-item" data-asw-segment="cf_identity"><div class="kpi-val" id="kpi-cf-match">Exact Match</div><div class="kpi-lbl">CF Numerator N mod m == Pen Rule P<br>Verified live on clicked cell</div></div>
+    </div>
+
+    <div class="grid-2">
+      <!-- LEFT: CLICKABLE (b, m) SHEAR GASKET -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">1. Click Any Cell to Trace Its Continued Fraction &amp; SL₂ Orbit</h2>
+          <div class="chip-bar">
+            <button class="chip selected" id="bm-3-2" onclick="setBM(3,2)">b=3, m=2 (Thirds)</button>
+            <button class="chip" id="bm-4-3" onclick="setBM(4,3)">b=4, m=3</button>
+            <button class="chip" id="bm-5-2" onclick="setBM(5,2)">b=5, m=2</button>
+            <button class="chip" id="bm-6-5" onclick="setBM(6,5)">b=6, m=5</button>
+          </div>
+        </div>
+        <div class="canvas-box" id="shear-box">
+          <canvas id="shear-canvas"></canvas>
+          <div class="hud-tag" id="shear-hud">Click a cell to inspect its base-b digits &amp; continued fraction</div>
+        </div>
+      </section>
+
+      <!-- RIGHT: CONTINUED FRACTION & UNIMODULAR SHEAR ORBIT -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">2. Exact Continued-Fraction Evaluation &amp; SL₂ Step Trace</h2>
+          <span class="card-meta" id="cell-addr-meta">Cell (p, q)</span>
+        </div>
+        <div class="cf-box" id="cf-display">Click a cell on the left grid to evaluate its exact continued fraction…</div>
+        <div style="overflow-x:auto;">
+          <table class="step-tbl" id="step-tbl"></table>
+        </div>
+        <div class="card-head" style="margin-top:4px;">
+          <h2 class="card-title">3. Phase Portrait of (P, R) ∈ (ℤ/mℤ)² \ {(0,0)}</h2>
+          <span class="card-meta">Origin (0,0) is dynamically unreachable from (1,1)</span>
+        </div>
+        <div class="orbit-svg" id="orbit-svg"></div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const state = { b: 3, m: 2, n: 3, sim: null, selP: 13, selQ: 17 };
+
+    function simulate(b, m, n) {
+      let N = 1, V = new Uint8Array([1]), H = new Uint8Array([1]);
+      for (let st = 0; st < n; st++) {
+        const N2 = N * b, P = new Uint8Array(N * N);
+        for (let p = 0; p < N; p++) { let a = 0; for (let q = 0; q < N; q++) { a = (a + H[p*N+q]) % m; P[p*N+q] = a; } }
+        const V2 = new Uint8Array(N2 * N2);
+        for (let p = 0; p < N; p++) for (let q = 0; q < N; q++)
+          for (let e = 0; e < b; e++) { const val = e ? P[p*N+q] : V[p*N+q]; for (let f = 0; f < b; f++) V2[(p*b+e)*N2 + (q*b+f)] = val; }
+        const R2 = new Uint8Array(N2 * N2);
+        for (let y = 0; y < N2; y++) { let a = 0; for (let x = 0; x < N2; x++) { a = (a + V2[x*N2+y]) % m; R2[x*N2+y] = a; } }
+        const H2 = new Uint8Array(N2 * N2);
+        for (let p = 0; p < N; p++) for (let q = 0; q < N; q++)
+          for (let e = 0; e < b; e++) for (let f = 0; f < b; f++) { const x = p*b+e, y = q*b+f; H2[x*N2+y] = f ? R2[x*N2+y] : H[p*N+q]; }
+        N = N2; V = V2; H = H2;
+      }
+      const P = new Uint8Array(N * N), R = new Uint8Array(N * N);
+      for (let p = 0; p < N; p++) { let a = 0; for (let q = 0; q < N; q++) { a = (a + H[p*N+q]) % m; P[p*N+q] = a; } }
+      for (let q = 0; q < N; q++) { let a = 0; for (let p = 0; p < N; p++) { a = (a + V[p*N+q]) % m; R[p*N+q] = a; } }
+      return { N, V, H, P, R };
+    }
+
+    function colorMod(c, m) {
+      if (c === 0) return 'transparent';
+      return ['#22d3ee', '#f59e0b', '#a855f7', '#10b981', '#818cf8'][(c - 1) % 5];
+    }
+
+    function renderGrid() {
+      const sim = state.sim, N = sim.N, m = state.m;
+      const cv = document.getElementById('shear-canvas'), box = cv.parentElement;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const sz = Math.max(260, Math.floor(box.getBoundingClientRect().width));
+      cv.width = sz * dpr; cv.height = sz * dpr;
+      const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = '#070914'; ctx.fillRect(0, 0, sz, sz);
+
+      const pad = 16, D = sz - 2 * pad, cell = D / N;
+      let drawn = 0;
+      for (let p = 0; p < N; p++) for (let q = 0; q < N; q++) {
+        const idx = p * N + q;
+        if (sim.V[idx]) drawn++;
+        if (sim.H[idx]) drawn++;
+      }
+      document.getElementById('kpi-live-dens').textContent = `${((drawn / (2 * N * N)) * 100).toFixed(1)}%`;
+
+      for (let c = 1; c < m; c++) {
+        ctx.strokeStyle = colorMod(c, m);
+        ctx.lineWidth = Math.max(0.9, Math.min(2.2, D / (N * 2.2)));
+        ctx.beginPath();
+        for (let p = 0; p < N; p++) {
+          const x = pad + p * cell;
+          for (let q = 0; q < N; q++) {
+            const idx = p * N + q, y = pad + q * cell;
+            if (sim.V[idx] === c) { ctx.moveTo(x, y); ctx.lineTo(x, y + cell); }
+            if (sim.H[idx] === c) { ctx.moveTo(x, y); ctx.lineTo(x + cell, y); }
+          }
+        }
+        ctx.stroke();
+      }
+
+      // Highlight selected cell
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2;
+      ctx.strokeRect(pad + state.selP * cell, pad + state.selQ * cell, cell, cell);
+      document.getElementById('shear-hud').textContent = `b=${state.b}, m=${state.m} (${N}×${N}) | Selected (${state.selP}, ${state.selQ})`;
+    }
+
+    function digitsBase(val, b, n) {
+      const out = [];
+      let x = val;
+      for (let i = 0; i < n; i++) { out.push(x % b); x = Math.floor(x / b); }
+      return out.reverse();
+    }
+
+    function renderTrace() {
+      const { b, m, n, selP, selQ, sim } = state;
+      const es = digitsBase(selP, b, n), fs = digitsBase(selQ, b, n);
+
+      // Run exact integer SL2 recurrence from (P, R) = (1, 1)
+      let P = 1n, R = 1n;
+      const steps = [{ lv: 0, ef: 'start', P, R, Pm: 1, Rm: 1 }];
+      for (let k = 0; k < n; k++) {
+        const e = BigInt(es[k]), f = BigInt(fs[k]);
+        R = R + e * P;
+        P = P + f * R;
+        steps.push({ lv: k + 1, ef: `(${es[k]}, ${fs[k]})`, P, R, Pm: Number(P % BigInt(m)), Rm: Number(R % BigInt(m)) });
+      }
+      const simP = sim.P[selP * sim.N + selQ], simR = sim.R[selP * sim.N + selQ];
+      const match = (Number(P % BigInt(m)) === simP && Number(R % BigInt(m)) === simR);
+
+      // Build continued fraction notation [f_n; e_n, f_{n-1}, ..., f_1, e_1 + 1]
+      const cfTerms = [];
+      for (let k = n - 1; k >= 0; k--) {
+        cfTerms.push(fs[k]);
+        cfTerms.push(k === 0 ? (es[0] + 1) : es[k]);
+      }
+      document.getElementById('cell-addr-meta').textContent = `Cell (${selP}, ${selQ}) | base-${b} digits`;
+      document.getElementById('cf-display').innerHTML =
+        `Continued Fraction: <strong>[${cfTerms[0]}; ${cfTerms.slice(1).join(', ')}]</strong> = <span class="hi">${P.toString()}</span> / <span class="am">${R.toString()}</span> (coprime, det = 1)<br>` +
+        `Exact Numerator mod ${m}: <span class="hi">${P.toString()} mod ${m} = ${Number(P % BigInt(m))}</span> &nbsp;|&nbsp; Simulated Pen-Rule P: <span class="hi">${simP}</span> (${match ? 'EXACT MATCH' : 'MISMATCH'})`;
+      document.getElementById('kpi-cf-match').textContent = match ? 'Exact Match' : 'Mismatch';
+
+      document.getElementById('step-tbl').innerHTML =
+        `<thead><tr><th>Level</th><th>Digits (e, f)</th><th>Exact Integer (P, R)</th><th>(P, R) mod ${m}</th></tr></thead><tbody>` +
+        steps.map(s => `<tr><td>${s.lv}</td><td>${s.ef}</td><td>(${s.P}, ${s.R})</td><td>(${s.Pm}, ${s.Rm})</td></tr>`).join('') +
+        `</tbody>`;
+
+      renderOrbitSVG(steps, m);
+    }
+
+    function renderOrbitSVG(steps, m) {
+      const container = document.getElementById('orbit-svg');
+      const W = 460, H = 250, pad = 34;
+      const dx = (W - 2 * pad) / Math.max(1, m - 1);
+      const dy = (H - 2 * pad) / Math.max(1, m - 1);
+      const cx = (p) => pad + p * dx;
+      const cy = (r) => H - pad - r * dy;
+
+      let arrows = '';
+      for (let i = 0; i < steps.length - 1; i++) {
+        const a = steps[i], b = steps[i + 1];
+        arrows += `<line x1="${cx(a.Pm)}" y1="${cy(a.Rm)}" x2="${cx(b.Pm)}" y2="${cy(b.Rm)}" stroke="#22d3ee" stroke-width="2.2" stroke-opacity="0.85" marker-end="url(#ar-sl2)"/>`;
+      }
+      let nodes = '';
+      for (let p = 0; p < m; p++) {
+        for (let r = 0; r < m; r++) {
+          const isZero = (p === 0 && r === 0);
+          const isEnd = (steps[steps.length - 1].Pm === p && steps[steps.length - 1].Rm === r);
+          const fill = isZero ? '#3b0d18' : isEnd ? '#0e3a4c' : '#1b1f38';
+          const stroke = isZero ? '#f43f5e' : isEnd ? '#22d3ee' : '#6366f1';
+          nodes += `<circle cx="${cx(p)}" cy="${cy(r)}" r="${isZero ? 17 : 15}" fill="${fill}" stroke="${stroke}" stroke-width="${isEnd || isZero ? 2.2 : 1.3}"/>`;
+          nodes += `<text x="${cx(p)}" y="${cy(r) + 3.5}" fill="${isZero ? '#fda4af' : '#e8ecf8'}" font-family="Google Sans Mono" font-size="9.5" text-anchor="middle">(${p},${r})</text>`;
+        }
+      }
+      container.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="100%">
+        <defs><marker id="ar-sl2" viewBox="0 0 10 10" refX="14" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#22d3ee"/></marker></defs>
+        ${arrows}${nodes}
+        <text x="${W/2}" y="16" fill="#8188a6" font-family="Google Sans Mono" font-size="10" text-anchor="middle">SL₂(ℤ/${m}ℤ) Orbit in (ℤ/${m}ℤ)² — Red (0,0) is an isolated fixed point</text>
+      </svg>`;
+    }
+
+    function setBM(b, m) {
+      state.b = b; state.m = m;
+      state.n = b <= 3 ? 3 : 2; // 27x27, 16x16, 25x25, 36x36
+      ['3-2','4-3','5-2','6-5'].forEach(k => document.getElementById('bm-' + k).classList.toggle('selected', k === `${b}-${m}`));
+      state.sim = simulate(b, m, state.n);
+      state.selP = Math.floor(state.sim.N * 0.48);
+      state.selQ = Math.floor(state.sim.N * 0.62);
+      document.getElementById('kpi-states').textContent = `${m * m - 1} Nonzero`;
+      document.getElementById('kpi-drawn').textContent = m === 2 ? '66.7% (2/3)' : `${(((m - 1) / m) * 100).toFixed(1)}%`;
+      renderGrid(); renderTrace();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setBM(3, 2);
+      const cv = document.getElementById('shear-canvas');
+      cv.addEventListener('click', (e) => {
+        const rect = cv.getBoundingClientRect(), pad = 16, D = rect.width - 2 * pad;
+        const p = Math.floor(((e.clientX - rect.left - pad) / D) * state.sim.N);
+        const q = Math.floor(((e.clientY - rect.top - pad) / D) * state.sim.N);
+        if (p >= 0 && p < state.sim.N && q >= 0 && q < state.sim.N) {
+          state.selP = p; state.selQ = q;
+          renderGrid(); renderTrace();
+        }
+      });
+      window.addEventListener('resize', renderGrid);
+    });
+  </script>
+</body>
+</html>

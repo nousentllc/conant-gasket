@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Counting regions, and the dimension: Conant’s gasket</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%23fff' d='M0 0h8v8H0z'/%3E%3Cpath fill='%23ffe100' d='M5 3h1v1H5zM6 7h1v1H6zM1 1h2v2H1zM3 5h1v2H3z'/%3E%3Cpath stroke='%23111' stroke-width='.35' fill='none' d='M.2.2h7.6v7.6H.2zM4 0v8M0 4h4M4 5h4M2 4v4M6 0v3M4 2h4'/%3E%3C/svg%3E"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Google+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+window.onerror = function(msg, src, line, col, err) {
+  var b = document.getElementById('err-banner');
+  if (!b) {
+    b = document.createElement('div');
+    b.id = 'err-banner';
+    b.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:9999;padding:10px 14px;background:#b3261e;color:#fff;font:13px/1.4 monospace;';
+    document.body && document.body.prepend(b);
+  }
+  b.textContent = 'Visualization runtime error: ' + msg + ' (line ' + line + ')';
+  return false;
+};
+window.addEventListener('unhandledrejection', function(e) {
+  var b = document.getElementById('err-banner');
+  if (!b) {
+    b = document.createElement('div');
+    b.id = 'err-banner';
+    b.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:9999;padding:10px 14px;background:#b3261e;color:#fff;font:13px/1.4 monospace;';
+    document.body && document.body.prepend(b);
+  }
+  b.textContent = 'Async error: ' + (e.reason && e.reason.message ? e.reason.message : String(e.reason));
+});
+</script>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f8f9fb, #0e1015);
+  --surface: light-dark(#ffffff, #151821);
+  --surface-2: light-dark(#f1f3f8, #1c202c);
+  --border: light-dark(#dde1ea, #2a3040);
+  --text: light-dark(#181c24, #eceff6);
+  --muted: light-dark(#5a6375, #9aa4b8);
+  --accent: light-dark(#6750a4, #b69df8);
+  --accent-soft: light-dark(rgba(103, 80, 164, 0.12), rgba(182, 157, 248, 0.16));
+  --amber: light-dark(#c77700, #f6b73c);
+  --cyan: light-dark(#007b8f, #4ad8eb);
+  --emerald: light-dark(#1b7f4c, #4fd18b);
+  --rose: light-dark(#b3261e, #f28b82);
+  --mono: 'Google Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sans: 'Google Sans', system-ui, -apple-system, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 20px 24px 28px;
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.45;
+}
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+.header h1 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.header p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+  max-width: 820px;
+}
+.badge-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.badge {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+}
+.badge.verified {
+  border-color: var(--emerald);
+  color: var(--emerald);
+}
+.badge.accent {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+.kpi:hover, .kpi.selected {
+  border-color: var(--accent);
+}
+.kpi-label {
+  font-size: 11.5px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.kpi-val {
+  font-family: var(--mono);
+  font-size: 20px;
+  font-weight: 600;
+  margin: 4px 0 2px;
+  color: var(--text);
+}
+.kpi-sub {
+  font-size: 12px;
+  color: var(--muted);
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.grid-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 16px;
+}
+@media (max-width: 1040px) {
+  .grid-2, .grid-bottom { grid-template-columns: 1fr; }
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+}
+.card-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.card-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0;
+}
+.card-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 2px 0 0;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.btn {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+}
+.btn.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.chk {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  cursor: pointer;
+  user-select: none;
+}
+.chk input { margin: 0; accent-color: var(--accent); }
+.plot-box {
+  width: 100%;
+  height: 390px;
+}
+.plot-box.short {
+  height: 300px;
+}
+.inspector {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+.formula-strip {
+  margin-top: 8px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--muted);
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+th, td {
+  padding: 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+th {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  font-weight: 600;
+}
+td.num {
+  font-family: var(--mono);
+  text-align: right;
+}
+tbody tr {
+  cursor: pointer;
+}
+tbody tr:hover {
+  background: var(--surface-2);
+}
+tbody tr.selected {
+  background: var(--accent-soft);
+}
+.pill {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+}
+.pill.q { border-color: var(--accent); color: var(--accent); }
+.pill.b { border-color: var(--amber); color: var(--amber); }
+.pill.d { border-color: var(--cyan); color: var(--cyan); }
+.pill.ok { border-color: var(--emerald); color: var(--emerald); }
+.tab-bar {
+  display: flex;
+  gap: 6px;
+}
+.table-wrap {
+  max-height: 300px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.note {
+  margin-top: 10px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+</style>
+<script type="application/json" id="asw-segments">{"version":1,"segments":[{"id":"ev_0","label":"Perron root lambda \u003d 3.849377 (q(y) dominant)","kind":"eigenvalue","data_ref":{"path":"conant_gasket_viz/data/automaton77_eigenvalues.csv","match":{"eig_id":"ev_0"}}},{"id":"ev_1","label":"Decoupled A_77 mode 1+sqrt(3) \u003d 2.732051","kind":"eigenvalue","data_ref":{"path":"conant_gasket_viz/data/automaton77_eigenvalues.csv","match":{"eig_id":"ev_1"}}},{"id":"ev_3","label":"Subdominant q(y) root y \u003d 2.288522","kind":"eigenvalue","data_ref":{"path":"conant_gasket_viz/data/automaton77_eigenvalues.csv","match":{"eig_id":"ev_3"}}},{"id":"ev_4","label":"Boundary factor eigenvalue y \u003d 2.0 (mult 6)","kind":"eigenvalue","data_ref":{"path":"conant_gasket_viz/data/automaton77_eigenvalues.csv","match":{"eig_id":"ev_4"}}},{"id":"ev_10","label":"Complex q(y) root -1.478573 - 0.324666i","kind":"eigenvalue","data_ref":{"path":"conant_gasket_viz/data/automaton77_eigenvalues.csv","match":{"eig_id":"ev_10"}}},{"id":"ev_11","label":"Complex q(y) root -1.478573 + 0.324666i","kind":"eigenvalue","data_ref":{"path":"conant_gasket_viz/data/automaton77_eigenvalues.csv","match":{"eig_id":"ev_11"}}},{"id":"ev_12","label":"Decoupled A_77 mode -sqrt(2) \u003d -1.414214","kind":"eigenvalue","data_ref":{"path":"conant_gasket_viz/data/automaton77_eigenvalues.csv","match":{"eig_id":"ev_12"}}},{"id":"ev_14","label":"Decoupled A_77 mode +sqrt(2) \u003d 1.414214","kind":"eigenvalue","data_ref":{"path":"conant_gasket_viz/data/automaton77_eigenvalues.csv","match":{"eig_id":"ev_14"}}},{"id":"ev_16","label":"Real q(y) root y \u003d 1.317114","kind":"eigenvalue","data_ref":{"path":"conant_gasket_viz/data/automaton77_eigenvalues.csv","match":{"eig_id":"ev_16"}}},{"id":"ev_39","label":"Complex q(y) root 0.251066 - 0.733972i","kind":"eigenvalue","data_ref":{"path":"conant_gasket_viz/data/automaton77_eigenvalues.csv","match":{"eig_id":"ev_39"}}},{"id":"ev_40","label":"Complex q(y) root 0.251066 + 0.733972i","kind":"eigenvalue","data_ref":{"path":"conant_gasket_viz/data/automaton77_eigenvalues.csv","match":{"eig_id":"ev_40"}}},{"id":"ev_41","label":"Decoupled A_77 mode 1-sqrt(3) \u003d -0.732051","kind":"eigenvalue","data_ref":{"path":"conant_gasket_viz/data/automaton77_eigenvalues.csv","match":{"eig_id":"ev_41"}}},{"id":"stage_12","label":"OEIS A328078 stage n\u003d12 (1,201 regions)","kind":"sequence","data_ref":{"path":"conant_gasket_viz/data/oeis_a328078_regions.csv","match":{"stage_n":"12"}}},{"id":"stage_20","label":"OEIS A328078 stage n\u003d20 (252,997 regions)","kind":"sequence","data_ref":{"path":"conant_gasket_viz/data/oeis_a328078_regions.csv","match":{"stage_n":"20"}}},{"id":"stage_30","label":"OEIS A328078 stage n\u003d30 (213,148,903 regions)","kind":"sequence","data_ref":{"path":"conant_gasket_viz/data/oeis_a328078_regions.csv","match":{"stage_n":"30"}}},{"id":"stage_42","label":"OEIS A328078 stage n\u003d42 (693,382,455,013 regions)","kind":"sequence","data_ref":{"path":"conant_gasket_viz/data/oeis_a328078_regions.csv","match":{"stage_n":"42"}}},{"id":"barker_deg13_annihilation","label":"Degree-13 Barker recurrence annihilation on a(14..42)","kind":"theorem_check","data":{"polynomial":"p(x)(x^2-2)(x^4-1)","degree":13,"stages_checked":"0..42","nonzero_residuals_n_ge_14":0,"transient_at_n13":4,"perron_lambda":3.849376920744,"sqrt_lambda":1.96198290531,"a42_over_a41":1.9619812308}}]}</script>
+</head>
+<body>
+<style>
+#cg{font:16px/1.45 "Hanken Grotesk",system-ui,"Segoe UI",sans-serif;margin:-20px -24px 22px;text-align:left}#cg *{box-sizing:border-box;font-family:inherit}
+#cg nav{background:#ffe100;color:#111;display:flex;flex-wrap:wrap;gap:4px 22px;padding:11px 24px;font-weight:600;align-items:center}#cg nav a{color:#111;text-underline-offset:.18em}#cg nav span{margin-left:auto;display:flex;gap:18px}
+#cg div{padding:20px 24px 18px;border-bottom:1.5px solid currentColor}#cg h2{font-size:26px;line-height:1.15;font-weight:600;margin:0 0 8px;letter-spacing:0;text-transform:none;color:inherit}#cg p{margin:.45em 0;max-width:72ch;font-size:16px;color:inherit}#cg .s{font-size:14px;opacity:.78}
+#cg p a{color:inherit}#cg a:focus-visible{outline:3px solid #111;outline-offset:2px}
+@media(max-width:620px){#cg nav span{margin-left:0;width:100%}body{overflow-x:clip}body :is(canvas,svg,img){max-width:100%}body table{display:block;overflow-x:auto;max-width:100%}body *{min-width:0}}
+</style><div id="cg"><nav aria-label="Conant’s gasket"><a href="../index.html">Conant’s gasket</a><a href="index.html">All sixteen pages</a><span><a href="attack.html">Previous</a><a href="motifs.html">Next</a></span></nav>
+<div><h2>Counting regions, and the dimension</h2><p>The numbers that govern how fast the regions multiply. The largest gives the gasket’s dimension, 1.9446.</p><p><b>Try this.</b> Click a point of the left chart. Switch the right chart to “Recurrence Filter”.</p><p><b>Since then.</b> The page calls Barker’s formula a conjecture. Open Math Agents proved it in Lean in December 2026.</p><p class="s">In the paper: Theorems 4.1 and 5.1. Below is the page as Google’s AI Co-Scientist made it, for experts. Theorem numbers in it belong to earlier notes. Where it differs from the paper, the paper is right.</p></div></div>
+
+<div class="header">
+  <div>
+    <h1>Spectral Portrait of the 77-State Automaton vs. Barker's Conjecture (OEIS A328078)</h1>
+    <p>Exact spectrum of the F<sub>2</sub> non-bubble transfer matrix A<sub>77</sub> (Conant's Gasket, b=2, m=2), the quadratic lift &minus;p(x)p(&minus;x) = q(x&sup2;), Sigrist's region counts a(0)&ndash;a(42), and cross-base Hausdorff dimensions (m=b).</p>
+  </div>
+  <div class="badge-row">
+    <span class="badge verified">77-State Spectrum Verified</span>
+    <span class="badge verified">a(0)&ndash;a(42) Exact Check</span>
+    <span class="badge accent">Theorem 6 &middot; OEIS A328078</span>
+  </div>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi" data-asw-segment="ev_0" onclick="focusSegment('ev_0')">
+    <div class="kpi-label">Perron Root &lambda;(A<sub>77</sub>)</div>
+    <div class="kpi-val">3.84937692</div>
+    <div class="kpi-sub">dim<sub>H</sub> = log<sub>2</sub>(&lambda;) = 1.944625</div>
+  </div>
+  <div class="kpi" data-asw-segment="stage_42" onclick="focusSegment('stage_42')">
+    <div class="kpi-label">1-Step Growth &radic;&lambda; vs a(42)/a(41)</div>
+    <div class="kpi-val">1.96198291</div>
+    <div class="kpi-sub">a(42)/a(41) = 1.96198123 (&Delta; = &minus;1.68&times;10<sup>&minus;6</sup>)</div>
+  </div>
+  <div class="kpi" data-asw-segment="barker_deg13_annihilation" onclick="focusSegment('barker_deg13_annihilation')">
+    <div class="kpi-label">Barker Recurrence Closure</div>
+    <div class="kpi-val">0 / 29 nonzero</div>
+    <div class="kpi-sub">p(x)(x&sup2;&minus;2)(x<sup>4</sup>&minus;1) exact for n = 14&ndash;42</div>
+  </div>
+  <div class="kpi" data-asw-segment="ev_1" onclick="focusSegment('ev_1')">
+    <div class="kpi-label">Decoupled Automaton Modes</div>
+    <div class="kpi-val">1 &plusmn; &radic;3, &plusmn;&radic;2</div>
+    <div class="kpi-sub">Present in A<sub>77</sub> (2.7321, &minus;0.7321); absent in a(n)</div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Complex-Plane Eigenvalue Spectrum &amp; y = x&sup2; Lift</h2>
+        <div class="card-sub">Click any eigenvalue to inspect factor membership and ground chat selection</div>
+      </div>
+      <div class="controls">
+        <button class="btn active" id="mode-y" onclick="setSpecMode('y')">2-Step y-Plane (A<sub>77</sub>)</button>
+        <button class="btn" id="mode-x" onclick="setSpecMode('x')">1-Step x-Plane (Barker)</button>
+        <button class="btn" id="mode-both" onclick="setSpecMode('both')">Overlay Lift (x &rarr; x&sup2;)</button>
+      </div>
+    </div>
+    <div id="plot-spec" class="plot-box"></div>
+    <div class="inspector" id="spec-inspector">
+      <span>Selected: <strong>ev_0</strong> (&lambda; = 3.84937692 + 0i, |&lambda;| = 3.84937692)</span>
+      <span>Class: <strong>Root of q(y) &middot; Perron-Frobenius dominant mode</strong></span>
+    </div>
+    <div class="formula-strip">
+      q(y) = y<sup>7</sup> &minus; 5y<sup>6</sup> + 20y<sup>4</sup> &minus; 8y<sup>3</sup> &minus; 16y<sup>2</sup> + 16y &minus; 16 &nbsp;|&nbsp;
+      p(x) = x<sup>7</sup> &minus; x<sup>6</sup> &minus; 2x<sup>5</sup> + 2x<sup>4</sup> &minus; 4x<sup>3</sup> + 4x &minus; 4 &nbsp;|&nbsp;
+      &minus;p(x)p(&minus;x) = q(x&sup2;)
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">OEIS A328078 Growth Ratios &amp; Recurrence Filter Lab</h2>
+        <div class="card-sub">Sigrist's exact region counts a(0) = 1 &hellip; a(42) = 693,382,455,013</div>
+      </div>
+      <div class="tab-bar">
+        <button class="btn active" id="tab-ratios" onclick="setRightTab('ratios')">Ratio Convergence</button>
+        <button class="btn" id="tab-err" onclick="setRightTab('err')">Log Convergence Error</button>
+        <button class="btn" id="tab-res" onclick="setRightTab('res')">Recurrence Filter</button>
+      </div>
+    </div>
+    <div class="controls" id="res-controls" style="display:none; margin-bottom:8px;">
+      <label class="chk"><input type="checkbox" checked disabled> p(x) (deg 7)</label>
+      <label class="chk"><input type="checkbox" id="chk-x2m2" checked onchange="renderRightPlot()"> &times;(x&sup2;&minus;2)</label>
+      <label class="chk"><input type="checkbox" id="chk-x2m1" checked onchange="renderRightPlot()"> &times;(x&sup2;&minus;1)</label>
+      <label class="chk"><input type="checkbox" id="chk-x2p1" checked onchange="renderRightPlot()"> &times;(x&sup2;+1)</label>
+    </div>
+    <div id="plot-right" class="plot-box"></div>
+    <div class="inspector" id="right-inspector">
+      <span>a(42) = 693,382,455,013</span>
+      <span>2-step ratio a(42)/a(40) = 3.84936841 (&Delta; = &minus;8.51&times;10<sup>&minus;6</sup> from &lambda;)</span>
+    </div>
+    <div class="formula-strip" id="right-formula">
+      Even/odd lift: q(y)(y&minus;2)(y&sup2;&minus;1) gives 0 nonzero residuals on odd stages n=15..41, and only one impulse (16 at n=20) on even stages.
+    </div>
+  </div>
+</div>
+
+<div class="grid-bottom">
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Cross-Base Hausdorff Dimension Spectrum (m = b)</h2>
+        <div class="card-sub">dim<sub>H</sub> = log<sub>b</sub>(&lambda;) for prime factors p | b; b=2 independently computed, b=3..7 from archive verify_odd.txt</div>
+      </div>
+      <div class="controls">
+        <button class="btn active" id="dim-mode-d" onclick="setDimMode('dim')">Hausdorff Dim</button>
+        <button class="btn" id="dim-mode-gap" onclick="setDimMode('gap')">Codimension (2 &minus; dim<sub>H</sub>)</button>
+      </div>
+    </div>
+    <div id="plot-dim" class="plot-box short"></div>
+    <div class="note">Non-monotonic dip at b = 4 (dim<sub>H</sub> = 1.9114 via prime 2) before rapid convergence toward 2.0 at b = 7 (1.9952). Baseline (b=3, m=2) has zero bubbles (dim<sub>H</sub> = 2.0, Lean 4 verified).</div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Spectral &amp; Recurrence Audit Table</h2>
+        <div class="card-sub">Verified roots of q(y) vs. Barker's p(x) and decoupled A<sub>77</sub> eigenvalues</div>
+      </div>
+      <div class="tab-bar">
+        <button class="btn active" id="tbl-eigs" onclick="setTableTab('eigs')">Key Eigenvalues</button>
+        <button class="btn" id="tbl-oeis" onclick="setTableTab('oeis')">OEIS A328078 Milestones</button>
+      </div>
+    </div>
+    <div class="table-wrap" id="table-container"></div>
+    <div class="note">All 7 roots of q(y) match eigenvalues of A<sub>77</sub> within &lt; 10<sup>&minus;10</sup>. Clicking any row highlights its point in the plots and selects its grounded dataset record.</div>
+  </div>
+</div>
+
+<script>
+const EIGS_77 = [
+  ["ev_0",3.84937692,0.0,3.84937692,1],["ev_1",2.73205081,0.0,2.73205081,0],["ev_2",2.73205081,0.0,2.73205081,0],
+  ["ev_3",2.28852174,0.0,2.28852174,1],["ev_4",2.0,0.0,2.0,0],["ev_5",2.0,0.0,2.0,0],["ev_6",2.0,0.0,2.0,0],
+  ["ev_7",2.0,0.0,2.0,0],["ev_8",2.0,0.0,2.0,0],["ev_9",2.0,0.0,2.0,0],["ev_10",-1.47857251,-0.32466638,1.51379818,1],
+  ["ev_11",-1.47857251,0.32466638,1.51379818,1],["ev_12",-1.41421356,0.0,1.41421356,0],["ev_13",-1.41421356,0.0,1.41421356,0],
+  ["ev_14",1.41421356,0.0,1.41421356,0],["ev_15",1.41421356,0.0,1.41421356,0],["ev_16",1.31711398,0.0,1.31711398,1],
+  ["ev_17",1.00000946,0.0,1.00000946,0],["ev_18",1.00000442,0.0,1.00000442,0],["ev_19",1.00000251,-4.34e-6,1.00000251,0],
+  ["ev_20",1.00000251,4.34e-6,1.00000251,0],["ev_21",1.0,0.0,1.0,0],["ev_22",-1.0,0.0,1.0,0],["ev_23",1.0,0.0,1.0,0],
+  ["ev_24",-1.0,0.0,1.0,0],["ev_25",1.0,0.0,1.0,0],["ev_26",-1.0,0.0,1.0,0],["ev_27",-1.0,0.0,1.0,0],
+  ["ev_28",-1.0,0.0,1.0,0],["ev_29",1.0,0.0,1.0,0],["ev_30",-1.0,0.0,1.0,0],["ev_31",-1.0,0.0,1.0,0],
+  ["ev_32",-1.0,0.0,1.0,0],["ev_33",1.0,0.0,1.0,0],["ev_34",0.99999779,-3.83e-6,0.99999779,0],
+  ["ev_35",0.99999779,3.83e-6,0.99999779,0],["ev_36",0.99999527,-8.19e-6,0.99999527,0],["ev_37",0.99999527,8.19e-6,0.99999527,0],
+  ["ev_38",0.99999499,0.0,0.99999499,0],["ev_39",0.25106619,-0.73397173,0.77572465,1],["ev_40",0.25106619,0.73397173,0.77572465,1],
+  ["ev_41",-0.73205081,0.0,0.73205081,0],["ev_42",-0.73205081,0.0,0.73205081,0],["ev_43",-8.264e-5,0.0,8.264e-5,0],
+  ["ev_44",7e-8,-8.258e-5,8.258e-5,0],["ev_45",7e-8,8.258e-5,8.258e-5,0],["ev_46",8.251e-5,0.0,8.251e-5,0],
+  ["ev_47",1.226e-5,0.0,1.226e-5,0],["ev_48",-6.13e-6,-1.062e-5,1.226e-5,0],["ev_49",-6.13e-6,1.062e-5,1.226e-5,0],
+  ["ev_50",0,0,0,0],["ev_51",0,0,0,0],["ev_52",0,0,0,0],["ev_53",0,0,0,0],["ev_54",0,0,0,0],["ev_55",0,0,0,0],
+  ["ev_56",0,0,0,0],["ev_57",0,0,0,0],["ev_58",0,0,0,0],["ev_59",0,0,0,0],["ev_60",0,0,0,0],["ev_61",0,0,0,0],
+  ["ev_62",0,0,0,0],["ev_63",0,0,0,0],["ev_64",0,0,0,0],["ev_65",0,0,0,0],["ev_66",0,0,0,0],["ev_67",0,0,0,0],
+  ["ev_68",0,0,0,0],["ev_69",0,0,0,0],["ev_70",0,0,0,0],["ev_71",0,0,0,0],["ev_72",0,0,0,0],["ev_73",0,0,0,0],
+  ["ev_74",0,0,0,0],["ev_75",0,0,0,0],["ev_76",0,0,0,0]
+];
+
+const P_ROOTS = [
+  { re: 1.961983, im: 0.0, label: "r_1 = +sqrt(lambda)", y_id: "ev_0" },
+  { re: -1.512786, im: 0.0, label: "r_2 (squares to 2.2885)", y_id: "ev_3" },
+  { re: -1.147656, im: 0.0, label: "r_3 (squares to 1.3171)", y_id: "ev_16" },
+  { re: 0.132713, im: 1.223187, label: "r_4 (squares to -1.4786+0.3247i)", y_id: "ev_11" },
+  { re: 0.132713, im: -1.223187, label: "r_5 (squares to -1.4786-0.3247i)", y_id: "ev_10" },
+  { re: 0.716516, im: 0.512181, label: "r_6 (squares to 0.2511+0.7340i)", y_id: "ev_40" },
+  { re: 0.716516, im: -0.512181, label: "r_7 (squares to 0.2511-0.7340i)", y_id: "ev_39" }
+];
+
+const EXTRA_X_ROOTS = [
+  { re: 1.414214, im: 0, label: "+sqrt(2) (from x^2-2)" },
+  { re: -1.414214, im: 0, label: "-sqrt(2) (from x^2-2)" },
+  { re: 1.0, im: 0, label: "+1 (from x^2-1)" },
+  { re: -1.0, im: 0, label: "-1 (from x^2-1)" },
+  { re: 0, im: 1.0, label: "+i (from x^2+1)" },
+  { re: 0, im: -1.0, label: "-i (from x^2+1)" }
+];
+
+const OEIS = [
+  1, 2, 3, 5, 9, 15, 27, 48, 91, 169, 325, 618, 1201, 2319, 4527, 8804, 17227,
+  33649, 65929, 129046, 252997, 495779, 972339, 1906520, 3739775, 7335029,
+  14389629, 28227578, 55378713, 108642983, 213148903, 418176700, 820441299,
+  1609656953, 3158089841, 6196050718, 12156483245, 23850681323, 46794497819,
+  91809753632, 180128888999, 353409321213, 693382455013
+];
+
+const CROSS_BASE = [
+  { label: "b=2, m=2 (p=2)", b: 2, lam: 3.84938, dim: 1.944625, src: "Computed + Lean 4", seg: "ev_0" },
+  { label: "b=3, m=3 (p=3)", b: 3, lam: 8.34004, dim: 1.9307, src: "Archive verify_odd", seg: null },
+  { label: "b=4, m=4 (p=2)", b: 4, lam: 14.15136, dim: 1.9114, src: "Archive verify_odd", seg: null },
+  { label: "b=5, m=5 (p=5)", b: 5, lam: 24.36950, dim: 1.9841, src: "Archive verify_odd", seg: null },
+  { label: "b=6, m=6 (p=2)", b: 6, lam: 34.77743, dim: 1.9807, src: "Archive verify_odd", seg: null },
+  { label: "b=6, m=6 (p=3)", b: 6, lam: 33.36015, dim: 1.9575, src: "Archive verify_odd", seg: null },
+  { label: "b=7, m=7 (p=7)", b: 7, lam: 48.54253, dim: 1.9952, src: "Archive verify_odd", seg: null },
+  { label: "b=3, m=2 (No Bubble)", b: 3, lam: 9.0, dim: 2.0, src: "Lean 4 Verified", seg: null }
+];
+
+const LAMBDA = 3.8493769207441715;
+const SQRT_LAMBDA = Math.sqrt(LAMBDA);
+
+let specMode = 'y';
+let rightTab = 'ratios';
+let dimMode = 'dim';
+let tableTab = 'eigs';
+let selectedId = 'ev_0';
+
+function themeColors() {
+  const dark = document.documentElement.dataset.theme === 'dark' ||
+    (!document.documentElement.dataset.theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  return {
+    dark,
+    bg: dark ? '#151821' : '#ffffff',
+    grid: dark ? '#262c3b' : '#e6e9f0',
+    zero: dark ? '#3c455c' : '#c2c8d6',
+    text: dark ? '#eceff6' : '#181c24',
+    muted: dark ? '#9aa4b8' : '#5a6375',
+    accent: dark ? '#b69df8' : '#6750a4',
+    amber: dark ? '#f6b73c' : '#c77700',
+    cyan: dark ? '#4ad8eb' : '#007b8f',
+    emerald: dark ? '#4fd18b' : '#1b7f4c',
+    rose: dark ? '#f28b82' : '#b3261e'
+  };
+}
+
+function classifyEig(e) {
+  const [id, re, im, mod, inQ] = e;
+  if (inQ === 1) return { cls: 'q', name: 'Root of q(y) (Barker lift)' };
+  if (Math.abs(re - 2.0) < 1e-4 && Math.abs(im) < 1e-4) return { cls: 'b', name: 'Recurrence factor (y = 2)' };
+  if (Math.abs(Math.abs(re) - 1.0) < 1e-3 && Math.abs(im) < 1e-3) return { cls: 'b', name: 'Recurrence factor (y = +/-1)' };
+  if (Math.abs(re - 2.73205) < 1e-3 || Math.abs(re + 0.73205) < 1e-3) return { cls: 'd', name: 'Decoupled A_77 mode (1 +/- sqrt(3))' };
+  if (Math.abs(Math.abs(re) - 1.41421) < 1e-3) return { cls: 'd', name: 'Decoupled A_77 mode (+/-sqrt(2))' };
+  return { cls: 'n', name: 'Nilpotent / zero cluster (|y| < 1e-4)' };
+}
+
+function circleTrace(r, color, dash, name) {
+  const x = [], y = [];
+  for (let i = 0; i <= 120; i++) {
+    const t = (2 * Math.PI * i) / 120;
+    x.push(r * Math.cos(t));
+    y.push(r * Math.sin(t));
+  }
+  return {
+    x, y, mode: 'lines', name, hoverinfo: 'skip', showlegend: false,
+    line: { color, width: 1, dash }
+  };
+}
+
+function renderSpecPlot() {
+  const c = themeColors();
+  const traces = [
+    circleTrace(1.0, c.zero, 'dot', '|z|=1'),
+    circleTrace(specMode === 'x' ? SQRT_LAMBDA : LAMBDA, c.accent, 'dash', 'spectral radius')
+  ];
+  if (specMode !== 'x') {
+    traces.push(circleTrace(2.0, c.amber, 'dot', '|y|=2'));
+  }
+
+  if (specMode === 'y' || specMode === 'both') {
+    const groups = { q: [], b: [], d: [], n: [] };
+    EIGS_77.forEach(e => { groups[classifyEig(e).cls].push(e); });
+
+    traces.push({
+      name: 'q(y) roots (7)',
+      x: groups.q.map(e => e[1]),
+      y: groups.q.map(e => e[2]),
+      customdata: groups.q.map(e => e[0]),
+      text: groups.q.map(e => `${e[0]}: ${e[1].toFixed(6)} ${e[2]>=0?'+':'-'} ${Math.abs(e[2]).toFixed(6)}i (|y|=${e[3].toFixed(6)})`),
+      hovertemplate: '%{text}<br>In q(y) = -p(x)p(-x)<extra></extra>',
+      mode: 'markers',
+      marker: { size: 11, symbol: 'diamond', color: c.accent, line: { width: 1.5, color: c.text } }
+    });
+    traces.push({
+      name: 'y = 2, ±1 (Barker extra)',
+      x: groups.b.map(e => e[1]),
+      y: groups.b.map(e => e[2]),
+      customdata: groups.b.map(e => e[0]),
+      text: groups.b.map(e => `${e[0]}: ${e[1].toFixed(6)} ${e[2]>=0?'+':'-'} ${Math.abs(e[2]).toFixed(6)}i`),
+      hovertemplate: '%{text}<br>Recurrence factor (y-2)(y²-1)<extra></extra>',
+      mode: 'markers',
+      marker: { size: 8, symbol: 'circle', color: c.amber, opacity: 0.85 }
+    });
+    traces.push({
+      name: 'Decoupled (1±√3, ±√2)',
+      x: groups.d.map(e => e[1]),
+      y: groups.d.map(e => e[2]),
+      customdata: groups.d.map(e => e[0]),
+      text: groups.d.map(e => `${e[0]}: ${e[1].toFixed(6)} (${classifyEig(e).name})`),
+      hovertemplate: '%{text}<extra></extra>',
+      mode: 'markers',
+      marker: { size: 9, symbol: 'x', color: c.cyan, line: { width: 2 } }
+    });
+    traces.push({
+      name: 'Nilpotent cluster (34)',
+      x: groups.n.map(e => e[1]),
+      y: groups.n.map(e => e[2]),
+      customdata: groups.n.map(e => e[0]),
+      text: groups.n.map(e => `${e[0]}: |y| = ${e[3].toExponential(2)}`),
+      hovertemplate: '%{text}<extra></extra>',
+      mode: 'markers',
+      marker: { size: 6, symbol: 'circle-open', color: c.muted, opacity: 0.6 }
+    });
+  }
+
+  if (specMode === 'x' || specMode === 'both') {
+    traces.push({
+      name: 'Barker p(x) roots (7)',
+      x: P_ROOTS.map(r => r.re),
+      y: P_ROOTS.map(r => r.im),
+      customdata: P_ROOTS.map(r => r.y_id),
+      text: P_ROOTS.map(r => `${r.label}: ${r.re.toFixed(6)} ${r.im>=0?'+':'-'} ${Math.abs(r.im).toFixed(6)}i`),
+      hovertemplate: '%{text}<extra></extra>',
+      mode: 'markers',
+      marker: { size: 10, symbol: 'star', color: c.emerald, line: { width: 1, color: c.text } }
+    });
+    if (specMode === 'x') {
+      traces.push({
+        name: '-p(-x) mirror roots (7)',
+        x: P_ROOTS.map(r => -r.re),
+        y: P_ROOTS.map(r => -r.im),
+        text: P_ROOTS.map(r => `-${r.label} (squares to same y)`),
+        hovertemplate: '%{text}<extra></extra>',
+        mode: 'markers',
+        marker: { size: 7, symbol: 'star-open', color: c.muted }
+      });
+      traces.push({
+        name: '(x²-2)(x⁴-1) roots (6)',
+        x: EXTRA_X_ROOTS.map(r => r.re),
+        y: EXTRA_X_ROOTS.map(r => r.im),
+        text: EXTRA_X_ROOTS.map(r => r.label),
+        hovertemplate: '%{text}<extra></extra>',
+        mode: 'markers',
+        marker: { size: 9, symbol: 'square', color: c.amber }
+      });
+    } else {
+      // Draw quadratic lift arcs x -> x^2
+      const lx = [], ly = [];
+      P_ROOTS.forEach(r => {
+        const yRe = r.re * r.re - r.im * r.im;
+        const yIm = 2 * r.re * r.im;
+        lx.push(r.re, yRe, null);
+        ly.push(r.im, yIm, null);
+      });
+      traces.push({
+        name: 'Lift x → x²',
+        x: lx, y: ly,
+        mode: 'lines',
+        hoverinfo: 'skip',
+        line: { color: c.emerald, width: 1.2, dash: 'dot' }
+      });
+    }
+  }
+
+  const xRange = specMode === 'x' ? [-2.35, 2.35] : [-2.4, 4.35];
+  const yRange = specMode === 'x' ? [-2.1, 2.1] : [-2.1, 2.1];
+
+  const layout = {
+    paper_bgcolor: c.bg,
+    plot_bgcolor: c.bg,
+    font: { family: 'Google Sans, sans-serif', color: c.text, size: 11.5 },
+    margin: { l: 48, r: 16, t: 12, b: 44 },
+    xaxis: { title: specMode === 'x' ? 'Re(x)' : 'Re(y)', range: xRange, gridcolor: c.grid, zerolinecolor: c.zero },
+    yaxis: { title: specMode === 'x' ? 'Im(x)' : 'Im(y)', range: yRange, gridcolor: c.grid, zerolinecolor: c.zero, scaleanchor: 'x', scaleratio: 1 },
+    legend: { orientation: 'h', y: -0.18, x: 0, font: { size: 10.5 } },
+    hovermode: 'closest'
+  };
+
+  Plotly.react('plot-spec', traces, layout, { responsive: true, displayModeBar: false });
+  const el = document.getElementById('plot-spec');
+  el.removeAllListeners && el.removeAllListeners('plotly_click');
+  el.on('plotly_click', ev => {
+    const pt = ev.points && ev.points[0];
+    if (pt && pt.customdata) focusSegment(pt.customdata);
+  });
+}
+
+function convolve(a, b) {
+  const out = new Array(a.length + b.length - 1).fill(0);
+  for (let i = 0; i < a.length; i++)
+    for (let j = 0; j < b.length; j++)
+      out[i + j] += a[i] * b[j];
+  return out;
+}
+
+function computeRecurrenceResiduals() {
+  let poly = [1, -1, -2, 2, -4, 0, 4, -4]; // p(x)
+  let name = "p(x)";
+  if (document.getElementById('chk-x2m2').checked) { poly = convolve(poly, [1, 0, -2]); name += "(x²-2)"; }
+  if (document.getElementById('chk-x2m1').checked) { poly = convolve(poly, [1, 0, -1]); name += "(x²-1)"; }
+  if (document.getElementById('chk-x2p1').checked) { poly = convolve(poly, [1, 0, 1]); name += "(x²+1)"; }
+  const d = poly.length - 1;
+  const xs = [], ys = [];
+  for (let n = d; n < OEIS.length; n++) {
+    let sum = 0;
+    for (let k = 0; k <= d; k++) sum += poly[k] * OEIS[n - k];
+    xs.push(n);
+    ys.push(sum);
+  }
+  return { xs, ys, deg: d, name };
+}
+
+function renderRightPlot() {
+  const c = themeColors();
+  const resCtrl = document.getElementById('res-controls');
+  resCtrl.style.display = rightTab === 'res' ? 'flex' : 'none';
+
+  const traces = [];
+  let layout = {
+    paper_bgcolor: c.bg,
+    plot_bgcolor: c.bg,
+    font: { family: 'Google Sans, sans-serif', color: c.text, size: 11.5 },
+    margin: { l: 56, r: 18, t: 12, b: 44 },
+    legend: { orientation: 'h', y: -0.2, x: 0, font: { size: 10.5 } },
+    hovermode: 'x unified'
+  };
+
+  if (rightTab === 'ratios') {
+    const n1 = [], r1 = [], n2 = [], r2 = [];
+    for (let n = 1; n < OEIS.length; n++) {
+      n1.push(n); r1.push(OEIS[n] / OEIS[n - 1]);
+    }
+    for (let n = 2; n < OEIS.length; n++) {
+      n2.push(n); r2.push(OEIS[n] / OEIS[n - 2]);
+    }
+    traces.push({
+      name: '2-step a(n)/a(n-2)',
+      x: n2, y: r2, mode: 'lines+markers',
+      customdata: n2.map(n => `stage_${n}`),
+      line: { color: c.accent, width: 2 },
+      marker: { size: 5 }
+    });
+    traces.push({
+      name: 'λ(A_77) = 3.849377',
+      x: [2, 42], y: [LAMBDA, LAMBDA], mode: 'lines',
+      line: { color: c.accent, width: 1.3, dash: 'dash' }
+    });
+    traces.push({
+      name: '1-step a(n)/a(n-1)',
+      x: n1, y: r1, mode: 'lines+markers',
+      customdata: n1.map(n => `stage_${n}`),
+      line: { color: c.emerald, width: 2 },
+      marker: { size: 5 }
+    });
+    traces.push({
+      name: '√λ = 1.961983',
+      x: [1, 42], y: [SQRT_LAMBDA, SQRT_LAMBDA], mode: 'lines',
+      line: { color: c.emerald, width: 1.3, dash: 'dash' }
+    });
+    layout.xaxis = { title: 'Stage n (OEIS A328078)', gridcolor: c.grid };
+    layout.yaxis = { title: 'Growth Ratio (dimensionless)', range: [1.35, 4.05], gridcolor: c.grid };
+    document.getElementById('right-inspector').innerHTML =
+      `<span>a(42) = 693,382,455,013</span><span>a(42)/a(40) = ${(OEIS[42]/OEIS[40]).toFixed(8)} vs &lambda; = ${LAMBDA.toFixed(8)}</span>`;
+  } else if (rightTab === 'err') {
+    const n1 = [], e1 = [], n2 = [], e2 = [];
+    for (let n = 2; n < OEIS.length; n++) {
+      n1.push(n); e1.push(Math.abs(OEIS[n] / OEIS[n - 1] - SQRT_LAMBDA));
+      n2.push(n); e2.push(Math.abs(OEIS[n] / OEIS[n - 2] - LAMBDA));
+    }
+    // Theoretical subdominant decay |r_2 / r_1|^n = (2.288522 / 3.849377)^(n/2)
+    const decay = n2.map(n => 0.9 * Math.pow(2.28852174 / LAMBDA, n / 2));
+    traces.push({
+      name: '|a(n)/a(n-2) - λ|',
+      x: n2, y: e2, mode: 'lines+markers',
+      line: { color: c.accent, width: 2 }, marker: { size: 5 }
+    });
+    traces.push({
+      name: '|a(n)/a(n-1) - √λ|',
+      x: n1, y: e1, mode: 'lines+markers',
+      line: { color: c.emerald, width: 2 }, marker: { size: 5 }
+    });
+    traces.push({
+      name: 'Subdominant q(y) slope (2.289/3.849)^(n/2)',
+      x: n2, y: decay, mode: 'lines',
+      line: { color: c.amber, width: 1.5, dash: 'dash' }
+    });
+    layout.xaxis = { title: 'Stage n', gridcolor: c.grid };
+    layout.yaxis = { title: 'Absolute Ratio Error (log10 scale)', type: 'log', gridcolor: c.grid };
+    document.getElementById('right-inspector').innerHTML =
+      `<span>Subdominant q(y) ratio |y<sub>2</sub>/&lambda;|<sup>1/2</sup> = ${Math.sqrt(2.28852174/LAMBDA).toFixed(5)}</span><span>Stage 42 error: 8.51&times;10<sup>&minus;6</sup></span>`;
+  } else {
+    const { xs, ys, deg, name } = computeRecurrenceResiduals();
+    const nzAfter = xs.filter((n, i) => n > deg && ys[i] !== 0).length;
+    traces.push({
+      name: `Residual of ${name}`,
+      x: xs, y: ys,
+      type: 'bar',
+      marker: { color: ys.map(v => v === 0 ? c.emerald : c.rose) }
+    });
+    layout.xaxis = { title: `Stage n (from deg = ${deg} to 42)`, gridcolor: c.grid };
+    layout.yaxis = { title: 'Exact Integer Residual', gridcolor: c.grid, zerolinecolor: c.zero };
+    document.getElementById('right-inspector').innerHTML =
+      `<span>Filter: <strong>${name}</strong> (deg ${deg})</span><span>Nonzero residuals for n &gt; ${deg}: <strong>${nzAfter}</strong> / ${xs.length - 1}</span>`;
+    document.getElementById('right-formula').textContent =
+      nzAfter === 0
+        ? `Exact annihilation verified: ${name} yields residual = 0 at every stage n = ${deg+1}..42 (only initial transient residual = ${ys[0]} at n = ${deg}).`
+        : `Unfiltered residual at n=42 is ${ys[ys.length-1].toLocaleString()}; toggle remaining boundary factors (x²-2)(x²-1)(x²+1) to annihilate.`;
+  }
+
+  Plotly.react('plot-right', traces, layout, { responsive: true, displayModeBar: false });
+}
+
+function renderDimPlot() {
+  const c = themeColors();
+  const labels = CROSS_BASE.map(d => d.label);
+  const vals = CROSS_BASE.map(d => dimMode === 'dim' ? d.dim : +(2.0 - d.dim).toFixed(6));
+  const colors = CROSS_BASE.map((d, i) => i === 0 ? c.accent : (i === CROSS_BASE.length - 1 ? c.emerald : c.cyan));
+
+  const trace = {
+    x: labels,
+    y: vals,
+    type: 'bar',
+    text: vals.map(v => dimMode === 'dim' ? v.toFixed(4) : v.toFixed(4)),
+    textposition: 'outside',
+    marker: { color: colors, line: { width: 1, color: c.border } },
+    hovertemplate: '%{x}<br>' + (dimMode === 'dim' ? 'dim_H = %{y:.5f}' : '2 - dim_H = %{y:.5f}') + '<br>%{customdata}<extra></extra>',
+    customdata: CROSS_BASE.map(d => `λ = ${d.lam} (${d.src})`)
+  };
+
+  const layout = {
+    paper_bgcolor: c.bg,
+    plot_bgcolor: c.bg,
+    font: { family: 'Google Sans, sans-serif', color: c.text, size: 11 },
+    margin: { l: 52, r: 16, t: 18, b: 68 },
+    xaxis: { tickangle: -20, gridcolor: c.grid },
+    yaxis: dimMode === 'dim'
+      ? { title: 'Hausdorff Dimension dim_H', range: [1.88, 2.025], gridcolor: c.grid }
+      : { title: 'Codimension (2 − dim_H)', range: [0, 0.105], gridcolor: c.grid }
+  };
+  Plotly.react('plot-dim', [trace], layout, { responsive: true, displayModeBar: false });
+}
+
+function renderTable() {
+  const container = document.getElementById('table-container');
+  if (tableTab === 'eigs') {
+    const keyIds = ['ev_0','ev_1','ev_3','ev_4','ev_10','ev_11','ev_12','ev_14','ev_16','ev_39','ev_40','ev_41'];
+    const rows = keyIds.map(id => EIGS_77.find(e => e[0] === id));
+    let html = `<table><thead><tr><th>ID</th><th>Eigenvalue y</th><th style="text-align:right">|y|</th><th>Role / Factor</th></tr></thead><tbody>`;
+    rows.forEach(e => {
+      const info = classifyEig(e);
+      const valStr = Math.abs(e[2]) < 1e-6 ? e[1].toFixed(6) : `${e[1].toFixed(5)} ${e[2]>=0?'+':'−'} ${Math.abs(e[2]).toFixed(5)}i`;
+      const sel = selectedId === e[0] ? 'selected' : '';
+      html += `<tr class="${sel}" data-asw-segment="${e[0]}" onclick="focusSegment('${e[0]}')">
+        <td style="font-family:var(--mono)">${e[0]}</td>
+        <td style="font-family:var(--mono)">${valStr}</td>
+        <td class="num">${e[3].toFixed(6)}</td>
+        <td><span class="pill ${info.cls}">${info.name}</span></td>
+      </tr>`;
+    });
+    html += `</tbody></table>`;
+    container.innerHTML = html;
+  } else {
+    const stages = [0, 6, 12, 14, 20, 24, 30, 36, 42];
+    let html = `<table><thead><tr><th>Stage n</th><th style="text-align:right">Regions a(n)</th><th style="text-align:right">a(n)/a(n-1)</th><th style="text-align:right">a(n)/a(n-2)</th></tr></thead><tbody>`;
+    stages.forEach(n => {
+      const r1 = n >= 1 ? (OEIS[n] / OEIS[n - 1]).toFixed(6) : '—';
+      const r2 = n >= 2 ? (OEIS[n] / OEIS[n - 2]).toFixed(6) : '—';
+      const seg = (n === 12 || n === 20 || n === 30 || n === 42) ? `stage_${n}` : '';
+      const sel = selectedId === seg && seg ? 'selected' : '';
+      html += `<tr class="${sel}" ${seg ? `data-asw-segment="${seg}" onclick="focusSegment('${seg}')"` : ''}>
+        <td style="font-family:var(--mono)">n = ${n}</td>
+        <td class="num">${OEIS[n].toLocaleString()}</td>
+        <td class="num">${r1}</td>
+        <td class="num">${r2}</td>
+      </tr>`;
+    });
+    html += `</tbody></table>`;
+    container.innerHTML = html;
+  }
+}
+
+function focusSegment(segId) {
+  selectedId = segId;
+  if (window.aswSegments && typeof window.aswSegments.select === 'function') {
+    window.aswSegments.select([segId]);
+  }
+  const e = EIGS_77.find(x => x[0] === segId);
+  if (e) {
+    const info = classifyEig(e);
+    const valStr = Math.abs(e[2]) < 1e-6 ? `${e[1].toFixed(8)} + 0i` : `${e[1].toFixed(8)} ${e[2]>=0?'+':'-'} ${Math.abs(e[2]).toFixed(8)}i`;
+    document.getElementById('spec-inspector').innerHTML =
+      `<span>Selected: <strong>${e[0]}</strong> (y = ${valStr}, |y| = ${e[3].toFixed(8)})</span><span>Class: <strong>${info.name}</strong></span>`;
+  } else if (segId.startsWith('stage_')) {
+    const n = parseInt(segId.replace('stage_', ''), 10);
+    if (!isNaN(n) && n < OEIS.length) {
+      document.getElementById('right-inspector').innerHTML =
+        `<span>Stage <strong>n = ${n}</strong>: a(${n}) = ${OEIS[n].toLocaleString()}</span><span>a(${n})/a(${n-2}) = ${(OEIS[n]/OEIS[n-2]).toFixed(8)}</span>`;
+    }
+  }
+  document.querySelectorAll('.kpi').forEach(el => el.classList.toggle('selected', el.dataset.aswSegment === segId));
+  renderTable();
+}
+
+function setSpecMode(m) {
+  specMode = m;
+  ['y', 'x', 'both'].forEach(k => document.getElementById('mode-' + k).classList.toggle('active', k === m));
+  renderSpecPlot();
+}
+function setRightTab(t) {
+  rightTab = t;
+  ['ratios', 'err', 'res'].forEach(k => document.getElementById('tab-' + k).classList.toggle('active', k === t));
+  renderRightPlot();
+}
+function setDimMode(m) {
+  dimMode = m;
+  document.getElementById('dim-mode-d').classList.toggle('active', m === 'dim');
+  document.getElementById('dim-mode-gap').classList.toggle('active', m === 'gap');
+  renderDimPlot();
+}
+function setTableTab(t) {
+  tableTab = t;
+  document.getElementById('tbl-eigs').classList.toggle('active', t === 'eigs');
+  document.getElementById('tbl-oeis').classList.toggle('active', t === 'oeis');
+  renderTable();
+}
+
+window.addEventListener('message', function(ev) {
+  if (ev.data && ev.data.type === 'asw:theme_change') {
+    document.documentElement.dataset.theme = ev.data.theme;
+    renderSpecPlot(); renderRightPlot(); renderDimPlot();
+  }
+});
+
+renderSpecPlot();
+renderRightPlot();
+renderDimPlot();
+renderTable();
+</script>
+</body>
+</html>

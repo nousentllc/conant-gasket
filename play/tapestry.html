@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Two look-alike squares: Conant’s gasket</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%23fff' d='M0 0h8v8H0z'/%3E%3Cpath fill='%23ffe100' d='M5 3h1v1H5zM6 7h1v1H6zM1 1h2v2H1zM3 5h1v2H3z'/%3E%3Cpath stroke='%23111' stroke-width='.35' fill='none' d='M.2.2h7.6v7.6H.2zM4 0v8M0 4h4M4 5h4M2 4v4M6 0v3M4 2h4'/%3E%3C/svg%3E"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Google+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+window.onerror = function(msg, src, line) {
+  var b = document.getElementById('err-banner');
+  if (!b) { b = document.createElement('div'); b.id = 'err-banner'; b.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:9999;padding:10px 14px;background:#b3261e;color:#fff;font:13px/1.4 monospace;'; document.body && document.body.prepend(b); }
+  b.textContent = 'Runtime error: ' + msg + ' (line ' + line + ')';
+  return false;
+};
+</script>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f8f9fb, #0e1015);
+  --surface: light-dark(#ffffff, #151821);
+  --surface-2: light-dark(#f1f3f8, #1c202c);
+  --border: light-dark(#dde1ea, #2a3040);
+  --text: light-dark(#181c24, #eceff6);
+  --muted: light-dark(#5a6375, #9aa4b8);
+  --accent: light-dark(#6750a4, #b69df8);
+  --accent-soft: light-dark(rgba(103,80,164,0.12), rgba(182,157,248,0.16));
+  --amber: light-dark(#c77700, #f6b73c);
+  --cyan: light-dark(#007b8f, #4ad8eb);
+  --emerald: light-dark(#1b7f4c, #4fd18b);
+  --rose: light-dark(#b3261e, #f28b82);
+  --mono: 'Google Sans Mono', ui-monospace, monospace;
+  --sans: 'Google Sans', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 20px 24px 28px; font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.45; }
+.header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+.header h1 { margin: 0; font-size: 21px; font-weight: 600; }
+.header p { margin: 4px 0 0; font-size: 13px; color: var(--muted); max-width: 860px; }
+.badges { display: flex; gap: 8px; flex-wrap: wrap; }
+.badge { font-family: var(--mono); font-size: 11px; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); }
+.badge.rose { border-color: var(--rose); color: var(--rose); }
+.badge.ok { border-color: var(--emerald); color: var(--emerald); }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; cursor: pointer; }
+.kpi:hover, .kpi.sel { border-color: var(--accent); }
+.kpi-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.kpi-val { font-family: var(--mono); font-size: 19px; font-weight: 600; margin: 4px 0 2px; }
+.kpi-sub { font-size: 12px; color: var(--muted); }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
+.grid-2 { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 14px; }
+@media (max-width: 1020px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; }
+.card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+.card-title { margin: 0; font-size: 14.5px; font-weight: 600; }
+.card-sub { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+.controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+select, .btn { font-family: var(--sans); font-size: 12px; padding: 5px 9px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; }
+.btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+canvas { width: 100%; aspect-ratio: 1 / 1; border-radius: 8px; border: 1px solid var(--border); background: light-dark(#fafbfd, #0b0d12); display: block; image-rendering: pixelated; }
+.legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.sw { display: inline-block; width: 11px; height: 11px; border-radius: 3px; vertical-align: middle; margin-right: 4px; }
+.statbar { margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border); font-family: var(--mono); font-size: 11.5px; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th, td { padding: 8px; border-bottom: 1px solid var(--border); text-align: left; }
+th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+td.num { font-family: var(--mono); text-align: right; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: var(--surface-2); }
+tbody tr.sel { background: var(--accent-soft); }
+.tbl-wrap { max-height: 290px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; }
+</style>
+<script type="application/json" id="asw-segments">{"version":1,"segments":[{"id":"L4_5_3","label":"Revived L4 m\u003d2 bubble (5,3) at m\u003d8 (384 NZ edges, class E1)","kind":"region","data_ref":{"path":"conant_gasket_viz/data/never_blank_regions_m8.csv","match":{"region_id":"L4_5_3"}}},{"id":"L4_13_3","label":"Revived L4 m\u003d2 bubble (13,3) at m\u003d8 (362 NZ edges, class E2)","kind":"region","data_ref":{"path":"conant_gasket_viz/data/never_blank_regions_m8.csv","match":{"region_id":"L4_13_3"}}},{"id":"L4_10_6","label":"Revived L4 quadrant (10,6) inside Conant B1 at m\u003d8 (383 NZ edges)","kind":"region","data_ref":{"path":"conant_gasket_viz/data/never_blank_regions_m8.csv","match":{"region_id":"L4_10_6"}}},{"id":"L4_11_6","label":"Revived L4 quadrant (11,6) inside Conant B1 at m\u003d8 (355 NZ edges)","kind":"region","data_ref":{"path":"conant_gasket_viz/data/never_blank_regions_m8.csv","match":{"region_id":"L4_11_6"}}},{"id":"L4_10_7","label":"Revived L4 quadrant (10,7) inside Conant B1 at m\u003d8 (406 NZ edges)","kind":"region","data_ref":{"path":"conant_gasket_viz/data/never_blank_regions_m8.csv","match":{"region_id":"L4_10_7"}}},{"id":"L4_6_7","label":"Revived L4 cell (6,7) at m\u003d8 (373 NZ edges)","kind":"region","data_ref":{"path":"conant_gasket_viz/data/never_blank_regions_m8.csv","match":{"region_id":"L4_6_7"}}},{"id":"L4_3_10","label":"Revived L4 cell (3,10) at m\u003d8 (391 NZ edges)","kind":"region","data_ref":{"path":"conant_gasket_viz/data/never_blank_regions_m8.csv","match":{"region_id":"L4_3_10"}}},{"id":"m2_l4_revived","label":"All 16 L4 m\u003d2 bubbles revived at m\u003d8 (16/16 distinct)","kind":"cohort","data_ref":{"path":"conant_gasket_viz/data/never_blank_regions_m8.csv","match":{"m8_status":"revived"}}},{"id":"z1_l6_collision","label":"Exact Z1 {0,4} collisions at L6: (54,19)\u003d\u003d(51,57) and (8,54)\u003d\u003d(52,62)","kind":"finding","data":{"level":6,"total_m4_blank":37,"revived_m8":37,"distinct_patterns":35,"exact_collisions":[["(54,19)","(51,57)"],["(8,54)","(52,62)"]]}},{"id":"z1_l7_summary","label":"Pure {0,4} Z1 cell taxonomy at L5 and L7 inside L9","kind":"finding","data":{"l5_revived":2,"l5_distinct":2,"l5_cells":["(22,15)","(25,28)"],"l7_m4_blank":234,"l7_still_m8_blank":3,"l7_revived":231,"l7_distinct_patterns":61}}]}</script>
+</head>
+<body>
+<style>
+#cg{font:16px/1.45 "Hanken Grotesk",system-ui,"Segoe UI",sans-serif;margin:-20px -24px 22px;text-align:left}#cg *{box-sizing:border-box;font-family:inherit}
+#cg nav{background:#ffe100;color:#111;display:flex;flex-wrap:wrap;gap:4px 22px;padding:11px 24px;font-weight:600;align-items:center}#cg nav a{color:#111;text-underline-offset:.18em}#cg nav span{margin-left:auto;display:flex;gap:18px}
+#cg div{padding:20px 24px 18px;border-bottom:1.5px solid currentColor}#cg h2{font-size:26px;line-height:1.15;font-weight:600;margin:0 0 8px;letter-spacing:0;text-transform:none;color:inherit}#cg p{margin:.45em 0;max-width:72ch;font-size:16px;color:inherit}#cg .s{font-size:14px;opacity:.78}
+#cg p a{color:inherit}#cg a:focus-visible{outline:3px solid #111;outline-offset:2px}
+@media(max-width:620px){#cg nav span{margin-left:0;width:100%}body{overflow-x:clip}body :is(canvas,svg,img){max-width:100%}body table{display:block;overflow-x:auto;max-width:100%}body *{min-width:0}}
+</style><div id="cg"><nav aria-label="Conant’s gasket"><a href="../index.html">Conant’s gasket</a><a href="index.html">All sixteen pages</a><span><a href="corners.html">Previous</a><a href="thirds.html">Next</a></span></nav>
+<div><h2>Two look-alike squares</h2><p>With eight colours the two big white squares fill with lines. The two patterns look alike. The third picture shows every place where they differ.</p><p><b>Try this.</b> Choose other regions from the two menus. A few pairs really are identical.</p><p class="s">In the paper: Section 9. Below is the page as Google’s AI Co-Scientist made it, for experts. Theorem numbers in it belong to earlier notes. Where it differs from the paper, the paper is right.</p></div></div>
+<div class="header">
+  <div>
+    <h1>The "Never-Blank Tapestry" Microscope &amp; Isomorphism Lab (b=2, m=8)</h1>
+    <p>Direct test of the open observation in <em>conant_classification.tex</em> &sect;6: are the internal patterns inside never-blank regions (23/40 of the square, including B<sub>1</sub> and B<sub>2</sub>) literally identical, or distinct realizations of the same {0,2,4,6} / {0,4} residue family?</p>
+  </div>
+  <div class="badges">
+    <span class="badge rose">Literal Congruence: Refuted</span>
+    <span class="badge ok">Exact Distant Collisions Found</span>
+  </div>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi" data-asw-segment="L4_10_6" onclick="selectPreset('b1_vs_b2')">
+    <div class="kpi-label">Conant B<sub>1</sub> vs B<sub>2</sub> at m=8 (L8)</div>
+    <div class="kpi-val">0 / 4 Quads Match</div>
+    <div class="kpi-sub">Both live in {0,2,4,6}; differ on 698/992 V &amp; 724/992 H edges</div>
+  </div>
+  <div class="kpi" data-asw-segment="m2_l4_revived" onclick="selectPreset('b1_vs_b2')">
+    <div class="kpi-label">L4 m=2 Bubbles Revived at m=8</div>
+    <div class="kpi-val">16 / 16 Distinct</div>
+    <div class="kpi-sub">All 16 differ in exact mod-8, mod-4, and nonzero masks</div>
+  </div>
+  <div class="kpi" data-asw-segment="z1_l6_collision" onclick="selectPreset('collision')">
+    <div class="kpi-label">Pure {0,4} Z<sub>1</sub> Cells (L6, blank in m=4)</div>
+    <div class="kpi-val">35 / 37 Distinct</div>
+    <div class="kpi-sub">Exact collisions: (54,19) &equiv; (51,57) and (8,54) &equiv; (52,62)!</div>
+  </div>
+  <div class="kpi" data-asw-segment="z1_l7_summary" onclick="selectPreset('l5_z1')">
+    <div class="kpi-label">Pure {0,4} Z<sub>1</sub> Cells (L7 inside L9)</div>
+    <div class="kpi-val">61 Classes / 231 Cells</div>
+    <div class="kpi-sub">Plus 3 cells surviving as true m=8 bubbles</div>
+  </div>
+</div>
+
+<div class="grid-3">
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Region A Microscope</h2>
+        <div class="card-sub" id="sub-a">Level-3 B1 = (5,3) inside L8 (32&times;32)</div>
+      </div>
+      <select id="sel-a" onchange="renderAll()"></select>
+    </div>
+    <canvas id="cv-a" width="384" height="384"></canvas>
+    <div class="statbar" id="stat-a">Loading...</div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Region B Microscope</h2>
+        <div class="card-sub" id="sub-b">Level-3 B2 = (6,7) inside L8 (32&times;32)</div>
+      </div>
+      <select id="sel-b" onchange="renderAll()"></select>
+    </div>
+    <canvas id="cv-b" width="384" height="384"></canvas>
+    <div class="statbar" id="stat-b">Loading...</div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Pixel-for-Pixel Difference &amp; XOR</h2>
+        <div class="card-sub">Red = mismatch; Green = exact match</div>
+      </div>
+      <div class="controls">
+        <button class="btn active" id="cmp-exact" onclick="setCmp('exact')">Mod 8</button>
+        <button class="btn" id="cmp-mod4" onclick="setCmp('mod4')">Mod 4</button>
+        <button class="btn" id="cmp-nz" onclick="setCmp('nz')">Nonzero</button>
+      </div>
+    </div>
+    <canvas id="cv-diff" width="384" height="384"></canvas>
+    <div class="statbar" id="stat-diff">Loading...</div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Why the Tapestries Look Identical Yet Differ</h2>
+        <div class="card-sub">Preset comparisons illustrating the hierarchy from mod-2 &rarr; mod-4 &rarr; mod-8</div>
+      </div>
+      <div class="controls">
+        <button class="btn active" id="pre-b1b2" onclick="selectPreset('b1_vs_b2')">B1 vs B2 (L3, {0,2,4,6})</button>
+        <button class="btn" id="pre-l5" onclick="selectPreset('l5_z1')">L5 Z1 (22,15) vs (25,28)</button>
+        <button class="btn" id="pre-col" onclick="selectPreset('collision')">Exact Collision (54,19) vs (51,57)</button>
+      </div>
+    </div>
+    <div class="legend">
+      <span><i class="sw" style="background:#0000;border:1px solid var(--border)"></i>0 (blank)</span>
+      <span><i class="sw" style="background:#3b82f6"></i>2 mod 8</span>
+      <span><i class="sw" style="background:#b69df8"></i>4 mod 8 (pure Z<sub>1</sub>)</span>
+      <span><i class="sw" style="background:#f59e0b"></i>6 mod 8</span>
+      <span><i class="sw" style="background:#ef4444"></i>Odd / Diff</span>
+      <span><i class="sw" style="background:#10b981"></i>Exact Match</span>
+    </div>
+    <div class="statbar" style="margin-top:12px; line-height:1.55;">
+      <strong>Mathematical Verdict:</strong> In the 726-state mod-2 projection, all never-blank cells absorb into a single state Z<sub>1</sub> (all order-&le;2 prefix sums even, z = X&sup2;Y&sup2;P &equiv; 1 mod 2). However, in the full 742,676-state mod-8 automaton, the higher 2-adic carry bits entering each cell vary! Consequently:<br>
+      &bull; At <strong>Level 3&ndash;4</strong> (m=2 bubbles revived in m=8), colors live strictly in <strong>{0, 2, 4, 6}</strong> and all 16 L4 regions are pairwise distinct.<br>
+      &bull; Once mod-4 sums vanish (<strong>blank in m=4</strong>), colors collapse strictly to <strong>{0, 4}</strong> (top bit only), yielding 35 distinct tapestries across 37 L6 regions &mdash; and <strong>exact pixel-for-pixel collisions</strong> like L6 (54,19) &equiv; (51,57) and (8,54) &equiv; (52,62) where distant coordinates land on the same mod-8 carry state!
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Verified Revived Region Catalog (L4 m=2 Bubbles &amp; L6 Z<sub>1</sub> Collisions)</h2>
+        <div class="card-sub">Click any row to load into Region A and bind chat context</div>
+      </div>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Region</th><th>Level</th><th>Colors</th><th style="text-align:right">NZ Edges</th><th>Class</th></tr></thead>
+        <tbody id="reg-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+// Exact pen-rule simulator in JS for (b=2, m=8) up to level 9 (fast: ~25ms for L8, ~90ms for L9!)
+function simGrid2(m, n) {
+  let N = 1;
+  let v = new Uint8Array([1 % m]);
+  let h = new Uint8Array([1 % m]);
+  for (let s = 0; s < n; s++) {
+    const N2 = N * 2;
+    const P = new Uint8Array(N * N);
+    for (let p = 0; p < N; p++) {
+      let acc = 0;
+      for (let q = 0; q < N; q++) {
+        acc = (acc + h[q * N + p]) % m;
+        P[q * N + p] = acc;
+      }
+    }
+    const vMid = new Uint8Array(N * N2);
+    const hMid = new Uint8Array(N * N2);
+    for (let q = 0; q < N; q++) {
+      for (let p = 0; p < N; p++) {
+        const vv = v[q * N + p], pp = P[q * N + p], hh = h[q * N + p];
+        vMid[q * N2 + 2 * p] = vv;
+        vMid[q * N2 + 2 * p + 1] = pp;
+        hMid[q * N2 + 2 * p] = hh;
+        hMid[q * N2 + 2 * p + 1] = hh;
+      }
+    }
+    const vNew = new Uint8Array(N2 * N2);
+    const hNew = new Uint8Array(N2 * N2);
+    for (let q = 0; q < N; q++) {
+      let acc = 0;
+      for (let p2 = 0; p2 < N2; p2++) {
+        acc = (acc + vMid[q * N2 + p2]) % m;
+        const vm = vMid[q * N2 + p2], hm = hMid[q * N2 + p2];
+        vNew[(2 * q) * N2 + p2] = vm;
+        vNew[(2 * q + 1) * N2 + p2] = vm;
+        hNew[(2 * q) * N2 + p2] = hm;
+        hNew[(2 * q + 1) * N2 + p2] = acc;
+      }
+    }
+    v = vNew; h = hNew; N = N2;
+  }
+  return { v, h, N };
+}
+
+const g8 = simGrid2(8, 8); // 256 x 256
+const g9 = simGrid2(8, 9); // 512 x 512
+
+const REGIONS = [
+  { id: "B1_L3", seg: "L4_10_6", label: "B1 = (5,3) [L3, 32x32 inside L8]", grid: "g8", lvl: 3, p: 5, q: 3, colors: "0,2,4,6", cls: "L3-B1" },
+  { id: "B2_L3", seg: "L4_10_7", label: "B2 = (6,7) [L3, 32x32 inside L8]", grid: "g8", lvl: 3, p: 6, q: 7, colors: "0,2,4,6", cls: "L3-B2" },
+  { id: "L4_5_3", seg: "L4_5_3", label: "L4 (5,3) [16x16 inside L8]", grid: "g8", lvl: 4, p: 5, q: 3, colors: "0,2,4,6", cls: "E1" },
+  { id: "L4_13_3", seg: "L4_13_3", label: "L4 (13,3) [16x16 inside L8]", grid: "g8", lvl: 4, p: 13, q: 3, colors: "0,2,4,6", cls: "E2" },
+  { id: "L4_10_6", seg: "L4_10_6", label: "L4 (10,6) inside B1 [16x16]", grid: "g8", lvl: 4, p: 10, q: 6, colors: "0,2,4,6", cls: "E4" },
+  { id: "L4_11_6", seg: "L4_11_6", label: "L4 (11,6) inside B1 [16x16]", grid: "g8", lvl: 4, p: 11, q: 6, colors: "0,2,4,6", cls: "E5" },
+  { id: "L4_6_7", seg: "L4_6_7", label: "L4 (6,7) [16x16 inside L8]", grid: "g8", lvl: 4, p: 6, q: 7, colors: "0,2,4,6", cls: "E6" },
+  { id: "L4_3_10", seg: "L4_3_10", label: "L4 (3,10) [16x16 inside L8]", grid: "g8", lvl: 4, p: 3, q: 10, colors: "0,2,4,6", cls: "E9" },
+  { id: "L5_22_15", seg: "z1_l7_summary", label: "L5 (22,15) Pure {0,4} Z1 [16x16 in L9]", grid: "g9", lvl: 5, p: 22, q: 15, colors: "0,4", cls: "Z1-L5a" },
+  { id: "L5_25_28", seg: "z1_l7_summary", label: "L5 (25,28) Pure {0,4} Z1 [16x16 in L9]", grid: "g9", lvl: 5, p: 25, q: 28, colors: "0,4", cls: "Z1-L5b" },
+  { id: "L6_54_19", seg: "z1_l6_collision", label: "L6 (54,19) Pure {0,4} Z1 [8x8 in L9]", grid: "g9", lvl: 6, p: 54, q: 19, colors: "0,4", cls: "Z1-Col1" },
+  { id: "L6_51_57", seg: "z1_l6_collision", label: "L6 (51,57) Pure {0,4} Z1 [8x8 in L9]", grid: "g9", lvl: 6, p: 51, q: 57, colors: "0,4", cls: "Z1-Col1" },
+  { id: "L6_8_54", seg: "z1_l6_collision", label: "L6 (8,54) Pure {0,4} Z1 [8x8 in L9]", grid: "g9", lvl: 6, p: 8, q: 54, colors: "0,4", cls: "Z1-Col2" },
+  { id: "L6_52_62", seg: "z1_l6_collision", label: "L6 (52,62) Pure {0,4} Z1 [8x8 in L9]", grid: "g9", lvl: 6, p: 52, q: 62, colors: "0,4", cls: "Z1-Col2" }
+];
+
+let cmpMode = 'exact';
+const COLOR_MAP = { 0: null, 1: '#ef4444', 2: '#3b82f6', 3: '#ec4899', 4: '#b69df8', 5: '#14b8a6', 6: '#f59e0b', 7: '#f43f5e' };
+
+function extractPatch(reg) {
+  const g = reg.grid === 'g8' ? g8 : g9;
+  const side = g.N / (1 << reg.lvl);
+  const x0 = reg.p * side, y0 = reg.q * side;
+  const v = new Uint8Array(side * side);
+  const h = new Uint8Array(side * side);
+  let nzV = 0, nzH = 0;
+  const valSet = new Set();
+  for (let dy = 0; dy < side; dy++) {
+    for (let dx = 0; dx < side; dx++) {
+      const vv = g.v[(y0 + dy) * g.N + (x0 + dx)];
+      const hh = g.h[(y0 + dy) * g.N + (x0 + dx)];
+      v[dy * side + dx] = vv;
+      h[dy * side + dx] = hh;
+      if (dx > 0) { if (vv !== 0) nzV++; valSet.add(vv); }
+      if (dy > 0) { if (hh !== 0) nzH++; valSet.add(hh); }
+    }
+  }
+  return { side, v, h, nzV, nzH, vals: Array.from(valSet).sort((a,b)=>a-b) };
+}
+
+function drawPatch(canvasId, patch) {
+  const cv = document.getElementById(canvasId);
+  const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  const dark = document.documentElement.dataset.theme === 'dark' || (!document.documentElement.dataset.theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  ctx.fillStyle = dark ? '#0b0d12' : '#fafbfd';
+  ctx.fillRect(0, 0, W, H);
+  const s = patch.side;
+  const cell = W / s;
+  ctx.lineWidth = Math.max(1.2, cell * 0.14);
+  for (let dy = 0; dy < s; dy++) {
+    for (let dx = 0; dx < s; dx++) {
+      if (dx > 0) {
+        const c = patch.v[dy * s + dx];
+        if (c !== 0) {
+          ctx.strokeStyle = COLOR_MAP[c];
+          ctx.beginPath(); ctx.moveTo(dx * cell, dy * cell); ctx.lineTo(dx * cell, (dy + 1) * cell); ctx.stroke();
+        }
+      }
+      if (dy > 0) {
+        const c = patch.h[dy * s + dx];
+        if (c !== 0) {
+          ctx.strokeStyle = COLOR_MAP[c];
+          ctx.beginPath(); ctx.moveTo(dx * cell, dy * cell); ctx.lineTo((dx + 1) * cell, dy * cell); ctx.stroke();
+        }
+      }
+    }
+  }
+  ctx.strokeStyle = dark ? '#2a3040' : '#cfd5e2';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(1, 1, W - 2, H - 2);
+}
+
+function drawDiff(pA, pB) {
+  const cv = document.getElementById('cv-diff');
+  const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  const dark = document.documentElement.dataset.theme === 'dark' || (!document.documentElement.dataset.theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  ctx.fillStyle = dark ? '#0b0d12' : '#fafbfd';
+  ctx.fillRect(0, 0, W, H);
+  if (pA.side !== pB.side) {
+    ctx.fillStyle = dark ? '#9aa4b8' : '#5a6375';
+    ctx.font = '14px Google Sans, sans-serif';
+    ctx.fillText('Select two regions of equal grid size (' + pA.side + ' vs ' + pB.side + ')', 24, H / 2);
+    document.getElementById('stat-diff').textContent = 'Grid mismatch: pick two regions with equal interior resolution.';
+    return;
+  }
+  const s = pA.side, cell = W / s;
+  const norm = x => cmpMode === 'exact' ? x : (cmpMode === 'mod4' ? x % 4 : (x !== 0 ? 1 : 0));
+  let diffV = 0, diffH = 0, tot = s * (s - 1);
+  ctx.lineWidth = Math.max(1.4, cell * 0.16);
+  for (let dy = 0; dy < s; dy++) {
+    for (let dx = 0; dx < s; dx++) {
+      if (dx > 0) {
+        const a = norm(pA.v[dy * s + dx]), b = norm(pB.v[dy * s + dx]);
+        if (a !== b) { diffV++; ctx.strokeStyle = '#ef4444'; }
+        else if (a !== 0) { ctx.strokeStyle = '#10b981'; }
+        else continue;
+        ctx.beginPath(); ctx.moveTo(dx * cell, dy * cell); ctx.lineTo(dx * cell, (dy + 1) * cell); ctx.stroke();
+      }
+      if (dy > 0) {
+        const a = norm(pA.h[dy * s + dx]), b = norm(pB.h[dy * s + dx]);
+        if (a !== b) { diffH++; ctx.strokeStyle = '#ef4444'; }
+        else if (a !== 0) { ctx.strokeStyle = '#10b981'; }
+        else continue;
+        ctx.beginPath(); ctx.moveTo(dx * cell, dy * cell); ctx.lineTo((dx + 1) * cell, dy * cell); ctx.stroke();
+      }
+    }
+  }
+  const exact = (diffV === 0 && diffH === 0);
+  document.getElementById('stat-diff').innerHTML = exact
+    ? `<strong style="color:var(--emerald)">EXACT ISOMORPHISM (${cmpMode.toUpperCase()}):</strong> 0 mismatches across ${2*tot} interior edges!`
+    : `<strong style="color:var(--rose)">DISTINCT (${cmpMode.toUpperCase()}):</strong> ${diffV}/${tot} V mismatches, ${diffH}/${tot} H mismatches (${((diffV+diffH)/(2*tot)*100).toFixed(1)}% diff)`;
+}
+
+function renderAll() {
+  const rA = REGIONS.find(r => r.id === document.getElementById('sel-a').value);
+  const rB = REGIONS.find(r => r.id === document.getElementById('sel-b').value);
+  const pA = extractPatch(rA), pB = extractPatch(rB);
+  drawPatch('cv-a', pA);
+  drawPatch('cv-b', pB);
+  drawDiff(pA, pB);
+  document.getElementById('sub-a').textContent = rA.label;
+  document.getElementById('sub-b').textContent = rB.label;
+  document.getElementById('stat-a').textContent = `Colors: {${pA.vals.join(',')}} | NZ edges: V=${pA.nzV}, H=${pA.nzH}`;
+  document.getElementById('stat-b').textContent = `Colors: {${pB.vals.join(',')}} | NZ edges: V=${pB.nzV}, H=${pB.nzH}`;
+}
+
+function setCmp(m) {
+  cmpMode = m;
+  ['exact','mod4','nz'].forEach(k => document.getElementById('cmp-'+k).classList.toggle('active', k===m));
+  renderAll();
+}
+
+function selectPreset(p) {
+  if (p === 'b1_vs_b2') { document.getElementById('sel-a').value = 'B1_L3'; document.getElementById('sel-b').value = 'B2_L3'; }
+  else if (p === 'l5_z1') { document.getElementById('sel-a').value = 'L5_22_15'; document.getElementById('sel-b').value = 'L5_25_28'; }
+  else if (p === 'collision') { document.getElementById('sel-a').value = 'L6_54_19'; document.getElementById('sel-b').value = 'L6_51_57'; }
+  ['b1b2','l5','col'].forEach(k => document.getElementById('pre-'+k).classList.remove('active'));
+  document.getElementById(p==='b1_vs_b2'?'pre-b1b2':(p==='l5_z1'?'pre-l5':'pre-col')).classList.add('active');
+  renderAll();
+}
+
+function initUI() {
+  const sA = document.getElementById('sel-a'), sB = document.getElementById('sel-b');
+  const tbody = document.getElementById('reg-tbody');
+  REGIONS.forEach(r => {
+    const p = extractPatch(r);
+    sA.add(new Option(r.label, r.id));
+    sB.add(new Option(r.label, r.id));
+    const tr = document.createElement('tr');
+    tr.dataset.aswSegment = r.seg;
+    tr.innerHTML = `<td style="font-family:var(--mono)">${r.id}</td><td style="font-family:var(--mono)">L${r.lvl}</td><td style="font-family:var(--mono)">{${r.colors}}</td><td class="num">${p.nzV + p.nzH}</td><td style="font-family:var(--mono)">${r.cls}</td>`;
+    tr.onclick = () => {
+      document.getElementById('sel-a').value = r.id;
+      if (window.aswSegments) window.aswSegments.select([r.seg]);
+      renderAll();
+    };
+    tbody.appendChild(tr);
+  });
+  sA.value = 'B1_L3';
+  sB.value = 'B2_L3';
+  renderAll();
+}
+
+window.addEventListener('message', ev => {
+  if (ev.data && ev.data.type === 'asw:theme_change') {
+    document.documentElement.dataset.theme = ev.data.theme;
+    renderAll();
+  }
+});
+initUI();
+</script>
+</body>
+</html>

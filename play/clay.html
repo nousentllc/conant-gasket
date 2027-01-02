@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Break one part of the rule: Conant’s gasket</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%23fff' d='M0 0h8v8H0z'/%3E%3Cpath fill='%23ffe100' d='M5 3h1v1H5zM6 7h1v1H6zM1 1h2v2H1zM3 5h1v2H3z'/%3E%3Cpath stroke='%23111' stroke-width='.35' fill='none' d='M.2.2h7.6v7.6H.2zM4 0v8M0 4h4M4 5h4M2 4v4M6 0v3M4 2h4'/%3E%3C/svg%3E"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Google+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+window.onerror = function(msg, src, line) {
+  var b = document.getElementById('err-banner');
+  if (!b) { b = document.createElement('div'); b.id = 'err-banner'; b.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:9999;padding:10px 14px;background:#b3261e;color:#fff;font:13px/1.4 monospace;'; document.body && document.body.prepend(b); }
+  b.textContent = 'Runtime error: ' + msg + ' (line ' + line + ')';
+  return false;
+};
+</script>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f8f9fb, #0e1015);
+  --surface: light-dark(#ffffff, #151821);
+  --surface-2: light-dark(#f1f3f8, #1c202c);
+  --border: light-dark(#dde1ea, #2a3040);
+  --text: light-dark(#181c24, #eceff6);
+  --muted: light-dark(#5a6375, #9aa4b8);
+  --accent: light-dark(#6750a4, #b69df8);
+  --accent-soft: light-dark(rgba(103,80,164,0.12), rgba(182,157,248,0.16));
+  --amber: light-dark(#c77700, #f6b73c);
+  --cyan: light-dark(#007b8f, #4ad8eb);
+  --emerald: light-dark(#1b7f4c, #4fd18b);
+  --rose: light-dark(#b3261e, #f28b82);
+  --mono: 'Google Sans Mono', ui-monospace, monospace;
+  --sans: 'Google Sans', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 20px 24px 28px; font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.45; }
+.header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+.header h1 { margin: 0; font-size: 21px; font-weight: 600; }
+.header p { margin: 4px 0 0; font-size: 13px; color: var(--muted); max-width: 860px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; cursor: pointer; }
+.kpi:hover { border-color: var(--accent); }
+.kpi-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.kpi-val { font-family: var(--mono); font-size: 19px; font-weight: 600; margin: 4px 0 2px; }
+.kpi-sub { font-size: 12px; color: var(--muted); }
+.grid-2 { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; margin-bottom: 16px; }
+@media (max-width: 1000px) { .grid-2 { grid-template-columns: 1fr; } }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; }
+.card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+.card-title { margin: 0; font-size: 15px; font-weight: 600; }
+.card-sub { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+.controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.btn { font-family: var(--sans); font-size: 12px; font-weight: 500; padding: 5px 10px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; }
+.btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+canvas { width: 100%; border-radius: 8px; border: 1px solid var(--border); display: block; image-rendering: pixelated; }
+canvas#cv-clay { max-width: 500px; aspect-ratio: 1 / 1; margin: 0 auto; background: #0c0e13; }
+canvas#cv-pad { max-width: 240px; aspect-ratio: 1 / 1; margin: 6px auto; background: #141821; cursor: pointer; }
+.statbar { margin-top: 10px; padding: 9px 12px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border); font-family: var(--mono); font-size: 11.5px; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th, td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+td.num { font-family: var(--mono); text-align: right; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: var(--surface-2); }
+tbody tr.sel { background: var(--accent-soft); }
+</style>
+<script type="application/json" id="asw-segments">{"version":1,"segments":[{"id":"conant_blank","label":"Conant Toggle (2,2) Blank: 16/16 trapdoors, 1,201 L6 regions","kind":"variant","data_ref":{"path":"conant_gasket_viz/data/axiom_perturbation_metrics.csv","match":{"variant_id":"conant_blank"}}},{"id":"conant_doodle_l1","label":"Conant Toggle (2,2) L1 Doodle: 64/64 (16x4) trapdoors survive","kind":"variant","data_ref":{"path":"conant_gasket_viz/data/axiom_perturbation_metrics.csv","match":{"variant_id":"conant_doodle_l1"}}},{"id":"horiz_first_blank","label":"Horizontal-First (2,2): transposes 1x2 bubbles to 2x1, 1,201 regions","kind":"variant","data_ref":{"path":"conant_gasket_viz/data/axiom_perturbation_metrics.csv","match":{"variant_id":"horiz_first_blank"}}},{"id":"simul_blank","label":"Simultaneous V+H (2,2): 57.0% L6 blank share, 31.6% drawn","kind":"variant","data_ref":{"path":"conant_gasket_viz/data/axiom_perturbation_metrics.csv","match":{"variant_id":"simul_blank"}}},{"id":"mod3_blank","label":"Conant Mod-3 (2,3): 68.5% drawn, no permanent bubbles","kind":"variant","data_ref":{"path":"conant_gasket_viz/data/axiom_perturbation_metrics.csv","match":{"variant_id":"mod3_blank"}}},{"id":"thirds_blank","label":"Thirds (3,2): 0 blank cells, 68.3% drawn (Lean 4 verified)","kind":"variant","data_ref":{"path":"conant_gasket_viz/data/axiom_perturbation_metrics.csv","match":{"variant_id":"thirds_blank"}}},{"id":"wrong_rule_l6","label":"Archive 01-WRONG-RULE: 127 regions at stage 12 vs 1,201 true","kind":"variant","data_ref":{"path":"conant_gasket_viz/data/axiom_perturbation_metrics.csv","match":{"variant_id":"wrong_rule_l6"}}}]}</script>
+</head>
+<body>
+<style>
+#cg{font:16px/1.45 "Hanken Grotesk",system-ui,"Segoe UI",sans-serif;margin:-20px -24px 22px;text-align:left}#cg *{box-sizing:border-box;font-family:inherit}
+#cg nav{background:#ffe100;color:#111;display:flex;flex-wrap:wrap;gap:4px 22px;padding:11px 24px;font-weight:600;align-items:center}#cg nav a{color:#111;text-underline-offset:.18em}#cg nav span{margin-left:auto;display:flex;gap:18px}
+#cg div{padding:20px 24px 18px;border-bottom:1.5px solid currentColor}#cg h2{font-size:26px;line-height:1.15;font-weight:600;margin:0 0 8px;letter-spacing:0;text-transform:none;color:inherit}#cg p{margin:.45em 0;max-width:72ch;font-size:16px;color:inherit}#cg .s{font-size:14px;opacity:.78}
+#cg p a{color:inherit}#cg a:focus-visible{outline:3px solid #111;outline-offset:2px}
+@media(max-width:620px){#cg nav span{margin-left:0;width:100%}body{overflow-x:clip}body :is(canvas,svg,img){max-width:100%}body table{display:block;overflow-x:auto;max-width:100%}body *{min-width:0}}
+</style><div id="cg"><nav aria-label="Conant’s gasket"><a href="../index.html">Conant’s gasket</a><a href="index.html">All sixteen pages</a><span><a href="nine.html">Previous</a><a href="sums.html">Next</a></span></nav>
+<div><h2>Break one part of the rule</h2><p>The gasket drawn with one part of the rule changed: another order of the rays, more colours, or thirds instead of halves.</p><p><b>Try this.</b> Choose a variant above the picture. Then click the small pad to change the starting lines, and see which squares stay white all the same.</p><p class="s">In the paper: Theorems 6.1 and 6.9. Below is the page as Google’s AI Co-Scientist made it, for experts. Theorem numbers in it belong to earlier notes. Where it differs from the paper, the paper is right.</p></div></div>
+<div class="header">
+  <div>
+    <h1>Jim's 2002 Clayboard Scratchpad: Axiom-Breaking &amp; Indestructible Trapdoors</h1>
+    <p>Inspired by Conant's G4G16 origin story (scratching clayboard around a bifurcating Cantor spiral): paint custom starting strokes, toggle one axiom at a time (ray order, simultaneity, archive's 01-WRONG-RULE, mod-3, thirds), and watch Theorem 3's 16 universal 1/128 trapdoors punch clean holes through <em>every</em> painting at (b=2, m=2).</p>
+  </div>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi" data-asw-segment="conant_doodle_l1" onclick="setVariant('conant_doodle')">
+    <div class="kpi-label">Theorem 3 Trapdoor Guarantee</div>
+    <div class="kpi-val">64 / 64 (16&times;4)</div>
+    <div class="kpi-sub">All 16 relative depth-7 addresses stay blank in every quadrant of any L1 doodle</div>
+  </div>
+  <div class="kpi" data-asw-segment="simul_blank" onclick="setVariant('simul')">
+    <div class="kpi-label">Simultaneous V+H Perturbation</div>
+    <div class="kpi-val">56.96% Blank (L6)</div>
+    <div class="kpi-sub">Removing sequential coupling explodes voids &amp; cuts drawn edges to 31.6%</div>
+  </div>
+  <div class="kpi" data-asw-segment="wrong_rule_l6" onclick="setVariant('wrong')">
+    <div class="kpi-label">Archive 01-WRONG-RULE (L6)</div>
+    <div class="kpi-val">127 vs 1,201 Regions</div>
+    <div class="kpi-sub">Stop-at-first-boundary freezes interior &mdash; 9.5&times; fewer regions</div>
+  </div>
+  <div class="kpi" data-asw-segment="mod3_blank" onclick="setVariant('mod3')">
+    <div class="kpi-label">Break m | b (Mod-3 or Thirds)</div>
+    <div class="kpi-val">0 Permanent Bubbles</div>
+    <div class="kpi-sub">Drawn density jumps to 68.5% (m=3) &amp; 68.3% (b=3,m=2)</div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Live Clayboard Render (Scratched White-on-Slate)</h2>
+        <div class="card-sub" id="clay-sub">True Conant Toggle (b=2, m=2) with Theorem 3 Trapdoor X-Ray</div>
+      </div>
+      <div class="controls">
+        <button class="btn active" id="r-conant" onclick="setVariant('conant')">Conant (2,2)</button>
+        <button class="btn" id="r-hfirst" onclick="setVariant('hfirst')">H-First</button>
+        <button class="btn" id="r-simul" onclick="setVariant('simul')">Simultaneous</button>
+        <button class="btn" id="r-wrong" onclick="setVariant('wrong')">01-WRONG-RULE</button>
+        <button class="btn" id="r-mod3" onclick="setVariant('mod3')">Mod-3 (2,3)</button>
+        <button class="btn" id="r-thirds" onclick="setVariant('thirds')">Thirds (3,2)</button>
+      </div>
+    </div>
+    <canvas id="cv-clay" width="512" height="512"></canvas>
+    <div class="controls" style="margin-top:10px; justify-content:center;">
+      <button class="btn active" id="tog-trap" onclick="toggleTrapdoors()">Theorem 3 Trapdoor X-Ray (1/128)</button>
+      <button class="btn" id="tog-inv" onclick="toggleThemeClay()">Clayboard / Blueprint</button>
+    </div>
+    <div class="statbar" id="clay-stat">Computing clayboard scratchpad...</div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="card-title">Interactive Starting Painting (Level-1 2&times;2 Doodle Pad)</h2>
+        <div class="card-sub">Click interior edges on the pad to scratch custom starting strokes; Theorem 3 still forces 16/16 trapdoors in every quadrant!</div>
+      </div>
+      <div class="controls">
+        <button class="btn" onclick="setSeed('blank')">Blank Frame</button>
+        <button class="btn active" onclick="setSeed('doodle')">L1 Doodle</button>
+        <button class="btn" onclick="setSeed('spiral')">Cantor Spiral</button>
+      </div>
+    </div>
+    <canvas id="cv-pad" width="240" height="240"></canvas>
+    <div class="statbar" id="pad-stat" style="margin-bottom:12px;">Click any interior segment above to toggle your starting scratch.</div>
+
+    <div class="card-head" style="margin-top:4px;">
+      <h2 class="card-title">Verified Axiom-Perturbation Benchmark (L6 / L8)</h2>
+    </div>
+    <table>
+      <thead><tr><th>Axiom Variant</th><th style="text-align:right">Drawn %</th><th style="text-align:right">L6 Blank</th><th style="text-align:right">1/128 Trapdoors</th><th style="text-align:right">L6 Regions</th></tr></thead>
+      <tbody id="pert-tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+const FORCED_128 = [[9,47],[13,40],[14,47],[26,35],[9,80],[14,80],[13,87],[26,92],[101,35],[114,40],[113,47],[118,47],[101,92],[113,80],[114,87],[118,80]];
+
+const BENCH = [
+  ["conant_blank","Conant Toggle (2,2) Blank","50.6%","540 (13.2%)","16 / 16","1,201","conant"],
+  ["conant_doodle_l1","Conant Toggle (2,2) L1 Doodle","46.5%","540 (13.2%)","16 / 16 (64/64)","1,201","conant_doodle"],
+  ["horiz_first_blank","Horizontal-First (2,2) Blank","50.6%","540 (13.2%)","2 / 16 (transposed)","1,201","hfirst"],
+  ["simul_blank","Simultaneous V+H (2,2)","31.6%","2,333 (57.0%)","8 / 16","969","simul"],
+  ["mod3_blank","Conant Mod-3 (2,3) Blank","68.5%","4 (0.1%)","1 / 16 (transient)","2,007","mod3"],
+  ["thirds_blank","Thirds (3,2) Blank (L4)","68.3%","0 (0.0%)","0 / 16","—","thirds"],
+  ["wrong_rule_l6","Archive 01-WRONG-RULE","—","—","0 / 16","127","wrong"]
+];
+
+let variant = 'conant';
+let seedMode = 'doodle';
+let showTraps = true;
+let clayDark = true;
+
+// Editable level-1 (2x2) doodle: frame fixed at top/left, 4 interior segments editable!
+// interior V: v[0][1], v[1][1]; interior H: h[1][0], h[1][1]
+let padV = [[1, 1], [1, 0]];
+let padH = [[1, 1], [0, 1]];
+
+function simCustom(b, m, steps, initV, initH, hFirst, simul) {
+  let R = initV.length, C = initV[0].length;
+  let v = new Uint8Array(R * C), h = new Uint8Array(R * C);
+  for (let q = 0; q < R; q++) for (let p = 0; p < C; p++) { v[q*C+p] = initV[q][p] % m; h[q*C+p] = initH[q][p] % m; }
+  for (let s = 0; s < steps; s++) {
+    const Rb = R * b, Cb = C * b;
+    if (simul) {
+      const P = new Uint8Array(R * C), T = new Uint8Array(R * C);
+      for (let p = 0; p < C; p++) { let a = 0; for (let q = 0; q < R; q++) { a = (a + h[q*C+p]) % m; P[q*C+p] = a; } }
+      for (let q = 0; q < R; q++) { let a = 0; for (let p = 0; p < C; p++) { a = (a + v[q*C+p]) % m; T[q*C+p] = a; } }
+      const vN = new Uint8Array(Rb * Cb), hN = new Uint8Array(Rb * Cb);
+      for (let q = 0; q < R; q++) for (let p = 0; p < C; p++) {
+        for (let f = 0; f < b; f++) for (let e = 0; e < b; e++) {
+          vN[(b*q+f)*Cb + b*p+e] = e === 0 ? v[q*C+p] : P[q*C+p];
+          hN[(b*q+f)*Cb + b*p+e] = f === 0 ? h[q*C+p] : T[q*C+p];
+        }
+      }
+      v = vN; h = hN; R = Rb; C = Cb;
+    } else if (!hFirst) {
+      const P = new Uint8Array(R * C);
+      for (let p = 0; p < C; p++) { let a = 0; for (let q = 0; q < R; q++) { a = (a + h[q*C+p]) % m; P[q*C+p] = a; } }
+      const vM = new Uint8Array(R * Cb), hM = new Uint8Array(R * Cb);
+      for (let q = 0; q < R; q++) for (let p = 0; p < C; p++) {
+        vM[q*Cb + b*p] = v[q*C+p];
+        for (let e = 1; e < b; e++) vM[q*Cb + b*p+e] = P[q*C+p];
+        for (let e = 0; e < b; e++) hM[q*Cb + b*p+e] = h[q*C+p];
+      }
+      const vN = new Uint8Array(Rb * Cb), hN = new Uint8Array(Rb * Cb);
+      for (let q = 0; q < R; q++) {
+        let a = 0;
+        for (let p2 = 0; p2 < Cb; p2++) {
+          a = (a + vM[q*Cb+p2]) % m;
+          for (let f = 0; f < b; f++) vN[(b*q+f)*Cb + p2] = vM[q*Cb+p2];
+          hN[(b*q)*Cb + p2] = hM[q*Cb+p2];
+          for (let f = 1; f < b; f++) hN[(b*q+f)*Cb + p2] = a;
+        }
+      }
+      v = vN; h = hN; R = Rb; C = Cb;
+    } else {
+      const T = new Uint8Array(R * C);
+      for (let q = 0; q < R; q++) { let a = 0; for (let p = 0; p < C; p++) { a = (a + v[q*C+p]) % m; T[q*C+p] = a; } }
+      const hM = new Uint8Array(Rb * C), vM = new Uint8Array(Rb * C);
+      for (let q = 0; q < R; q++) for (let p = 0; p < C; p++) {
+        hM[(b*q)*C + p] = h[q*C+p];
+        for (let f = 1; f < b; f++) hM[(b*q+f)*C + p] = T[q*C+p];
+        for (let f = 0; f < b; f++) vM[(b*q+f)*C + p] = v[q*C+p];
+      }
+      const vN = new Uint8Array(Rb * Cb), hN = new Uint8Array(Rb * Cb);
+      for (let p = 0; p < C; p++) {
+        let a = 0;
+        for (let q2 = 0; q2 < Rb; q2++) {
+          a = (a + hM[q2*C+p]) % m;
+          for (let e = 0; e < b; e++) hN[q2*Cb + b*p+e] = hM[q2*C+p];
+          vN[q2*Cb + b*p] = vM[q2*C+p];
+          for (let e = 1; e < b; e++) vN[q2*Cb + b*p+e] = a;
+        }
+      }
+      v = vN; h = hN; R = Rb; C = Cb;
+    }
+  }
+  return { v, h, N: R };
+}
+
+function drawPad() {
+  const cv = document.getElementById('cv-pad');
+  const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  ctx.fillStyle = '#141821';
+  ctx.fillRect(0, 0, W, H);
+  // Outer frame
+  ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 4;
+  ctx.strokeRect(20, 20, 200, 200);
+  // 4 editable segments
+  const segs = [
+    { x1: 120, y1: 20, x2: 120, y2: 120, on: padV[0][1] },
+    { x1: 120, y1: 120, x2: 120, y2: 220, on: padV[1][1] },
+    { x1: 20, y1: 120, x2: 120, y2: 120, on: padH[1][0] },
+    { x1: 120, y1: 120, x2: 220, y2: 120, on: padH[1][1] }
+  ];
+  segs.forEach(s => {
+    ctx.strokeStyle = s.on ? '#f6b73c' : '#2a3040';
+    ctx.lineWidth = s.on ? 6 : 3;
+    ctx.setLineDash(s.on ? [] : [5, 5]);
+    ctx.beginPath(); ctx.moveTo(s.x1, s.y1); ctx.lineTo(s.x2, s.y2); ctx.stroke();
+  });
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#9aa4b8'; ctx.font = '11px Google Sans Mono, monospace';
+  ctx.fillText('Q00', 56, 74); ctx.fillText('Q10', 156, 74);
+  ctx.fillText('Q01', 56, 174); ctx.fillText('Q11', 156, 174);
+  document.getElementById('pad-stat').textContent =
+    `L1 Pad: v_mid=[${padV[0][1]},${padV[1][1]}], h_mid=[${padH[1][0]},${padH[1][1]}] | Seed mode: ${seedMode}`;
+}
+
+function drawWrongRule(ctx, W, H) {
+  let cells = [[0, 0, 1, 1]];
+  const segs = [];
+  for (let k = 1; k <= 12; k++) {
+    const vert = (k % 2 === 1);
+    const nxt = [];
+    for (const [x0, y0, x1, y1] of cells) {
+      if (vert && y0 === 0) {
+        const xm = (x0 + x1) / 2;
+        nxt.push([x0, y0, xm, y1], [xm, y0, x1, y1]);
+        segs.push([xm, y0, xm, y1]);
+      } else if (!vert && x0 === 0) {
+        const ym = (y0 + y1) / 2;
+        nxt.push([x0, y0, x1, ym], [x0, ym, x1, y1]);
+        segs.push([x0, ym, x1, ym]);
+      } else {
+        nxt.push([x0, y0, x1, y1]);
+      }
+    }
+    cells = nxt;
+  }
+  ctx.strokeStyle = clayDark ? '#f1f5f9' : '#1e293b';
+  ctx.lineWidth = 1.4;
+  ctx.strokeRect(1, 1, W - 2, H - 2);
+  segs.forEach(([x0, y0, x1, y1]) => {
+    ctx.beginPath(); ctx.moveTo(x0 * W, y0 * H); ctx.lineTo(x1 * W, y1 * H); ctx.stroke();
+  });
+  document.getElementById('clay-stat').innerHTML =
+    `<strong>Archive 01-WRONG-RULE (Stop-on-Edge, stage 12):</strong> <strong>${cells.length}</strong> regions (vs. 1,201 in Conant's Gasket) &mdash; interior freezes completely!`;
+}
+
+function renderClay() {
+  const cv = document.getElementById('cv-clay');
+  const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  ctx.fillStyle = clayDark ? '#0c0e13' : '#f8fafc';
+  ctx.fillRect(0, 0, W, H);
+
+  if (variant === 'wrong') {
+    document.getElementById('clay-sub').textContent = 'Archive 6-history/01-first-guess-WRONG-RULE: rays stop at first existing boundary';
+    drawWrongRule(ctx, W, H);
+    return;
+  }
+
+  let initV = [[1]], initH = [[1]], steps = 8, b = 2, m = 2, hF = false, sim = false, quads = 1;
+  if (variant === 'thirds') {
+    b = 3; m = 2; steps = 4; quads = 1;
+  } else {
+    if (variant === 'mod3') m = 3;
+    if (variant === 'hfirst') hF = true;
+    if (variant === 'simul') sim = true;
+    if (seedMode === 'doodle') { initV = padV; initH = padH; steps = 7; quads = 2; }
+    else if (seedMode === 'spiral') {
+      initV = [[1,0,0,0],[1,0,1,0],[1,1,1,0],[1,0,0,1]];
+      initH = [[1,1,1,1],[0,1,1,0],[0,0,1,0],[0,1,1,0]];
+      steps = 6; quads = 4;
+    } else { steps = 8; quads = 1; }
+  }
+
+  // Note: for exact Theorem 3 check on L1 doodle (quads=2), 7 levels deeper is 2*128 = 256 -> need 1 extra step?
+  // Wait: at steps=7 on 2x2, N = 2*128 = 256 so each 1/128 relative cell is 1x1; to check interior we check at steps=8 (512) or render 256!
+  // Let's render 256x256 for crisp display AND check trapdoors accurately at 1 step deeper if needed (super fast at 256)!
+  const g = simCustom(b, m, steps, initV, initH, hF, sim);
+  const N = g.N;
+  const cell = W / N;
+  const cMap = clayDark ? { 1: '#e2e8f0', 2: '#4ad8eb' } : { 1: '#0f172a', 2: '#6750a4' };
+  ctx.lineWidth = Math.max(0.85, cell * 0.25);
+
+  let drawn = 0;
+  for (let q = 0; q < N; q++) {
+    for (let p = 0; p < N; p++) {
+      const vv = g.v[q * N + p], hh = g.h[q * N + p];
+      if (vv) { drawn++; ctx.strokeStyle = cMap[vv] || '#f6b73c'; ctx.beginPath(); ctx.moveTo(p*cell, q*cell); ctx.lineTo(p*cell, (q+1)*cell); ctx.stroke(); }
+      if (hh) { drawn++; ctx.strokeStyle = cMap[hh] || '#f6b73c'; ctx.beginPath(); ctx.moveTo(p*cell, q*cell); ctx.lineTo((p+1)*cell, q*cell); ctx.stroke(); }
+    }
+  }
+
+  // Draw Cantor spiral initial strokes overlay in amber when spiral or doodle
+  if (seedMode !== 'blank' && variant !== 'thirds') {
+    const sc = W / initV.length;
+    ctx.strokeStyle = 'rgba(246,183,60,0.65)';
+    ctx.lineWidth = 2.2;
+    for (let q = 0; q < initV.length; q++) for (let p = 0; p < initV.length; p++) {
+      if (p > 0 && initV[q][p]) { ctx.beginPath(); ctx.moveTo(p*sc, q*sc); ctx.lineTo(p*sc, (q+1)*sc); ctx.stroke(); }
+      if (q > 0 && initH[q][p]) { ctx.beginPath(); ctx.moveTo(p*sc, q*sc); ctx.lineTo((p+1)*sc, q*sc); ctx.stroke(); }
+    }
+  }
+
+  // Overlay Theorem 3's 16 universal 1/128 trapdoors (for quads=1 or quads=2)
+  let trapHits = 0, trapTot = 0;
+  if (showTraps && b === 2 && quads <= 2) {
+    // Check blank interior by running 1 extra step if quads==2, or directly inside N=256 (step=2) if quads==1!
+    const gChk = quads === 1 ? g : simCustom(b, m, 1, to2D(g.v, N), to2D(g.h, N), hF, sim);
+    const Nchk = gChk.N; // 256 (quads=1) or 512 (quads=2) -> step=2 always!
+    for (let qq = 0; qq < quads; qq++) for (let qp = 0; qp < quads; qp++) {
+      for (const [tp, tq] of FORCED_128) {
+        trapTot++;
+        const gp = 128 * qp + tp, gq = 128 * qq + tq;
+        const ok = gChk.v[(2*gq)*Nchk + 2*gp+1]===0 && gChk.v[(2*gq+1)*Nchk + 2*gp+1]===0 &&
+                   gChk.h[(2*gq+1)*Nchk + 2*gp]===0 && gChk.h[(2*gq+1)*Nchk + 2*gp+1]===0;
+        if (ok) trapHits++;
+        const sx = (gp / (128 * quads)) * W, sy = (gq / (128 * quads)) * H;
+        const sz = W / (128 * quads);
+        ctx.fillStyle = ok ? 'rgba(79,209,139,0.85)' : 'rgba(239,68,68,0.85)';
+        ctx.fillRect(sx - 1.5, sy - 1.5, Math.max(4, sz + 3), Math.max(4, sz + 3));
+      }
+    }
+  }
+
+  const drawnPct = (drawn / (2 * N * N) * 100).toFixed(1);
+  const trapStr = trapTot > 0 ? ` | Theorem 3 trapdoors blank: <strong style="color:${trapHits===trapTot?'var(--emerald)':'var(--rose)'}">${trapHits}/${trapTot}</strong>` : '';
+  document.getElementById('clay-sub').textContent = `Variant: ${variant.toUpperCase()} (b=${b}, m=${m}) | Seed: ${seedMode} | Grid: ${N}x${N}`;
+  document.getElementById('clay-stat').innerHTML = `Drawn edge density: <strong>${drawnPct}%</strong>${trapStr}`;
+}
+
+function to2D(arr, N) {
+  const out = [];
+  for (let q = 0; q < N; q++) out.push(arr.subarray(q * N, (q + 1) * N));
+  return out;
+}
+
+function setVariant(v) {
+  if (v === 'conant_doodle') { variant = 'conant'; seedMode = 'doodle'; }
+  else variant = v;
+  ['conant','hfirst','simul','wrong','mod3','thirds'].forEach(k => document.getElementById('r-' + k).classList.toggle('active', k === variant));
+  drawPad();
+  renderClay();
+}
+function setSeed(s) {
+  seedMode = s;
+  if (s === 'blank') { padV = [[1,0],[1,0]]; padH = [[1,1],[0,0]]; }
+  else if (s === 'doodle') { padV = [[1,1],[1,0]]; padH = [[1,1],[0,1]]; }
+  drawPad();
+  renderClay();
+}
+function toggleTrapdoors() { showTraps = !showTraps; document.getElementById('tog-trap').classList.toggle('active', showTraps); renderClay(); }
+function toggleThemeClay() { clayDark = !clayDark; renderClay(); }
+
+document.getElementById('cv-pad').addEventListener('click', ev => {
+  const rect = ev.target.getBoundingClientRect();
+  const x = (ev.clientX - rect.left) * (240 / rect.width);
+  const y = (ev.clientY - rect.top) * (240 / rect.height);
+  seedMode = 'doodle';
+  if (Math.abs(x - 120) < 26 && y > 20 && y < 120) padV[0][1] ^= 1;
+  else if (Math.abs(x - 120) < 26 && y >= 120 && y < 220) padV[1][1] ^= 1;
+  else if (Math.abs(y - 120) < 26 && x > 20 && x < 120) padH[1][0] ^= 1;
+  else if (Math.abs(y - 120) < 26 && x >= 120 && x < 220) padH[1][1] ^= 1;
+  drawPad();
+  renderClay();
+});
+
+function initBench() {
+  const tb = document.getElementById('pert-tbody');
+  BENCH.forEach(r => {
+    const tr = document.createElement('tr');
+    tr.dataset.aswSegment = r[0];
+    tr.innerHTML = `<td>${r[1]}</td><td class="num">${r[2]}</td><td class="num">${r[3]}</td><td class="num">${r[4]}</td><td class="num">${r[5]}</td>`;
+    tr.onclick = () => {
+      document.querySelectorAll('#pert-tbody tr').forEach(x => x.classList.remove('sel'));
+      tr.classList.add('sel');
+      setVariant(r[6]);
+      if (window.aswSegments) window.aswSegments.select([r[0]]);
+    };
+    tb.appendChild(tr);
+  });
+}
+
+window.addEventListener('message', ev => {
+  if (ev.data && ev.data.type === 'asw:theme_change') {
+    document.documentElement.dataset.theme = ev.data.theme;
+  }
+});
+initBench();
+drawPad();
+renderClay();
+</script>
+</body>
+</html>

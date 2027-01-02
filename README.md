@@ -193,13 +193,14 @@ They are listed because the same traps are easy to fall into again.
 3. Which aspect ratios can maximal symmetric patches have? With smaller concentric parts allowed, every positive rational ratio occurs.
 4. Unequal cuts for a prime power of colours: the thresholds are known (Theorem 6.7). In the exceptional cases, are there bubbles for every power, and does the share tend to 0?
 5. Does the gasket with labels in the symmetric group S3 have a white block? None down to level 13. For which groups is the white area positive?
-6. Lean proofs of what is still missing, above all the facets (5.2).
+6. Lean proofs of what is still missing, above all the rest of Theorem 8.23 and Theorem 6.7.
 
 Settled in the second round: bubbles for every m, the conserved parity, the count on the blank page, trains, and why the fate law is special to halves.
 
 ## Folders
 
-- `index.html`: the landing page
+- `index.html`: the landing page; `results.html`: all 64 results in plain words, with what each rests on; `play`: Co-Scientist's sixteen interactive pages with a short guide on each
+- `landing`: pictures and style for these pages, and `build_pages.py`, which makes `results.html` and `play` and stops if they no longer match the paper
 - `0-paper`: the complete paper, the supplement with Co-Scientist's plates, their LaTeX and all figures
 - `1-notes`: five PDFs with their LaTeX and figures
 - `2-lean`: `ConantGasket` (the main theorems, Lean with Mathlib), `Conant.lean` (the first short proof), and `ConantExtensions.lean` (by Co-Scientist, repaired by Claude)
