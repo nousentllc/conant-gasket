@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 BASE = ROOT / "2-lean/ConantGasket"
 # folders of each world, the first folder that has a file of the wanted name wins
 WORLDS = {
-    "plane": ["42-fragility", "41-white-blocks", "40-fate-law", "38-unit-jump", "33-power-law", "34-by-hand-to-lean", "36-exact-statements", "37-first-double-jump", "35-power-law-second-proof", "32-unrestricted/compat", "32-unrestricted", "31-escape", "30-area-review",
+    "plane": ["45-facets", "42-fragility", "41-white-blocks", "40-fate-law", "38-unit-jump", "33-power-law", "34-by-hand-to-lean", "36-exact-statements", "37-first-double-jump", "35-power-law-second-proof", "32-unrestricted/compat", "32-unrestricted", "31-escape", "30-area-review",
               "29-page-area", "28-jet-estimate", "27-identity", "26-closure", "24-origin", "23-decay", "22-formal-review", "19-reach-budget", "25-grid"],
     "cube": ["12-grid-threshold", "11-cyclic-lean", "13-memory-and-weights", "14-query-geometry", "22-cut-order"],
     "companion": ["18-observation"],
@@ -55,6 +55,9 @@ HEADLINES = {   # world: [(module, theorem, what it is)]
         ("BlockShapes", "Blocks.corner", "Theorem 4.3, the example"),
         ("FragTheorem", "Frag.fragile_a", "Proposition 8.22(a)"),
         ("FragTheorem", "Frag.fragile_b", "Proposition 8.22(b)"),
+        ("FacetTheorems", "Facets.shapes", "Theorem 5.2"),
+        ("FacetTheorems", "Facets.families", "Theorem 5.3"),
+        ("FacetTheorems", "Facets.endless", "Theorem 5.3, the infinite family"),
         ("Printed", "Printed.power818", "Theorem 8.18 by the second proof"),
         ("DoublingArea", "Conant.Doubling.area_strict", "Corollary 8.6"),
         ("Waiting", "Conant.Waiting.line_within", "Corollary 6.3"),

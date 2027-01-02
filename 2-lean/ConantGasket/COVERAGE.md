@@ -91,6 +91,8 @@ Folder `33-power-law` (Uriel; rebuilt by Claude). `Share.region (K-1)` is the re
 | Corollary 9.2 | the parity, one kind for each block, the areas, cells that are not white | `Fate.even_kind`, `Fate.odd_kind`, `Fate.block_same`, `Fate.areas`, `Fate.crossed_both`, `Fate.B1_odd` in `40-fate-law` |
 | Theorem 4.3 | white blocks are open squares or upright `1 x 2` rectangles; two closures meet in at most one point; the example | `Blocks.shapes`, `Blocks.contacts`, `Blocks.corner` in `41-white-blocks` |
 | Proposition 8.22 | the rational function with its values and derivative; single digits | `Frag.fragile_a`, `Frag.fragile_b` in `42-fragility` |
+| Theorem 5.2 | every region is a rectangle; the six shapes with both sides at least 3, and the thin ones; the class missing from McIlroy's list occurs | `Facets.shapes`, `Facets.regions_are_facets`, `Facets.sixth_class` in `45-facets` |
+| Theorem 5.3 | exactly one large facet follows, in the same class with `k+1` (or 4 x 5 after 3 x 3); the infinite family | `Facets.families`, `Facets.endless` in `45-facets` |
 | Theorem 8.21(b) from (a) | exponential decay, if no step raises `v` by more than 1 | `unitExponential` in `R18Rate.lean`, hypothesis `UnitJump` |
 
 Folder `35-power-law-second-proof` (Claude): the local facts again, by another route (`Local.localData`), and `3 K^-d` with `d = 7.5e-42` (`Printed.power818`).
@@ -127,8 +129,8 @@ rate that comes near the observed one.
 
 - Proposition 2.5 and Theorem 3.3.
 - Section 4 apart from the area and Theorem 4.3.
-- Section 5 (facets, 260 types), apart from Proposition 5.4, Corollary 5.5 and the count of regions, Theorem 5.1,
-  which others proved in Lean (Open Math Agents).
+- In Section 5 the count of regions, Theorem 5.1, which others proved in Lean (Open Math Agents); the surveys; the remarks on aspect ratios.
+- Theorem 8.23 (the cuts b = 6, 10, 14, ...).
 - 6.5, 6.6 and 6.10; Theorem 6.7 apart from its binary recurrences (`21-unequal`).
 - 8.8 (the other exact shares) and 8.9. Corollary 8.20 only under its assumption.
 - In Section 9 the least depths, the remarks on other `b`, and the examples for unequal cuts and other doodles.

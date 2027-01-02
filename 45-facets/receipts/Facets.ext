@@ -1,0 +1,91 @@
+Export SHA256 12949f4cc3ed7aef994a77036bcbdff8fa46eb1a0c38f6142bd0b8f9a273c67c
+65 theorem roots with proofs. Axioms ['Classical.choice', 'Quot.sound', 'propext']
+Facets.Box.fill
+Facets.Box.next
+Facets.Box.shape
+Facets.Box.step
+Facets.Box.walled
+Facets.Facet.box
+Facets.Facet.unique
+Facets.R_succ
+Facets.Walled.facet
+Facets.Walled.reach
+Facets.Walled.stay
+Facets.all_ok
+Facets.beq_f
+Facets.bit_h
+Facets.bit_v
+Facets.bits_all
+Facets.ble_f
+Facets.boxes
+Facets.cl_eq
+Facets.class_long
+Facets.class_lt
+Facets.endless
+Facets.ends_mem
+Facets.expo_H
+Facets.expo_W
+Facets.expo_d
+Facets.facet_of
+Facets.families
+Facets.form
+Facets.ge3
+Facets.hit_rep
+Facets.hit_spot
+Facets.isClass_eq
+Facets.kid_state
+Facets.kindAt_eq
+Facets.kind_ok
+Facets.mem_spots
+Facets.no22
+Facets.ok0
+Facets.ok1
+Facets.ok2
+Facets.ok3
+Facets.ok4
+Facets.ok5
+Facets.ok6
+Facets.ok7
+Facets.ok8
+Facets.outer_end
+Facets.pow_form
+Facets.regions_are_facets
+Facets.rep_cross
+Facets.rep_pair
+Facets.rep_place
+Facets.rep_spot
+Facets.root
+Facets.root_ok
+Facets.rule_ok
+Facets.sameClass_eq
+Facets.shape_ok
+Facets.shapes
+Facets.shapes_all
+Facets.sixth_class
+Facets.thinB_eq
+Facets.trip_mem
+Facets.width_eq
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Checking lean4lean
+[anonymous]:thmDecl Facets.ok4._proof_1_1: lean4lean took 1163
+[anonymous]:thmDecl Facets.ok6._proof_1_1: lean4lean took 1732
+[anonymous]:thmDecl Facets.ok7._proof_1_1: lean4lean took 2227
+[anonymous]:thmDecl Facets.ok3._proof_1_1: lean4lean took 1057
+[anonymous]:thmDecl Facets.ok8._proof_1_1: lean4lean took 2813
+[anonymous]:thmDecl Facets.ok5._proof_1_1: lean4lean took 1232
+[anonymous]:thmDecl Blocks.tab_ok._proof_1_1: lean4lean took 1269
+checked 9251 declarations
+lean4lean exit 0
+Checking nanoda_bin
+nanoda_bin exit 0
+Checking con-leche
+con-leche: stats: phases: parse 0.2s (index 0.0s), check 16.2s
+con-leche: stats: check (one worker): 16.292s wall, 1 worker, 9255 records, busy 16.287s (99.9%)
+con-leche: stats: peak RSS 0.37 GiB
+con-leche: accepted 9254 declarations (--verified)
+con-leche exit 0
+Checking con-ron
+con-ron: accepted 9254 declarations (--verified)
+con-ron exit 0

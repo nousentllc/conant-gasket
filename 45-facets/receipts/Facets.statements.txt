@@ -1,0 +1,205 @@
+Facets.ok0 : Facets.data0.all Facets.kindOK = true
+Facets.ok1 : Facets.data1.all Facets.kindOK = true
+Facets.ok2 : Facets.data2.all Facets.kindOK = true
+Facets.ok3 : Facets.data3.all Facets.kindOK = true
+Facets.ok4 : Facets.data4.all Facets.kindOK = true
+Facets.ok5 : Facets.data5.all Facets.kindOK = true
+Facets.ok6 : Facets.data6.all Facets.kindOK = true
+Facets.ok7 : Facets.data7.all Facets.kindOK = true
+Facets.ok8 : Facets.data8.all Facets.kindOK = true
+Facets.all_ok : Facets.data.all Facets.kindOK = true
+Facets.ble_f {a b : ℕ} (h : b < a) : a.ble b = false
+Facets.beq_f {a b : ℕ} (h : a.beq b = false) : a ≠ b
+Facets.cl_eq (W i : ℕ) : Facets.cl W i = if i < 3 then i else if W ≤ i + 3 then i + 8 - W else 3 + i % 2
+Facets.pow_form {K : ℕ} (h : 3 ≤ K) : ∃ u, 1 ≤ u ∧ 2 ^ K = 8 * u
+Facets.rep_cross {u c a b i : ℕ} (hu : 1 ≤ u) (hc : 1 ≤ c ∧ c ≤ 2) (ha : a ≤ 1) (hb : b ≤ 1)
+  (hi : i < 2 * (8 * u + c) - a - b) :
+  ∃ j < 2 * (8 + c) - a - b,
+    Facets.cl (2 * (8 + c) - a - b) j = Facets.cl (2 * (8 * u + c) - a - b) i ∧
+      Facets.cl (8 + c) ((a + j) / 2) = Facets.cl (8 * u + c) ((a + i) / 2) ∧ (a + j) % 2 = (a + i) % 2
+Facets.rep_pair {u c p : ℕ} (hu : 1 ≤ u) (hc : 1 ≤ c ∧ c ≤ 2) (hp : p + 1 < 8 * u + c) :
+  ∃ q,
+    q + 1 < 8 + c ∧
+      Facets.cl (8 + c) q = Facets.cl (8 * u + c) p ∧ Facets.cl (8 + c) (q + 1) = Facets.cl (8 * u + c) (p + 1)
+Facets.rep_place {u c X : ℕ} (hu : 1 ≤ u) (hc : 1 ≤ c ∧ c ≤ 2) (hX : X < 2 * (8 * u + c)) :
+  ∃ Z < 2 * (8 + c),
+    (Z = X ∧ X < 8 ∨ Z + 16 * u = X + 16 ∧ 2 * (8 * u + c) ≤ X + 8 ∨ 8 ≤ X ∧ X + 8 < 2 * (8 * u + c) ∧ 4 ≤ Z ∧ Z ≤ 10) ∧
+      (1 ≤ Z ↔ 1 ≤ X) ∧
+        Facets.cl (8 + c) ((Z - 1) / 2) = Facets.cl (8 * u + c) ((X - 1) / 2) ∧
+          ((Z - 1) / 2 + 1 < 8 + c ↔ (X - 1) / 2 + 1 < 8 * u + c)
+Facets.mem_spots {s : Facets.Slab} {W p : ℕ} (h : Facets.spot s W p = true) (hp : p < W) : p ∈ Facets.spots s W
+Facets.rep_spot {L L' : Bool} {c c' d K p : ℕ} {s : Facets.Slab} (hf : Facets.fits L c s L' c' d = true) (h0 : 1 ≤ c)
+  (hL : L = true → c ≤ 2 ∧ 3 ≤ K) (hp : Facets.spot s (Facets.size L c K) p = true) :
+  ∃ q ∈ Facets.spots s (Facets.size L c 3),
+    (∀ i < Facets.width s (Facets.size L c K),
+        ∃ j < Facets.width s (Facets.size L c 3),
+          Facets.cls L' (Facets.width s (Facets.size L c 3)) j = Facets.cls L' (Facets.width s (Facets.size L c K)) i ∧
+            Facets.cls L (Facets.size L c 3) ((Facets.start s (Facets.size L c 3) q + j) / 2) =
+                Facets.cls L (Facets.size L c K) ((Facets.start s (Facets.size L c K) p + i) / 2) ∧
+              (Facets.start s (Facets.size L c 3) q + j) % 2 = (Facets.start s (Facets.size L c K) p + i) % 2) ∧
+      (Facets.outer c s = false →
+          Facets.cls L (Facets.size L c 3)
+                ((Facets.start s (Facets.size L c 3) q + Facets.width s (Facets.size L c 3)) / 2) =
+              Facets.cls L (Facets.size L c K)
+                ((Facets.start s (Facets.size L c K) p + Facets.width s (Facets.size L c K)) / 2) ∧
+            (Facets.start s (Facets.size L c 3) q + Facets.width s (Facets.size L c 3)) % 2 =
+                (Facets.start s (Facets.size L c K) p + Facets.width s (Facets.size L c K)) % 2 ∧
+              Facets.start s (Facets.size L c K) p + Facets.width s (Facets.size L c K) < 2 * Facets.size L c K) ∧
+        (Facets.outer c s = true →
+          Facets.start s (Facets.size L c K) p + Facets.width s (Facets.size L c K) = 2 * Facets.size L c K)
+Facets.trip_mem {L L' : Bool} {c c' d K p : ℕ} {s : Facets.Slab} (hf : Facets.fits L c s L' c' d = true) (h0 : 1 ≤ c)
+  (hL : L = true → c ≤ 2 ∧ 3 ≤ K) (hp : Facets.spot s (Facets.size L c K) p = true) {i : ℕ}
+  (hi : i < Facets.width s (Facets.size L c K)) :
+  (Facets.cls L' (Facets.width s (Facets.size L c K)) i,
+      Facets.cls L (Facets.size L c K) ((Facets.start s (Facets.size L c K) p + i) / 2),
+      (Facets.start s (Facets.size L c K) p + i) % 2) ∈
+    Facets.trip L c s L'
+Facets.ends_mem {L L' : Bool} {c c' d K p : ℕ} {s : Facets.Slab} (hf : Facets.fits L c s L' c' d = true) (h0 : 1 ≤ c)
+  (hL : L = true → c ≤ 2 ∧ 3 ≤ K) (hp : Facets.spot s (Facets.size L c K) p = true) (ho : Facets.outer c s = false)
+  (hodd : Facets.oddEnd L c s = true) :
+  Facets.cls L (Facets.size L c K) ((Facets.start s (Facets.size L c K) p + Facets.width s (Facets.size L c K)) / 2) ∈
+      Facets.ends L c s ∧
+    (Facets.start s (Facets.size L c K) p + Facets.width s (Facets.size L c K)) % 2 = 1 ∧
+      Facets.start s (Facets.size L c K) p + Facets.width s (Facets.size L c K) < 2 * Facets.size L c K
+Facets.outer_end {L L' : Bool} {c c' d K p : ℕ} {s : Facets.Slab} (hf : Facets.fits L c s L' c' d = true) (h0 : 1 ≤ c)
+  (hL : L = true → c ≤ 2 ∧ 3 ≤ K) (hp : Facets.spot s (Facets.size L c K) p = true) (ho : Facets.outer c s = true) :
+  Facets.start s (Facets.size L c K) p + Facets.width s (Facets.size L c K) = 2 * Facets.size L c K
+Facets.hit_rep {L : Bool} {c K : ℕ} (h0 : 1 ≤ c) (hL : L = true → c ≤ 2 ∧ 3 ≤ K) {X : ℕ}
+  (hX : X < 2 * Facets.size L c K) :
+  ∃ Z < 2 * Facets.size L c 3,
+    ∀ (s : Facets.Slab) (L' : Bool) (c' d : ℕ),
+      Facets.fits L c s L' c' d = true →
+        Facets.hit s (Facets.size L c 3) Z = true → Facets.hit s (Facets.size L c K) X = true
+Facets.hit_spot {L L' : Bool} {c c' d : ℕ} {s : Facets.Slab} {W X : ℕ} (hf : Facets.fits L c s L' c' d = true)
+  (h : Facets.hit s W X = true) (hW : 2 ≤ W ∨ L = false) :
+  ∃ p, Facets.spot s W p = true ∧ Facets.start s W p ≤ X ∧ X < Facets.start s W p + Facets.width s W
+Facets.width_eq {L L' : Bool} {c c' d K : ℕ} {s : Facets.Slab} {K' : ℕ} (hf : Facets.fits L c s L' c' d = true)
+  (hc : 1 ≤ c) (hK : L' = true → K' = if L = true then K + 1 else 3 + d) (hd : L' = true → d ≤ 1) :
+  Facets.width s (Facets.size L c K) = Facets.size L' c' K'
+Facets.bits_all :
+  ((List.range 256).all fun s =>
+      (Blocks.kid 0 0 s % 2).beq (s % 2) && (Blocks.kid 0 1 s % 2).beq (s % 2) &&
+        ((Blocks.kid 0 0 s / 2 % 2).beq (s / 2 % 2) && (Blocks.kid 1 0 s / 2 % 2).beq (s / 2 % 2))) =
+    true
+Facets.bit_v {s f : ℕ} (hs : s < 256) (hf : f < 2) : Blocks.kid 0 f s % 2 = s % 2
+Facets.bit_h {s e : ℕ} (hs : s < 256) (he : e < 2) : Blocks.kid e 0 s / 2 % 2 = s / 2 % 2
+Facets.form {k : Facets.Kind} (h : Facets.formOK k = true) :
+  1 ≤ k.cW ∧ 1 ≤ k.cH ∧ (k.LW = true → k.cW ≤ 2) ∧ (k.LH = true → k.cH ≤ 2)
+Facets.expo_W {k q : Facets.Kind} {K : ℕ} (h : Facets.expOK k q = true) (e : q.LW = true) :
+  Facets.expo k q K = if k.LW = true then K + 1 else 3 + 0
+Facets.expo_H {k q : Facets.Kind} {K : ℕ} (h : Facets.expOK k q = true) (e : q.LH = true)
+  (hk : k.LW = false ∨ k.LH = false → k.LW = true ∨ k.LH = true → k.d = 0) :
+  Facets.expo k q K + q.d = if k.LH = true then K + k.d + 1 else 3 + q.d
+Facets.expo_d {k q : Facets.Kind} (h : Facets.expOK k q = true) (hk : (k.LW && k.LH) = true → k.d ≤ 1) :
+  q.d ≤ 1 ∧ ((q.LW && q.LH) = false → q.d = 0)
+Facets.kind_ok {q : ℕ} (h : q < Facets.data.length) : Facets.kindOK Facets.data[q] = true
+Facets.kindAt_eq {q : ℕ} (h : q < Facets.data.length) :
+  Facets.kindAt q = Facets.data[q].1 ∧ Facets.rulesAt q = Facets.data[q].2
+Facets.kid_state (n x y : ℕ) : Blocks.state (n + 1) x y = Blocks.kid (x % 2) (y % 2) (Blocks.state n (x / 2) (y / 2))
+Facets.Box.step {n q K x y : ℕ} (g : Facets.Good q) (B : Facets.Box n (Facets.kindAt q) K x y)
+  {r : Facets.Slab × Facets.Slab × ℕ} (hr : Facets.ruleOK (Facets.kindAt q) r = true)
+  (hform : Facets.formOK (Facets.kindAt q) = true) {p p' : ℕ} (hp : Facets.spot r.1 ((Facets.kindAt q).W K) p = true)
+  (hp' : Facets.spot r.2.1 ((Facets.kindAt q).H K) p' = true) :
+  Facets.Good r.2.2 ∧
+    Facets.Box (n + 1) (Facets.kindAt r.2.2) (Facets.expo (Facets.kindAt q) (Facets.kindAt r.2.2) K)
+        (2 * x + Facets.start r.1 ((Facets.kindAt q).W K) p) (2 * y + Facets.start r.2.1 ((Facets.kindAt q).H K) p') ∧
+      (Facets.kindAt r.2.2).W (Facets.expo (Facets.kindAt q) (Facets.kindAt r.2.2) K) =
+          Facets.width r.1 ((Facets.kindAt q).W K) ∧
+        (Facets.kindAt r.2.2).H (Facets.expo (Facets.kindAt q) (Facets.kindAt r.2.2) K) =
+          Facets.width r.2.1 ((Facets.kindAt q).H K)
+Facets.Box.fill {n q K x y : ℕ} (g : Facets.Good q) (B : Facets.Box n (Facets.kindAt q) K x y) {X Y : ℕ}
+  (hX : X < 2 * (Facets.kindAt q).W K) (hY : Y < 2 * (Facets.kindAt q).H K) :
+  ∃ r ∈ Facets.rulesAt q,
+    ∃ p p',
+      Facets.spot r.1 ((Facets.kindAt q).W K) p = true ∧
+        Facets.spot r.2.1 ((Facets.kindAt q).H K) p' = true ∧
+          (Facets.start r.1 ((Facets.kindAt q).W K) p ≤ X ∧
+              X < Facets.start r.1 ((Facets.kindAt q).W K) p + Facets.width r.1 ((Facets.kindAt q).W K)) ∧
+            Facets.start r.2.1 ((Facets.kindAt q).H K) p' ≤ Y ∧
+              Y < Facets.start r.2.1 ((Facets.kindAt q).H K) p' + Facets.width r.2.1 ((Facets.kindAt q).H K)
+Facets.root_ok :
+  (!(Facets.kindAt 0).LW && !(Facets.kindAt 0).LH && (Facets.kindAt 0).cW.beq 1 && (Facets.kindAt 0).cH.beq 1 &&
+          (Facets.kindAt 0).d.beq 0 &&
+        (Facets.tab (Facets.kindAt 0) 0 0).beq 71 &&
+      Nat.blt 0 Facets.data.length) =
+    true
+Facets.root : Facets.Good 0 ∧ Facets.Box 0 (Facets.kindAt 0) 3 0 0
+Facets.rule_ok {q : ℕ} (g : Facets.Good q) :
+  Facets.formOK (Facets.kindAt q) = true ∧
+    Facets.linesOK (Facets.kindAt q) = true ∧ ∀ r ∈ Facets.rulesAt q, Facets.ruleOK (Facets.kindAt q) r = true
+Facets.boxes (n X Y : ℕ) :
+  X < 2 ^ n →
+    Y < 2 ^ n →
+      ∃ q K x y,
+        Facets.Good q ∧
+          Facets.Box n (Facets.kindAt q) K x y ∧
+            (x ≤ X ∧ X < x + (Facets.kindAt q).W K) ∧ y ≤ Y ∧ Y < y + (Facets.kindAt q).H K
+Facets.Walled.stay {n x y w h : ℕ} (F : Facets.Walled n x y w h) {c d : ℕ × ℕ} (o : Facets.Open n c d) :
+  c ∈ Facets.rect x y w h ↔ d ∈ Facets.rect x y w h
+Facets.Walled.reach {n x y w h : ℕ} (F : Facets.Walled n x y w h) (i : ℕ) :
+  i < w → ∀ j < h, Relation.EqvGen (Facets.Open n) (x, y) (x + i, y + j)
+Facets.Walled.facet {n x y w h : ℕ} (F : Facets.Walled n x y w h) : Facets.Facet n x y w h
+Facets.Facet.unique {n x y w h x' y' w' h' : ℕ} (F : Facets.Facet n x y w h) (F' : Facets.Facet n x' y' w' h')
+  {c : ℕ × ℕ} (hc : c ∈ Facets.rect x y w h) (hc' : c ∈ Facets.rect x' y' w' h') : x = x' ∧ y = y' ∧ w = w' ∧ h = h'
+Facets.class_lt {L : Bool} {c K i : ℕ} (hL : L = true → 3 ≤ K ∧ 1 ≤ c) (hi : i < Facets.size L c K) :
+  (Facets.cls L (Facets.size L c K) i < bif L then 8 else c) ∧ (Facets.cls L (Facets.size L c K) i = 0 ↔ i = 0)
+Facets.Box.walled {n q K x y : ℕ} (g : Facets.Good q) (B : Facets.Box n (Facets.kindAt q) K x y) :
+  Facets.Walled n x y ((Facets.kindAt q).W K) ((Facets.kindAt q).H K)
+Facets.shapes_all : Facets.data.all Facets.shapeOK = true
+Facets.isClass_eq {c : Fin 6} {k w h : ℕ} (e : Facets.isClass c k w h = true) : (w, h) = Facets.classSize c k
+Facets.sameClass_eq {w h w' h' : ℕ} (e : Facets.sameClass w h w' h' = true) :
+  ∃ c k, (w, h) = Facets.classSize c k ∧ (w', h') = Facets.classSize c (k + 1)
+Facets.thinB_eq {w h : ℕ} (e : Facets.thinB w h = true) : Facets.Thin w h
+Facets.R_succ (k : ℕ) : Facets.R (k + 1) = 2 ^ k + 1
+Facets.class_long {a b d K : ℕ} (ha : a = 1 ∨ a = 2) (hb : b = 1 ∨ b = 2) (hd : d ≤ 1) (hK : 1 ≤ K)
+  (h22 : ¬(a = 2 ∧ b = 2)) :
+  ∃ c k,
+    (2 ^ K + a, 2 ^ (K + d) + b) = Facets.classSize c k ∧
+      (2 ^ (K + 1) + a, 2 ^ (K + 1 + d) + b) = Facets.classSize c (k + 1)
+Facets.no22 : (Facets.data.all fun e => !(e.1.LW && (e.1.LH && (e.1.cW.beq 2 && e.1.cH.beq 2)))) = true
+Facets.shape_ok {q : ℕ} (g : Facets.Good q) :
+  Facets.shapeOK (Facets.kindAt q, Facets.rulesAt q) = true ∧
+    ((Facets.kindAt q).LW = true → (Facets.kindAt q).LH = true → ¬((Facets.kindAt q).cW = 2 ∧ (Facets.kindAt q).cH = 2))
+Facets.ge3 {L : Bool} {c K : ℕ} (hK : 3 ≤ K) : 3 ≤ Facets.size L c K ↔ 3 ≤ Facets.size L c 3
+Facets.Box.next {n q K x y : ℕ} (g : Facets.Good q) (B : Facets.Box n (Facets.kindAt q) K x y)
+  (h1 : 3 ≤ (Facets.kindAt q).W K) (h2 : 3 ≤ (Facets.kindAt q).H K) :
+  ∃ q' K' x' y',
+    Facets.Good q' ∧
+      Facets.Box (n + 1) (Facets.kindAt q') K' x' y' ∧
+        Facets.rect x' y' ((Facets.kindAt q').W K') ((Facets.kindAt q').H K') ⊆
+            Facets.rect (2 * x) (2 * y) (2 * (Facets.kindAt q).W K) (2 * (Facets.kindAt q).H K) ∧
+          2 * (Facets.kindAt q).W K - 2 ≤ (Facets.kindAt q').W K' ∧
+            2 * (Facets.kindAt q).H K - 2 ≤ (Facets.kindAt q').H K' ∧
+              ((∃ c k,
+                  ((Facets.kindAt q).W K, (Facets.kindAt q).H K) = Facets.classSize c k ∧
+                    ((Facets.kindAt q').W K', (Facets.kindAt q').H K') = Facets.classSize c (k + 1)) ∨
+                (Facets.kindAt q).W K = 3 ∧
+                  (Facets.kindAt q).H K = 3 ∧ (Facets.kindAt q').W K' = 4 ∧ (Facets.kindAt q').H K' = 5)
+Facets.Box.shape {n q K x y : ℕ} (g : Facets.Good q) (B : Facets.Box n (Facets.kindAt q) K x y) :
+  (3 ≤ (Facets.kindAt q).W K ∧
+      3 ≤ (Facets.kindAt q).H K ∧ ∃ c k, ((Facets.kindAt q).W K, (Facets.kindAt q).H K) = Facets.classSize c k) ∨
+    ¬(3 ≤ (Facets.kindAt q).W K ∧ 3 ≤ (Facets.kindAt q).H K) ∧
+      Facets.Thin ((Facets.kindAt q).W K) ((Facets.kindAt q).H K)
+Facets.Facet.box {n x y w h : ℕ} (F : Facets.Facet n x y w h) :
+  ∃ q K, Facets.Good q ∧ Facets.Box n (Facets.kindAt q) K x y ∧ w = (Facets.kindAt q).W K ∧ h = (Facets.kindAt q).H K
+Facets.regions_are_facets {n X Y : ℕ} (hX : X < 2 ^ n) (hY : Y < 2 ^ n) :
+  ∃ x y w h, Facets.Facet n x y w h ∧ Facets.region n (X, Y) = Facets.rect x y w h ∧ (X, Y) ∈ Facets.rect x y w h
+Facets.shapes {n x y w h : ℕ} (F : Facets.Facet n x y w h) :
+  (3 ≤ w ∧ 3 ≤ h ∧ ∃ c k, (w, h) = Facets.classSize c k) ∨ ¬(3 ≤ w ∧ 3 ≤ h) ∧ Facets.Thin w h
+Facets.families {n x y w h : ℕ} (F : Facets.Facet n x y w h) (hw : 3 ≤ w) (hh : 3 ≤ h) :
+  ∃ x' y' w' h',
+    (Facets.Facet (n + 1) x' y' w' h' ∧ Facets.Follows x y w h x' y' w' h') ∧
+      (∀ (a b u v : ℕ),
+          Facets.Facet (n + 1) a b u v → Facets.Follows x y w h a b u v → a = x' ∧ b = y' ∧ u = w' ∧ v = h') ∧
+        ((∃ c k, (w, h) = Facets.classSize c k ∧ (w', h') = Facets.classSize c (k + 1)) ∨
+          w = 3 ∧ h = 3 ∧ w' = 4 ∧ h' = 5)
+Facets.endless {n x y w h : ℕ} (F : Facets.Facet n x y w h) (hw : 3 ≤ w) (hh : 3 ≤ h) :
+  ∃ f,
+    f 0 = (x, y, w, h) ∧
+      ∀ (j : ℕ),
+        Facets.Facet (n + j) (f j).1 (f j).2.1 (f j).2.2.1 (f j).2.2.2 ∧
+          Facets.Follows (f j).1 (f j).2.1 (f j).2.2.1 (f j).2.2.2 (f (j + 1)).1 (f (j + 1)).2.1 (f (j + 1)).2.2.1
+              (f (j + 1)).2.2.2 ∧
+            (f j).2.2.1 < (f (j + 1)).2.2.1 ∧ (f j).2.2.2 < (f (j + 1)).2.2.2
+Facets.facet_of {n x y w h : ℕ} (e : Facets.walledB n x y w h = true) : Facets.Facet n x y w h
+Facets.sixth_class : Facets.Facet 5 2 25 4 3 ∧ Facets.Facet 6 5 51 6 5
